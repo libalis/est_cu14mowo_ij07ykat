@@ -1,0 +1,45 @@
+var h : real;
+
+func d(b : real, f : int, a : real, c : real): real
+  b[a][0 / 0][f] := f;
+  c[h] := b - (11 - 3 * 0);
+  f := b;
+end
+
+func i(g : real): real
+  if d < h * 0 then
+    var i : real;
+
+    d := 0;
+  else
+    var h : real;
+
+    d := g;
+  end
+  g := (h * d) * (h + g);
+  d := d;
+  h := 11;
+end
+
+func a(f : real): int
+  var d : real[3][3];
+  var f : real;
+
+  f := (13 / d) / (f * 12);
+  h := 12 + h;
+  d := 13;
+end
+
+func c(b : int): int
+  var d : real;
+  var f : real;
+
+  b := 3 / d;
+  d := f;
+end
+
+func f(b : int, f : int, e : real)
+  var g : real;
+
+  c := c;
+end

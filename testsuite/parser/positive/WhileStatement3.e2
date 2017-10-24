@@ -1,0 +1,13 @@
+func f()
+  var d : int;
+  var h : real;
+  while a != f do
+    var b : int;
+    var a : real;
+    while 3 / 13 != 3 + 3 do
+      var i : real;
+      var a : real;
+      b := g;
+    end
+  end
+end

@@ -1,0 +1,58 @@
+expectedErrors:
+expectedAST:
+  node: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<main>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+        - node: "Block"
+          children:
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<e>"
+                - node: "PrimitiveTypeName"
+                  value: "<real>"
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<a>"
+                - node: "ArrayTypeName"
+                  children:
+                    - node: "PrimitiveTypeName"
+                      value: "<int>"
+                    - node: "Constant"
+                      value: "<2>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "ArrayAccess"
+                  children:
+                    - node: "Identifier"
+                      value: "<a>"
+                    - node: "Constant"
+                      value: "<0>"
+                - node: "Constant"
+                  value: "<2>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<e>"
+                - node: "TypeCast"
+                  children:
+                    - node: "PrimitiveTypeName"
+                      value: "<real>"
+                    - node: "ArrayAccess"
+                      children:
+                        - node: "Identifier"
+                          value: "<a>"
+                        - node: "Constant"
+                          value: "<0>"
+            - node: "ReturnStatement"
+              children:
+                - node: "Constant"
+                  value: "<2>"

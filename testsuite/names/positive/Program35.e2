@@ -1,0 +1,11 @@
+var i : real[13];
+
+func d(d : int, h : real)
+  var e : real[11];
+  var f : real[12][3][0];
+  var i : real;
+
+  if (e / 13) / 12 >= (e + d) * 3 or i - 13 / 11 > (3 - 3) * 13 then
+    e := 0;
+  end
+end

@@ -1,0 +1,16 @@
+var glob : int;
+var x : int;
+
+func test2(): int
+  glob := 24;
+  return 0;
+end
+
+
+func main(): int
+  glob := 12345;
+  x := test2();
+  glob := writeInt(glob);
+  return glob;
+end
+

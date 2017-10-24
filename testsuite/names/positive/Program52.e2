@@ -1,0 +1,51 @@
+var a : real[3][11];
+
+func d(h : int): real
+  var a : real;
+
+  if a * a < h[0] then
+    var c : real[12];
+
+    c := 0 * 11;
+  end
+  if 12 / a != h - h or a + h == 11 + h then
+    var b : real;
+
+    b := 3;
+  else
+    var d : real;
+
+    h := a;
+  end
+end
+
+func i(b : int, g : real, e : int): int
+  var b : real[12][13][13];
+
+  if 11 / d < 3 - d or e - d >= 13 then
+    var e : real;
+
+    d := 13;
+  else
+    var g : real;
+
+    e := 3;
+  end
+end
+
+func e(f : int)
+  var a : real[0][3];
+  var i : real;
+
+  d := (13 / 12) / f;
+  f := f;
+  i := 12;
+end
+
+func f(g : real, i : real, d : real): real
+  var g : real[12];
+  var h : real;
+
+  a := i;
+  a := 12;
+end

@@ -1,0 +1,21 @@
+var a : real[11][11][11][12][3][12];
+
+func h(b : real): real
+  var e : real;
+
+  if (e - (13 + b)) * 11 > b[13] then
+    var b : real[3];
+    var f : real;
+
+    e := 12 - e;
+  end
+end
+
+func g(f : int, h : real): real
+  var h : real;
+
+  h := f + 12;
+  a := (f * 13) / h;
+  f := f - 13;
+  h := a;
+end

@@ -1,0 +1,6 @@
+func main(): int
+  var erg : int[3];
+
+  erg[(2.0 as int)] := 2;
+  return 0;
+end

@@ -1,0 +1,10 @@
+var e : real;
+
+func a(f : real, h : int)
+  var e : real;
+
+  f := f(h) / 11;
+  if e >= 3 - f or (13 == e or h != h) then
+    h := f;
+  end
+end

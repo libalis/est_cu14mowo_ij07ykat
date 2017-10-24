@@ -1,0 +1,4 @@
+#!/bin/bash
+
+set -e
+java -ea -jar $(dirname $0)/build/libs/E2Compiler.jar "$@"

@@ -1,0 +1,6 @@
+func foo()
+  while do
+    var a : int;
+    a := 13;
+  end
+end

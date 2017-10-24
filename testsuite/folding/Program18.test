@@ -1,0 +1,64 @@
+parserRule: "program"
+expectedAST:
+  node: "Program"
+  value: "Program"
+  children:
+  - node: "FunctionDeclaration"
+    value: "FunctionDeclaration"
+    children:
+    - node: "Identifier"
+      value: "<foo>"
+    - node: "Block"
+      value: "Block"
+      children:
+      - node: "AssignStatement"
+        value: ":="
+        children:
+        - node: "Identifier"
+          value: "<b>"
+        - node: "BinaryExpression"
+          value: "-"
+          children:
+          - node: "Constant"
+            value: "<0>"
+          - node: "BinaryExpression"
+            value: "/"
+            children:
+            - node: "Identifier"
+              value: "<c>"
+            - node: "BinaryExpression"
+              value: "-"
+              children:
+              - node: "Identifier"
+                value: "<i>"
+              - node: "Constant"
+                value: "<11>"
+      - node: "FunctionCallStatement"
+        value: "FunctionCallStatement"
+        children:
+        - node: "FunctionCall"
+          value: "FunctionCall"
+          children:
+          - node: "Identifier"
+            value: "<c>"
+          - node: "Identifier"
+            value: "<d>"
+          - node: "Constant"
+            value: "<-11>"
+      - node: "ReturnStatement"
+        value: "ReturnStatement"
+        children:
+        - node: "BinaryExpression"
+          value: "+"
+          children:
+          - node: "FunctionCall"
+            value: "FunctionCall"
+            children:
+            - node: "Identifier"
+              value: "<a>"
+            - node: "Constant"
+              value: "<12>"
+            - node: "Constant"
+              value: "<0>"
+          - node: "Constant"
+            value: "<1452>"

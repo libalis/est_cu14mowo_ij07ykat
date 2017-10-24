@@ -1,0 +1,86 @@
+expectedErrors:
+expectedAST:
+  node: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<f>"
+        - node: "ParameterDeclaration"
+          children:
+            - node: "Identifier"
+              value: "<a>"
+            - node: "PrimitiveTypeName"
+              value: "<int>"
+        - node: "ParameterDeclaration"
+          children:
+            - node: "Identifier"
+              value: "<b>"
+            - node: "PrimitiveTypeName"
+              value: "<int>"
+        - node: "PrimitiveTypeName"
+          value: "<real>"
+        - node: "Block"
+          children:
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<c>"
+                - node: "PrimitiveTypeName"
+                  value: "<int>"
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<d>"
+                - node: "PrimitiveTypeName"
+                  value: "<real>"
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<erg>"
+                - node: "PrimitiveTypeName"
+                  value: "<real>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<c>"
+                - node: "Constant"
+                  value: "<2>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<d>"
+                - node: "Constant"
+                  value: "<3.0>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<erg>"
+                - node: "BinaryExpression"
+                  value: "+"
+                  children:
+                    - node: "TypeCast"
+                      children:
+                        - node: "PrimitiveTypeName"
+                          value: "<real>"
+                        - node: "BinaryExpression"
+                          value: "+"
+                          children:
+                            - node: "BinaryExpression"
+                              value: "+"
+                              children:
+                                - node: "Identifier"
+                                  value: "<a>"
+                                - node: "Identifier"
+                                  value: "<b>"
+                            - node: "Identifier"
+                              value: "<c>"
+                    - node: "Identifier"
+                      value: "<d>"
+            - node: "ReturnStatement"
+              children:
+                - node: "Identifier"
+                  value: "<erg>"

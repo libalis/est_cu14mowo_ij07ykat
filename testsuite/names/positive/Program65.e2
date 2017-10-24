@@ -1,0 +1,13 @@
+func e(e : real): int
+  var d : real;
+  var i : real[0];
+
+  d[13] := i;
+end
+
+func i(d : real, g : real, e : real)
+  if 13 >= (11 + 11) - g / g then
+    g := g;
+  end
+  d := 13 / 13;
+end

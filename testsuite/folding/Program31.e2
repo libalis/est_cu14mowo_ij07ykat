@@ -1,0 +1,27 @@
+func foo()
+  var e : real[a - h][g(3, 0, 12)][12];
+  var c : real[f(12, i, 3)][3];
+  while f(3, g(12, e, a)) == (0 - f(12, 13, g)) * (((3 / 12) * 3) / h(0, 0)) do
+    var b : real;
+    var i : real[0 + 3];
+    var a : real[3][12];
+    if 13 == 3 + (e + h) then
+      var h : real;
+      var a : int;
+      var h : real;
+      h := 3;
+      b := 13;
+    else
+      var d : real;
+      e := 11;
+    end
+    if 11 == c[i][b][b][13] then
+      var a : int;
+      var d : real;
+      g := d;
+      d := 3;
+    end
+    e(12, e, d - 0);
+  end
+  return d[11][12][12 * (b / 12)][e(13, b, 13)];
+end

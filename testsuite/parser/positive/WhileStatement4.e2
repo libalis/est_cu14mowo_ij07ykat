@@ -1,0 +1,17 @@
+func d()
+  var a : real;
+  while f > 0 do
+    var c : int;
+    var i : int;
+    while 0 == f * f do
+      var d : int;
+      c := c;
+    end
+    while 0 * 11 < 3 * 13 do
+      var f : real;
+      var e : real;
+      d := 3;
+      e := 13;
+    end
+  end
+end

@@ -1,0 +1,8 @@
+var f : real[12][12];
+
+func h(g : real, a : real, i : real): int
+  var h : real[11];
+  var a : real;
+
+  h[a / 12 + i * 11][g / f] := h(g - i, 3);
+end

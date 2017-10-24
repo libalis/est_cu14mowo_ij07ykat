@@ -1,0 +1,17 @@
+var c : real;
+var e : real[13];
+
+func f(d : real): real
+  var b : real;
+  var d : real;
+
+  if 13 * 0 >= 12 + (c / 11) / (b - d) then
+    var f : real[11];
+
+    f := f / 12;
+  else
+    e := d + 11;
+  end
+  b[11][e] := 3;
+  d(d);
+end

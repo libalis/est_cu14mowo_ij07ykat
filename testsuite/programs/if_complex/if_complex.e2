@@ -1,0 +1,26 @@
+func main(): int
+  var a : int;
+  var b : int;
+  var c : int;
+  var d : int;
+  var e : int;
+  var f : int;
+  var g : int;
+  var h : int;
+
+  a := 1;
+  b := 2;
+  c := 1;
+  d := 4;
+  e := 1;
+  f := 6;
+  g := 7;
+  h := 1;
+
+  while (a < 7 and b == 2 or c == 3 and d == 4) and ((e == 5 or f == 6) and (g == 7 or h == 8)) do
+    a := 1 + a;
+  end
+
+  return a;
+end
+

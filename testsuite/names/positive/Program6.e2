@@ -1,0 +1,34 @@
+var i : real[0][11][11];
+
+func a(c : int): real
+  var d : real;
+  var b : real;
+
+  if (0 != 13 - 13 or 12 - i < 11 / c) and 12 * 12 + c > 0 then
+    i := 13 + 0;
+  end
+end
+
+func d(g : real)
+  var e : real[13][0];
+
+  if g != 0 / (e * a) then
+    var f : real;
+
+    g := 12;
+  end
+end
+
+func c(a : int): real
+  var e : real;
+
+  i := a / 12 + (13 - d);
+  e := 11 + e;
+  a := d;
+end
+
+func h(i : real): real
+  var d : real;
+
+  c := 0 / 13;
+end

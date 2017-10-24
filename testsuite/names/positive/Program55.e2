@@ -1,0 +1,9 @@
+func h(c : real, i : real)
+  var i : real;
+
+  if c * ((13 + i) / 12) != c(i) then
+    i := i + 0;
+  end
+  i := 3 / (i - i) + (3 * c + c);
+  i[12] := 13 * (12 + i);
+end

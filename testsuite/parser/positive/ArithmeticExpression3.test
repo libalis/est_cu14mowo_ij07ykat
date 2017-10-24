@@ -1,0 +1,14 @@
+parserRule: arithmeticExpression
+expectedAST:
+  node: "BinaryExpression"
+  value: "*"
+  children:
+    - node: "Identifier"
+      value: "<a>"
+    - node: "BinaryExpression"
+      value: "+"
+      children:
+        - node: "Identifier"
+          value: "<b>"
+        - node: "Identifier"
+          value: "<c>"

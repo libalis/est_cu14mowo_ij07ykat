@@ -1,0 +1,17 @@
+var a : real;
+
+func e(c : int, b : int)
+  var a : real[12];
+  var e : real[12][0];
+  var i : real[12][11];
+
+  c := i * e[11];
+end
+
+func c(f : int, h : int)
+  while f > 11 / (12 - 13) do
+    var h : real;
+
+    f := 3;
+  end
+end

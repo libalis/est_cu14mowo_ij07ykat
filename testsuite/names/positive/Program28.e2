@@ -1,0 +1,16 @@
+func d(e : real, b : int, g : real): real
+  var f : real[0];
+
+  return e(3 * g, 13);
+end
+
+func a(a : real, b : int, h : real, f : int)
+  h(d - d, 13);
+end
+
+func i(i : real)
+  var g : real;
+
+  g[12] := (3 + 12) / (d * 13);
+  d := d;
+end

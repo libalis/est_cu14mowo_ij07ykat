@@ -1,0 +1,6 @@
+func f(a : real, b : real): real
+  var erg : real;
+
+  erg := a + b;
+  return erg;
+end

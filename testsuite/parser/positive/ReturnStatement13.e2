@@ -1,0 +1,5 @@
+func a(): int
+  var f : int;
+  var h : real;
+  return 13 / (g + d);
+end

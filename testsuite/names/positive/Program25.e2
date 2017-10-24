@@ -1,0 +1,32 @@
+func i(d : int): real
+  var d : real[12][11];
+  var f : real;
+  var e : real;
+
+  e := (12 + (11 - (f + d))) * ((d + e) * (0 - (d + 12)));
+end
+
+func f(g : real): int
+  var h : real;
+
+  return ((12 / i) * (0 + 13)) / ((3 + 3) * g);
+  i(g);
+end
+
+func g(e : real): int
+  e := (3 + i) / (12 + i);
+  e := 13 + f;
+  f := i;
+end
+
+func a(h : int): int
+  var e : real[11];
+  var c : real;
+
+  f := 13 - h;
+  e := 12;
+end
+
+func b(f : real): real
+  i := 3;
+end

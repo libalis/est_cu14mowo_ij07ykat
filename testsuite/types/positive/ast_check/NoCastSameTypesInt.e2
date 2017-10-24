@@ -1,0 +1,6 @@
+func f(a : int, b : int): int
+  var erg : int;
+
+  erg := a + b;
+  return erg;
+end

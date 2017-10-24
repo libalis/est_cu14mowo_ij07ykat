@@ -1,0 +1,29 @@
+func f11(x : int, y : int, z : int): int
+  return x;
+end
+
+func f12(x : int, y : int, z : int): int
+  return y;
+end
+
+func f13(x : int, y : int, z : int): int
+  return z;
+end
+
+func f2(a : int, b : int, c : int): int
+  return (100 * a + 10 * b) + c;
+end
+
+func f3(a : int, b : int, c : int): int
+  return (1000000 * a + 1000 * b) + c;
+end
+
+func main(): int
+  var dummy : int;
+
+  dummy := f3(f2(f11(1, 0, 0), f12(0, 2, 0), f13(0, 0, 3)), f2(f11(4, 0, 0), f12(0, 5, 0), f13(0, 0, 6)), f2(f11(7, 0, 0), f12(0, 8, 0), f13(0, 0, 9)));
+  dummy := writeInt(dummy);
+  dummy := writeChar(10);
+  return 23;
+end
+

@@ -1,0 +1,7 @@
+func foo()
+  while (d + (g - 12)) - 3 == (a - 13) * (e / h) + e do
+    b(12, 3, 0);
+    g := 12;
+  end
+  return ((12 * 3) * (b / 13)) * i(b, 13);
+end

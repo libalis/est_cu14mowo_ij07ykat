@@ -1,0 +1,22 @@
+var a : int[10];
+var b : int[10];
+var dim : int;
+
+func skalarprod(): int
+  var sum : int;
+  var i : int;
+
+  sum := 0;
+  i := 0;
+  while i < dim do
+    sum := sum + a[i] * b[i];
+    i := i + 1;
+  end
+  return sum;
+end
+
+
+func main(): int
+  return 0;
+end
+

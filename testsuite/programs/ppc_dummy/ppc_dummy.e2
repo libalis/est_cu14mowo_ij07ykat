@@ -1,0 +1,62 @@
+var glob : int;
+var globber : int;
+var arr : int[10];
+
+func yyy(): int
+  var d : int;
+
+  d := writeInt(glob);
+  d := writeChar(10);
+  d := writeInt(globber);
+  d := writeChar(10);
+  return 0;
+end
+
+
+func xxx(): int
+  var r : int;
+
+  glob := 1234;
+  globber := 25;
+  r := yyy();
+  return 0;
+end
+
+
+func arrTest(): int
+  var d : int;
+  var r : int;
+
+  r := 0;
+  while r < 10 do
+    arr[r] := r;
+    d := writeInt(r);
+    d := writeChar(45);
+    d := arr[9 - r];
+    d := writeInt(arr[r]);
+    d := writeChar(10);
+    r := r + 1;
+  end
+  d := writeChar(10);
+  d := writeChar(45);
+  d := writeChar(10);
+  d := writeChar(10);
+  r := 0;
+  while r < 10 do
+    d := writeInt(r);
+    d := writeChar(45);
+    d := writeInt(arr[r]);
+    d := writeChar(10);
+    r := r + 1;
+  end
+  return 0;
+end
+
+
+func main(): int
+  var d : int;
+
+  d := arrTest();
+  return 0;
+end
+

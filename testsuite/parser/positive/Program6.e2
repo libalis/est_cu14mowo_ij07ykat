@@ -1,0 +1,25 @@
+func x(y : int, z : int): real
+  var z : real;
+  return y[y[13][z][z]][x[y][3][z]][(y / 13) * (3 / z)];
+  x(3 + (y * x - 3 * y), y[13][13][3] - y[3][13][x]);
+end
+
+#----------
+
+func y(x : real, y : real): int
+  var z : int;
+  y := y[3][x(z, 3)][y(13, 13)];
+  if z[z][13][x] + ((3 - 13) - x) > z[y * 3][3 - 3][y * y] then
+    var x : int[3][3][13];
+    return z[x][z][13];
+    z(y, 13 * z);
+  else
+    var z : int[13][3][13];
+    if 13 / x <= 13 + 13 then
+      var z : int;
+      return x;
+      return;
+    end
+    return 3;
+  end
+end

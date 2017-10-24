@@ -1,0 +1,15 @@
+var h : real[12];
+
+func c(i : real)
+  return h[h][h];
+end
+
+func b(i : real, a : int): int
+  var c : real;
+
+  if a * c - 3 >= 3 then
+    var c : real;
+
+    i := 12;
+  end
+end

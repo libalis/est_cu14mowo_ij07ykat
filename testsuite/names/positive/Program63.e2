@@ -1,0 +1,17 @@
+var b : real[0];
+
+func h(a : int, g : int)
+  b := b;
+  a[a * 13] := 12;
+  a := a;
+end
+
+func c(i : int)
+  while (b + 0) + h * h > h do
+    var i : real;
+
+    h := 12;
+  end
+  b[i] := h;
+  b := 13;
+end

@@ -1,0 +1,11 @@
+var d : real[0][0][11][3];
+var g : real;
+
+func h(c : int)
+  if c(11) >= (13 - 12) * 3 + 11 then
+    var b : real;
+
+    g := b;
+  end
+  g(g - g, c);
+end

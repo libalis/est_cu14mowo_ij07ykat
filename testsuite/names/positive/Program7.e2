@@ -1,0 +1,18 @@
+var b : real[3];
+
+func h(c : int, h : real, g : real, e : real, b : real, d : int): int
+  return ((g + b * c) + ((13 + 12) + 13 * 12)) / 0;
+  if 13 / (e / h) <= 3 then
+    var d : real;
+
+    e := 12;
+  else
+    var h : real;
+
+    d := h;
+  end
+end
+
+func g(g : real)
+  g[0 + 0] := (13 - 12) / (h - 13) + g;
+end

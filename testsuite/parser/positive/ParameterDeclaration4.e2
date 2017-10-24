@@ -1,0 +1,9 @@
+func g(d : int)
+  var e : real;
+  var i : real;
+  var g : int;
+  var d : real;
+  var a : int;
+  i := 0;
+  i := i;
+end

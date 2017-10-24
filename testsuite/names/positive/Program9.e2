@@ -1,0 +1,20 @@
+var e : real[11];
+
+func b(b : int, a : int): int
+  var a : real;
+
+  return a[e][e];
+end
+
+func i(f : int): real
+  var g : real[13][12][13];
+  var f : real;
+  var a : real;
+
+  if 12 * 0 - (g - g) > (12 / 13) / (a / b) then
+    b := b;
+  else
+    f := b;
+  end
+  a(12);
+end

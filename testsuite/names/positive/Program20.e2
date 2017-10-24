@@ -1,0 +1,29 @@
+var b : real[13];
+
+func c(d : int, h : int, i : int, b : int): int
+  var a : real[12][13][3][11];
+
+  if ((12 + i) * (b + 11)) / i <= i then
+    var b : real[12];
+    var g : real;
+
+    b := 3;
+    a := a;
+  else
+    i := 3 * a;
+    i := 13;
+  end
+end
+
+func g(e : int, h : int, b : int, c : real): real
+  return b[3];
+  h(11);
+  h := 0 / e;
+  e := 11;
+end
+
+func i(e : int): real
+  e(g);
+  b := 13 * 3;
+  e := b;
+end

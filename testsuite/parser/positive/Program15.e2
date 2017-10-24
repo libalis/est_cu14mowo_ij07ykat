@@ -1,0 +1,13 @@
+func x(y : real, x : real): real
+  var y : real;
+  return (((3 * y) * (z - 13)) / y[y][3][3]) / (y(z, z) - (y - 3) / (z * z));
+  y((z * y - 3 / 3) / (13 * 3), ((13 - y) - 3) - y(3, z));
+end
+
+#----------
+
+func y(x : int, z : real): real
+  var x : real[13][3][3];
+  y(y[13][3 * 3][z / y], 13 / 3 - (z * y + z));
+  z((x / 13 + y) - (3 - y) / (y + x), ((13 / x) * (13 + 13)) * z(y, 13));
+end

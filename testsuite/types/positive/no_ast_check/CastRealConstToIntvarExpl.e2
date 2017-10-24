@@ -1,0 +1,6 @@
+func main(): int
+  var erg : int;
+
+  erg := (2.5 as int);
+  return 0;
+end

@@ -1,0 +1,11 @@
+func c(g : int, h : int, d : int): int
+  var b : real[11];
+  var a : real[12][3][13];
+
+  a[0] := d(b, 13);
+  if a / 13 + 11 > d then
+    var c : real;
+
+    b := d;
+  end
+end

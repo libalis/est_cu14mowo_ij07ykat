@@ -1,0 +1,43 @@
+func foo()
+  var i : real;
+  if g((11 + 3) + 3) == e((i - d) * 12) then
+    var d : real;
+    var i : real;
+    var d : int;
+    if 13 / (13 / 3) == 13 - g then
+      var c : int;
+      var d : int;
+      var c : int;
+      e := 13;
+      c := 11;
+      b := b;
+    else
+      var d : int;
+      h := h;
+      c := d;
+    end
+    g(0, 12 * 13, 11 + 13);
+  else
+    var i : int[11 * 13];
+    var b : real[h];
+    if 13 == c then
+      var c : int;
+      var i : real;
+      var c : int;
+      g := 13;
+    else
+      var d : int;
+      var h : real;
+      h := 11;
+      h := 0;
+    end
+    g(b / 3, g, 3);
+    if (11 - b) / (0 - 12) == (13 / i) * (11 / h) then
+      var f : int;
+      f := 11;
+      g := 13;
+    end
+  end
+  c((13 + (3 - f)) * g[12][h], h * 0, ((0 - 13) + (c - 3)) / 0);
+  return (((e - 3) - 3 * e) + 0) * (((0 * 12) * 11) * d(h, b));
+end

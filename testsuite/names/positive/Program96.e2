@@ -1,0 +1,9 @@
+var d : real;
+var g : real;
+
+func i(a : real)
+  var e : real[11];
+  var d : real[12];
+
+  g((a + e) / (e - 13));
+end

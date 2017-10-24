@@ -1,0 +1,65 @@
+func test1(): int
+  var i : int[10];
+  var a : int;
+  var r : int;
+  var d : int;
+
+  a := 2147483647;
+  d := writeChar(97);
+  d := writeInt(a);
+  d := writeChar(10);
+  r := 0;
+  while r < 10 do
+    i[r] := r * 100;
+    d := writeInt(r * 100);
+    d := writeChar(45);
+    d := writeInt(i[r]);
+    d := writeChar(10);
+    r := r + 1;
+  end
+  d := writeChar(97);
+  d := writeInt(a);
+  d := writeChar(10);
+  r := 0;
+  while r < 10 do
+    d := writeInt(r * 100);
+    d := writeChar(45);
+    d := writeInt(i[r]);
+    d := writeChar(10);
+    r := r + 1;
+  end
+  d := writeChar(97);
+  d := writeInt(a);
+  d := writeChar(10);
+  return 0;
+end
+
+func test2(): int
+  var arr : int[10];
+  var d : int;
+
+  arr[0] := 1049;
+  arr[1] := 987;
+  arr[2] := 1234;
+  d := writeInt(arr[0]);
+  d := writeChar(10);
+  d := writeInt(arr[1]);
+  d := writeChar(10);
+  d := writeInt(arr[2]);
+  d := writeChar(10);
+  return 4;
+end
+
+func main(): int
+  var i : int[10];
+  var r : int;
+  var d : int;
+
+  d := test2();
+  d := writeChar(10);
+  d := writeChar(45);
+  d := writeChar(10);
+  d := test1();
+  return 0;
+end
+

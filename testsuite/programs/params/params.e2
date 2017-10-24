@@ -1,0 +1,28 @@
+func f(a : int, b : int): int
+  var x : int;
+
+  x := writeInt(a);
+  x := writeChar(32);
+  x := writeInt(b);
+  x := writeChar(10);
+  return 0;
+end
+
+func f2(): int
+  var x : int;
+
+  x := writeChar(102);
+  x := writeChar(50);
+  x := writeChar(10);
+  return 1;
+end
+
+func main(): int
+  var a : int;
+
+  a := f2();
+  a := f(2, 4);
+  a := f(1, 2);
+  return a;
+end
+

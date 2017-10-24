@@ -1,0 +1,27 @@
+var g : real[3][11][0];
+
+func f(g : real)
+  var f : real[3];
+
+  if ((0 - g) / f) * (g / 12 - (g + f)) == f(13) then
+    var b : real[3];
+
+    g := g + g;
+    g := b;
+  end
+  return f;
+end
+
+func h(e : int, i : int, f : int): int
+  var e : real;
+
+  if 13 * e != 12 then
+    var i : real;
+
+    e := 13;
+  else
+    f := i;
+  end
+  f[13] := (3 + 11) / (13 + f);
+  f := 3;
+end

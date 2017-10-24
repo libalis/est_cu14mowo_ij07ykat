@@ -1,0 +1,5 @@
+func b(e : real, b : int, a : real, g : int): int
+  var b : real;
+
+  b[11 * 13 - (a + 0)] := b(a) * g(b);
+end

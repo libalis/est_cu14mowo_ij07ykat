@@ -1,0 +1,50 @@
+func tester(arg0 : int, arg1 : int): int
+  if arg0 >= arg1 then
+    return 1;
+  else
+    return 0;
+  end
+end
+
+func wt(arg0 : int): int
+  var b : int;
+
+  while arg0 >= 0 do
+    b := writeInt(arg0);
+    b := writeChar(10);
+    arg0 := arg0 - 1;
+  end
+  return 0;
+end
+
+func main(): int
+  var a : int;
+
+  a := writeInt(123456);
+  a := writeChar(10);
+  a := 4 + 4;
+  a := writeInt(a);
+  a := writeChar(10);
+  a := 4 * 4;
+  a := writeInt(a);
+  a := writeChar(10);
+  a := 4 - 2;
+  a := writeInt(a);
+  a := writeChar(10);
+  a := 8 / 4;
+  a := writeInt(a);
+  a := writeChar(10);
+  a := writeChar(45);
+  a := writeChar(10);
+  a := writeInt(tester(5, 4));
+  a := writeChar(10);
+  a := writeInt(tester(4, 5));
+  a := writeChar(10);
+  a := writeChar(45);
+  a := writeChar(45);
+  a := writeChar(45);
+  a := writeChar(10);
+  a := wt(5);
+  return a;
+end
+

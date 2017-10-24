@@ -1,0 +1,5 @@
+func f()
+  var b : real;
+  var d : real;
+  return (g - 3) / h;
+end

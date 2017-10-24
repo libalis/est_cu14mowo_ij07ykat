@@ -1,0 +1,37 @@
+func f(d : real): real
+  var b : real[12][3];
+
+  d[d] := ((d + 12) / ((d - b) * (d * d))) / ((d * 13) / (d / 12) + (b + 0) / (d - d));
+  b(d - 13);
+  d(0);
+  b := 13 / 11;
+end
+
+func g(h : int, e : int): real
+  var e : real;
+  var g : real[0];
+  var i : real;
+
+  e(i + 13, f);
+  g(3);
+  f := e + i;
+  e := h;
+end
+
+func i(a : real)
+  var g : real;
+
+  g := 12;
+end
+
+func a(e : real)
+  var g : real[13];
+
+  e := 12 * 3;
+end
+
+func e(a : int)
+  var f : real;
+
+  g := g;
+end

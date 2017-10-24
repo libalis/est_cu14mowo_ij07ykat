@@ -1,0 +1,263 @@
+func simplify0(): int
+  return 0;
+end
+
+func simplify1(): int
+  return (8 + (2 + 4)) + 3;
+end
+
+func simplify2(): int
+  return 8 + 3;
+end
+
+func simplify3(): int
+  return 8 - 2;
+end
+
+func simplify4(): int
+  return (2 + 2) - 3;
+end
+
+func simplify5(): int
+  return 2 * (2 + 1);
+end
+
+func simplify5b(): int
+  return 2 / (2 + 1);
+end
+
+func simplify6(): int
+  return 2 * (2 / 1);
+end
+
+func simplify7(): int
+  return 2 * (2 - 1);
+end
+
+func simplify8(): int
+  return 2 / (2 - 1);
+end
+
+func simplify9(): int
+  return (3 * 2) / (2 + 1);
+end
+
+func simplify10(): int
+  return 2 + 2 * 1;
+end
+
+func simplify11(): int
+  return 2 + (2 + 1);
+end
+
+func simplify12(): int
+  return (2 * 3) / (2 + 1);
+end
+
+var max : int;
+var min : int;
+
+func s01(): int
+  return 9223372036854775807;
+end
+
+
+func s02(): int
+  return (0 - 9223372036854775807) - 1;
+end
+
+
+func s03(): int
+  return 9223372036854775807 + 1;
+end
+
+
+func s04(): int
+  return ((0 - 9223372036854775807) - 1) - 1;
+end
+
+
+func s05(): int
+  return (9223372036854775807 * 2) / 2;
+end
+
+
+func s06(): int
+  return (9223372036854775807 + 2) - 2;
+end
+
+
+func s07(): int
+  return (9223372036854775807 - 2) + 2;
+end
+
+
+func s08(): int
+  return (9223372036854775807 / 2) * 2;
+end
+
+
+func s09(): int
+  return (((0 - 9223372036854775807) - 1) * 2) / 2;
+end
+
+
+func s10(): int
+  return (((0 - 9223372036854775807) - 1) + 2) - 2;
+end
+
+
+func s11(): int
+  return (((0 - 9223372036854775807) - 1) - 2) + 2;
+end
+
+
+func s12(): int
+  return (((0 - 9223372036854775807) - 1) / 2) * 2;
+end
+
+
+func k01(): int
+  return max;
+end
+
+
+func k02(): int
+  return min;
+end
+
+
+func k03(): int
+  return max + 1;
+end
+
+
+func k04(): int
+  return min - 1;
+end
+
+
+func k05(): int
+  return (max * 2) / 2;
+end
+
+
+func k06(): int
+  return (max + 2) - 2;
+end
+
+
+func k07(): int
+  return (max - 2) + 2;
+end
+
+
+func k08(): int
+  return (max / 2) * 2;
+end
+
+
+func k09(): int
+  return (min * 2) / 2;
+end
+
+
+func k10(): int
+  return (min + 2) - 2;
+end
+
+
+func k11(): int
+  return (min - 2) + 2;
+end
+
+
+func k12(): int
+  return (min / 2) * 2;
+end
+
+
+func main(): int
+  var d : int;
+
+  max := 9223372036854775807;
+  min := (0 - 9223372036854775807) - 1;
+  d := writeInt(simplify0());
+  d := writeChar(10);
+  d := writeInt(simplify1());
+  d := writeChar(10);
+  d := writeInt(simplify2());
+  d := writeChar(10);
+  d := writeInt(simplify3());
+  d := writeChar(10);
+  d := writeInt(simplify4());
+  d := writeChar(10);
+  d := writeInt(simplify5());
+  d := writeChar(10);
+  d := writeInt(simplify5b());
+  d := writeChar(10);
+  d := writeInt(simplify6());
+  d := writeChar(10);
+  d := writeInt(simplify7());
+  d := writeChar(10);
+  d := writeInt(simplify8());
+  d := writeChar(10);
+  d := writeInt(simplify9());
+  d := writeChar(10);
+  d := writeInt(simplify10());
+  d := writeChar(10);
+  d := writeInt(simplify11());
+  d := writeChar(10);
+  d := writeInt(simplify12());
+  d := writeChar(10);
+  d := writeInt(s01());
+  d := writeChar(32);
+  d := writeInt(k01());
+  d := writeChar(10);
+  d := writeInt(s02());
+  d := writeChar(32);
+  d := writeInt(k02());
+  d := writeChar(10);
+  d := writeInt(s03());
+  d := writeChar(32);
+  d := writeInt(k03());
+  d := writeChar(10);
+  d := writeInt(s04());
+  d := writeChar(32);
+  d := writeInt(k04());
+  d := writeChar(10);
+  d := writeInt(s05());
+  d := writeChar(32);
+  d := writeInt(k05());
+  d := writeChar(10);
+  d := writeInt(s06());
+  d := writeChar(32);
+  d := writeInt(k06());
+  d := writeChar(10);
+  d := writeInt(s07());
+  d := writeChar(32);
+  d := writeInt(k07());
+  d := writeChar(10);
+  d := writeInt(s08());
+  d := writeChar(32);
+  d := writeInt(k08());
+  d := writeChar(10);
+  d := writeInt(s09());
+  d := writeChar(32);
+  d := writeInt(k09());
+  d := writeChar(10);
+  d := writeInt(s10());
+  d := writeChar(32);
+  d := writeInt(k10());
+  d := writeChar(10);
+  d := writeInt(s11());
+  d := writeChar(32);
+  d := writeInt(k11());
+  d := writeChar(10);
+  d := writeInt(s12());
+  d := writeChar(32);
+  d := writeInt(k12());
+  d := writeChar(10);
+  return 0;
+end
+

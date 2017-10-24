@@ -1,0 +1,143 @@
+var srclen : int;
+var src : int[10000];
+var jmp : int[10000];
+var data : int[10000];
+
+func searchEnd(x : int): int
+  var cnt : int;
+
+  cnt := 0;
+  while x < srclen do
+    if src[x] == 91 then
+      cnt := cnt + 1;
+    end
+    if src[x] == 93 then
+      if cnt == 0 then
+        return x;
+      else
+        cnt := cnt - 1;
+      end
+    end
+    x := x + 1;
+  end
+  cnt := exit(12);
+  return 0;
+end
+
+
+func readInput(): int
+  var inch : int;
+
+  srclen := 0;
+  inch := readChar();
+  while (inch != 11 and inch != 0) and inch != 0 - 1 do
+    if srclen >= 10000 then
+      inch := exit(11);
+    end
+    src[srclen] := inch;
+    srclen := srclen + 1;
+    inch := readChar();
+  end
+  inch := 0;
+  while inch != srclen do
+    if src[inch] == 91 then
+      var other : int;
+
+      other := searchEnd(inch + 1);
+      jmp[other] := inch;
+      jmp[inch] := other;
+    end
+    inch := inch + 1;
+  end
+  return 0;
+end
+
+
+func run(): int
+  var ip : int;
+  var dp : int;
+
+  ip := 0;
+  dp := 0;
+  while ip < srclen do
+    var ins : int;
+
+    ins := src[ip];
+    if ins == 46 then
+      var dummy : int;
+
+      dummy := writeChar(data[dp]);
+      ip := ip + 1;
+    else
+      if ins == 44 then
+        data[dp] := readChar();
+        ip := ip + 1;
+      else
+        if ins == 60 then
+          dp := dp - 1;
+          if dp < 0 then
+            dp := 10000 - 1;
+          end
+          ip := ip + 1;
+        else
+          if ins == 62 then
+            dp := dp + 1;
+            if dp == 10000 then
+              dp := 0;
+            end
+            ip := ip + 1;
+          else
+            if ins == 43 then
+              var tmp : int;
+
+              tmp := data[dp] + 1;
+              if tmp == 256 then
+                data[dp] := 0;
+              else
+                data[dp] := tmp;
+              end
+              ip := ip + 1;
+            else
+              if ins == 45 then
+                var tmp : int;
+
+                tmp := data[dp] - 1;
+                if tmp == 0 - 1 then
+                  data[dp] := 255;
+                else
+                  data[dp] := tmp;
+                end
+                ip := ip + 1;
+              else
+                if ins == 91 then
+                  if data[dp] == 0 then
+                    ip := jmp[ip] + 1;
+                  else
+                    ip := ip + 1;
+                  end
+                else
+                  if ins == 93 then
+                    ip := jmp[ip];
+                  else
+                    ip := ip + 1;
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+  return 0;
+end
+
+
+func main(): int
+  var dummy : int;
+
+  dummy := readInput();
+  dummy := run();
+  return 0;
+end
+

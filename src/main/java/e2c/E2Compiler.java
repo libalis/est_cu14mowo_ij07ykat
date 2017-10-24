@@ -1,0 +1,252 @@
+package e2c;
+
+import e2c.backend.Backend;
+import e2c.backend.BackendSelector;
+import e2c.errors.CompilationFailedException;
+import e2c.errors.InternalCompilerException;
+import e2c.frontend.ast.ASTNode;
+import e2c.frontend.ast.Program;
+import e2c.frontend.parser.E2Parser;
+import e2c.frontend.semantics.values.IntValue;
+import e2c.info.SourceInfo;
+import e2c.middleend.interpreter.Interpreter;
+import e2c.middleend.ir.IRProgram;
+import e2c.middleend.ir.visitors.DumpIR;
+import e2c.middleend.optimizer.Optimizer;
+import e2c.util.ArgsHandler;
+import e2c.util.CommonOptions;
+import e2c.util.CompilerOptions;
+import e2c.util.FileUtil;
+
+import java.io.BufferedWriter;
+import java.io.File;
+
+/**
+ * Main class for the E2 compiler.
+ */
+public final class E2Compiler {
+
+  /**
+   * Entry point of the E2 compiler.
+   *
+   * @param args command line arguments as provided by the user
+   */
+  public static final void main(final String[] args) {
+    try {
+      final CompilerOptions compilerOptions = ArgsHandler.CompilerArgsHandler.parseArgs(args);
+
+      if (compilerOptions == null) {
+        ArgsHandler.CompilerArgsHandler.printUsageOnStderr();
+        System.exit(1);
+      }
+
+      final E2Compiler compiler = new E2Compiler(compilerOptions);
+      compiler.run();
+    } catch (final CompilationFailedException exception) {
+      System.err.println(exception.getMessage());
+      System.exit(exception.exitCode());
+    } catch (final InternalCompilerException exception) {
+      System.err.println("[!] an error occured: " + exception.getMessage());
+      System.exit(1);
+    }
+  }
+
+  // ===============================================================
+
+  private final CompilerOptions compilerOptions;
+
+  /**
+   * Creates a new instance of the E2 compiler from the given options.
+   *
+   * @param compilerOptions the options that configure the compiler instance
+   */
+  public E2Compiler(final CompilerOptions compilerOptions) {
+    this.compilerOptions = compilerOptions;
+  }
+
+  /**
+   * Runs the whole compilation process (as configured by the constructor arguments). May throw an
+   * exception if an analysis pass (e.g., name analysis) fails.
+   */
+  public final void run() {
+    final String inputFileName = this.compilerOptions.getInputFileName();
+
+    if (!FileUtil.fileExists(inputFileName)) {
+      throw new InternalCompilerException(
+          String.format("input file '%s' does not exist", inputFileName));
+    }
+
+    if (!FileUtil.canReadFile(inputFileName)) {
+      throw new InternalCompilerException(
+          String.format("cannot read input file '%s'", inputFileName));
+    }
+
+    final File inputFile = new File(inputFileName);
+    final SourceInfo sourceInfo = new SourceInfo(inputFile.getAbsolutePath());
+
+    final Program program = E2Parser.constructParser(inputFile, sourceInfo).parseProgram();
+
+    // TODO write dot file
+
+    // TODO perform constant folding, name analysis, and type analysis
+
+    //performConstantFolding(program);
+    //performNameAnalysis(program);
+    //performTypeAnalysis(program);
+
+    // TODO translate program to IR code
+    final IRProgram irProgram = null;
+
+    if (this.compilerOptions.shouldOptimize()) {
+      performOptimizations(irProgram, this.compilerOptions.shouldDumpIR());
+    }
+
+    if (this.compilerOptions.shouldDumpIR()) {
+      dumpIR(irProgram);
+    }
+
+    if (this.compilerOptions.shouldInterpret()) {
+      final IntValue exitCode = interpret(irProgram);
+      System.out.format("[i] exit code: %d\n", exitCode.toLong());
+      return; // we do not want to generate code after interpretation
+    }
+
+    if (this.compilerOptions.shouldGenerateCode()) {
+      generateCode(irProgram);
+    }
+  }
+
+  /**
+   * Performs the constant folding pass on the given AST and returns the root node of the
+   * resulting AST.
+   *
+   * @param node  the root of the AST that the constant folding pass should be performed on
+   * @return      the root of the AST after constant folding
+   */
+  public static final ASTNode performConstantFolding(final ASTNode node) {
+    // TODO implement constant folding
+    throw new InternalCompilerException("constant folding not implemented yet");
+  }
+
+  /**
+   * Performs the name analysis for the given program. Throws an exception if the analysis fails.
+   *
+   * @param program the program that the name analysis should be performed on
+   */
+  public static final void performNameAnalysis(final Program program) {
+    // TODO implement name analysis
+    throw new InternalCompilerException("name analysis not implemented yet");
+  }
+
+  /**
+   * Performs the type analysis for the given program. Throws an exception if the analysis fails.
+   *
+   * @param program the program that the type analysis should be performed on
+   */
+  public static final void performTypeAnalysis(final Program program) {
+    // TODO implement type analysis
+    throw new InternalCompilerException("type analysis not implemented yet");
+  }
+
+  /**
+   * Applies optimization passes to the given IR program.
+   *
+   * @param program           the IR program that should be optimized
+   * @param dumpAfterEachPass true, if the program's IR code should be dumped to file after each
+   *                          optimization pass
+   */
+  public static final void performOptimizations(final IRProgram program,
+      final boolean dumpAfterEachPass) {
+    final Optimizer optimizer = new Optimizer(dumpAfterEachPass);
+    // TODO add optimization passes here
+    optimizer.optimize(program);
+  }
+
+  /**
+   * Translates the given program (AST) to IR code.
+   *
+   * @param program the program that should be translated to IR code
+   * @return        the generated IR code
+   */
+  public static final IRProgram translateToIRProgram(final Program program) {
+    // TODO implement translation to IR
+    throw new InternalCompilerException("translation to IR not implemented yet");
+  }
+
+  /**
+   * Interprets the given IR program.
+   *
+   * @param program the IR program that should be interpreted
+   * @return        the exit code of the program
+   */
+  public static final IntValue interpret(final IRProgram program) {
+    final Interpreter interpreter = new Interpreter();
+    return interpreter.interpret(program);
+  }
+
+  private final void generateCode(final IRProgram program) {
+    generateCode(program, this.compilerOptions);
+  }
+
+  /**
+   * Generates target code for the given IR program and executes the assembler and linker (if not
+   * specified otherwise).
+   *
+   * @param program the IR program for which target code should be generated
+   * @param options the options that control the code generation step 
+   */
+  public static final void generateCode(final IRProgram program, final CommonOptions options) {
+    final String outputFileName = options.getOutputFileName();
+    final BackendSelector backendSelector = options.getBackendSelector();
+
+    assert (outputFileName != null);
+    assert (backendSelector != null);
+
+    final Backend backend = backendSelector.createBackend();
+
+    final boolean stopBeforeAssembler = options.shouldStopBeforeAssembler();
+    final String assemblerCodeFileName =
+        (stopBeforeAssembler)
+            ? outputFileName
+            : outputFileName + backendSelector.getFileExtensionAssemblerCode();
+
+    backend.generateCode(program, assemblerCodeFileName);
+
+    if (stopBeforeAssembler) {
+      return;
+    }
+
+    final boolean stopBeforeLinker = options.shouldStopBeforeLinker();
+    final String objectFileName =
+        (stopBeforeLinker)
+            ? outputFileName
+            : outputFileName + backendSelector.getFileExtensionObjectFile();
+
+    backend.runAssembler(assemblerCodeFileName, objectFileName);
+
+    if (!options.shouldKeepIntermediateFiles()) {
+      FileUtil.deleteFile(assemblerCodeFileName);
+    }
+
+    if (options.shouldStopBeforeLinker()) {
+      return;
+    }
+
+    backend.runLinker(objectFileName, outputFileName);
+
+    if (!options.shouldKeepIntermediateFiles()) {
+      FileUtil.deleteFile(objectFileName);
+    }
+  }
+
+  private final void dumpIR(final IRProgram program) {
+    final String dumpIRFileName = this.compilerOptions.getIRDumpFileName();
+    final DumpIR dumpIR = new DumpIR();
+
+    final BufferedWriter writer = FileUtil.openFileForWriting(dumpIRFileName);
+    dumpIR.dump(program, writer);
+
+    FileUtil.closeWriter(writer);
+  }
+
+}

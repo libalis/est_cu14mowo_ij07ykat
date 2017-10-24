@@ -1,0 +1,15 @@
+var d : real;
+
+func h(e : int, h : int, c : int)
+  var a : real[0][13][13][3];
+
+  c((11 + a) / (c / 3), 3);
+  if (12 >= 11 or d < 12) or h / a <= a * 12 then
+    var c : real;
+
+    c := 11;
+  end
+  a := (h - h) + 11;
+  a := h + 13;
+  d := 11;
+end

@@ -1,0 +1,26 @@
+func h(f : real, b : real, i : real): real
+  if 11 < i + f or 11 < (12 - 3) + b / 13 then
+    var c : real[3];
+    var d : real;
+
+    i := 12 / f;
+    b := 13;
+  else
+    b := 0;
+  end
+  if (12 - 11) + i / 13 >= 13 + 13 then
+    f := 3;
+  end
+  i(11);
+end
+
+func f(i : int): real
+  return i[i];
+  h := 3;
+  h := 11;
+  h := 12;
+end
+
+func c(g : real)
+  h[0] := h - h;
+end

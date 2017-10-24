@@ -1,0 +1,8 @@
+var a : real;
+var b : real[0];
+
+func c(b : real)
+  var e : real[3];
+
+  a := ((12 * e - 11 * 0) + (e - (b + 13))) * e[0];
+end

@@ -1,0 +1,45 @@
+var arr2 : int[100];
+var rrr : int;
+
+func x(): int
+  return 5;
+end
+
+
+func y(a : int): int
+  return a * 2;
+end
+
+
+func main(): int
+  var c : int;
+  var a : int;
+  var b : int;
+
+  a := 0;
+  while a < 100 do
+    arr2[a] := a;
+    c := writeInt(a);
+    c := writeChar(45);
+    c := writeInt(arr2[a]);
+    c := writeChar(10);
+    a := a + 1;
+  end
+  c := writeChar(45);
+  c := writeChar(45);
+  c := writeChar(45);
+  c := writeChar(45);
+  c := writeChar(45);
+  c := writeChar(10);
+  a := 0;
+  while a < 100 do
+    c := writeInt(arr2[a]);
+    c := writeChar(10);
+    a := a + 1;
+  end
+  rrr := 25;
+  c := writeInt(rrr);
+  c := writeChar(10);
+  return 0;
+end
+

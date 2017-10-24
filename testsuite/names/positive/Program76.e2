@@ -1,0 +1,8 @@
+func b(b : real, c : real, a : real): int
+  b(c, 13 * a);
+  if c - (12 - c) != b then
+    b := b;
+  end
+  b[a] := (11 - a) + (11 + 3);
+  c := a / 12;
+end

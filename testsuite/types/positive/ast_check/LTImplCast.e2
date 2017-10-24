@@ -1,0 +1,12 @@
+func f(a : int): real
+  var c : int;
+  var d : real;
+  var erg : real;
+
+  if a + c < d then
+    erg := 2.0;
+  else
+    erg := 3.0;
+  end
+  return erg;
+end

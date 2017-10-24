@@ -1,0 +1,21 @@
+func b(b : real)
+  if (b * b) / (b * 13) >= 13 + 0 * b or (b / 3 > 0 + b or b - b == 11) then
+    b := b - b;
+    b := b;
+  end
+  while 12 / b - (12 + 3) < 12 do
+    var b : real;
+
+    b := b;
+  end
+  b := (b + 13) - b;
+end
+
+func g(b : int): int
+  b := b[0];
+  b(b);
+end
+
+func h(b : int): int
+  g[g] := 0 + 3 / g;
+end

@@ -1,0 +1,7 @@
+func main(): int
+  var e : real;
+  var a : int;
+
+  e := 2.0;
+  a := (e as int);
+end

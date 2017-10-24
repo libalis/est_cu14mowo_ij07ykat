@@ -1,0 +1,28 @@
+var b : real[11];
+var h : real[3];
+var e : real[0];
+
+func i(i : real, b : real): int
+  var a : real[0][0];
+
+  while b[h] < b[h] do
+    var b : real[12];
+    var d : real;
+
+    d := d;
+  end
+  while 3 == h do
+    var h : real;
+
+    a := 0;
+  end
+  a := (3 * 3) * b;
+end
+
+func g(a : int, h : int, b : real, f : int, i : real)
+  i := (13 * f - b) * f;
+end
+
+func c(c : int): real
+  i[b] := 3;
+end

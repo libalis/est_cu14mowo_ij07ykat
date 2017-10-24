@@ -1,0 +1,21 @@
+var a : int[10];
+
+func f(x : int, y : int, z : int): int
+  return a[2] * x + y * z;
+end
+
+
+func g(): int
+  return f(1, 2, 3);
+end
+
+
+func main(): int
+  var dummy : int;
+
+  a[2] := 3;
+  dummy := writeInt(g());
+  dummy := writeChar(10);
+  return 0;
+end
+

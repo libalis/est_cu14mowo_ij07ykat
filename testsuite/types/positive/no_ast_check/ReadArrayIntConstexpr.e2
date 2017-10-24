@@ -1,0 +1,7 @@
+func main(): int
+  var erg : int[13];
+  var t : int;
+
+  t := erg[(2 * 3 - 4) + 3];
+  return 0;
+end

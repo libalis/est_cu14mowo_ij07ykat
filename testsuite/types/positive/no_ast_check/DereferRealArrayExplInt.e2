@@ -1,0 +1,8 @@
+func main(): int
+  var e : int;
+  var a : real[2];
+
+  a[0] := 2.5;
+  e := (a[0] as int);
+  return e;
+end

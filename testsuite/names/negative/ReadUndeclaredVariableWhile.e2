@@ -1,0 +1,17 @@
+func h(a : int): int
+  var b : int;
+
+  b := 2;
+  while d > 0 do
+    b := 2 * b;
+    a := a - 1;
+  end
+  return b;
+end
+
+func main(): int
+  var erg : int;
+
+  erg := h(4);
+  return erg;
+end

@@ -1,0 +1,10 @@
+func f(a : int, b : int): int
+  return 2;
+end
+
+func main(): int
+  var e : int;
+
+  e := f(2, (3.0 as int));
+  return e;
+end

@@ -1,0 +1,13 @@
+func d(h : int, a : real): real
+  var a : real[12];
+
+  if (11 <= 3 / 11 or a * h == 12 / h) and 0 >= (h - h) * h then
+    var g : real;
+    var f : real;
+
+    g := g + a;
+  else
+    h := a + h;
+    a := a;
+  end
+end

@@ -1,0 +1,13 @@
+func c(g : int): int
+  var e : real;
+  var a : real;
+
+  if (a - g) - 12 * a == (12 + a) * 12 and 11 / a + g / a < (g + a) + (g + e) then
+    var i : real;
+
+    a := 12;
+  else
+    a := 12;
+    g := e;
+  end
+end

@@ -1,0 +1,19 @@
+func c(d : real): real
+  if d == (13 - (0 + d)) / (d / (12 + d)) then
+    var i : real;
+    var e : real;
+
+    e := 0 / 13;
+    e := 0;
+  else
+    var h : real[12];
+    var e : real;
+
+    h := d;
+  end
+  while 3 * d + 11 / 12 <= 3 do
+    var h : real;
+
+    d := d;
+  end
+end

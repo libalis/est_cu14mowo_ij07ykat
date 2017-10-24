@@ -1,0 +1,10 @@
+func d(f : real, a : int, e : int, d : real, b : real): real
+  d((11 - 0) + (e + 11), a);
+  if a / b + (0 + 13) == e / 3 then
+    var c : real;
+
+    e := 12;
+  end
+  a(d);
+  d := b / a;
+end

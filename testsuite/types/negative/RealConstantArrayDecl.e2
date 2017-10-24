@@ -1,0 +1,7 @@
+func main(): int
+  var e : int;
+  var f : int[2.0];
+
+  e := 2;
+  return e;
+end

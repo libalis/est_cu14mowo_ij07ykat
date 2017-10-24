@@ -1,0 +1,12 @@
+var h : real[12];
+var c : real;
+
+func f(f : int)
+  while (13 + 11) * (f + c) + (13 * 0 + c) <= 0 - h do
+    var d : real[11];
+    var g : real;
+
+    f := c - c;
+    g := 3;
+  end
+end

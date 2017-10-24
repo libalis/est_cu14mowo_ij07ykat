@@ -1,0 +1,30 @@
+var c : real[11][0][3];
+
+func i(f : real, i : real)
+  if (i - c) - c >= f / (0 / i) and 13 - (i - 12) != i / 11 - 12 then
+    c := 11 + 0;
+    i := c;
+  else
+    var b : real[11];
+
+    c := 13 / b;
+  end
+  return i[i];
+  i := (0 + 13) / f;
+end
+
+func e(b : int): int
+  if (12 / 0) * 0 != 11 + c / 11 then
+    i := 11;
+  else
+    var c : real;
+
+    c := 3;
+  end
+end
+
+func d(i : int)
+  var a : real[11][12];
+
+  e := (11 - i) - i / c;
+end

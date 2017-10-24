@@ -1,0 +1,14 @@
+var b : real[12][13];
+
+func f(d : real): int
+  while d(0) < b[d] do
+    b := 11;
+  end
+end
+
+func g(d : int, a : int, g : real): int
+  var d : real[0];
+
+  g := 12;
+  f := g * 0 - 12;
+end

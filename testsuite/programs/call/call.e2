@@ -1,0 +1,46 @@
+func printSomething(a : int, b : int): int
+  var d : int;
+  var e : int;
+
+  e := 65;
+  while e < 65 + 26 do
+    d := writeChar(e);
+    e := e + 1;
+  end
+  return 0;
+end
+
+func callPrintSomething(c : int, d : int): int
+  var f : int;
+  var a : int;
+
+  a := 0;
+  while a < 100 do
+    f := printSomething(3, 5);
+    f := writeChar(10);
+    a := a + 1;
+  end
+  return 0;
+end
+
+func main(): int
+  var a : int;
+  var b : int;
+  var c : int;
+
+  b := 2;
+  a := 9;
+  c := writeChar(65);
+  c := writeChar(10);
+  while a != 5 do
+    c := writeChar(a + 48);
+    c := writeChar(10);
+    a := a - 1;
+  end
+  c := writeChar(66);
+  c := writeChar(10);
+  c := callPrintSomething(a, b);
+  c := writeChar(10);
+  return a;
+end
+

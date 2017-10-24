@@ -1,0 +1,8 @@
+func f(a : int, b : real): int
+  return 2;
+end
+
+func main(): int
+  f(4, (2 as real));
+  return 0;
+end

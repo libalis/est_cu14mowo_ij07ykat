@@ -1,0 +1,10 @@
+func i(b : int, h : real, a : int, g : int): real
+  var e : int;
+  var i : int;
+  var e : real;
+  var i : int;
+  i := 0 / e;
+  d := 11 * 3;
+  i := 11 + 13;
+  g := 13 * 3;
+end

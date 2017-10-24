@@ -1,0 +1,3 @@
+#!/bin/bash
+
+java -ea -cp $(dirname $0)/build/libs/E2Compiler.jar e2c.E2Assembler "$@"

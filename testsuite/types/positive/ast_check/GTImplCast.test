@@ -1,0 +1,76 @@
+expectedErrors:
+expectedAST:
+  node: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<f>"
+        - node: "ParameterDeclaration"
+          children:
+            - node: "Identifier"
+              value: "<a>"
+            - node: "PrimitiveTypeName"
+              value: "<int>"
+        - node: "PrimitiveTypeName"
+          value: "<real>"
+        - node: "Block"
+          children:
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<c>"
+                - node: "PrimitiveTypeName"
+                  value: "<int>"
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<d>"
+                - node: "PrimitiveTypeName"
+                  value: "<real>"
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<erg>"
+                - node: "PrimitiveTypeName"
+                  value: "<real>"
+            - node: "IfStatement"
+              children:
+                - node: "BinaryExpression"
+                  value: ">"
+                  children:
+                    - node: "Identifier"
+                      value: "<d>"
+                    - node: "TypeCast"
+                      children:
+                        - node: "PrimitiveTypeName"
+                          value: "<real>"
+                        - node: "BinaryExpression"
+                          value: "+"
+                          children:
+                            - node: "Identifier"
+                              value: "<a>"
+                            - node: "Identifier"
+                              value: "<c>"
+                - node: "Block"
+                  children:
+                    - node: "AssignStatement"
+                      value: ":="
+                      children:
+                        - node: "Identifier"
+                          value: "<erg>"
+                        - node: "Constant"
+                          value: "<2.0>"
+                - node: "Block"
+                  children:
+                    - node: "AssignStatement"
+                      value: ":="
+                      children:
+                        - node: "Identifier"
+                          value: "<erg>"
+                        - node: "Constant"
+                          value: "<3.0>"
+            - node: "ReturnStatement"
+              children:
+                - node: "Identifier"
+                  value: "<erg>"

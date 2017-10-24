@@ -1,0 +1,16 @@
+func fak(n : int): int
+  if n <= 1 then
+    return 1;
+  else
+    return n * fak(n - 1);
+  end
+end
+
+func main(): int
+  var dummy : int;
+
+  dummy := writeInt(fak(readInt()));
+  dummy := writeChar(10);
+  return 0;
+end
+

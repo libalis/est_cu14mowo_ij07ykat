@@ -1,0 +1,5 @@
+func main(): int
+  var erg : int[2];
+
+  return 0;
+end

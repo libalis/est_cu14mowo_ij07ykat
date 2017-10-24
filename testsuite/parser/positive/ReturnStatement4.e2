@@ -1,0 +1,5 @@
+func d(): int
+  var d : int;
+  return d / 11 + i * c;
+  return 13 * 11 + g;
+end

@@ -1,0 +1,153 @@
+var tc : int;
+var nev : int;
+
+func f(x : int): int
+  nev := nev + 1;
+  return x;
+end
+
+
+func printnev(a : int, b : int, c : int, ret : int): int
+  var dummy : int;
+
+  dummy := writeInt(tc);
+  dummy := writeChar(58);
+  dummy := writeChar(32);
+  dummy := writeInt(a);
+  dummy := writeChar(32);
+  dummy := writeInt(b);
+  dummy := writeChar(32);
+  dummy := writeInt(c);
+  dummy := writeChar(58);
+  dummy := writeChar(32);
+  dummy := writeInt(nev);
+  dummy := writeChar(58);
+  dummy := writeChar(32);
+  dummy := writeInt(ret);
+  dummy := writeChar(10);
+  nev := 0;
+  tc := tc + 1;
+  return 0;
+end
+
+
+func and1(a : int, b : int): int
+  if f(a) == 1 and f(b) == 1 then
+    return 1;
+  end
+  return 0;
+end
+
+
+func or1(a : int, b : int): int
+  if f(a) == 1 or f(b) == 1 then
+    return 1;
+  end
+  return 0;
+end
+
+
+func andand1(a : int, b : int, c : int): int
+  if (f(a) == 1 and f(b) == 1) and f(c) == 1 then
+    return 1;
+  end
+  return 0;
+end
+
+
+func andand2(a : int, b : int, c : int): int
+  if f(a) == 1 and (f(b) == 1 and f(c) == 1) then
+    return 1;
+  end
+  return 0;
+end
+
+
+func oror1(a : int, b : int, c : int): int
+  if (f(a) == 1 or f(b) == 1) or f(c) == 1 then
+    return 1;
+  end
+  return 0;
+end
+
+
+func oror2(a : int, b : int, c : int): int
+  if f(a) == 1 or (f(b) == 1 or f(c) == 1) then
+    return 1;
+  end
+  return 0;
+end
+
+
+func andor1(a : int, b : int, c : int): int
+  if f(a) == 1 and f(b) == 1 or f(c) == 1 then
+    return 1;
+  end
+  return 0;
+end
+
+
+func andor2(a : int, b : int, c : int): int
+  if f(a) == 1 and (f(b) == 1 or f(c) == 1) then
+    return 1;
+  end
+  return 0;
+end
+
+
+func orand1(a : int, b : int, c : int): int
+  if (f(a) == 1 or f(b) == 1) and f(c) == 1 then
+    return 1;
+  end
+  return 0;
+end
+
+
+func orand2(a : int, b : int, c : int): int
+  if f(a) == 1 or f(b) == 1 and f(c) == 1 then
+    return 1;
+  end
+  return 0;
+end
+
+
+func doTest(a : int, b : int, c : int): int
+  var dummy : int;
+
+  dummy := printnev(a, b, c, and1(a, b));
+  dummy := printnev(a, b, c, or1(a, b));
+  dummy := printnev(a, b, c, andand1(a, b, c));
+  dummy := printnev(a, b, c, andand2(a, b, c));
+  dummy := printnev(a, b, c, oror1(a, b, c));
+  dummy := printnev(a, b, c, oror2(a, b, c));
+  dummy := printnev(a, b, c, andor1(a, b, c));
+  dummy := printnev(a, b, c, andor2(a, b, c));
+  dummy := printnev(a, b, c, orand1(a, b, c));
+  dummy := printnev(a, b, c, orand2(a, b, c));
+  return 0;
+end
+
+
+func main(): int
+  var ninp : int;
+  var i : int;
+
+  nev := 0;
+  tc := 0;
+  i := 0;
+  ninp := readInt();
+  while i < ninp do
+    var a : int;
+    var b : int;
+    var c : int;
+    var dummy : int;
+
+    a := readInt();
+    b := readInt();
+    c := readInt();
+    dummy := doTest(a, b, c);
+    i := i + 1;
+  end
+  return 0;
+end
+

@@ -1,0 +1,11 @@
+func f(): int
+  return 2;
+end
+
+func main(): int
+  var e : int;
+
+  e := 2;
+  e := f();
+  return e;
+end

@@ -1,0 +1,7 @@
+func i(b : int): int
+  if (0 * 3 - 13) * ((3 * b) / b) > b(11) then
+    var a : real;
+
+    b := 12 / a;
+  end
+end

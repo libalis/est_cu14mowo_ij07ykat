@@ -1,0 +1,17 @@
+var c : real[3][3];
+
+func h(c : real)
+  c[c - 11 / 11][c * c] := c[11 / c];
+  c[0 + c] := c[c];
+  c[0] := (13 / c) / 13;
+end
+
+func g(a : real)
+  var h : real;
+
+  while (c + 0) + (c - 0) == a - (11 + 3) do
+    var a : real;
+
+    c := a;
+  end
+end

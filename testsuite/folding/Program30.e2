@@ -1,0 +1,6 @@
+func foo()
+  var c : real;
+  g(f / a, g[13][e][13][b], h(3, 11) * 3);
+  g := b;
+  return i(3, 0 - i, 11 + b) + g(3) * (11 + d);
+end

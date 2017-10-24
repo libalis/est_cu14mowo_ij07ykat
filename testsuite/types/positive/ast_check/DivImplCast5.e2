@@ -1,0 +1,10 @@
+func f(a : int, b : int): real
+  var c : int;
+  var d : int;
+  var erg : real;
+
+  c := 2;
+  d := 3;
+  erg := ((a / b) / c) / d;
+  return erg;
+end

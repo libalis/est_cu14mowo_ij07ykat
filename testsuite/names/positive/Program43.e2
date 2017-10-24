@@ -1,0 +1,32 @@
+func e(d : real): real
+  var a : real[13];
+
+  while (12 + 12 * d) / (a / (a / a)) > d do
+    var a : real[13];
+    var c : real;
+
+    c := c;
+  end
+end
+
+func c(b : real, h : int): int
+  var e : real[3][11];
+  var a : real;
+
+  e(b - b);
+end
+
+func g(h : int, d : real): int
+  var d : real[0];
+
+  h[d] := 12 * (0 + h);
+  e := e;
+end
+
+func a(c : int): int
+  var c : real[3];
+  var f : real;
+
+  e := 11;
+  e := 13;
+end

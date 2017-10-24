@@ -1,0 +1,37 @@
+func reader(): int
+  var d : int;
+  var r : int;
+  var number : int;
+
+  number := 0;
+  r := 0;
+  while r != 10 do
+    r := 0;
+    r := readChar();
+    if r >= 48 and r <= 57 then
+      number := number * 10;
+      number := (number + r) - 48;
+    end
+  end
+  return number;
+end
+
+func main(): int
+  var d : int;
+  var e : int;
+
+  d := reader();
+  d := writeInt(d);
+  d := writeChar(10);
+  d := reader();
+  d := writeInt(d);
+  d := writeChar(10);
+  d := reader();
+  d := writeInt(d);
+  d := writeChar(10);
+  d := reader();
+  d := writeInt(d);
+  d := writeChar(10);
+  return 0;
+end
+

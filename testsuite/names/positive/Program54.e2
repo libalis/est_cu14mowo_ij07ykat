@@ -1,0 +1,14 @@
+func e(f : int)
+  var f : real;
+
+  while (f / 0) * (3 * 12) < (3 / 3) * (0 / f) or f > f * 0 + f do
+    var i : real;
+
+    f := 0 + 11;
+    f := f;
+  end
+end
+
+func d(a : int): real
+  e[a + 11] := (a * e) * a - (a + 11) * (a * a);
+end

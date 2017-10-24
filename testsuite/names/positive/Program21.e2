@@ -1,0 +1,23 @@
+var f : real[12][3][3];
+
+func i(b : int, e : real)
+  while f[0] >= b / 11 + (13 / 11) * (b * 11) do
+    b := 12 + 12;
+  end
+end
+
+func d(c : real, d : real)
+  var e : real[13];
+  var c : real[3];
+
+  return 3;
+end
+
+func h(d : int): real
+  var g : real[0];
+  var i : real;
+  var b : real;
+
+  d[i] := (13 - 3) - 11;
+  g := 11 / 11;
+end

@@ -1,0 +1,37 @@
+var a : int[10];
+var b : int[10];
+var dim : int;
+
+func skalarprod(): int
+  var sum : int;
+  var i : int;
+
+  sum := 0;
+  i := 0;
+  while i < dim do
+    sum := sum + a[i] * b[i];
+    i := i + 1;
+  end
+  return sum;
+end
+
+
+func main(): int
+  var dummy : int;
+
+  dim := readInt();
+  dummy := 0;
+  while dummy < dim do
+    a[dummy] := readInt();
+    dummy := dummy + 1;
+  end
+  dummy := 0;
+  while dummy < dim do
+    b[dummy] := readInt();
+    dummy := dummy + 1;
+  end
+  dummy := writeInt(skalarprod());
+  dummy := writeChar(10);
+  return 0;
+end
+

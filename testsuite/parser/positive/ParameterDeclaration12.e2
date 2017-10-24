@@ -1,0 +1,8 @@
+func i(i : real, e : real, i : real, e : int)
+  var c : real;
+  var f : int;
+  var b : int;
+  d := 13 / h;
+  d := i / 11;
+  h := c - d;
+end

@@ -1,0 +1,9 @@
+func foo()
+  if g(12 + 11) == (12 * c) * 13 - (3 / 11) / a then
+    h(f, 3, e);
+  else
+    h := 0;
+    e(g, 0);
+  end
+  return h / (i + (12 + 0));
+end

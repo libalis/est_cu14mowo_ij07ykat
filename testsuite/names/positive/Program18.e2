@@ -1,0 +1,22 @@
+func b(d : real)
+  d := d(d * 12, 12);
+end
+
+func i(d : int, h : int, e : real, f : int, c : int, i : int): int
+  var a : real[12];
+
+  while c == c or e != 12 * d do
+    var a : real;
+
+    e := h;
+  end
+  f(11);
+  b := i;
+end
+
+func c(e : real, g : real)
+  var h : real[0];
+  var f : real[13];
+
+  h[b] := 13 / e + e / 11;
+end

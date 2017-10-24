@@ -1,0 +1,34 @@
+func mywriteInt(number : int): int
+  var div : int;
+  var dummy : int;
+  var started : int;
+
+  div := 10000000;
+  started := 0;
+  while div > 0 do
+    if div <= number or started == 1 then
+      dummy := writeChar(number / div + 48);
+      while number > div do
+        number := number - div;
+      end
+      started := 1;
+    end
+    div := div / 10;
+  end
+  return 0;
+end
+
+func tester(axxx : int): int
+  axxx := 4;
+  axxx := writeChar((axxx + 1) + 48);
+  return 0;
+end
+
+func main(): int
+  var d : int;
+
+  d := mywriteInt(98765432 - 12345678);
+  d := writeChar(10);
+  return 0;
+end
+

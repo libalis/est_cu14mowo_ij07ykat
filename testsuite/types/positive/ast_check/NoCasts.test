@@ -1,0 +1,28 @@
+expectedErrors:
+expectedAST:
+  node: "Program"
+  children:
+    - node: "VariableDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<foo>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<bar>"
+        - node: "ParameterDeclaration"
+          children:
+            - node: "Identifier"
+              value: "<bazz>"
+            - node: "PrimitiveTypeName"
+              value: "<int>"
+        - node: "Block"
+          children:
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<fuzz>"
+                - node: "PrimitiveTypeName"
+                  value: "<int>"

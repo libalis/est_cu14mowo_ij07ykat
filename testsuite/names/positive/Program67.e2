@@ -1,0 +1,34 @@
+var a : real;
+
+func g(c : real): real
+  var e : real;
+
+  if 13 / 0 + 0 / 12 < e - 11 * 13 and (e + 12) / (a * c) == (0 * a) / (3 * c) then
+    a := 0;
+    e := c;
+  else
+    var i : real[13];
+
+    c := 13;
+    c := 0;
+  end
+  c[3 * c] := c;
+end
+
+func i(a : real)
+  var i : real[12][0];
+  var f : real;
+
+  while f == 13 or 12 < a and g >= a do
+    var f : real;
+
+    f := a;
+  end
+  i := (g + i) + 12;
+  f := f + 3;
+  f := 3;
+end
+
+func f(a : int): int
+  i := (g / 13) * (12 + a);
+end

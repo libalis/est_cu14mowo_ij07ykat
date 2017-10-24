@@ -1,0 +1,17 @@
+func h(g : int)
+  var g : real;
+  var a : real;
+  var b : real;
+
+  g(12, 11 * g);
+  return 11;
+  b(3);
+  a := b - b;
+  a := 3;
+end
+
+func f(e : int, d : int, a : real): int
+  var h : real;
+
+  a := (d + (11 - 3)) - (e + (12 + 12));
+end

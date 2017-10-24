@@ -1,0 +1,6 @@
+func a(d : int): int
+  var c : real;
+  var d : real;
+
+  d := d(3, c);
+end

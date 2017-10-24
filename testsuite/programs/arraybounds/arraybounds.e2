@@ -1,0 +1,181 @@
+var x : int;
+var y : int[10];
+var z : int;
+var y2 : int[10];
+var z2 : int;
+
+func test1(): int
+  var dummy : int;
+
+  x := 1717986918;
+  z := 1061109567;
+  z2 := 1717986918;
+  y[0] := 0 - 1;
+  y[9] := 0 - 1;
+  y2[0] := 0 - 1;
+  y2[9] := 0 - 1;
+  dummy := writeInt(x);
+  dummy := writeChar(32);
+  dummy := writeInt(y[0]);
+  dummy := writeChar(32);
+  dummy := writeInt(y[9]);
+  dummy := writeChar(32);
+  dummy := writeInt(z);
+  dummy := writeChar(32);
+  dummy := writeInt(y2[0]);
+  dummy := writeChar(32);
+  dummy := writeInt(y2[9]);
+  dummy := writeChar(32);
+  dummy := writeInt(z2);
+  dummy := writeChar(10);
+  return 0;
+end
+
+
+func test2child(par1 : int, par2 : int): int
+  var pre : int;
+  var a1 : int[131];
+  var inter : int;
+  var a2 : int[7][13];
+  var post : int;
+  var i : int;
+  var j : int;
+
+  par1 := 1195853639;
+  par2 := 421075225;
+  pre := 1701143909;
+  inter := 1448498774;
+  post := 1701143909;
+  i := 0;
+  while i < 131 do
+    a1[i] := 656877351 + i;
+    i := i + 1;
+  end
+  i := writeInt(pre);
+  i := writeChar(32);
+  i := writeInt(a1[0]);
+  i := writeChar(32);
+  i := writeInt(a1[130]);
+  i := writeChar(32);
+  i := writeInt(inter);
+  i := writeChar(10);
+  i := 0;
+  while i < 7 do
+    j := 0;
+    while j < 13 do
+      a2[i][j] := (33686018 + i * 13) + j;
+      j := j + 1;
+    end
+    i := i + 1;
+  end
+  i := writeInt(pre);
+  i := writeChar(32);
+  i := writeInt(a1[0]);
+  i := writeChar(32);
+  i := writeInt(a1[130]);
+  i := writeChar(32);
+  i := writeInt(inter);
+  i := writeChar(10);
+  i := writeInt(inter);
+  i := writeChar(32);
+  i := writeInt(a2[0][0]);
+  i := writeChar(32);
+  i := writeInt(a2[6][0]);
+  i := writeChar(32);
+  i := writeInt(a2[0][12]);
+  i := writeChar(32);
+  i := writeInt(a2[6][12]);
+  i := writeChar(32);
+  i := writeInt(post);
+  i := writeChar(10);
+  return 875836468;
+end
+
+
+func test2(): int
+  var pre : int;
+  var a1 : int[131];
+  var inter : int;
+  var a2 : int[7][13];
+  var post : int;
+  var i : int;
+  var j : int;
+
+  pre := 1717986918;
+  inter := 1061109567;
+  post := 1717986918;
+  i := 0;
+  while i < 131 do
+    a1[i] := 808464432;
+    i := i + 1;
+  end
+  i := writeInt(pre);
+  i := writeChar(32);
+  i := writeInt(a1[0]);
+  i := writeChar(32);
+  i := writeInt(a1[130]);
+  i := writeChar(32);
+  i := writeInt(inter);
+  i := writeChar(10);
+  i := 0;
+  while i < 7 do
+    j := 0;
+    while j < 13 do
+      a2[i][j] := 1347440720;
+      j := j + 1;
+    end
+    i := i + 1;
+  end
+  i := writeInt(pre);
+  i := writeChar(32);
+  i := writeInt(a1[0]);
+  i := writeChar(32);
+  i := writeInt(a1[130]);
+  i := writeChar(32);
+  i := writeInt(inter);
+  i := writeChar(10);
+  i := writeInt(inter);
+  i := writeChar(32);
+  i := writeInt(a2[0][0]);
+  i := writeChar(32);
+  i := writeInt(a2[6][0]);
+  i := writeChar(32);
+  i := writeInt(a2[0][12]);
+  i := writeChar(32);
+  i := writeInt(a2[6][12]);
+  i := writeChar(32);
+  i := writeInt(post);
+  i := writeChar(10);
+  i := test2child(555819297, 303174162);
+  i := writeInt(pre);
+  i := writeChar(32);
+  i := writeInt(a1[0]);
+  i := writeChar(32);
+  i := writeInt(a1[130]);
+  i := writeChar(32);
+  i := writeInt(inter);
+  i := writeChar(10);
+  i := writeInt(inter);
+  i := writeChar(32);
+  i := writeInt(a2[0][0]);
+  i := writeChar(32);
+  i := writeInt(a2[6][0]);
+  i := writeChar(32);
+  i := writeInt(a2[0][12]);
+  i := writeChar(32);
+  i := writeInt(a2[6][12]);
+  i := writeChar(32);
+  i := writeInt(post);
+  i := writeChar(10);
+  return 1;
+end
+
+
+func main(): int
+  var dummy : int;
+
+  dummy := test1();
+  dummy := test2();
+  return 0;
+end
+

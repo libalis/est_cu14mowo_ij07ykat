@@ -1,0 +1,5 @@
+func i()
+  var e : int;
+  a := 12 - 11;
+  return (d - 3) + (11 - 3);
+end

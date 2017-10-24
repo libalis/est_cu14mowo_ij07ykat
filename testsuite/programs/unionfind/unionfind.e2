@@ -1,0 +1,90 @@
+var parent : int[10];
+
+func reset(): int
+  var i : int;
+
+  i := 0;
+  while i < 10 do
+    parent[i] := i;
+    i := i + 1;
+  end
+  return 0;
+end
+
+
+func printParent(): int
+  var i : int;
+  var dummy : int;
+
+  dummy := writeChar(91);
+  i := 0;
+  while i < 10 do
+    dummy := writeInt(parent[i]);
+    dummy := writeChar(32);
+    i := i + 1;
+  end
+  dummy := writeChar(93);
+  dummy := writeChar(10);
+  return 0;
+end
+
+
+func find(i : int): int
+  if parent[parent[i]] != parent[i] then
+    parent[i] := find(parent[i]);
+  end
+  return parent[i];
+end
+
+
+func union(i : int, j : int): int
+  parent[find(i)] := find(j);
+  return find(j);
+end
+
+
+func main(): int
+  var dummy : int;
+
+  dummy := reset();
+  while 1 == 1 do
+    var inChar : int;
+
+    inChar := readChar();
+
+    if inChar != 32 and inChar != 10 then
+      dummy := printParent();
+    end
+
+    if inChar == 113 then
+      return 0;
+    end
+    if inChar == 114 then
+      dummy := reset();
+      dummy := readChar();
+    else
+      if inChar == 117 then
+        var i : int;
+        var j : int;
+
+        dummy := readChar();
+        i := readInt();
+        j := readInt();
+        i := union(i, j);
+        dummy := writeInt(i);
+        dummy := writeChar(10);
+      else
+        if inChar == 102 then
+          var i : int;
+
+          i := readInt();
+          i := find(i);
+          dummy := writeInt(i);
+          dummy := writeChar(10);
+        end
+      end
+    end
+  end
+  return 0;
+end
+

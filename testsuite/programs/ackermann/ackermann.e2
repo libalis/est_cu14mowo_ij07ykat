@@ -1,0 +1,23 @@
+func ackermann(m : int, n : int): int
+  var a : int;
+
+  if m == 0 then
+    return n + 1;
+  end
+  if n == 0 then
+    return ackermann(m - 1, 1);
+  end
+  a := ackermann(m, n - 1);
+  return ackermann(m - 1, a);
+end
+
+func main(): int
+  var dummy : int;
+
+  dummy := ackermann(3, 9);
+  dummy := writeInt(dummy);
+  dummy := writeChar(10);
+
+  return 0;
+end
+

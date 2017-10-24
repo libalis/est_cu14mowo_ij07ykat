@@ -1,0 +1,2 @@
+parserRule: "arithmeticExpression"
+expectedErrors: [[1, 5], [1, 8]]

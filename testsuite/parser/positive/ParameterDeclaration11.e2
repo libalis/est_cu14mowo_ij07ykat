@@ -1,0 +1,7 @@
+func d()
+  var f : real;
+  var g : real;
+  b := a / f;
+  d := 11 - b;
+  b := 0;
+end

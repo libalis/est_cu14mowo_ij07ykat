@@ -1,0 +1,17 @@
+func b(a : int, f : real, e : real): int
+  var h : real[12];
+
+  e[a / (e + f)][13 / a] := a[11 - 11][0];
+  a[e][11] := 13;
+  h := (12 - a) * (h / 3);
+  f := 11 * e;
+  e := 11;
+end
+
+func g(a : real, b : int)
+  if a >= (12 + 12) + 3 then
+    var i : real;
+
+    b := i;
+  end
+end

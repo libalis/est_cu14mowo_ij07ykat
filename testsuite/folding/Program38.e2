@@ -1,0 +1,6 @@
+func foo()
+  var i : real;
+  var c : real;
+  h := 11;
+  return 11 / 11 + (3 - e[11][f]);
+end

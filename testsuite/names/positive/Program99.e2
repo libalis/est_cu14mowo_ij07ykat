@@ -1,0 +1,8 @@
+var d : real;
+var b : real;
+
+func f(b : int): int
+  var a : real;
+
+  b[(b + d) / (11 / b)][12] := ((b * b) / (d * 11) - a * (b * 13)) - b[a];
+end

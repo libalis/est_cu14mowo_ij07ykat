@@ -1,0 +1,10 @@
+func d()
+  var i : int;
+  var g : int;
+  while 13 * e + (3 - 11 / 3) < (d / (11 * c)) / (3 - 3 / 3) do
+    var i : real;
+    b := a / i - f;
+    a := (13 / f) * (d - g);
+  end
+  b := f / ((e + 3) - 12 / c) + (13 / (12 - f) + 0);
+end

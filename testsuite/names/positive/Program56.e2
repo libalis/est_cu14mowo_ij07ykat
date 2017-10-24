@@ -1,0 +1,29 @@
+var e : real[3][12][3][0][3][12][11];
+
+func c(d : int)
+  var b : real;
+
+  e[d] := 0;
+  if e * 0 - d < d + d * d then
+    var g : real;
+
+    g := e;
+  else
+    var g : real;
+
+    e := e;
+  end
+  d(b);
+end
+
+func i(h : int): int
+  if c >= e + 0 and h - 13 == 11 * 12 then
+    var g : real;
+
+    c := c;
+  else
+    var h : real;
+
+    e := c;
+  end
+end

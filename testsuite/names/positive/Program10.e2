@@ -1,0 +1,24 @@
+var d : real;
+var c : real;
+
+func b(d : int, e : real, c : real, b : int, g : real, i : int, f : real)
+  var g : real;
+
+  if c / (13 + (c - i)) != f then
+    var a : real[13];
+
+    c := c / b;
+  end
+end
+
+func f(b : real)
+  var d : real;
+  var g : real;
+
+  d(d, c);
+  c(3);
+end
+
+func i(g : int, b : real, c : real): int
+  f := c * g + c * 0;
+end

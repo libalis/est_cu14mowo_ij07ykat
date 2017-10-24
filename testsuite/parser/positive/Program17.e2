@@ -1,0 +1,17 @@
+func z(z : real, y : real): int
+  var y : int;
+  while x + 3 / 13 < z[y / x][y * y][z * 13] do
+    var x : int[3][3][3];
+    return 3 / z - (3 - y);
+    z(13, 13 * 3);
+  end
+  x := x[y[y][z][3]][y][3 / 3 - (13 + x)];
+end
+
+#----------
+
+func y(x : int, z : real): real
+  var y : real[3][13][3];
+  x(13 / z, x[z / z][3][y]);
+  return (y[y][13][z] - y[3][13][3]) - (y + 13 * z) / z(3, 3);
+end

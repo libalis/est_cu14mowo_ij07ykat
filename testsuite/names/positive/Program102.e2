@@ -1,0 +1,11 @@
+func main(): int
+	var erg: int;
+	erg := f(1);
+	return erg;
+end
+
+func f(a : int): int
+	var b: int;
+	b := 2;
+	return b;
+end

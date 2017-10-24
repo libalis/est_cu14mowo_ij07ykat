@@ -1,0 +1,7 @@
+func main(): int
+  var e : real;
+  var a : int[2];
+
+  e := (a as real);
+  return 2;
+end

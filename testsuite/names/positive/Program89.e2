@@ -1,0 +1,8 @@
+var a : real[3][13];
+
+func f(h : real): real
+  h := a;
+  while a != h do
+    a := 11;
+  end
+end

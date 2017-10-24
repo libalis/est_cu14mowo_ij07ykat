@@ -1,0 +1,13 @@
+var h : real[13];
+
+func e(f : real): real
+  var g : real;
+
+  while 12 - (13 * 3) / f < h do
+    var b : real[0];
+    var g : real;
+
+    h := 12 + b;
+  end
+  return 0;
+end

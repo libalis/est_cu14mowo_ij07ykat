@@ -1,0 +1,19 @@
+func main(): int
+  var a : int;
+  var b : int;
+  var c : int;
+  var d : int;
+
+  a := 1;
+  b := 2;
+  c := 3;
+  d := readInt();
+  if ((a == 2 or b == 1) or c == 4) or d == 3 then
+    d := writeInt(1);
+  else
+    d := writeInt(2);
+  end
+  d := writeChar(10);
+  return 0;
+end
+

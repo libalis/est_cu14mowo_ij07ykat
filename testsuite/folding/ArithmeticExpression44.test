@@ -1,0 +1,4 @@
+parserRule: "arithmeticExpression"
+expectedAST:
+  node: "Constant"
+  value: "<-12>"

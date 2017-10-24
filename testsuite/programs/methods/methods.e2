@@ -1,0 +1,22 @@
+func m1(a : int, b : int, c : int): int
+  return m1(a, b, b);
+end
+
+var i : int;
+
+func m2(r1 : int, r2 : int): int
+  return r1 + r2;
+end
+
+var rx : int;
+
+func main(): int
+  var a : int;
+
+  a := 7;
+  if a == 1 then
+    a := ((5 * a + 5) + 3 * 7) * a;
+  end
+  return a;
+end
+

@@ -1,0 +1,836 @@
+package e2c.middleend.interpreter;
+
+import e2c.errors.InternalCompilerException;
+import e2c.frontend.semantics.types.ArrayType;
+import e2c.frontend.semantics.types.Type;
+import e2c.frontend.semantics.values.IntValue;
+import e2c.frontend.semantics.values.NumericValue;
+import e2c.frontend.semantics.values.RealValue;
+import e2c.middleend.ir.IRConstant;
+import e2c.middleend.ir.IRFunction;
+import e2c.middleend.ir.IRInstruction;
+import e2c.middleend.ir.IRIntConstant;
+import e2c.middleend.ir.IROperand;
+import e2c.middleend.ir.IRProgram;
+import e2c.middleend.ir.IRRealConstant;
+import e2c.middleend.ir.IRVariable;
+import e2c.middleend.ir.visitors.BaseIRVisitor;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static e2c.frontend.semantics.types.PrimitiveType.IntType;
+import static e2c.frontend.semantics.types.PrimitiveType.RealType;
+import static e2c.middleend.ir.IRInstruction.*;
+
+/**
+ * A (very slow) interpreter of IR programs. Can be used to test the correctness of the generated
+ * IR for a given E2 program. Create a new instance and call {@link #interpret(IRProgram)} or
+ * {@link #interpret(IRProgram, LibraryImplementation)} on it to interpret an IR program.
+ */
+public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, Void> {
+
+  private static class InterpreterArray {
+
+    private final Interpreter.ProgramState programState;
+
+    private final IRVariable arrayVariable;
+    private final IntValue length;
+
+    private final NumericValue<?> DEFAULT_VALUE;
+
+    private final Map<IntValue, NumericValue<?>> arrayValues;
+
+    public InterpreterArray(final Interpreter.ProgramState programState,
+        final IRVariable arrayVariable, final IntValue length) {
+      this.programState = programState;
+
+      this.arrayVariable = arrayVariable;
+      this.length = length;
+      this.arrayValues = new HashMap<IntValue, NumericValue<?>>();
+
+      final Type baseType = ((ArrayType) this.arrayVariable.getType()).getBaseType();
+
+      if (IntType.equals(baseType)) {
+        this.DEFAULT_VALUE = IntValue.valueOf(0);
+      } else {
+        assert (RealType.equals(baseType));
+        this.DEFAULT_VALUE = RealValue.valueOf(0.0);
+      }
+    }
+
+    public final IRVariable getArrayVariable() {
+      return this.arrayVariable;
+    }
+
+    public final IntValue getLength() {
+      return this.length;
+    }
+
+    private final boolean inBounds(final IntValue index) {
+      if (index.compareTo(IntValue.ZERO) < 0) {
+        return false;
+      }
+
+      if (index.compareTo(this.length) >= 0) {
+        return false;
+      }
+
+      return true;
+    }
+
+    public final NumericValue<?> get(final IntValue index) {
+      if (inBounds(index)) {
+        if (this.arrayValues.containsKey(index)) {
+          return this.arrayValues.get(index);
+        } else {
+          return this.DEFAULT_VALUE;
+        }
+      } else {
+        System.out.format(
+            "WARNING: index '%d' is out of bounds (read in '%s' at instruction '%s')\n",
+            index.toLong(), this.arrayVariable, this.programState.currentInstruction);
+        return this.DEFAULT_VALUE;
+      }
+    }
+
+    public final void set(final IntValue index, final NumericValue<?> value) {
+      if (inBounds(index)) {
+        this.arrayValues.put(index, value);
+      } else {
+        System.out.format(
+            "WARNING: index '%d' is out of bounds (write in '%s' at instruction '%s')\n",
+            index.toLong(), this.arrayVariable, this.programState.currentInstruction);
+      }
+    }
+
+  }
+
+  private static class VariableValues {
+
+    protected final Interpreter.ProgramState programState;
+
+    protected final Map<IRVariable, NumericValue<?>> primitiveValues;
+    protected final Map<IRVariable, InterpreterArray> arrayValues;
+
+    public VariableValues(final Interpreter.ProgramState programState) {
+      this.programState = programState;
+
+      this.primitiveValues = new HashMap<IRVariable, NumericValue<?>>();
+      this.arrayValues = new HashMap<IRVariable, InterpreterArray>();
+    }
+
+    public final void registerArray(final InterpreterArray array) {
+      final IRVariable arrayVariable = array.getArrayVariable();
+
+      assert (!this.arrayValues.containsKey(arrayVariable));
+
+      this.arrayValues.put(arrayVariable, array);
+    }
+
+    public final NumericValue<?> getValue(final IRVariable variable) {
+      final Type type = variable.getType();
+
+      if (IntType.equals(type)) {
+        if (this.primitiveValues.containsKey(variable)) {
+          return this.primitiveValues.get(variable);
+        } else {
+          System.out.format(
+              "WARNING: access of uninitialized variable '%s' at instruction '%s'\n",
+              variable, this.programState.currentInstruction);
+          return IntValue.ZERO;
+        }
+      } else if (RealType.equals(type)) {
+        if (this.primitiveValues.containsKey(variable)) {
+          return this.primitiveValues.get(variable);
+        } else {
+          System.out.format(
+              "WARNING: access of uninitialized variable '%s' at instruction '%s'\n",
+              variable, this.programState.currentInstruction);
+          return RealValue.ZERO;
+        }
+      } else {
+        throw new InternalCompilerException(String.format(
+            "unknown variable type: '%s'", type));
+      }
+    }
+
+    public final NumericValue<?> getValue(final IRVariable arrayVariable, final IntValue index) {
+      assert (arrayVariable.getType() instanceof ArrayType);
+
+      if (!this.arrayValues.containsKey(arrayVariable)) {
+        throw new InternalCompilerException(String.format(
+            "array '%s' has not been registered", arrayVariable));
+      }
+
+      return this.arrayValues.get(arrayVariable).get(index);
+    }
+
+    public final void setValue(final IRVariable variable, final NumericValue<?> value) {
+      final Type type = variable.getType();
+
+      if (IntType.equals(type)) {
+        assert (value instanceof IntValue);
+        this.primitiveValues.put(variable, value);
+      } else if (RealType.equals(type)) {
+        assert (value instanceof RealValue);
+        this.primitiveValues.put(variable, value);
+      } else {
+        throw new InternalCompilerException(String.format(
+            "unknown variable type: '%s'", type));
+      }
+    }
+
+    public final void setValue(final IRVariable arrayVariable, final IntValue index,
+        final NumericValue<?> value) {
+      assert (arrayVariable.getType() instanceof ArrayType);
+
+      if (!this.arrayValues.containsKey(arrayVariable)) {
+        throw new InternalCompilerException(String.format(
+            "array '%s' has not been registered", arrayVariable));
+      }
+
+      this.arrayValues.get(arrayVariable).set(index, value);
+    }
+
+  }
+
+  private static final class StackFrame extends VariableValues {
+
+    private final IRFunction function;
+
+    private final CALL returnAddress;
+
+    public StackFrame(final Interpreter.ProgramState programState,
+        final IRFunction function, final CALL returnAddress) {
+      super(programState);
+
+      this.function = function;
+      this.returnAddress = returnAddress;
+    }
+
+    public final IRFunction getFunction() {
+      return this.function;
+    }
+
+    public final CALL getReturnAddress() {
+      return this.returnAddress;
+    }
+
+  }
+
+  static final class ProgramState {
+
+    private final IRProgram program;
+
+    private final LibraryImplementation libraryImplementation;
+
+    private IntValue exitCode;
+
+    private final VariableValues globalVariables;
+    private final List<StackFrame> stackFrames;
+
+    private IRInstruction currentInstruction;
+
+    public ProgramState(final IRProgram program, final LibraryImplementation
+        libraryImplementation) {
+      this.program = program;
+      this.globalVariables = new VariableValues(this);
+      this.stackFrames = new ArrayList<StackFrame>();
+      this.libraryImplementation = libraryImplementation;
+    }
+
+    public final IRProgram getProgram() {
+      return this.program;
+    }
+
+    public final LibraryImplementation getLibraryImplementation() {
+      return this.libraryImplementation;
+    }
+
+    public final IntValue getExitCode() {
+      return this.exitCode;
+    }
+
+    public final void setExitCode(final IntValue exitCode) {
+      this.exitCode = exitCode;
+    }
+
+    private final VariableValues getGlobalVariables() {
+      return this.globalVariables;
+    }
+
+    public final StackFrame getCurrentStackFrame() {
+      return this.stackFrames.get(0);
+    }
+
+    public final void pushStackFrame(final StackFrame stackFrame) {
+      this.stackFrames.add(0, stackFrame);
+    }
+
+    public final void popStackFrame() {
+      this.stackFrames.remove(0);
+    }
+
+    public final IRInstruction getCurrentInstruction() {
+      return this.currentInstruction;
+    }
+
+    public final void setCurrentInstruction(final IRInstruction currentInstruction) {
+      this.currentInstruction = currentInstruction;
+    }
+
+    public final NumericValue<?> getValue(final IROperand operand) {
+      if (operand instanceof IRConstant) {
+        if (IntType.equals(operand.getType())) {
+          return ((IRIntConstant) operand).getValue();
+        } else {
+          assert (RealType.equals(operand.getType()));
+          return ((IRRealConstant) operand).getValue();
+        }
+      } else {
+        assert (operand instanceof IRVariable);
+
+        final IRVariable variable = (IRVariable) operand;
+
+        if (variable.isGlobal()) {
+          return this.globalVariables.getValue(variable);
+        } else {
+          return getCurrentStackFrame().getValue(variable);
+        }
+      }
+    }
+
+    public final NumericValue<?> getValue(final IRVariable arrayVariable, final IntValue index) {
+      assert (arrayVariable.getType() instanceof ArrayType);
+
+      if (arrayVariable.isGlobal()) {
+        return this.globalVariables.getValue(arrayVariable, index);
+      } else {
+        return getCurrentStackFrame().getValue(arrayVariable, index);
+      }
+    }
+
+    public final void setValue(final IRVariable variable, final NumericValue<?> value) {
+      if (variable.isGlobal()) {
+        this.globalVariables.setValue(variable, value);
+      } else {
+        getCurrentStackFrame().setValue(variable, value);
+      }
+    }
+
+    public final void setValue(final IRVariable arrayVariable, final IntValue index,
+        final NumericValue<?> value) {
+      assert (arrayVariable.getType() instanceof ArrayType);
+
+      if (arrayVariable.isGlobal()) {
+        this.globalVariables.setValue(arrayVariable, index, value);
+      } else {
+        getCurrentStackFrame().setValue(arrayVariable, index, value);
+      }
+    }
+
+  }
+
+  private final IRFunction findFunction(final String functionName, final ProgramState
+      programState) {
+    for (final IRFunction function : programState.getProgram().getFunctions()) {
+      if (functionName.equals(function.getName())) {
+        return function;
+      }
+    }
+
+    throw new InternalCompilerException(String.format(
+        "unknown function '%s'", functionName));
+  }
+
+  private final IntValue getSerializedLength(final IRVariable arrayVariable) {
+    final ArrayType type = (ArrayType) arrayVariable.getType();
+    return type.getSerializedLength();
+  }
+
+  private final StackFrame createStackFrame(final ProgramState programState,
+      final IRFunction function, final CALL call) {
+    final StackFrame stackFrame = new StackFrame(programState, function, call);
+
+    final List<IRVariable> localVariables = function.getLocalVariables();
+    for (final IRVariable localVariable : localVariables) {
+      if (localVariable.getType() instanceof ArrayType) {
+        final IntValue length = getSerializedLength(localVariable);
+        final InterpreterArray array = new InterpreterArray(programState, localVariable, length);
+
+        stackFrame.registerArray(array);
+      }
+    }
+
+    return stackFrame;
+  }
+
+  private final StackFrame createAndInitializeStackFrame(final CALL call, final ProgramState
+      programState) {
+    final IRFunction callee = findFunction(call.getCallee(), programState);
+    final StackFrame stackFrame = createStackFrame(programState, callee, call);
+
+    final List<IRVariable> parameters = callee.getParameters();
+    final List<IROperand> arguments = call.getArguments();
+
+    assert (parameters.size() == arguments.size());
+
+    final int numberOfParameters = parameters.size();
+    for (int parameterIndex = 0; parameterIndex < numberOfParameters; ++parameterIndex) {
+      final IRVariable parameter = parameters.get(parameterIndex);
+      final NumericValue<?> argumentValue = programState.getValue(arguments.get(parameterIndex));
+
+      stackFrame.setValue(parameter, argumentValue);
+    }
+
+    return stackFrame;
+  }
+
+  private final int compare(final ConditionalJump conditionalJump,
+      final ProgramState programState) {
+    final NumericValue<?> leftValue = programState.getValue(conditionalJump.getLeftOperand());
+    final NumericValue<?> rightValue = programState.getValue(conditionalJump.getRightOperand());
+
+    if (leftValue instanceof IntValue) {
+      return ((IntValue) leftValue).compareTo((IntValue) rightValue);
+    } else {
+      assert (leftValue instanceof RealValue);
+      return ((RealValue) leftValue).compareTo((RealValue) rightValue);
+    }
+  }
+
+  private static final NOP END_OF_PROGRAM = new NOP();
+
+
+  // ===============================================================
+
+
+  /**
+   * Interpret the given IR program using the default library implementation.
+   *
+   * @param program the IR program that should be interpreted
+   * @return        the program's exit code
+   */
+  public final IntValue interpret(final IRProgram program) {
+    return interpret(program, new DefaultLibraryImplementation());
+  }
+
+  /**
+   * Interpret the given IR program using an arbitrary library implementation.
+   *
+   * @param program               the program that should be interpreted
+   * @param libraryImplementation the library implementation that should be used
+   * @return                      the program's exit code
+   */
+  public final IntValue interpret(final IRProgram program,
+      final LibraryImplementation libraryImplementation) {
+    final ProgramState programState = new ProgramState(program, libraryImplementation);
+    program.accept(this, programState);
+
+    return programState.getExitCode();
+  }
+
+
+  // ===============================================================
+
+
+  @Override
+  public final Void visit(final IRProgram program, final ProgramState programState) {
+    final List<IRVariable> globalVariables = program.getGlobalVariables();
+    for (final IRVariable globalVariable : globalVariables) {
+      final Type globalVariableType = globalVariable.getType();
+
+      if (globalVariableType instanceof ArrayType) {
+        final IntValue length = getSerializedLength(globalVariable);
+        final InterpreterArray array =
+            new InterpreterArray(programState, globalVariable, length);
+
+        programState.getGlobalVariables().registerArray(array);
+      } else {
+        if (IntType.equals(globalVariableType)) {
+          programState.setValue(globalVariable, IntValue.ZERO);
+        } else {
+          assert (RealType.equals(globalVariableType));
+          programState.setValue(globalVariable, RealValue.ZERO);
+        }
+      }
+    }
+
+    final IRFunction main = findFunction("main", programState);
+    final StackFrame stackFrame = createStackFrame(programState, main, null);
+
+    programState.pushStackFrame(stackFrame);
+    programState.setCurrentInstruction(main.getInstructions().getFirstInstruction());
+
+    IRInstruction instruction;
+    while ((instruction = programState.getCurrentInstruction()) != END_OF_PROGRAM) {
+      if (instruction == null) {
+        throw new InternalCompilerException("reached end of instruction list");
+      }
+
+      instruction.accept(this, programState);
+
+      // for recursive functions, the next instruction to execute may be the same instruction
+      // as the last one (RET -> RET); the next instruction pointer is already set correctly
+      // when the RET instruction is executed; thus, we do not need to do here anything
+      // in case of a RET instruction
+      if (instruction == programState.getCurrentInstruction() && !(instruction instanceof RET)) {
+        programState.setCurrentInstruction(instruction.getNext());
+      }
+    }
+
+    return null;
+  }
+
+  @Override
+  public final Void visit(final IRFunction function, final ProgramState programState) {
+    throw new InternalCompilerException(
+        "Interpreter.visit(IRFunction) should not be called from outside");
+  }
+
+  @Override
+  public Void visit(final NOP nop, final ProgramState programState) {
+    // NOP: do nothing
+    return null;
+  }
+
+  @Override
+  public Void visit(final LABEL label, final ProgramState programState) {
+    // LABEL: do nothing
+    return null;
+  }
+
+  @Override
+  public Void visit(final MOV mov, final ProgramState programState) {
+    final NumericValue<?> sourceValue = programState.getValue(mov.getSourceOperand());
+    final IRVariable targetVariable = mov.getTargetVariable();
+
+    programState.setValue(targetVariable, sourceValue);
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final PHI phi, final ProgramState programState) {
+    throw new InternalCompilerException("cannot interpret PHI instruction");
+  }
+
+  @Override
+  public Void visit(final LOAD load, final ProgramState programState) {
+    final IntValue indexValue = (IntValue) programState.getValue(load.getIndex());
+    final IRVariable arrayVariable = load.getArrayVariable();
+    final IRVariable targetVariable = load.getTargetVariable();
+
+    programState.setValue(targetVariable, programState.getValue(arrayVariable, indexValue));
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final STORE store, final ProgramState programState) {
+    final IntValue indexValue = (IntValue) programState.getValue(store.getIndex());
+    final IRVariable arrayVariable = store.getArrayVariable();
+    final NumericValue<?> sourceValue = programState.getValue(store.getSourceOperand());
+
+    programState.setValue(arrayVariable, indexValue, sourceValue);
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final ADD add, final ProgramState programState) {
+    final NumericValue<?> leftValue = programState.getValue(add.getLeftOperand());
+    final NumericValue<?> rightValue = programState.getValue(add.getRightOperand());
+    final IRVariable targetVariable = add.getTargetVariable();
+
+    if (IntType.equals(targetVariable.getType())) {
+      programState.setValue(targetVariable, ((IntValue) leftValue).add((IntValue) rightValue));
+    } else {
+      assert (RealType.equals(targetVariable.getType()));
+      programState.setValue(targetVariable, ((RealValue) leftValue).add((RealValue) rightValue));
+    }
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final SUB sub, final ProgramState programState) {
+    final NumericValue<?> leftValue = programState.getValue(sub.getLeftOperand());
+    final NumericValue<?> rightValue = programState.getValue(sub.getRightOperand());
+    final IRVariable targetVariable = sub.getTargetVariable();
+
+    if (IntType.equals(targetVariable.getType())) {
+      programState.setValue(targetVariable, ((IntValue) leftValue).sub((IntValue) rightValue));
+    } else {
+      assert (RealType.equals(targetVariable.getType()));
+      programState.setValue(targetVariable, ((RealValue) leftValue).sub((RealValue) rightValue));
+    }
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final MUL mul, final ProgramState programState) {
+    final NumericValue<?> leftValue = programState.getValue(mul.getLeftOperand());
+    final NumericValue<?> rightValue = programState.getValue(mul.getRightOperand());
+    final IRVariable targetVariable = mul.getTargetVariable();
+
+    if (IntType.equals(targetVariable.getType())) {
+      programState.setValue(targetVariable, ((IntValue) leftValue).mul((IntValue) rightValue));
+    } else {
+      assert (RealType.equals(targetVariable.getType()));
+      programState.setValue(targetVariable, ((RealValue) leftValue).mul((RealValue) rightValue));
+    }
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final DIV div, final ProgramState programState) {
+    final NumericValue<?> leftValue = programState.getValue(div.getLeftOperand());
+    final NumericValue<?> rightValue = programState.getValue(div.getRightOperand());
+    final IRVariable targetVariable = div.getTargetVariable();
+
+    if (IntType.equals(targetVariable.getType())) {
+      final IntValue divisor = (IntValue) rightValue;
+      if (divisor.equals(IntValue.ZERO)) {
+        System.out.format(
+            "WARNING: integer division by 0 at instruction '%s'\n",
+            programState.currentInstruction);
+        programState.setValue(targetVariable, IntValue.ZERO);
+      } else {
+        programState.setValue(targetVariable, ((IntValue) leftValue).div((IntValue) rightValue));
+      }
+    } else {
+      programState.setValue(targetVariable, ((RealValue) leftValue).div((RealValue) rightValue));
+    }
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final JMP jmp, final ProgramState programState) {
+    programState.setCurrentInstruction(jmp.getTarget());
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final JEQ jeq, final ProgramState programState) {
+    final LABEL target = jeq.getTarget();
+
+    final int compareResult = compare(jeq, programState);
+    if (compareResult == 0) {
+      programState.setCurrentInstruction(target);
+    }
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final JNE jne, final ProgramState programState) {
+    final LABEL target = jne.getTarget();
+
+    final int compareResult = compare(jne, programState);
+    if (compareResult != 0) {
+      programState.setCurrentInstruction(target);
+    }
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final JLT jlt, final ProgramState programState) {
+    final LABEL target = jlt.getTarget();
+
+    final int compareResult = compare(jlt, programState);
+    if (compareResult < 0) {
+      programState.setCurrentInstruction(target);
+    }
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final JLE jle, final ProgramState programState) {
+    final LABEL target = jle.getTarget();
+
+    final int compareResult = compare(jle, programState);
+    if (compareResult <= 0) {
+      programState.setCurrentInstruction(target);
+    }
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final JGT jgt, final ProgramState programState) {
+    final LABEL target = jgt.getTarget();
+
+    final int compareResult = compare(jgt, programState);
+    if (compareResult > 0) {
+      programState.setCurrentInstruction(target);
+    }
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final JGE jge, final ProgramState programState) {
+    final LABEL target = jge.getTarget();
+
+    final int compareResult = compare(jge, programState);
+    if (compareResult >= 0) {
+      programState.setCurrentInstruction(target);
+    }
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final CALL call, final ProgramState programState) {
+    final String callee = call.getCallee();
+
+    final IRVariable targetVariable = call.getTargetVariable();
+    final List<IROperand> arguments = call.getArguments();
+
+    final NumericValue<?> resultValue;
+
+    switch (callee) {
+      case "writeChar": {
+        assert (arguments.size() == 1);
+
+        final IntValue parameterValue = (IntValue) programState.getValue(arguments.get(0));
+        resultValue = programState.libraryImplementation.writeChar(parameterValue);
+
+        break;
+      }
+      case "readChar": {
+        assert (arguments.size() == 0);
+
+        resultValue = programState.libraryImplementation.readChar();
+
+        break;
+      }
+      case "writeInt": {
+        assert (arguments.size() == 1);
+
+        final IntValue parameterValue = (IntValue) programState.getValue(arguments.get(0));
+        resultValue = programState.libraryImplementation.writeInt(parameterValue);
+
+        break;
+      }
+      case "readInt": {
+        assert (arguments.size() == 0);
+
+        resultValue = programState.libraryImplementation.readInt();
+
+        break;
+      }
+      case "writeReal": {
+        assert (arguments.size() == 1);
+
+        final RealValue parameterValue = (RealValue) programState.getValue(arguments.get(0));
+        resultValue = programState.libraryImplementation.writeReal(parameterValue);
+
+        break;
+      }
+      case "readReal": {
+        assert (arguments.size() == 0);
+
+        resultValue = programState.libraryImplementation.readReal();
+
+        break;
+      }
+      case "exit": {
+        assert (arguments.size() == 1);
+
+        final IntValue parameterValue = (IntValue) programState.getValue(arguments.get(0));
+        resultValue = programState.libraryImplementation.exit(parameterValue);
+
+        programState.setExitCode((IntValue) resultValue);
+        programState.setCurrentInstruction(END_OF_PROGRAM);
+
+        break;
+      }
+      case "time": {
+        assert (arguments.size() == 0);
+
+        resultValue = programState.libraryImplementation.time();
+
+        break;
+      }
+      default: {
+        // not a library function
+        final StackFrame newStackFrame = createAndInitializeStackFrame(call, programState);
+        programState.pushStackFrame(newStackFrame);
+
+        programState.setCurrentInstruction(
+            newStackFrame.getFunction().getInstructions().getFirstInstruction());
+
+        resultValue = null; // result will be set when RET instruction is interpreted
+      }
+    }
+
+    if (targetVariable != null && resultValue != null) {
+      programState.setValue(targetVariable, resultValue);
+    }
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final RET ret, final ProgramState programState) {
+    final CALL returnAddress = programState.getCurrentStackFrame().getReturnAddress();
+
+    if (ret.hasReturnValue()) {
+      final NumericValue<?> returnValue = programState.getValue(ret.getReturnValue());
+
+      programState.popStackFrame();
+
+      if (returnAddress == null) {
+        // return from main function -> set exit code
+        programState.setExitCode((IntValue) returnValue);
+      } else {
+        final IRVariable targetVariable = returnAddress.getTargetVariable();
+        if (targetVariable != null) {
+          programState.setValue(targetVariable, returnValue);
+        }
+      }
+    } else {
+      programState.popStackFrame();
+    }
+
+    if (returnAddress == null) {
+      programState.setCurrentInstruction(END_OF_PROGRAM);
+    } else {
+      programState.setCurrentInstruction(returnAddress.getNext());
+    }
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final I2R i2r, final ProgramState programState) {
+    final IntValue castedValue = (IntValue) programState.getValue(i2r.getCastedOperand());
+    final IRVariable targetVariable = i2r.getTargetVariable();
+
+    programState.setValue(targetVariable, RealValue.valueOf(castedValue.toLong()));
+
+    return null;
+  }
+
+  @Override
+  public Void visit(final R2I r2i, final ProgramState programState) {
+    final RealValue castedValue = (RealValue) programState.getValue(r2i.getCastedOperand());
+    final IRVariable targetVariable = r2i.getTargetVariable();
+
+    programState.setValue(targetVariable, IntValue.valueOf((long) castedValue.toDouble()));
+
+    return null;
+  }
+
+}

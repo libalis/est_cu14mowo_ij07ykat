@@ -1,0 +1,22 @@
+func fak(n : int): int
+  if n <= 1 then
+    return 1;
+  else
+    return n * fak(n - 1);
+  end
+end
+
+func main(): int
+  var a : int;
+  var d : int;
+
+  a := readInt();
+  d := writeInt(a);
+  d := writeChar(10);
+  d := writeInt(fak(6));
+  d := writeChar(10);
+  d := writeInt(101);
+  d := writeChar(10);
+  return 0;
+end
+

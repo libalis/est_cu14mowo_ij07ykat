@@ -1,0 +1,17 @@
+func main(): int
+  writeChar(72);
+  writeChar(97);
+  writeChar(108);
+  writeChar(108);
+  writeChar(111);
+  writeChar(32);
+  writeChar(87);
+  writeChar(101);
+  writeChar(108);
+  writeChar(116);
+  writeChar(33);
+  writeChar(10);
+  
+  return 0;
+end
+

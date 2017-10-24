@@ -1,0 +1,15 @@
+var i : real;
+
+func f(b : int, i : int): real
+  var i : real;
+
+  if (3 * b) / (i + 13) != (i - 3) - i and i <= i then
+    b := 0;
+    i := b;
+  else
+    var g : real;
+    var e : real;
+
+    i := 3 - g;
+  end
+end

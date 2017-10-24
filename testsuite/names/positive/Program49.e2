@@ -1,0 +1,28 @@
+var i : real[0];
+
+func b(d : real, i : real)
+  var a : real[0][3];
+
+  if a * 13 - (11 - 3) < (3 - i) * (i * d) or (a + i) * (i - 11) <= i then
+    d := i - i;
+  end
+  while a + 0 > (11 + 11) * 0 do
+    var f : real;
+
+    i := i;
+  end
+end
+
+func g(b : int, h : int)
+  if h >= i * 13 - (b + 12) then
+    var c : real;
+
+    i := b;
+  end
+end
+
+func e(d : real, e : real): real
+  e(0);
+  g := e;
+  i := g;
+end

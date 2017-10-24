@@ -1,0 +1,16 @@
+func a(e : real)
+  var c : real;
+
+  e(13);
+  while c <= (c + c) - e * e do
+    var h : real;
+
+    e := 3;
+  end
+end
+
+func g(d : int): int
+  var d : real[12][0];
+
+  a(3 / a, 0);
+end

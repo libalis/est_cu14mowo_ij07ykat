@@ -1,0 +1,14 @@
+var i : real[0][11][13];
+
+func h(g : real)
+  if (13 <= 12 or g < i) and (11 - g < 13 / 13 or i / g >= 0) then
+    var i : real;
+
+    g := i + 12;
+    g := 0;
+  else
+    var e : real[3];
+
+    e := e + g;
+  end
+end

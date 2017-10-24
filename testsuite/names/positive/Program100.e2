@@ -1,0 +1,13 @@
+var h : real;
+
+func b(i : int, d : real)
+  var i : real[11];
+  var c : real;
+  var b : real;
+  var a : real;
+
+  if h(11) > b - (13 - i) then
+    a := 3;
+    c := a;
+  end
+end

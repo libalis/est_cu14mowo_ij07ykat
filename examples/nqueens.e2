@@ -1,0 +1,110 @@
+var height : int;
+var width : int;
+var maxValue : int;
+var globalSeed : int;
+var startTime : int;
+var up : int[1000];
+var down : int[1000];
+var rows : int[1000];
+
+func queensMessage(): int
+  var dummy : int;
+
+  dummy := writeChar(62);
+  dummy := writeChar(62);
+  dummy := writeChar(32);
+  dummy := writeChar(83);
+  dummy := writeChar(116);
+  dummy := writeChar(97);
+  dummy := writeChar(114);
+  dummy := writeChar(116);
+  dummy := writeChar(105);
+  dummy := writeChar(110);
+  dummy := writeChar(103);
+  dummy := writeChar(32);
+  dummy := writeChar(110);
+  dummy := writeChar(81);
+  dummy := writeChar(117);
+  dummy := writeChar(101);
+  dummy := writeChar(101);
+  dummy := writeChar(110);
+  dummy := writeChar(115);
+  dummy := writeChar(46);
+  dummy := writeChar(46);
+  dummy := writeChar(46);
+  dummy := writeChar(9);
+  dummy := writeChar(9);
+  dummy := writeChar(9);
+  return dummy;
+end
+
+
+func finished(): int
+  var dummy : int;
+
+  dummy := writeInt(time() - startTime);
+  dummy := writeChar(109);
+  dummy := writeChar(115);
+  dummy := writeChar(10);
+  return dummy;
+end
+
+
+func queens(c : int, n : int): int
+  var r : int;
+  var d : int;
+
+  r := 0;
+  d := 0;
+  while r < n do
+    if (rows[r] != 0 and up[((r - c) + n) - 1] != 0) and down[r + c] != 0 then
+      rows[r] := 0;
+      up[((r - c) + n) - 1] := 0;
+      down[r + c] := 0;
+      if c == n - 1 then
+        return 1;
+      else
+        d := d + queens(c + 1, n);
+      end
+      rows[r] := 1;
+      up[((r - c) + n) - 1] := 1;
+      down[r + c] := 1;
+    end
+    r := r + 1;
+  end
+  return d;
+end
+
+
+func queensWrapper(n : int): int
+  var i : int;
+  var j : int;
+
+  i := queensMessage();
+  i := 0;
+  while i < 2 * n do
+    up[i] := 1;
+    down[i] := 1;
+    i := i + 1;
+  end
+  i := 0;
+  while i < n do
+    rows[i] := 1;
+    i := i + 1;
+  end
+  j := queens(0, n);
+  i := finished();
+  i := writeInt(j);
+  i := writeChar(10);
+  return 0;
+end
+
+
+func main(): int
+  var dummy : int;
+
+  startTime := time();
+  dummy := queensWrapper(12);
+  return 0;
+end
+

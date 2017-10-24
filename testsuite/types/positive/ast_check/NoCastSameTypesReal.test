@@ -1,0 +1,46 @@
+expectedErrors:
+expectedAST:
+  node: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<f>"
+        - node: "ParameterDeclaration"
+          children:
+            - node: "Identifier"
+              value: "<a>"
+            - node: "PrimitiveTypeName"
+              value: "<real>"
+        - node: "ParameterDeclaration"
+          children:
+            - node: "Identifier"
+              value: "<b>"
+            - node: "PrimitiveTypeName"
+              value: "<real>"
+        - node: "PrimitiveTypeName"
+          value: "<real>"
+        - node: "Block"
+          children:
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<erg>"
+                - node: "PrimitiveTypeName"
+                  value: "<real>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<erg>"
+                - node: "BinaryExpression"
+                  value: "+"
+                  children:
+                    - node: "Identifier"
+                      value: "<a>"
+                    - node: "Identifier"
+                      value: "<b>"
+            - node: "ReturnStatement"
+              children:
+                - node: "Identifier"
+                  value: "<erg>"

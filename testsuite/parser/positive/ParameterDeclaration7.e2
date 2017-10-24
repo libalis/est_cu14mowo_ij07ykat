@@ -1,0 +1,10 @@
+func f()
+  var h : real;
+  var g : int;
+  var d : int;
+  var e : int;
+  var g : int;
+  a := b - 12;
+  h := 11;
+  d := g / b;
+end

@@ -1,0 +1,126 @@
+parserRule: "arithmeticExpression"
+expectedAST:
+  node: "BinaryExpression"
+  value: "/"
+  children:
+  - node: "BinaryExpression"
+    value: "+"
+    children:
+    - node: "BinaryExpression"
+      value: "/"
+      children:
+      - node: "Identifier"
+        value: "<d>"
+      - node: "BinaryExpression"
+        value: "-"
+        children:
+        - node: "ArrayAccess"
+          value: "ArrayAccess"
+          children:
+          - node: "Identifier"
+            value: "<e>"
+          - node: "Constant"
+            value: "<3>"
+          - node: "Constant"
+            value: "<0>"
+        - node: "BinaryExpression"
+          value: "-"
+          children:
+          - node: "BinaryExpression"
+            value: "-"
+            children:
+            - node: "Identifier"
+              value: "<g>"
+            - node: "Identifier"
+              value: "<a>"
+          - node: "Constant"
+            value: "<11>"
+    - node: "ArrayAccess"
+      value: "ArrayAccess"
+      children:
+      - node: "Identifier"
+        value: "<a>"
+      - node: "BinaryExpression"
+        value: "/"
+        children:
+        - node: "BinaryExpression"
+          value: "-"
+          children:
+          - node: "Constant"
+            value: "<3>"
+          - node: "Constant"
+            value: "<0>"
+        - node: "Identifier"
+          value: "<a>"
+  - node: "BinaryExpression"
+    value: "/"
+    children:
+    - node: "BinaryExpression"
+      value: "*"
+      children:
+      - node: "BinaryExpression"
+        value: "-"
+        children:
+        - node: "BinaryExpression"
+          value: "*"
+          children:
+          - node: "BinaryExpression"
+            value: "/"
+            children:
+            - node: "Identifier"
+              value: "<f>"
+            - node: "Identifier"
+              value: "<c>"
+          - node: "BinaryExpression"
+            value: "/"
+            children:
+            - node: "Constant"
+              value: "<13>"
+            - node: "Constant"
+              value: "<13>"
+        - node: "Identifier"
+          value: "<g>"
+      - node: "BinaryExpression"
+        value: "*"
+        children:
+        - node: "BinaryExpression"
+          value: "+"
+          children:
+          - node: "Constant"
+            value: "<12>"
+          - node: "Identifier"
+            value: "<e>"
+        - node: "ArrayAccess"
+          value: "ArrayAccess"
+          children:
+          - node: "Identifier"
+            value: "<e>"
+          - node: "Constant"
+            value: "<0>"
+    - node: "BinaryExpression"
+      value: "/"
+      children:
+      - node: "Identifier"
+        value: "<a>"
+      - node: "BinaryExpression"
+        value: "-"
+        children:
+        - node: "BinaryExpression"
+          value: "*"
+          children:
+          - node: "BinaryExpression"
+            value: "/"
+            children:
+            - node: "Identifier"
+              value: "<b>"
+            - node: "Constant"
+              value: "<12>"
+          - node: "Identifier"
+            value: "<g>"
+        - node: "ArrayAccess"
+          value: "ArrayAccess"
+          children:
+          - node: "Identifier"
+            value: "<g>"
+          - node: "Identifier"
+            value: "<e>"

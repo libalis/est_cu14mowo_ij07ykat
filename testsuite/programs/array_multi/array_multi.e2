@@ -1,0 +1,39 @@
+func main(): int
+  var arr : int[10][10][10];
+  var d : int;
+  var i : int;
+  var j : int;
+  var k : int;
+
+  i := 0;
+  while i < 10 do
+    j := 0;
+    while j < 10 do
+      k := 0;
+      while k < 10 do
+        arr[i][j][k] := (i * j) * k;
+        k := k + 1;
+      end
+      j := j + 1;
+    end
+    i := i + 1;
+  end
+  i := 0;
+  while i < 10 do
+    j := 0;
+    while j < 10 do
+      k := 0;
+      while k < 10 do
+        d := writeInt(arr[i][j][k]);
+        d := writeChar(32);
+        k := k + 1;
+      end
+      d := writeChar(10);
+      j := j + 1;
+    end
+    d := writeChar(10);
+    i := i + 1;
+  end
+  return 0;
+end
+

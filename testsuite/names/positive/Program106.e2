@@ -1,0 +1,13 @@
+func X(d: int, e: int): int
+	return d + e * 2;
+end
+
+func Y(d: int, e: int, f: real): real
+	return 2 * d + e - f;
+end
+
+func main(): int
+	var b: int;
+	b := 2;
+	return b;
+end

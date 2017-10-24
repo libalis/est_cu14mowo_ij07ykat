@@ -1,0 +1,15 @@
+var g : real;
+
+func c(b : int, e : int, h : real)
+  var a : real[12][11];
+  var b : real[12];
+
+  if (12 - g * a) / h < h(a) then
+    var e : real;
+
+    e := h;
+    a := 12;
+  end
+  return a;
+  e := (12 - 3) * h;
+end

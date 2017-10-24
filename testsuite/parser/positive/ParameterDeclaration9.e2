@@ -1,0 +1,10 @@
+func d(d : int, e : real, g : real, b : real, b : real)
+  var e : real;
+  var h : int;
+  var a : real;
+  var i : int;
+  e := 12 - a;
+  c := 3 + 12;
+  i := b * 11;
+  e := 11 - a;
+end

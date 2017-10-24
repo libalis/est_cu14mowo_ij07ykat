@@ -1,0 +1,5 @@
+func bar(bazz : real): real
+  var schnuzz : int;
+  var fuzz : real;
+  fuzz := schnuzz * bar(13);
+end

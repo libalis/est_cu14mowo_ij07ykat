@@ -1,0 +1,5 @@
+func i(): real
+  var e : int;
+  var a : int;
+  return (12 / 3) * (g * 12);
+end

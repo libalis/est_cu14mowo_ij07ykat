@@ -1,0 +1,5 @@
+func i(f : int): real
+  var c : int;
+  g := 11 - 0;
+  i := g;
+end

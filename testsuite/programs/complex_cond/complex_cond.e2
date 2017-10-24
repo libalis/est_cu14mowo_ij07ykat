@@ -1,0 +1,137 @@
+var a : int;
+var b : int;
+var c : int;
+var d : int;
+var e : int;
+var f : int;
+var g : int;
+var h : int;
+
+func mod2(n : int): int
+  return n - (n / 2) * 2;
+end
+
+
+func cond1(): int
+  if (a == 1 and b == 1 or c == 1 and d == 1) and ((e == 1 or f == 1) and (g == 1 or h == 1)) then
+    return 1;
+  else
+    return 0;
+  end
+end
+
+
+func cond2(): int
+  if (a == 1 and b == 1) and c == 1 then
+    return 1;
+  else
+    return 0;
+  end
+end
+
+
+func cond3(): int
+  if (a == 1 or b == 1) or c == 1 then
+    return 1;
+  else
+    return 0;
+  end
+end
+
+
+func cond4(): int
+  if a == 1 and b == 1 or c == 1 then
+    return 1;
+  else
+    return 0;
+  end
+end
+
+
+func cond5(): int
+  if (a == 1 or b == 1) and c == 1 then
+    return 1;
+  else
+    return 0;
+  end
+end
+
+
+func cond6(): int
+  if a == 1 and b == 1 or c == 1 and d == 1 then
+    return 1;
+  else
+    return 0;
+  end
+end
+
+
+func cond7(): int
+  if (e == 1 or f == 1) and (g == 1 or h == 1) then
+    return 1;
+  else
+    return 0;
+  end
+end
+
+
+func check(n : int): int
+  var x : int;
+
+  x := writeInt(n);
+  x := writeChar(32);
+  a := mod2(n);
+  n := n / 2;
+  x := writeInt(a);
+  b := mod2(n);
+  n := n / 2;
+  x := writeInt(b);
+  c := mod2(n);
+  n := n / 2;
+  x := writeInt(c);
+  d := mod2(n);
+  n := n / 2;
+  x := writeInt(d);
+  e := mod2(n);
+  n := n / 2;
+  x := writeInt(e);
+  f := mod2(n);
+  n := n / 2;
+  x := writeInt(f);
+  g := mod2(n);
+  n := n / 2;
+  x := writeInt(g);
+  h := mod2(n);
+  n := n / 2;
+  x := writeInt(h);
+  x := writeChar(32);
+  x := writeInt(cond1());
+  x := writeChar(32);
+  x := writeInt(cond2());
+  x := writeChar(32);
+  x := writeInt(cond3());
+  x := writeChar(32);
+  x := writeInt(cond4());
+  x := writeChar(32);
+  x := writeInt(cond5());
+  x := writeChar(32);
+  x := writeInt(cond6());
+  x := writeChar(32);
+  x := writeInt(cond7());
+  x := writeChar(10);
+  return 0;
+end
+
+
+func main(): int
+  var n : int;
+  var dummy : int;
+
+  n := 0;
+  while n <= 255 do
+    dummy := check(n);
+    n := n + 1;
+  end
+  return 0;
+end
+

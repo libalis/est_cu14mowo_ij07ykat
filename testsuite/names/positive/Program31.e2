@@ -1,0 +1,16 @@
+var a : real;
+
+func f(a : real): int
+  var g : real;
+
+  g[(11 + g) + 0 / g] := (3 + (g - (a - 13))) + (a - 0) * ((g - 3) + g / g);
+end
+
+func c(c : real)
+  var i : real;
+
+  while c != 11 / a or 3 != 3 do
+    i := c;
+  end
+  f(0);
+end

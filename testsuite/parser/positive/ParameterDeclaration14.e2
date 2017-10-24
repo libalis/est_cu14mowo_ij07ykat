@@ -1,0 +1,9 @@
+func d(h : int, d : int)
+  var a : int;
+  var a : int;
+  var d : real;
+  h := 3;
+  c := 13;
+  g := a;
+  g := 0 - 11;
+end

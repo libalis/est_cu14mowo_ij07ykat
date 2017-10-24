@@ -1,0 +1,11 @@
+var e : real;
+
+func c(g : int)
+  var i : real;
+  var h : real;
+
+  if h * (3 * 0) >= 0 * 13 or e >= 12 / (11 / 13) then
+    i := 11 + h;
+  end
+  g[e] := (e - g) * (e + h) + 13 / 0;
+end

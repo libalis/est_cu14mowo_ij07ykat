@@ -1,0 +1,6 @@
+func c(c : int, e : int, h : real, d : real): real
+  var a : real;
+  var e : int;
+  d := a;
+  e := 11 * g;
+end

@@ -1,0 +1,19 @@
+func foo()
+  e := e * 0 + ((0 + f) - 0);
+  if 13 == f(f, d) / 11 then
+    e(3, f);
+    b := 13 / 11;
+    f(h, g, 0);
+  else
+    i := 0;
+    i := i;
+  end
+  if c == 0 then
+    c(3, 0);
+  else
+    e(3, 11);
+    g(3);
+    c(11);
+  end
+  return c(g, 13, c);
+end

@@ -1,0 +1,9 @@
+func d(i : real, d : int, b : real, g : real): int
+  while (0 - d >= d and 12 + 11 < g * 3) and i != 0 / (0 * g) do
+    g := 11 + g;
+    b := 3;
+  end
+  while (d - b) + b < (d + b) - (g + 13) do
+    b := 13;
+  end
+end

@@ -1,0 +1,74 @@
+parserRule: "program"
+expectedAST:
+  node: "Program"
+  value: "Program"
+  children:
+  - node: "FunctionDeclaration"
+    value: "FunctionDeclaration"
+    children:
+    - node: "Identifier"
+      value: "<foo>"
+    - node: "Block"
+      value: "Block"
+      children:
+      - node: "AssignStatement"
+        value: ":="
+        children:
+        - node: "Identifier"
+          value: "<g>"
+        - node: "BinaryExpression"
+          value: "/"
+          children:
+          - node: "BinaryExpression"
+            value: "/"
+            children:
+            - node: "BinaryExpression"
+              value: "*"
+              children:
+              - node: "Constant"
+                value: "<0>"
+              - node: "Identifier"
+                value: "<a>"
+            - node: "Constant"
+              value: "<11>"
+          - node: "Constant"
+            value: "<130>"
+      - node: "IfStatement"
+        value: "IfStatement"
+        children:
+        - node: "BinaryExpression"
+          value: "=="
+          children:
+          - node: "Constant"
+            value: "<11>"
+          - node: "Identifier"
+            value: "<i>"
+        - node: "Block"
+          value: "Block"
+          children:
+          - node: "FunctionCallStatement"
+            value: "FunctionCallStatement"
+            children:
+            - node: "FunctionCall"
+              value: "FunctionCall"
+              children:
+              - node: "Identifier"
+                value: "<c>"
+              - node: "Identifier"
+                value: "<c>"
+              - node: "Identifier"
+                value: "<e>"
+              - node: "Constant"
+                value: "<13>"
+          - node: "AssignStatement"
+            value: ":="
+            children:
+            - node: "Identifier"
+              value: "<i>"
+            - node: "Constant"
+              value: "<12>"
+      - node: "ReturnStatement"
+        value: "ReturnStatement"
+        children:
+        - node: "Constant"
+          value: "<0>"

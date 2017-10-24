@@ -1,0 +1,83 @@
+parserRule: "arithmeticExpression"
+expectedAST:
+  node: "BinaryExpression"
+  value: "+"
+  children:
+  - node: "BinaryExpression"
+    value: "/"
+    children:
+    - node: "Constant"
+      value: "<12>"
+    - node: "Identifier"
+      value: "<c>"
+  - node: "BinaryExpression"
+    value: "-"
+    children:
+    - node: "BinaryExpression"
+      value: "-"
+      children:
+      - node: "BinaryExpression"
+        value: "-"
+        children:
+        - node: "BinaryExpression"
+          value: "/"
+          children:
+          - node: "BinaryExpression"
+            value: "*"
+            children:
+            - node: "Constant"
+              value: "<3>"
+            - node: "Constant"
+              value: "<11>"
+          - node: "BinaryExpression"
+            value: "+"
+            children:
+            - node: "Constant"
+              value: "<12>"
+            - node: "Constant"
+              value: "<3>"
+        - node: "BinaryExpression"
+          value: "-"
+          children:
+          - node: "BinaryExpression"
+            value: "/"
+            children:
+            - node: "Identifier"
+              value: "<g>"
+            - node: "Identifier"
+              value: "<g>"
+          - node: "BinaryExpression"
+            value: "*"
+            children:
+            - node: "Identifier"
+              value: "<g>"
+            - node: "Constant"
+              value: "<11>"
+      - node: "Constant"
+        value: "<12>"
+    - node: "ArrayAccess"
+      value: "ArrayAccess"
+      children:
+      - node: "Identifier"
+        value: "<c>"
+      - node: "BinaryExpression"
+        value: "*"
+        children:
+        - node: "BinaryExpression"
+          value: "/"
+          children:
+          - node: "Constant"
+            value: "<13>"
+          - node: "Identifier"
+            value: "<a>"
+        - node: "BinaryExpression"
+          value: "+"
+          children:
+          - node: "Identifier"
+            value: "<f>"
+          - node: "Constant"
+            value: "<12>"
+      - node: "Identifier"
+        value: "<e>"
+      - node: "Constant"
+        value: "<3>"

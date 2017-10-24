@@ -1,0 +1,5 @@
+func d()
+  var b : int;
+  return (12 - 11) / a;
+  return a / 11;
+end

@@ -1,0 +1,4 @@
+func c(): real
+  var e : int;
+  c := g * (0 + i);
+end

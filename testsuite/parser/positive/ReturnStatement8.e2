@@ -1,0 +1,6 @@
+func c(): real
+  var i : real;
+  var g : real;
+  return (h + e) / 3;
+  return (3 / i) * (i / 3);
+end

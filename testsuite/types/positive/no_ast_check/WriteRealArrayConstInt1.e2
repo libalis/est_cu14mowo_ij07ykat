@@ -1,0 +1,6 @@
+func main(): int
+  var erg : real[2];
+
+  erg[0] := 3.0;
+  return 0;
+end

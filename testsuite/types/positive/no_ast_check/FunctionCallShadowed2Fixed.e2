@@ -1,0 +1,16 @@
+func sum(a : int): int
+  var su : int;
+
+  if a <= 0 then
+    return 0;
+  else
+    return a * sum(a - 1);
+  end
+end
+
+func main(): int
+  var e : int;
+
+  e := sum(2);
+  return e;
+end

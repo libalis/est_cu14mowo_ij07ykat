@@ -1,0 +1,60 @@
+func foo()
+  var a : real[b][d][e][f];
+  var b : int;
+  if (h + d) / f(b, 11, 3) + h(c, a * 12, h - b) == f then
+    var g : int;
+    while 13 == e do
+      var a : real;
+      var h : real;
+      var d : real;
+      f := h;
+      i := 3;
+      c := 3;
+    end
+    i := i(c);
+    c(3 / i, 12 - 13);
+  else
+    var a : int;
+    var i : int[11][0];
+    if 12 + (11 + d) == 13 then
+      var d : real;
+      var h : int;
+      var g : int;
+      b := i;
+    else
+      var g : real;
+      b := e;
+    end
+  end
+  if (0 * (11 * 11)) / b[a][12] + i == 0 - ((11 * 0) * a + (h / g + d)) then
+    var b : int[3][12];
+    var a : real[3][a + 0];
+    if h[13][i] == 11 then
+      var d : real;
+      h := g;
+    else
+      var d : real;
+      c := 3;
+      h := c;
+    end
+    d(g + 11);
+  else
+    var e : real;
+    if 11 / (0 * 11) == 3 then
+      var h : int;
+      var d : real;
+      var f : real;
+      h := 0;
+      i := 12;
+      g := i;
+    end
+    d := c;
+    while b[a][11] == (13 + 12) + 12 * 0 do
+      var i : real;
+      var b : int;
+      e := f;
+      c := 3;
+    end
+  end
+  return (12 / 11) * (13 / b);
+end

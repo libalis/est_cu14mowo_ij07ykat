@@ -1,0 +1,10 @@
+var c : real[3];
+var b : real;
+
+func f(c : int, f : real, d : real): int
+  var a : real[3][3][3][3];
+
+  d((11 + c) + b);
+  a := (b - 0 * 11) - (3 / 11) / (a * f);
+  a(c);
+end

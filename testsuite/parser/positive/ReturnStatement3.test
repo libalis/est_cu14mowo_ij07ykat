@@ -1,0 +1,36 @@
+parserRule: "functionDeclaration"
+expectedAST:
+  node: "FunctionDeclaration"
+  value: "FunctionDeclaration"
+  children:
+  - node: "Identifier"
+    value: "<c>"
+  - node: "PrimitiveTypeName"
+    value: "<real>"
+  - node: "Block"
+    value: "Block"
+    children:
+    - node: "VariableDeclaration"
+      value: "VariableDeclaration"
+      children:
+      - node: "Identifier"
+        value: "<e>"
+      - node: "PrimitiveTypeName"
+        value: "<int>"
+    - node: "AssignStatement"
+      value: ":="
+      children:
+      - node: "Identifier"
+        value: "<c>"
+      - node: "BinaryExpression"
+        value: "*"
+        children:
+        - node: "Identifier"
+          value: "<g>"
+        - node: "BinaryExpression"
+          value: "+"
+          children:
+          - node: "Constant"
+            value: "<0>"
+          - node: "Identifier"
+            value: "<i>"

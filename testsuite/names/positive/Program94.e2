@@ -1,0 +1,22 @@
+var f : real;
+
+func c(c : real): real
+  var g : real[3][3][3];
+
+  f := 12;
+  if 3 - 0 / 11 > 12 - c then
+    var g : real;
+
+    f := g;
+  end
+end
+
+func a(b : int): real
+  var i : real;
+
+  if 13 < 3 / 3 or 0 > 3 and f < 13 then
+    var d : real;
+
+    d := c;
+  end
+end

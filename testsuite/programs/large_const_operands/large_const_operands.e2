@@ -1,0 +1,70 @@
+func f(a : int): int
+  var x : int;
+  var y : int;
+  var y2 : int;
+
+  x := ((1000 * 1000) * 1000) * 1000;
+  y := x - a;
+  y2 := ((1000 * 1000) * 1000) * 1000 - a;
+  if y != y2 then
+    return 42;
+  end
+  y := a - x;
+  y2 := a - ((1000 * 1000) * 1000) * 1000;
+  if y != y2 then
+    return 42;
+  end
+  y := a * x;
+  y2 := (((a * 1000) * 1000) * 1000) * 1000;
+  if y != y2 then
+    return 42;
+  end
+  y := x * a;
+  y2 := (((1000 * 1000) * 1000) * 1000) * a;
+  if y != y2 then
+    return 42;
+  end
+  y := a / x;
+  y2 := (((a / 1000) * 1000) * 1000) * 1000;
+  if y != y2 then
+    return 42;
+  end
+  y := x / a;
+  y2 := (((1000 * 1000) * 1000) * 1000) / a;
+  if y != y2 then
+    return 42;
+  end
+  y := ((1000 * 1000) * 1000) * 1000 + 1;
+  if y != ((1000 * 1000) * 1000) * 1000 + 1 then
+    return 42;
+  end
+  y := ((1000 * 1000) * 1000) * 1000 + 1;
+  if ((1000 * 1000) * 1000) * 1000 + 1 != y then
+    return 42;
+  end
+  if ((1000 * 1000) * 1000) * 1000 + 1 != 1 + ((1000 * 1000) * 1000) * 1000 then
+    return 42;
+  end
+  y := a + x;
+  y2 := x + a;
+  if y != y2 then
+    return 42;
+  end
+  y2 := a + ((1000 * 1000) * 1000) * 1000;
+  if y != y2 then
+    return 42;
+  end
+  y2 := ((1000 * 1000) * 1000) * 1000 + a;
+  if y != y2 then
+    return 42;
+  end
+  return y;
+end
+
+func main(): int
+  var dummy : int;
+
+  dummy := writeInt(f(13));
+  return 0;
+end
+

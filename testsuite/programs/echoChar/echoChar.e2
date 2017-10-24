@@ -1,0 +1,20 @@
+func main(): int
+  var d : int;
+  var d2 : int;
+  var r : int;
+
+  d := readChar();
+  d2 := writeChar(d);
+  if d == 65 then
+    d2 := writeChar(61);
+    r := 1;
+  else
+    d2 := writeChar(33);
+    r := 0;
+  end
+  d2 := writeChar(61);
+  d2 := writeChar(65);
+  d2 := writeChar(10);
+  return r;
+end
+

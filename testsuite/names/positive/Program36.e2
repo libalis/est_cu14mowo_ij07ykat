@@ -1,0 +1,13 @@
+func d(f : real): real
+  if (f - f) + f * f == 3 + 13 * 0 and (f - 3) * f != (f / f) / f then
+    var c : real;
+
+    c := f - 12;
+    f := 12;
+  else
+    var f : real[3];
+
+    f := f + f;
+  end
+  f[0 - f][11] := f[f];
+end

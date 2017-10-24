@@ -1,0 +1,11 @@
+var g : real[13];
+
+func h(e : real): real
+  e := e;
+  if 3 <= (12 + 13) * (12 - e) then
+    var h : real;
+
+    e := e;
+  end
+  g[12] := (12 + 11) - (g + g);
+end

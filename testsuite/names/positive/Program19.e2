@@ -1,0 +1,4 @@
+func f(g : real, f : real): real
+  f(g + g * f, 13 - f, 0);
+  f[3] := (13 - f) / (g - 11) + (g - 13) * 11;
+end

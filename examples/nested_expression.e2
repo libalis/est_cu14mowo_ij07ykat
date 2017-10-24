@@ -1,0 +1,11 @@
+func main(): int
+  var f : int;
+  var a : int;
+  var b : int;
+
+  a := 1;
+  b := 2;
+  f := ((((a + b) + a * b) + a / b) + b / a) + 1 / (a * b);
+  return f;
+end
+

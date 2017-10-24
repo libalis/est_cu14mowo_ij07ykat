@@ -1,0 +1,35 @@
+func g(b : int): real
+  var h : real;
+
+  while b >= (h / (3 * 13)) / (0 * h) do
+    var g : real;
+
+    b := g * 3;
+    b := b;
+  end
+  b[b][b] := h[0];
+  h := h / 12 - b;
+  b := h + b;
+  b := 11;
+end
+
+func f(g : real): int
+  if g >= (g + 13) / (3 + 0) then
+    var b : real;
+
+    b := b;
+  else
+    var i : real;
+
+    i := 12;
+  end
+  g := 3 / 13 - 0;
+end
+
+func d(b : real): int
+  var b : real[13][11];
+  var c : real[12];
+  var a : real;
+
+  a[c] := (0 + a) / (c + 3);
+end

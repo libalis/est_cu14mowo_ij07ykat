@@ -1,0 +1,17 @@
+func x(y : real, y : int): real
+  var x : int;
+  if y[13][13][3 * y] != x(3, y) * ((x + x) * (3 + x)) then
+    var x : real;
+    return;
+    return;
+  end
+  return x[3 * z][3][z * 13] + 3 / x;
+end
+
+#----------
+
+func z(x : int, x : real): real
+  var y : real[3][13][13];
+  return (13 + (z / 3 - (y + 3))) + (z[x][13][13] - 13);
+  y(z[3 + 3][3 * 13][y + y], z(13, z * z));
+end

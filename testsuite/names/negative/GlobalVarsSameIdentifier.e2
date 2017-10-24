@@ -1,0 +1,6 @@
+var X : int;
+var X : int[16];
+
+func main(): int
+  return 0;
+end

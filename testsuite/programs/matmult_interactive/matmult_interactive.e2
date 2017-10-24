@@ -1,0 +1,67 @@
+var A : int[1000][1000];
+var B : int[1000][1000];
+var C : int[1000][1000];
+var dim : int;
+
+func matmult(): int
+  var i : int;
+  var j : int;
+  var k : int;
+
+  i := 0;
+  while i < dim do
+    j := 0;
+    while j < dim do
+      C[i][j] := 0;
+      k := 0;
+      while k < dim do
+        C[i][j] := C[i][j] + A[i][k] * B[k][j];
+        k := k + 1;
+      end
+      j := j + 1;
+    end
+    i := i + 1;
+  end
+  return 0;
+end
+
+
+func main(): int
+  var dummy : int;
+  var i : int;
+  var j : int;
+
+  dim := readInt();
+  i := 0;
+  while i < dim do
+    j := 0;
+    while j < dim do
+      A[i][j] := readInt();
+      j := j + 1;
+    end
+    i := i + 1;
+  end
+  i := 0;
+  while i < dim do
+    j := 0;
+    while j < dim do
+      B[i][j] := readInt();
+      j := j + 1;
+    end
+    i := i + 1;
+  end
+  dummy := matmult();
+  i := 0;
+  while i < dim do
+    j := 0;
+    while j < dim do
+      dummy := writeInt(C[i][j]);
+      dummy := writeChar(32);
+      j := j + 1;
+    end
+    dummy := writeChar(10);
+    i := i + 1;
+  end
+  return 0;
+end
+

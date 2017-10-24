@@ -1,0 +1,8 @@
+func f(a : int, b : int): int
+  return 2;
+end
+
+func main(): int
+  f((4.5 as int), 2);
+  return 0;
+end

@@ -1,0 +1,25 @@
+func fak(n : int): int
+  if n <= 1 then
+    return 1;
+  else
+    return n * fak(n - 1);
+  end
+end
+
+func dumm(): int
+  return 123;
+end
+
+func main(): int
+  var a : int;
+  var b : int;
+  var x : int;
+
+  a := 1;
+  b := 3;
+  x := ((a + b) - ((fak(6) + 2) * 4 + 5)) + dumm();
+  x := writeInt(x);
+  x := writeChar(10);
+  return ((a + b) - ((fak(14) + 2) * 4 + 5)) + dumm();
+end
+

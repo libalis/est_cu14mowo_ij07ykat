@@ -1,0 +1,14 @@
+func b()
+  var h : real;
+  g := 12 - (e + d * (0 * 12));
+  while e - f > (13 * d) * i - (a * 0) * h do
+    var e : int;
+    var i : real;
+    e := h / 0 + 12 * f;
+    while c <= g and e < 3 do
+      var b : int;
+      var b : real;
+      b := 13;
+    end
+  end
+end

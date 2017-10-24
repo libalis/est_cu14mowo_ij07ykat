@@ -1,0 +1,32 @@
+var h : real[3];
+
+func a(a : real): real
+  var g : real;
+
+  g(a * (3 * 13), 3, g);
+end
+
+func g(a : real, i : int, b : real, h : int): int
+  var c : real;
+  var f : real[13];
+
+  i(c + 0);
+end
+
+func e(h : real)
+  var c : real[0];
+
+  g := 11 * (11 / 11);
+  h := c - h;
+end
+
+func d(d : int, b : real): real
+  b := 11 * e;
+  a := e;
+end
+
+func b(c : real)
+  var f : real;
+
+  e := h;
+end

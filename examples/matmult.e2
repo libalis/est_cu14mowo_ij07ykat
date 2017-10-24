@@ -1,0 +1,31 @@
+var A : int[10][10];
+var B : int[10][10];
+var C : int[10][10];
+var dim : int;
+
+func matmult(): int
+  var i : int;
+  var j : int;
+  var k : int;
+
+  i := 0;
+  while i < dim do
+    j := 0;
+    while j < dim do
+      k := 0;
+      while k < dim do
+        C[i][j] := C[i][j] + A[i][k] * B[k][j];
+        k := k + 1;
+      end
+      j := j + 1;
+    end
+    i := i + 1;
+  end
+  return 0;
+end
+
+
+func main(): int
+  return 0;
+end
+

@@ -1,0 +1,11 @@
+var g : real[3][3];
+
+func c(e : real)
+  e[e][e * e][g] := 3 * ((12 - g) - 0 * 3) - ((12 - 12) * (g * 12)) / (g - (e + 13));
+end
+
+func h(h : int): real
+  while c * g < h * 13 do
+    g := 11;
+  end
+end

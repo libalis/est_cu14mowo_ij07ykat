@@ -1,0 +1,17 @@
+func f(a : int): int
+	var d: int;
+	d := 4;
+	return a + d;
+end
+
+func g(b : int): int
+	var c: int;
+	c := b + b;
+	return c;
+end
+
+func main(): int
+	var erg: int;
+	erg := g(1);
+	return erg;
+end

@@ -1,0 +1,6 @@
+func foo()
+  while 11 / ((c / 13) / 11) == 11 do
+    i(c, 12, 13);
+  end
+  return b(3 / a);
+end

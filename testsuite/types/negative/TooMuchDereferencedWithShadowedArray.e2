@@ -1,0 +1,12 @@
+func main(): int
+  var e : int;
+  var a : int[2][2];
+  var b : int;
+
+  if b == 1 then
+    var a : int[2];
+
+    e := a[1][1] + b;
+  end
+  return e;
+end

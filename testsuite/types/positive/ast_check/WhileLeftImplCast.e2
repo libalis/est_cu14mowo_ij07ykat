@@ -1,0 +1,11 @@
+func f(a : int): real
+  var c : int;
+  var d : real;
+  var erg : real;
+
+  while a + c < d do
+    erg := 2.0;
+    a := a + 1;
+  end
+  return erg;
+end

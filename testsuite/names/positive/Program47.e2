@@ -1,0 +1,9 @@
+var i : real[0][11];
+
+func a(e : int)
+  var d : real[0];
+  var h : real[13][13];
+  var b : real;
+
+  e := i;
+end

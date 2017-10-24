@@ -1,0 +1,5 @@
+func a(): real
+  var h : real;
+  var i : int;
+  return 13 * i;
+end

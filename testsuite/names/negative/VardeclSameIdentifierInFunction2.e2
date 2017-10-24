@@ -1,0 +1,24 @@
+var c : real[13];
+
+func a(d : int): int
+  var b : int;
+  var e : int;
+  var f : real;
+  var b : real;
+
+  e := 2;
+  b := 3.0;
+  if (b + c[0]) + d > 2 then
+    e := 0;
+  else
+    e := 1;
+  end
+  return e;
+end
+
+func main(): int
+  var erg : int;
+
+  erg := a(4);
+  return erg;
+end

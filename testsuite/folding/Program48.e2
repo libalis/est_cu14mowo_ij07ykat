@@ -1,0 +1,7 @@
+func foo()
+  var d : int;
+  var h : real[d][11 + a][(3 - d) - (c - 12)][g[12][13][b][0] - a(0)];
+  f(13, c[11 + 13][h + 12], (c / d) / 13 - c);
+  i := i(i - (0 - 11), i[13][a][d], h);
+  return d(3, 13 + h, 3 / h) / (c + h);
+end

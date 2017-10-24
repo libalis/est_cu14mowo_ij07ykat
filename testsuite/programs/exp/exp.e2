@@ -1,0 +1,25 @@
+func exp(a : int, e : int): int
+  var d : int;
+
+  if e == 0 then
+    return 1;
+  else
+    d := exp(a, e - 1);
+    return a * d;
+  end
+end
+
+func main(): int
+  var dummy : int;
+
+  dummy := writeInt(exp(2, 0));
+  dummy := writeChar(10);
+  dummy := writeInt(exp(2, 1));
+  dummy := writeChar(10);
+  dummy := writeInt(exp(2, 2));
+  dummy := writeChar(10);
+  dummy := writeInt(exp(2, 3));
+  dummy := writeChar(10);
+  return exp(2, 3);
+end
+

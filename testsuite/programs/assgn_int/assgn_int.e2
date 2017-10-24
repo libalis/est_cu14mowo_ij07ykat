@@ -1,0 +1,100 @@
+func x(): int
+  return 5;
+end
+
+func y(a : int): int
+  return a * 2;
+end
+
+var globctr : int;
+
+func writeA(a : int): int
+  var d : int;
+
+  d := writeChar(97);
+  d := d + writeChar(58);
+  d := d + writeChar(32);
+  d := d + writeInt(a);
+  d := d + writeChar(10);
+  globctr := globctr + 1;
+  return d;
+end
+
+
+func dummy(): int
+  var a : int;
+  var b : int;
+
+  a := 0;
+  b := writeA(a);
+  a := 1 + 1;
+  b := writeA(a);
+  a := 4 * 2 + 5;
+  b := writeA(a);
+  a := a + 2;
+  b := writeA(a);
+  a := 2 + a;
+  b := writeA(a);
+  a := a * 2 + 5;
+  b := writeA(a);
+  a := x();
+  b := writeA(a);
+  a := x() * 2;
+  b := writeA(a);
+  a := y(1) * 2;
+  b := writeA(a);
+  b := 0;
+  return 2 + 4;
+end
+
+
+func dummt_2(): int
+  var a : int;
+  var xx : int;
+  var arr : int[102];
+  var yy : int;
+  var b : int;
+
+  b := 0;
+  yy := 3773773;
+  xx := 3773773;
+  arr[0] := 12;
+  arr[101] := 12;
+  a := 1 + 2;
+  b := b + writeA(a);
+  a := 2 + 1;
+  b := b + writeA(a);
+  arr[24] := 24;
+  b := b + writeA(arr[24]);
+  arr[25] := 25;
+  b := b + writeA(arr[25]);
+  arr[25] := 3;
+  b := b + writeA(arr[25]);
+  arr[26] := 3;
+  b := b + writeA(arr[26]);
+  b := b + writeA(arr[24]);
+  b := b + writeA(arr[25]);
+  b := b + writeA(arr[26]);
+  b := b + writeA(xx);
+  b := b + writeA(yy);
+  b := b + writeA(arr[0]);
+  b := b + writeA(arr[101]);
+  return b;
+end
+
+
+func main(): int
+  var arr : int[100];
+  var a : int;
+  var b : int;
+
+  a := dummy();
+  b := writeA(a);
+  a := dummt_2();
+  b := writeA(a);
+  b := writeA(b);
+  a := 5;
+  b := 3;
+  return a + b;
+end
+

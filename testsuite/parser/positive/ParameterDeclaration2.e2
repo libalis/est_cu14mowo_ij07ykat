@@ -1,0 +1,9 @@
+func i(d : real, h : int, h : real, a : real): real
+  var e : int;
+  var a : real;
+  var b : real;
+  var h : real;
+  var c : int;
+  c := g;
+  h := 0;
+end

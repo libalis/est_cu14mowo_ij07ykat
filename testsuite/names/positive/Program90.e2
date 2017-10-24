@@ -1,0 +1,33 @@
+var g : real[3];
+
+func a(f : int, i : real): int
+  var i : real;
+
+  if 0 + f >= 13 - f and i >= g / i or i != 11 - i then
+    i := g;
+  else
+    var h : real;
+
+    f := 13 - 11;
+    f := 11;
+  end
+  if f > (i - 11) - (13 - g) then
+    g := 13;
+  end
+end
+
+func c(g : real, f : real)
+  while f < g - 11 do
+    var f : real;
+
+    a := 13;
+  end
+  g := 3;
+end
+
+func h(d : int): int
+  var i : real[13];
+  var e : real;
+
+  a[e] := a / (e + 11);
+end

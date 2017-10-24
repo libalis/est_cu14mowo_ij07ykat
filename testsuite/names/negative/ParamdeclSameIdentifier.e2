@@ -1,0 +1,13 @@
+func su(a : int, b : real, c : int, a : int): real
+  var ret : real;
+
+  ret := (a + b) + c;
+  return ret;
+end
+
+func main(): int
+  var erg : int;
+
+  erg := 2;
+  return erg;
+end

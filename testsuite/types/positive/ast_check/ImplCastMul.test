@@ -1,0 +1,54 @@
+expectedErrors:
+expectedAST:
+  node: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<bar>"
+        - node: "ParameterDeclaration"
+          children:
+            - node: "Identifier"
+              value: "<bazz>"
+            - node: "PrimitiveTypeName"
+              value: "<real>"
+        - node: "PrimitiveTypeName"
+          value: "<real>"
+        - node: "Block"
+          children:
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<schnuzz>"
+                - node: "PrimitiveTypeName"
+                  value: "<int>"
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<fuzz>"
+                - node: "PrimitiveTypeName"
+                  value: "<real>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<fuzz>"
+                - node: "BinaryExpression"
+                  value: "*"
+                  children:
+                    - node: "TypeCast"
+                      children:
+                        - node: "PrimitiveTypeName"
+                          value: "<real>"
+                        - node: "Identifier"
+                          value: "<schnuzz>"
+                    - node: "FunctionCall"
+                      children:
+                        - node: "Identifier"
+                          value: "<bar>"
+                        - node: "TypeCast"
+                          children:
+                            - node: "PrimitiveTypeName"
+                              value: "<real>"
+                            - node: "Constant"
+                              value: "<13>"

@@ -1,0 +1,11 @@
+func b(g : int, a : real, h : int): real
+  var d : real;
+  var g : real;
+  var b : real;
+  var a : real;
+  var h : real;
+
+  return 12 - h;
+  return (0 - 13 / d) / 3;
+  d(g);
+end

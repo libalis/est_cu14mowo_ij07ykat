@@ -1,0 +1,7 @@
+func foo()
+  var g : real;
+  var g : int;
+  var c : int;
+  b := a(f[11][0][0][3]);
+  return (3 - (c * 12) * h) * 3;
+end

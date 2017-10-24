@@ -1,0 +1,30 @@
+var a : real[0];
+
+func e(a : real, i : real, f : real, c : real)
+  if (f - f >= c - i or c * a > 3 * 3) and 12 != c / (13 * 13) then
+    c := a + 11;
+    c := 12;
+  else
+    var e : real;
+
+    e := 11 - e;
+    i := a;
+  end
+end
+
+func h(b : int): real
+  var h : real;
+  var f : real[3];
+  var c : real;
+
+  while f <= f / 0 and h - b != e / h do
+    var i : real;
+
+    f := 11;
+  end
+  e(f);
+end
+
+func c(f : real, d : int, h : real)
+  e := h;
+end

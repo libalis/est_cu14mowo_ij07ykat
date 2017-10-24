@@ -1,0 +1,15 @@
+func foo(p1 : int, p2 : int)
+  writeInt(p1);
+  writeChar(10);
+  writeInt(p2);
+  writeChar(10);
+end
+
+func bar(p1 : int, p2 : int)
+  foo(p2, p1);
+end
+
+func main(): int
+  bar(3, 13);
+  return 0;
+end

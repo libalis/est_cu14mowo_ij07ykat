@@ -1,0 +1,8 @@
+func main(): int
+  var e : int;
+  var a : int[2];
+  var b : int;
+
+  e := a[0][0] / b;
+  return e;
+end

@@ -1,0 +1,12 @@
+var h : real;
+
+func a(g : real): int
+  var i : real[3];
+
+  i(g);
+end
+
+func f(d : int)
+  return h[a];
+  d[0] := h;
+end

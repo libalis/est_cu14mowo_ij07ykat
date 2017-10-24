@@ -1,0 +1,19 @@
+var e : real[3][3];
+
+func h(e : real, a : int)
+  var b : real;
+
+  while b(a) <= b[a] do
+    var a : real;
+
+    b := 13;
+    e := 0;
+  end
+end
+
+func d(i : int, e : int): int
+  var f : real;
+
+  f := ((h + i) - i) / (3 / h);
+  e := (11 - 11) - (f + i);
+end

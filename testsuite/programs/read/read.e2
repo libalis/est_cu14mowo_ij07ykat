@@ -1,0 +1,14 @@
+func main(): int
+  var a : int;
+  var b : int;
+  var d : int;
+
+  a := readInt();
+  b := readInt();
+  d := writeInt(a);
+  d := writeChar(10);
+  d := writeInt(b);
+  d := writeChar(10);
+  return 0;
+end
+

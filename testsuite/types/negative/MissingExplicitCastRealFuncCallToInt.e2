@@ -1,0 +1,10 @@
+func f(): real
+  return 2.0;
+end
+
+func main(): int
+  var e : int;
+
+  e := f();
+  return e;
+end

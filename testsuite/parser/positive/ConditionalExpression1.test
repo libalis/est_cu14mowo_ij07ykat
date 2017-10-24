@@ -1,0 +1,29 @@
+parserRule: conditionalExpression
+expectedAST:
+  node: "BinaryExpression"
+  value: "or"
+  children:
+    - node: "BinaryExpression"
+      value: "and"
+      children:
+        - node: "BinaryExpression"
+          value: "=="
+          children:
+            - node: "Identifier"
+              value: "<a>"
+            - node: "Constant"
+              value: "<0>"
+        - node: "BinaryExpression"
+          value: "=="
+          children:
+            - node: "Identifier"
+              value: "<b>"
+            - node: "Constant"
+              value: "<0>"
+    - node: "BinaryExpression"
+      value: "=="
+      children:
+        - node: "Identifier"
+          value: "<c>"
+        - node: "Constant"
+          value: "<0>"

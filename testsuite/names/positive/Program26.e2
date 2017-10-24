@@ -1,0 +1,12 @@
+func g(f : real): int
+  return f(f - f);
+  if (f / f) / (f + 3) == f then
+    var i : real;
+
+    i := i;
+  else
+    var e : real;
+
+    e := f;
+  end
+end

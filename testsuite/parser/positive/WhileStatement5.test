@@ -1,0 +1,133 @@
+parserRule: "functionDeclaration"
+expectedAST:
+  node: "FunctionDeclaration"
+  value: "FunctionDeclaration"
+  children:
+  - node: "Identifier"
+    value: "<e>"
+  - node: "Block"
+    value: "Block"
+    children:
+    - node: "VariableDeclaration"
+      value: "VariableDeclaration"
+      children:
+      - node: "Identifier"
+        value: "<g>"
+      - node: "PrimitiveTypeName"
+        value: "<int>"
+    - node: "VariableDeclaration"
+      value: "VariableDeclaration"
+      children:
+      - node: "Identifier"
+        value: "<i>"
+      - node: "PrimitiveTypeName"
+        value: "<real>"
+    - node: "WhileStatement"
+      value: "WhileStatement"
+      children:
+      - node: "BinaryExpression"
+        value: ">"
+        children:
+        - node: "BinaryExpression"
+          value: "-"
+          children:
+          - node: "BinaryExpression"
+            value: "+"
+            children:
+            - node: "BinaryExpression"
+              value: "+"
+              children:
+              - node: "Identifier"
+                value: "<e>"
+              - node: "Constant"
+                value: "<3>"
+            - node: "BinaryExpression"
+              value: "/"
+              children:
+              - node: "Identifier"
+                value: "<g>"
+              - node: "Identifier"
+                value: "<a>"
+          - node: "Identifier"
+            value: "<g>"
+        - node: "BinaryExpression"
+          value: "+"
+          children:
+          - node: "BinaryExpression"
+            value: "+"
+            children:
+            - node: "BinaryExpression"
+              value: "+"
+              children:
+              - node: "Constant"
+                value: "<12>"
+              - node: "Identifier"
+                value: "<b>"
+            - node: "BinaryExpression"
+              value: "+"
+              children:
+              - node: "Identifier"
+                value: "<e>"
+              - node: "Constant"
+                value: "<3>"
+          - node: "BinaryExpression"
+            value: "-"
+            children:
+            - node: "Constant"
+              value: "<12>"
+            - node: "BinaryExpression"
+              value: "*"
+              children:
+              - node: "Identifier"
+                value: "<d>"
+              - node: "Identifier"
+                value: "<h>"
+      - node: "Block"
+        value: "Block"
+        children:
+        - node: "VariableDeclaration"
+          value: "VariableDeclaration"
+          children:
+          - node: "Identifier"
+            value: "<h>"
+          - node: "PrimitiveTypeName"
+            value: "<real>"
+        - node: "WhileStatement"
+          value: "WhileStatement"
+          children:
+          - node: "BinaryExpression"
+            value: "<"
+            children:
+            - node: "BinaryExpression"
+              value: "+"
+              children:
+              - node: "Constant"
+                value: "<13>"
+              - node: "Identifier"
+                value: "<b>"
+            - node: "Identifier"
+              value: "<d>"
+          - node: "Block"
+            value: "Block"
+            children:
+            - node: "VariableDeclaration"
+              value: "VariableDeclaration"
+              children:
+              - node: "Identifier"
+                value: "<b>"
+              - node: "PrimitiveTypeName"
+                value: "<real>"
+            - node: "VariableDeclaration"
+              value: "VariableDeclaration"
+              children:
+              - node: "Identifier"
+                value: "<c>"
+              - node: "PrimitiveTypeName"
+                value: "<int>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+              - node: "Identifier"
+                value: "<i>"
+              - node: "Constant"
+                value: "<3>"

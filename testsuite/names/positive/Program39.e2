@@ -1,0 +1,13 @@
+var b : real;
+
+func d(c : real): real
+  var e : real[13][13];
+
+  if e * 11 - b * e != (11 + 3) + 13 * 3 and (13 - c < c or 13 - e <= e / 13) then
+    c := 0;
+  else
+    b := e;
+    c := 13;
+  end
+  c := (13 * 0) * (3 + c);
+end

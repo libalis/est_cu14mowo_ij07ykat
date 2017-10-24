@@ -1,0 +1,14 @@
+var a : real[0][11][3][3][12][0];
+
+func e(a : real)
+  var f : real[3][13];
+
+  a[(12 + 0) - 0][f][a] := a[3 / a][a];
+  return 3;
+end
+
+func g(i : int, h : int): int
+  var b : real[11];
+
+  i(e, 13);
+end

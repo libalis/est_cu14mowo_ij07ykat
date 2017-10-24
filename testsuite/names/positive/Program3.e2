@@ -1,0 +1,12 @@
+var i : real[12];
+
+func g(f : int, b : int)
+  var a : real;
+
+  return b / b[11];
+  while 13 + a == f / a or f - 12 <= 3 / a do
+    a := 3;
+  end
+  i[11] := 3 - b / 0;
+  a := f / f;
+end

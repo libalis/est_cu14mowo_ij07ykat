@@ -1,0 +1,13 @@
+.*.swp
+.*.swo
+
+.hgignore
+.hg
+
+runtime_library/*.o
+runtime_library/*.a
+
+build/
+.gradle/
+
+testsuite/**/*.exe

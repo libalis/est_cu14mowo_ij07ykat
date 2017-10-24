@@ -1,0 +1,17 @@
+func y(y : int, z : int): int
+  var y : int;
+  while z(z, z) == 13 - (y * 3) * 13 do
+    var x : real[13][13][3];
+    y(3 * x, x - 13);
+    return;
+  end
+  x((y / 13) / z - 13, y(y / y, 3 * 13));
+end
+
+#----------
+
+func y(z : int, x : real): int
+  var y : int;
+  return (13 - (z - 3 / z)) - (z(x, 13) - z(3, z));
+  x := x((y + 13) - (z - 13), x[13][3][13]);
+end

@@ -1,0 +1,35 @@
+var a : int;
+
+func setA(): int
+  a := 25;
+  return a;
+end
+
+var b : int;
+
+func setB(): int
+  b := 171;
+  return b;
+end
+
+
+func dumpBoth(): int
+  var d : int;
+
+  d := writeInt(a);
+  d := writeChar(10);
+  d := writeInt(b);
+  d := writeChar(10);
+  return 0;
+end
+
+
+func main(): int
+  var d : int;
+
+  d := setA();
+  d := setB();
+  d := dumpBoth();
+  return 0;
+end
+

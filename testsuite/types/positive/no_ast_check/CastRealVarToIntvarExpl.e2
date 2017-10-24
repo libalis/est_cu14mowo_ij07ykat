@@ -1,0 +1,7 @@
+func main(): int
+  var a : real;
+  var erg : int;
+
+  erg := (a as int);
+  return 0;
+end

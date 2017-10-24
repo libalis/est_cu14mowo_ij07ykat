@@ -1,0 +1,15 @@
+func h(a : int, b : int): int
+  var d : int;
+  var e : int;
+
+  e := 2;
+  d := a * (b * (e * c));
+  return d;
+end
+
+func main(): int
+  var erg : int;
+
+  erg := h(4, 3);
+  return erg;
+end

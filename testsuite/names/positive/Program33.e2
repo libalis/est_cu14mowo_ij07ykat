@@ -1,0 +1,5 @@
+func f(f : int): real
+  var b : real[12][3][3][12];
+
+  b[13 - b * 3] := ((13 * 0) / f + f) - (0 / 3 - f * 3) / (b * b);
+end

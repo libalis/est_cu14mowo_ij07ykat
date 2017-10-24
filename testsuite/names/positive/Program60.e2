@@ -1,0 +1,6 @@
+func e(f : real, g : int)
+  if 13 == g[f] then
+    f := g * f;
+    g := 0;
+  end
+end

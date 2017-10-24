@@ -1,0 +1,8 @@
+var d : real[0][3][11][3][11];
+
+func i(g : int)
+  var b : real[3][13];
+
+  return g;
+  g := 11 - (12 * 0) * (d + 0);
+end

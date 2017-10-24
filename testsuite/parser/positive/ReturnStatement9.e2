@@ -1,0 +1,6 @@
+func e(): real
+  var i : real;
+  var b : real;
+  h := 0 * g;
+  g := 12 + (12 + 12);
+end

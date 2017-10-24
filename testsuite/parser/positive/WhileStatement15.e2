@@ -1,0 +1,14 @@
+func a()
+  var f : real;
+  var b : real;
+  while (11 + g) * (3 + d) - (i / 13) / (e - 13) < (13 * (a + d)) * ((f - 11) + (b - 11)) do
+    var h : int;
+    while b != 11 or d >= 0 do
+      var a : real;
+      var d : int;
+      f := 12;
+      a := 13;
+    end
+    e := d;
+  end
+end

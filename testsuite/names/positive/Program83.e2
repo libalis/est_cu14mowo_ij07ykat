@@ -1,0 +1,6 @@
+func a(h : real, b : int): int
+  var b : real;
+
+  h[11 / h - (3 - h)][b][b] := h(h) / 12;
+  h(h);
+end

@@ -1,0 +1,4 @@
+func g(): real
+  var a : int;
+  c := (13 - f) - 0 / 0;
+end

@@ -1,0 +1,13 @@
+var c : real[13];
+
+func d(c : int)
+  var e : real[11];
+
+  e((c - e) + e, c);
+end
+
+func a(h : real)
+  if 13 >= c + c / 12 then
+    d := 11;
+  end
+end

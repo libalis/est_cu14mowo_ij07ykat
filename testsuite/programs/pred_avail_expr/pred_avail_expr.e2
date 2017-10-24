@@ -1,0 +1,27 @@
+func main(): int
+  var i : int;
+  var j : int;
+  var k : int;
+  var l : int;
+  var m : int;
+  var n : int;
+
+  k := 0;
+  j := k + 2;
+  i := j + 2;
+  k := j + 2;
+  n := 1;
+  if i == k then
+    if j == k + 2 then
+      m := n + 2;
+      l := n + 3;
+    else
+      l := n + 3;
+      m := n + 2;
+    end
+  else
+    m := n + 2;
+  end
+  return j + k;
+end
+

@@ -1,0 +1,2 @@
+parserRule: "program"
+expectedErrors: [[7, 0]]

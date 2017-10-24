@@ -1,0 +1,91 @@
+func simplify0(): int
+  return 0;
+end
+
+func simplify1(): int
+  return ((8.0 + (2 + 4)) + 3.8 as int);
+end
+
+func simplify2(): int
+  return (8.0 + 3.8 as int);
+end
+
+func simplify3(): int
+  return (8.0 + 2 as int);
+end
+
+func simplify4(): int
+  return 2 + 2;
+end
+
+func simplify5(): int
+  return 2 * (2 + 1);
+end
+
+func simplify5b(): int
+  return 2 / (2 + 1);
+end
+
+func simplify6(): int
+  return (2.0 * (2.0 / 1.0) as int);
+end
+
+func simplify7(): int
+  return (2.0 * (2.0 + 1) as int);
+end
+
+func simplify8(): int
+  return (2.0 / (2 + 1.0) as int);
+end
+
+func simplify9(): int
+  return (2.0 / (2 + 1) as int);
+end
+
+func simplify10(): int
+  return (2 + (2.0 + 1) as int);
+end
+
+func simplify11(): int
+  return (2 + (2 + 1.0) as int);
+end
+
+func simplify12(): int
+  return (2 / (2.0 + 1.0) as int);
+end
+
+func main(): int
+  var d : int;
+
+  d := writeInt(simplify0());
+  d := writeChar(10);
+  d := writeInt(simplify1());
+  d := writeChar(10);
+  d := writeInt(simplify2());
+  d := writeChar(10);
+  d := writeInt(simplify3());
+  d := writeChar(10);
+  d := writeInt(simplify4());
+  d := writeChar(10);
+  d := writeInt(simplify5());
+  d := writeChar(10);
+  d := writeInt(simplify5b());
+  d := writeChar(10);
+  d := writeInt(simplify6());
+  d := writeChar(10);
+  d := writeInt(simplify7());
+  d := writeChar(10);
+  d := writeInt(simplify8());
+  d := writeChar(10);
+  d := writeInt(simplify9());
+  d := writeChar(10);
+  d := writeInt(simplify10());
+  d := writeChar(10);
+  d := writeInt(simplify11());
+  d := writeChar(10);
+  d := writeInt(simplify12());
+  d := writeChar(10);
+
+  return 0;
+end
+

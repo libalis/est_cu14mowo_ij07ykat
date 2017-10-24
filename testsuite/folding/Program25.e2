@@ -1,0 +1,20 @@
+func foo()
+  var c : int[(a + f) / h];
+  var h : real[12][3 - (0 + 0) / b];
+  var c : real;
+  while e(b * 13) - i(c / a, f / 0, e + 0) == ((0 / f + (i - 3)) * ((a - h) + (12 - 12))) / (((13 * 13) / h) / 0) do
+    var a : int[11][13];
+    var b : int;
+    b(13, 0, g - d);
+    if c * 3 + 12 == i(g) then
+      var f : int;
+      a := 13;
+    else
+      var i : int;
+      var e : int;
+      var h : int;
+      f := 3;
+    end
+  end
+  return 11;
+end

@@ -1,0 +1,5 @@
+var foo : int;
+
+func bar(bazz : int)
+  var fuzz : int;
+end

@@ -1,0 +1,13 @@
+var e : real[3][0][3][12][3][13][13];
+
+func d(g : real)
+  var f : real;
+  var i : real;
+
+  while (i + i) - (f + 11) > 3 and g != (f * e) * (f / i) do
+    var h : real[12];
+
+    i := f;
+    e := i;
+  end
+end

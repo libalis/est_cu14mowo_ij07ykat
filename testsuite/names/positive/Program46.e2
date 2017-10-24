@@ -1,0 +1,21 @@
+func g(b : int): int
+  var d : real[0][11][12][13];
+
+  return d[13];
+end
+
+func f(e : real): real
+  var i : real[3][13][12];
+  var b : real[13][13];
+  var c : real[12];
+
+  if 0 == (12 - b) + 12 then
+    var d : real;
+
+    d := 11;
+  end
+end
+
+func e(d : int, i : int, h : real, a : int, f : int)
+  h[0] := 0 - 11 * d;
+end

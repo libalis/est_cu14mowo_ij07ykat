@@ -1,0 +1,4 @@
+func foo()
+  h := c(b) * ((3 + 0) - 11 * 11);
+  return 11;
+end

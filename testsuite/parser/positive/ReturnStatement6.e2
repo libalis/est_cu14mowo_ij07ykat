@@ -1,0 +1,5 @@
+func g(): real
+  var i : real;
+  var b : int;
+  return (11 - 3) / (c + 13);
+end

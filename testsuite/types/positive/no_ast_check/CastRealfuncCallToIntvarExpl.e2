@@ -1,0 +1,7 @@
+func res(a : int, b : int): real
+  if a < b then
+    return 1.5;
+  else
+    return 2.5;
+  end
+end

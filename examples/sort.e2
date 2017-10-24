@@ -1,0 +1,84 @@
+var in : int[10];
+
+func exchange(x : int, y : int): int
+  var t : int;
+
+  t := in[x];
+  in[x] := in[y];
+  in[y] := t;
+  return 0;
+end
+
+
+func partition(a : int, i : int, j : int): int
+  var v : int;
+  var k : int;
+  var d : int;
+
+  j := j + 1;
+  k := i;
+  v := in[a + k];
+  while i < j do
+    i := i + 1;
+    while in[a + i] < v do
+      i := i + 1;
+    end
+    j := j - 1;
+    while in[a + j] > v do
+      j := j - 1;
+    end
+    if i < j then
+      d := exchange(a + i, a + j);
+    end
+  end
+  d := exchange(a + k, a + j);
+  return j;
+end
+
+
+func quick(a : int, lb : int, ub : int): int
+  var k : int;
+  var d : int;
+
+  if lb >= ub then
+    return 0;
+  end
+  k := partition(a, lb, ub);
+  d := quick(a, lb, k - 1);
+  d := quick(a, k + 1, ub);
+  return 0;
+end
+
+
+func main(): int
+  var i : int;
+  var d : int;
+
+  in[0] := 10;
+  in[1] := 32;
+  in[2] := 0 - 1;
+  in[3] := 567;
+  in[4] := 3;
+  in[5] := 18;
+  in[6] := 1;
+  in[7] := 0 - 51;
+  in[8] := 789;
+  in[9] := 0;
+  i := 0;
+  while i < 10 do
+    d := writeInt(in[i]);
+    d := writeChar(32);
+    i := i + 1;
+  end
+  d := writeChar(10);
+  d := quick(0, 0, 9);
+  i := 0;
+  while i < 10 do
+    d := writeInt(in[i]);
+    d := writeChar(32);
+    i := i + 1;
+  end
+  d := writeChar(10);
+  return 0;
+end
+

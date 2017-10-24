@@ -1,0 +1,7 @@
+func main(): int
+  var tmp : int;
+  var erg : int[2][3][4];
+
+  tmp := erg[0][1][2];
+  return 0;
+end

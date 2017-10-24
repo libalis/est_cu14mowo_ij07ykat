@@ -1,0 +1,3 @@
+func main(): real
+  return 0;
+end

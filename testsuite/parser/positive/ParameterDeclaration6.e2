@@ -1,0 +1,7 @@
+func c(h : real): real
+  var e : real;
+  var a : real;
+  var h : real;
+  e := 11 - 3;
+  h := i;
+end

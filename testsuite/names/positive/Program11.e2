@@ -1,0 +1,9 @@
+var i : real[11][11];
+
+func a(b : real, e : real, d : int): int
+  var b : real;
+  var c : real[13];
+
+  i(e / c);
+  i[13 * 3][d] := (i * 3 - i / 13) - 3;
+end

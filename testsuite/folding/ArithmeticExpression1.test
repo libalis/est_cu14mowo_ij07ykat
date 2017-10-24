@@ -1,0 +1,34 @@
+parserRule: "arithmeticExpression"
+expectedAST:
+  node: "BinaryExpression"
+  value: "/"
+  children:
+  - node: "BinaryExpression"
+    value: "*"
+    children:
+    - node: "Identifier"
+      value: "<e>"
+    - node: "BinaryExpression"
+      value: "*"
+      children:
+      - node: "Identifier"
+        value: "<i>"
+      - node: "Constant"
+        value: "<12>"
+  - node: "BinaryExpression"
+    value: "*"
+    children:
+    - node: "BinaryExpression"
+      value: "+"
+      children:
+      - node: "Constant"
+        value: "<11>"
+      - node: "BinaryExpression"
+        value: "/"
+        children:
+        - node: "Constant"
+          value: "<11>"
+        - node: "Identifier"
+          value: "<e>"
+    - node: "Identifier"
+      value: "<e>"

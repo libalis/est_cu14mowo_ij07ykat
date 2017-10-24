@@ -1,0 +1,10 @@
+func f()
+  var a : real;
+  var e : real;
+  while ((13 * 11) * (0 * e)) * (c * 13 + b / i) > 13 do
+    var c : int;
+    var e : real;
+    d := (c + 11) - (0 + 0);
+    c := b;
+  end
+end

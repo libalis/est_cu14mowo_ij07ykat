@@ -1,0 +1,4 @@
+func c(): int
+  var a : int;
+  h := (i * 11) / d;
+end

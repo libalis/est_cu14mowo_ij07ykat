@@ -1,0 +1,16 @@
+var f : real;
+
+func a(c : real): real
+  var h : real;
+
+  f[(0 + 11) - (12 - h)][13][12] := h * (f - ((11 - 13) - (13 - 13)));
+  if (3 + 13) - c / f != (0 * 13) * (0 * 12) then
+    var d : real;
+
+    d := 12;
+  else
+    var f : real;
+
+    c := f;
+  end
+end

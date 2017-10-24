@@ -1,0 +1,5 @@
+var d : real[11][3];
+
+func h(b : real): real
+  d := b;
+end

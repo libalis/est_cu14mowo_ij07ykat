@@ -1,0 +1,11 @@
+func main(): int
+  var a : int;
+  var b : int;
+  var c : int;
+
+  a := 25;
+  b := 5;
+  c := a / b;
+  return c;
+end
+

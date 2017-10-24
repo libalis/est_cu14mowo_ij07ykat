@@ -1,0 +1,7 @@
+func f(f : real, i : real, h : real, e : real)
+  var i : real;
+  var e : real;
+  var h : real;
+  var f : int;
+  f := 11;
+end

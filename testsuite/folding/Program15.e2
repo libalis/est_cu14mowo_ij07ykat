@@ -1,0 +1,8 @@
+func foo()
+  g := ((0 * a) / 11) / ((13 - 3) * 13);
+  if 11 == i + 0 then
+    c(c, e, 13);
+    i := 12 + 0;
+  end
+  return 0;
+end

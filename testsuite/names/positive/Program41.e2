@@ -1,0 +1,23 @@
+var c : real;
+var d : real;
+
+func f(b : real)
+  var b : real;
+
+  if 3 != ((12 / c) / (b / 3)) * (b - (3 - 12)) then
+    var c : real;
+
+    c := 0 + d;
+  end
+  b(b, d);
+  d(c);
+  c := c / 12;
+  b := 12;
+end
+
+func e(c : real, d : int, h : int, b : int): int
+  var e : real[13][3][12];
+  var i : real;
+
+  d := (c / f - 0) + b;
+end

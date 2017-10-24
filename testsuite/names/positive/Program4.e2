@@ -1,0 +1,8 @@
+var e : real[0];
+
+func c(e : int, a : real, d : int, c : real)
+  var e : real;
+  var g : real[12];
+
+  c((12 + 13) + (3 - 3));
+end
