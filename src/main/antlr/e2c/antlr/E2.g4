@@ -1,5 +1,62 @@
 grammar E2;
 
+/*
+ * NOTE: The Antlr runtime system instantiates the class e2c.frontend.parser.builder.ASTBuilder that
+ * implements callback methods to convert the concrete syntax tree into our own AST structure. For
+ * each production 'foo' there is a callback method visitFoo() that has to be overriden.
+ * If a production provides alternatives (separated by '|'), each alternative may have a unique
+ * name. For example:
+ *
+ *   foo
+ *     : ... # fooAlternativeOne
+ *     | ... # fooAlternativeTwo
+ *     ;
+ *
+ * In this case, Antlr generates a callback method for each alternative individually (e.g.,
+ * visitFooAlternativeOne(), visitFooAlternativeTwo()). Note that you must either name all
+ * alternatives or none.
+ *
+ * Each 'visit' method receives a context object as argument that is used to access the children.
+ * For example, suppose we have the following production:
+ *
+ *   foo: bar bazz ;
+ *
+ * Inside visitFoo(), we can then access the children corresponding to the rules 'bar' and 'bazz' as
+ * follows (where 'context' is the name of the parameter of visitFoo()):
+ *
+ *   ... context.bar() ...
+ *   ... context.bazz() ...
+ *
+ * Note that bar() (resp. bazz()) return a list if 'bar' (resp. 'bazz') appears more than once on
+ * the right hand side of the production. For example:
+ *
+ *   foo: bar bar ;
+ *
+ * Here, 'context.bar().get(0)' returns the first 'bar' child and 'context.bar().get(1)' the second
+ * 'bar' child of 'foo'.
+ *
+ * A production may also have named children, for example:
+ *
+ *   foo: buzz=bar bazz ;
+ *
+ * In this example, we can access the 'bar' child of 'foo' as follows:
+ *
+ *   ... context.buzz ...
+ *
+ * (Note that in this case 'buzz' is an attribute of the context object instead of a method.)
+ *
+ * Antlr's production rules use EBNF syntax (Extended Backus-Naur Form). Thus, a '*' symbol means
+ * arbitrarily many repetitions (i.e., zero or more) and a '?' symbol flags an option (i.e., zero or
+ * one occurence). Consider the following example:
+ *
+ *   foo: ( bar )* ( bazz )? ;
+ *
+ * This means that 'foo' consists of arbitrarily many occurences of 'bar', optionally followed by a
+ * single occurence of 'bazz'. Note that 'context.bar()' returns a (possibly empty) list since 'foo'
+ * may have multiple 'bar' children (as described above).
+ *
+ */
+
 // =====[ PARSER RULES ]=====
 
 program
@@ -15,6 +72,7 @@ variableDeclaration
   : VAR identifier COLON typeName SEMICOLON
   ;
 
+// TODO parameter declarations
 functionDeclaration
   : FUNC identifier LPAREN RPAREN ( COLON typeName )? block END
   ;
