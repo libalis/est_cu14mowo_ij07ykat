@@ -13,8 +13,9 @@ grammar E2;
  *     ;
  *
  * In this case, Antlr generates a callback method for each alternative individually (e.g.,
- * visitFooAlternativeOne(), visitFooAlternativeTwo()). Note that you must either name all
- * alternatives or none.
+ * visitFooAlternativeOne(), visitFooAlternativeTwo()). This makes it much easier to implement the
+ * callback methods in the ASTBuilder if the alternatives differ considerably in the children they
+ * have. Note that you must either name all alternatives or none.
  *
  * Each 'visit' method receives a context object as argument that is used to access the children.
  * For example, suppose we have the following production:
@@ -27,7 +28,7 @@ grammar E2;
  *   ... context.bar() ...
  *   ... context.bazz() ...
  *
- * Note that bar() (resp. bazz()) return a list if 'bar' (resp. 'bazz') appears more than once on
+ * Note that bar() (resp. bazz()) returns a list if 'bar' (resp. 'bazz') appears more than once on
  * the right hand side of the production. For example:
  *
  *   foo: bar bar ;
