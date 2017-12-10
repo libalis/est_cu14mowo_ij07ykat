@@ -64,7 +64,7 @@ public abstract class PrimitiveType extends Type {
 
     @Override
     public TypeName toTypeName() {
-      return null;
+      throw new InternalCompilerException("cannot create a 'TypeName' for 'VoidType'");
     }
 
     @Override
@@ -74,7 +74,7 @@ public abstract class PrimitiveType extends Type {
 
     @Override
     public boolean canBeCastedTo(Type targetType) {
-      throw new InternalCompilerException("cannot create a 'TypeName' for 'VoidType'");
+      return (targetType == VoidType);
     }
 
   };
