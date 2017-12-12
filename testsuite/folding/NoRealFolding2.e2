@@ -1,0 +1,11 @@
+func bar(a : int, b : real): real
+  return a + b;
+end
+
+func foo()
+  var b : real;
+
+  b := foo() * 0.5;
+  b := 0.5 * foo();
+  b := bar(2, 3.4 + 5.6);
+end

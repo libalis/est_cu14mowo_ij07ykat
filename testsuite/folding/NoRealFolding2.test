@@ -1,0 +1,103 @@
+parserRule: "program"
+expectedAST:
+  node: "Program"
+  value: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      value: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<bar>"
+        - node: "ParameterDeclaration"
+          value: "ParameterDeclaration"
+          children:
+            - node: "Identifier"
+              value: "<a>"
+            - node: "PrimitiveTypeName"
+              value: "<int>"
+        - node: "ParameterDeclaration"
+          value: "ParameterDeclaration"
+          children:
+            - node: "Identifier"
+              value: "<b>"
+            - node: "PrimitiveTypeName"
+              value: "<real>"
+        - node: "PrimitiveTypeName"
+          value: "<real>"
+        - node: "Block"
+          value: "Block"
+          children:
+            - node: "ReturnStatement"
+              value: "ReturnStatement"
+              children:
+                - node: "BinaryExpression"
+                  value: "+"
+                  children:
+                    - node: "Identifier"
+                      value: "<a>"
+                    - node: "Identifier"
+                      value: "<b>"
+    - node: "FunctionDeclaration"
+      value: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<foo>"
+        - node: "Block"
+          value: "Block"
+          children:
+            - node: "VariableDeclaration"
+              value: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<b>"
+                - node: "PrimitiveTypeName"
+                  value: "<real>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<b>"
+                - node: "BinaryExpression"
+                  value: "*"
+                  children:
+                    - node: "FunctionCall"
+                      value: "FunctionCall"
+                      children:
+                        - node: "Identifier"
+                          value: "<foo>"
+                    - node: "Constant"
+                      value: "<0.5>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<b>"
+                - node: "BinaryExpression"
+                  value: "*"
+                  children:
+                    - node: "Constant"
+                      value: "<0.5>"
+                    - node: "FunctionCall"
+                      value: "FunctionCall"
+                      children:
+                        - node: "Identifier"
+                          value: "<foo>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<b>"
+                - node: "FunctionCall"
+                  value: "FunctionCall"
+                  children:
+                    - node: "Identifier"
+                      value: "<bar>"
+                    - node: "Constant"
+                      value: "<2>"
+                    - node: "BinaryExpression"
+                      value: "+"
+                      children:
+                        - node: "Constant"
+                          value: "<3.4>"
+                        - node: "Constant"
+                          value: "<5.6>"

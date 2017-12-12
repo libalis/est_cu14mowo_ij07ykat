@@ -1,0 +1,95 @@
+parserRule: "program"
+expectedAST:
+  node: "Program"
+  value: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      value: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<foo>"
+        - node: "Block"
+          value: "Block"
+          children:
+            - node: "VariableDeclaration"
+              value: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<b>"
+                - node: "PrimitiveTypeName"
+                  value: "<real>"
+            - node: "VariableDeclaration"
+              value: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<c>"
+                - node: "ArrayTypeName"
+                  value: "ArrayTypeName"
+                  children:
+                    - node: "PrimitiveTypeName"
+                      value: "<int>"
+                    - node: "Constant"
+                      value: "<2>"
+            - node: "VariableDeclaration"
+              value: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<d>"
+                - node: "ArrayTypeName"
+                  value: "ArrayTypeName"
+                  children:
+                    - node: "PrimitiveTypeName"
+                      value: "<real>"
+                    - node: "BinaryExpression"
+                      value: "+"
+                      children:
+                        - node: "Constant"
+                          value: "<2.0>"
+                        - node: "Constant"
+                          value: "<3>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "ArrayAccess"
+                  value: "ArrayAccess"
+                  children:
+                    - node: "Identifier"
+                      value: "<d>"
+                    - node: "BinaryExpression"
+                      value: "+"
+                      children:
+                        - node: "Constant"
+                          value: "<2.0>"
+                        - node: "Constant"
+                          value: "<3>"
+                - node: "Constant"
+                  value: "<2.3>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "ArrayAccess"
+                  value: "ArrayAccess"
+                  children:
+                    - node: "Identifier"
+                      value: "<c>"
+                    - node: "Constant"
+                      value: "<0>"
+                - node: "Constant"
+                  value: "<4.5>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<b>"
+                - node: "ArrayAccess"
+                  value: "ArrayAccess"
+                  children:
+                    - node: "Identifier"
+                      value: "<d>"
+                    - node: "BinaryExpression"
+                      value: "+"
+                      children:
+                        - node: "Constant"
+                          value: "<2.0>"
+                        - node: "Constant"
+                          value: "<3.4>"
