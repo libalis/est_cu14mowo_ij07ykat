@@ -1,0 +1,56 @@
+parserRule: "program"
+expectedAST:
+  node: "Program"
+  value: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      value: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<foo>"
+        - node: "Block"
+          value: "Block"
+          children:
+            - node: "VariableDeclaration"
+              value: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<a>"
+                - node: "ArrayTypeName"
+                  value: "ArrayTypeName"
+                  children:
+                    - node: "PrimitiveTypeName"
+                      value: "<int>"
+                    - node: "Constant"
+                      value: "<2>"
+            - node: "VariableDeclaration"
+              value: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<b>"
+                - node: "PrimitiveTypeName"
+                  value: "<int>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "ArrayAccess"
+                  value: "ArrayAccess"
+                  children:
+                    - node: "Identifier"
+                      value: "<a>"
+                    - node: "Constant"
+                      value: "<2>"
+                - node: "Constant"
+                  value: "<2>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<b>"
+                - node: "ArrayAccess"
+                  value: "ArrayAccess"
+                  children:
+                    - node: "Identifier"
+                      value: "<a>"
+                    - node: "Constant"
+                      value: "<2>"
