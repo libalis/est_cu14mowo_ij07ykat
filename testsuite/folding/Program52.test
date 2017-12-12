@@ -1,0 +1,32 @@
+parserRule: "program"
+expectedAST:
+  node: "Program"
+  value: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      value: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<foo>"
+        - node: "Block"
+          value: "Block"
+          children:
+            - node: "VariableDeclaration"
+              value: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<a>"
+                - node: "PrimitiveTypeName"
+                  value: "<real>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<a>"
+                - node: "TypeCast"
+                  value: "TypeCast"
+                  children:
+                    - node: "PrimitiveTypeName"
+                      value: "<real>"
+                    - node: "Constant"
+                      value: "<9>"

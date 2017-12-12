@@ -1,0 +1,5 @@
+func foo()
+  var a : real;
+
+  a := ((2 + 3) + 4 as real);
+end
