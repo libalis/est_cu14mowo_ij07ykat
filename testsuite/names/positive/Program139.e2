@@ -1,0 +1,6 @@
+func main(): int
+  var time : int;
+
+  time := 2;
+  return time;
+end

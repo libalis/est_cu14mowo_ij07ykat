@@ -1,0 +1,11 @@
+func X(d : int, e : int): int
+  return d + e * 2;
+end
+
+
+func main(): int
+  var X : int;
+
+  X := 2;
+  return X;
+end
