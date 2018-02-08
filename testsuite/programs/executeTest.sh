@@ -22,7 +22,7 @@ testNumber="$3"
 testDir="$(dirname "$sourceProgram")/$testNumber"
 input="$testDir/input"
 expectedOutput="$testDir/output"
-actualOutput="$(dirname 0)/actual_output"
+actualOutput="$testDir/actual_output"
 expectedExitCode="$(cat "$testDir/exitcode")"
 
 # check that the source program exists
@@ -46,7 +46,6 @@ $(dirname $0)/../../e2c "$sourceProgram" -o "$targetFile" $COMPILER_OPTIONS 2>&1
 
 # run the program
 eval $targetFile < "$input" 2>&1 > "$actualOutput"
-#echo "TEST" >> "$actualOutput"
 
 # check the exit code
 actualExitCode="$?"

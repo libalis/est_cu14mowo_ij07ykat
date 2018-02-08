@@ -11,3 +11,4 @@ build/
 .gradle/
 
 testsuite/**/*.exe
+testsuite/**/actual_output
