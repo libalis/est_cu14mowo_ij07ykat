@@ -4,6 +4,10 @@ import e2c.info.SourcePosition;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 /**
  * Represents the test data (expected error positions, ...) that is stored in YAML files.
  */
@@ -12,9 +16,17 @@ public final class TestData {
   private static final String JSON_PARSER_RULE = "parserRule";
   private static final String JSON_EXPECTED_ERRORS = "expectedErrors";
   private static final String JSON_EXPECTED_AST = "expectedAST";
+  private static final String JSON_EXPECTED_CFGS = "expectedCFGs";
+  private static final String JSON_EXPECTED_DOMTREES = "expectedDomTrees";
+  private static final String JSON_EXPECTED_LOOPS = "naturalLoops";
+  private static final String JSON_EXPECTED_DATA_FLOW_RESULTS = "dataFlowResults";
 
   private String parserRule;
   private ExpectedAST expectedAST;
+  private Map<String, ExpectedCFG> expectedCFGs;
+  private Map<String, ExpectedDominatorTree> expectedDomTrees;
+  private Map<String, Set<Set<String>>> expectedNaturalLoops;
+  private Map<String, List<ExpectedDataFlowResults>> expectedDataFlowResults;
   private SourcePosition[] expectedErrorPositions;
 
   /**
@@ -65,6 +77,48 @@ public final class TestData {
   }
 
   /**
+   * Sets the expected CFGs (used by the Jackson library).
+   *
+   * @param expectedCFGs the expected CFGs
+   */
+  @JsonProperty(JSON_EXPECTED_CFGS)
+  public final void setExpectedCFGs(final Map<String, ExpectedCFG> expectedCFGs) {
+    this.expectedCFGs = expectedCFGs;
+  }
+
+  /**
+   * Sets the expected dominator trees (used by the Jackson library).
+   *
+   * @param expectedDomTrees  the expected dominator trees
+   */
+  @JsonProperty(JSON_EXPECTED_DOMTREES)
+  public final void setExpectedDomTrees(final Map<String, ExpectedDominatorTree> expectedDomTrees) {
+    this.expectedDomTrees = expectedDomTrees;
+  }
+
+  /**
+   * Sets the expected natural loops (used by the Jackson library).
+   *
+   * @param expectedNaturalLoops  the expected natural loops
+   */
+  @JsonProperty(JSON_EXPECTED_LOOPS)
+  public final void setExpectedNaturalLoops(
+      final Map<String, Set<Set<String>>> expectedNaturalLoops) {
+    this.expectedNaturalLoops = expectedNaturalLoops;
+  }
+
+  /**
+   * Sets the expected data flow results (used by the Jackson library).
+   *
+   * @param expectedDataFlowResults the expected data flow results
+   */
+  @JsonProperty(JSON_EXPECTED_DATA_FLOW_RESULTS)
+  public final void setExpectedDataFlowResults(
+      final Map<String, List<ExpectedDataFlowResults>> expectedDataFlowResults) {
+    this.expectedDataFlowResults = expectedDataFlowResults;
+  }
+
+  /**
    * Returns the parser rule that should be used for parsing the test case.
    *
    * @return  the parser rule that should be used for parsing the test case
@@ -92,6 +146,46 @@ public final class TestData {
   @JsonProperty(JSON_EXPECTED_AST)
   public final ExpectedAST getExpectedAST() {
     return this.expectedAST;
+  }
+
+  /**
+   * Returns the expected CFGs.
+   *
+   * @return  the expected CFGs
+   */
+  @JsonProperty(JSON_EXPECTED_CFGS)
+  public final Map<String, ExpectedCFG> getExpectedCFGs() {
+    return this.expectedCFGs;
+  }
+
+  /**
+   * Returns the expected dominator trees.
+   *
+   * @return  the expected dominator trees
+   */
+  @JsonProperty(JSON_EXPECTED_DOMTREES)
+  public final Map<String, ExpectedDominatorTree> getExpectedDomTrees() {
+    return this.expectedDomTrees;
+  }
+ 
+  /**
+   * Returns the expected natural loops.
+   *
+   * @return  the expected natural loops
+   */
+  @JsonProperty(JSON_EXPECTED_LOOPS)
+  public final Map<String, Set<Set<String>>> getExpectedNaturalLoops() {
+    return this.expectedNaturalLoops;
+  }
+
+  /**
+   * Returns the expected data flow results.
+   *
+   * @return  the expected data flow results.
+   */
+  @JsonProperty(JSON_EXPECTED_DATA_FLOW_RESULTS)
+  public final Map<String, List<ExpectedDataFlowResults>> getExpectedDataFlowResults() {
+    return this.expectedDataFlowResults;
   }
 
 }

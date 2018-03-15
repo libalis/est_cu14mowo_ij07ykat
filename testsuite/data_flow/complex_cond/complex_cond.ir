@@ -1,0 +1,206 @@
+# source program: /home/kreutzer/teaching/e2/examples/complex_cond.e2
+
+.global _a _b _c _d _e _f _g _h : int
+
+.func mod2 : int
+  .param n$0 : int
+  .virt %v0 %v1 %v2 : int
+  .code
+      %v0 = div n$0, $2
+      %v1 = mul %v0, $2
+      %v2 = sub n$0, %v1
+      ret %v2
+
+.func cond1 : int
+  .code
+      jne _a, $1, L4
+      jeq _b, $1, L3
+    L4:
+      jne _c, $1, L1
+      jne _d, $1, L1
+    L3:
+      jeq _e, $1, L7
+      jne _f, $1, L1
+    L7:
+      jeq _g, $1, L0
+      jne _h, $1, L1
+    L0:
+      ret $1
+    L1:
+      ret $0
+
+.func cond2 : int
+  .code
+      jne _a, $1, L11
+      jne _b, $1, L11
+      jne _c, $1, L11
+      ret $1
+    L11:
+      ret $0
+
+.func cond3 : int
+  .code
+      jeq _a, $1, L15
+      jeq _b, $1, L15
+      jne _c, $1, L16
+    L15:
+      ret $1
+    L16:
+      ret $0
+
+.func cond4 : int
+  .code
+      jne _a, $1, L23
+      jeq _b, $1, L20
+    L23:
+      jne _c, $1, L21
+    L20:
+      ret $1
+    L21:
+      ret $0
+
+.func cond5 : int
+  .code
+      jeq _a, $1, L28
+      jne _b, $1, L26
+    L28:
+      jne _c, $1, L26
+      ret $1
+    L26:
+      ret $0
+
+.func cond6 : int
+  .code
+      jne _a, $1, L33
+      jeq _b, $1, L30
+    L33:
+      jne _c, $1, L31
+      jne _d, $1, L31
+    L30:
+      ret $1
+    L31:
+      ret $0
+
+.func cond7 : int
+  .code
+      jeq _e, $1, L39
+      jne _f, $1, L37
+    L39:
+      jeq _g, $1, L36
+      jne _h, $1, L37
+    L36:
+      ret $1
+    L37:
+      ret $0
+
+.func check : int
+  .param n$0 : int
+  .local x$0 : int
+  .virt %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 %v20 %v21 %v22 %v23 %v24 %v25 %v26 %v27 %v28 %v29 %v30 %v31 %v32 %v33 %v34 %v35 %v36 %v37 %v38 %v39 %v40 %v41 %v42 %v43 %v44 %v45 %v46 %v47 %v48 %v49 %v50 : int
+  .code
+      %v3 = call writeInt(n$0)
+      x$0 = mov %v3
+      %v4 = call writeChar($32)
+      x$0 = mov %v4
+      %v5 = call mod2(n$0)
+      _a = mov %v5
+      %v6 = div n$0, $2
+      n$0 = mov %v6
+      %v7 = call writeInt(_a)
+      x$0 = mov %v7
+      %v8 = call mod2(n$0)
+      _b = mov %v8
+      %v9 = div n$0, $2
+      n$0 = mov %v9
+      %v10 = call writeInt(_b)
+      x$0 = mov %v10
+      %v11 = call mod2(n$0)
+      _c = mov %v11
+      %v12 = div n$0, $2
+      n$0 = mov %v12
+      %v13 = call writeInt(_c)
+      x$0 = mov %v13
+      %v14 = call mod2(n$0)
+      _d = mov %v14
+      %v15 = div n$0, $2
+      n$0 = mov %v15
+      %v16 = call writeInt(_d)
+      x$0 = mov %v16
+      %v17 = call mod2(n$0)
+      _e = mov %v17
+      %v18 = div n$0, $2
+      n$0 = mov %v18
+      %v19 = call writeInt(_e)
+      x$0 = mov %v19
+      %v20 = call mod2(n$0)
+      _f = mov %v20
+      %v21 = div n$0, $2
+      n$0 = mov %v21
+      %v22 = call writeInt(_f)
+      x$0 = mov %v22
+      %v23 = call mod2(n$0)
+      _g = mov %v23
+      %v24 = div n$0, $2
+      n$0 = mov %v24
+      %v25 = call writeInt(_g)
+      x$0 = mov %v25
+      %v26 = call mod2(n$0)
+      _h = mov %v26
+      %v27 = div n$0, $2
+      n$0 = mov %v27
+      %v28 = call writeInt(_h)
+      x$0 = mov %v28
+      %v29 = call writeChar($32)
+      x$0 = mov %v29
+      %v31 = call cond1()
+      %v30 = call writeInt(%v31)
+      x$0 = mov %v30
+      %v32 = call writeChar($32)
+      x$0 = mov %v32
+      %v34 = call cond2()
+      %v33 = call writeInt(%v34)
+      x$0 = mov %v33
+      %v35 = call writeChar($32)
+      x$0 = mov %v35
+      %v37 = call cond3()
+      %v36 = call writeInt(%v37)
+      x$0 = mov %v36
+      %v38 = call writeChar($32)
+      x$0 = mov %v38
+      %v40 = call cond4()
+      %v39 = call writeInt(%v40)
+      x$0 = mov %v39
+      %v41 = call writeChar($32)
+      x$0 = mov %v41
+      %v43 = call cond5()
+      %v42 = call writeInt(%v43)
+      x$0 = mov %v42
+      %v44 = call writeChar($32)
+      x$0 = mov %v44
+      %v46 = call cond6()
+      %v45 = call writeInt(%v46)
+      x$0 = mov %v45
+      %v47 = call writeChar($32)
+      x$0 = mov %v47
+      %v49 = call cond7()
+      %v48 = call writeInt(%v49)
+      x$0 = mov %v48
+      %v50 = call writeChar($10)
+      x$0 = mov %v50
+      ret $0
+
+.func main : int
+  .local n$0 dummy$0 : int
+  .virt %v51 %v52 : int
+  .code
+      n$0 = mov $0
+      jmp L43
+    L42:
+      %v51 = call check(n$0)
+      dummy$0 = mov %v51
+      %v52 = add n$0, $1
+      n$0 = mov %v52
+    L43:
+      jle n$0, $255, L42
+      ret $0
+

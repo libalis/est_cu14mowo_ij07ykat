@@ -1,0 +1,19 @@
+func identity(id : int): int
+  return id;
+end
+
+func main(): int
+  var i: int;
+  var sum: int;
+
+  i := 0;
+  sum := 0;
+
+  while i < 100000000 do
+    sum := sum + identity(1);
+    i := i + 1;
+  end
+
+  writeInt(sum);
+  writeChar(10);
+end

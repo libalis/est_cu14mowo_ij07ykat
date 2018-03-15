@@ -1,0 +1,3 @@
+func a(a : int, a : real): int
+  return 2;
+end

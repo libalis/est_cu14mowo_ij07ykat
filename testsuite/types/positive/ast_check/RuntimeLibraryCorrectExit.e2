@@ -1,0 +1,6 @@
+func main(): int
+  var a : int;
+
+  a := exit(1);
+  return a;
+end

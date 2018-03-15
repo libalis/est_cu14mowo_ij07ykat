@@ -1,0 +1,35 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>i$0 = mov $0<BR ALIGN="LEFT"/>jmp L44<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>L43:<BR ALIGN="LEFT"/>%v98 = add i$0, $1<BR ALIGN="LEFT"/>%v97 = call writeInt(%v98)<BR ALIGN="LEFT"/>dummy$0 = mov %v97<BR ALIGN="LEFT"/>j$0 = mov $0<BR ALIGN="LEFT"/>jmp L47<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>L46:<BR ALIGN="LEFT"/>%v99 = call writeChar($124)<BR ALIGN="LEFT"/>dummy$0 = mov %v99<BR ALIGN="LEFT"/>%v100 = mul i$0, $3<BR ALIGN="LEFT"/>%v101 = mul j$0, $1<BR ALIGN="LEFT"/>%v102 = add %v101, %v100<BR ALIGN="LEFT"/>%v103 = load _f[%v102]<BR ALIGN="LEFT"/>jne %v103, $1, L50<BR ALIGN="LEFT"/>>];
+  b5 [shape=box, label=<<B>B5</B><BR/>%v104 = call writeChar($88)<BR ALIGN="LEFT"/>dummy$0 = mov %v104<BR ALIGN="LEFT"/>jmp L54<BR ALIGN="LEFT"/>>];
+  b6 [shape=box, label=<<B>B6</B><BR/>L50:<BR ALIGN="LEFT"/>%v105 = mul i$0, $3<BR ALIGN="LEFT"/>%v106 = mul j$0, $1<BR ALIGN="LEFT"/>%v107 = add %v106, %v105<BR ALIGN="LEFT"/>%v108 = load _f[%v107]<BR ALIGN="LEFT"/>jne %v108, $-1, L53<BR ALIGN="LEFT"/>>];
+  b7 [shape=box, label=<<B>B7</B><BR/>%v109 = call writeChar($79)<BR ALIGN="LEFT"/>dummy$0 = mov %v109<BR ALIGN="LEFT"/>jmp L54<BR ALIGN="LEFT"/>>];
+  b8 [shape=box, label=<<B>B8</B><BR/>L53:<BR ALIGN="LEFT"/>%v110 = call writeChar($32)<BR ALIGN="LEFT"/>dummy$0 = mov %v110<BR ALIGN="LEFT"/>>];
+  b9 [shape=box, label=<<B>B9</B><BR/>L54:<BR ALIGN="LEFT"/>%v111 = add j$0, $1<BR ALIGN="LEFT"/>j$0 = mov %v111<BR ALIGN="LEFT"/>>];
+  b10 [shape=box, label=<<B>B10</B><BR/>L47:<BR ALIGN="LEFT"/>jlt j$0, $3, L46<BR ALIGN="LEFT"/>>];
+  b11 [shape=box, label=<<B>B11</B><BR/>%v112 = add i$0, $1<BR ALIGN="LEFT"/>i$0 = mov %v112<BR ALIGN="LEFT"/>%v113 = call writeChar($124)<BR ALIGN="LEFT"/>dummy$0 = mov %v113<BR ALIGN="LEFT"/>%v114 = call writeChar($10)<BR ALIGN="LEFT"/>dummy$0 = mov %v114<BR ALIGN="LEFT"/>%v115 = call writeChar($32)<BR ALIGN="LEFT"/>dummy$0 = mov %v115<BR ALIGN="LEFT"/>%v116 = call writeChar($45)<BR ALIGN="LEFT"/>dummy$0 = mov %v116<BR ALIGN="LEFT"/>%v117 = call writeChar($45)<BR ALIGN="LEFT"/>dummy$0 = mov %v117<BR ALIGN="LEFT"/>%v118 = call writeChar($45)<BR ALIGN="LEFT"/>dummy$0 = mov %v118<BR ALIGN="LEFT"/>%v119 = call writeChar($45)<BR ALIGN="LEFT"/>dummy$0 = mov %v119<BR ALIGN="LEFT"/>%v120 = call writeChar($45)<BR ALIGN="LEFT"/>dummy$0 = mov %v120<BR ALIGN="LEFT"/>%v121 = call writeChar($45)<BR ALIGN="LEFT"/>dummy$0 = mov %v121<BR ALIGN="LEFT"/>%v122 = call writeChar($45)<BR ALIGN="LEFT"/>dummy$0 = mov %v122<BR ALIGN="LEFT"/>%v123 = call writeChar($10)<BR ALIGN="LEFT"/>dummy$0 = mov %v123<BR ALIGN="LEFT"/>>];
+  b12 [shape=box, label=<<B>B12</B><BR/>L44:<BR ALIGN="LEFT"/>jlt i$0, $3, L43<BR ALIGN="LEFT"/>>];
+  b13 [shape=box, label=<<B>B13</B><BR/>%v124 = call writeChar($32)<BR ALIGN="LEFT"/>dummy$0 = mov %v124<BR ALIGN="LEFT"/>%v125 = call writeChar($32)<BR ALIGN="LEFT"/>dummy$0 = mov %v125<BR ALIGN="LEFT"/>%v126 = call writeChar($49)<BR ALIGN="LEFT"/>dummy$0 = mov %v126<BR ALIGN="LEFT"/>%v127 = call writeChar($32)<BR ALIGN="LEFT"/>dummy$0 = mov %v127<BR ALIGN="LEFT"/>%v128 = call writeChar($50)<BR ALIGN="LEFT"/>dummy$0 = mov %v128<BR ALIGN="LEFT"/>%v129 = call writeChar($32)<BR ALIGN="LEFT"/>dummy$0 = mov %v129<BR ALIGN="LEFT"/>%v130 = call writeChar($51)<BR ALIGN="LEFT"/>dummy$0 = mov %v130<BR ALIGN="LEFT"/>%v131 = call writeChar($10)<BR ALIGN="LEFT"/>dummy$0 = mov %v131<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b12;
+  b3 -> b10;
+  b4 -> b5;
+  b4 -> b6;
+  b5 -> b9;
+  b6 -> b7;
+  b6 -> b8;
+  b7 -> b9;
+  b8 -> b9;
+  b9 -> b10;
+  b10 -> b4;
+  b10 -> b11;
+  b11 -> b12;
+  b12 -> b3;
+  b12 -> b13;
+  b13 -> b1;
+}

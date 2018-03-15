@@ -1,0 +1,6 @@
+func main(): int
+  var a : real;
+
+  a := readReal();
+  return 0;
+end

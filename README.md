@@ -55,6 +55,31 @@ one of the following:
 - `milestone4`:  test cases for milestone 4 (translation to IR code)
 - `milestone5`:  test cases for milestone 5 (translation to target code)
 
+There are the following additional test suites for UE2:
+
+- `testControlFlowGraph`: tests the construction of the control flow graph
+- `testDominanceAnalysis`: tests the construction of the dominator tree and the
+  computation of the dominance frontiers
+- `testLoopAnalysis`: tests the detection of natural loops
+- `testLiveVariables`: tests the live variable analysis
+- `testAvailableExpressions`: tests the available expression analysis
+- `testSSA`: tests the transformation to and from SSA form
+- `milestone1_UE2`: test cases for milestone 1 in UE2 (CFG construction,
+  dominance analysis, loop analysis)
+- `milestone2_UE2`: test cases for milestone 2 in UE2 (live variable analysis,
+  available expression analysis)
+- `milestone3_UE2`: test cases for milestone 3 in UE2 (transformation to and
+  from SSA form)
+
+Additionally, you can use the following Gradle tasks to run several test
+programs with different levels of optimizations:
+
+- `testOptimizations`: executes all test cases with optimizations turned *on*
+  (runs the e2 compiler with the command line option `-O`)
+- `testPrograms`: executes all test cases with optimizations turned *off*; you
+  can explicitly specify the list of optimization passes that should be executed
+  (e.g., `./gradlew testPrograms -Passes=remove-garbage,const-fold`)
+
 Note that some of the test suites may take some time to finish.
 
 Type `./gradlew testAll` to run all test suites.

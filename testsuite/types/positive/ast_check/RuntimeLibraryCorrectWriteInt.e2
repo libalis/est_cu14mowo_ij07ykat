@@ -1,0 +1,6 @@
+func main(): int
+  var a : int;
+
+  a := writeInt(20);
+  return a;
+end

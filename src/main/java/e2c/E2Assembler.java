@@ -89,8 +89,16 @@ public final class E2Assembler {
       sanitizer.sanitize(irProgram);
     }
 
+    if (this.assemblerOptions.shouldApplyOptimizationPasses()) {
+      E2Compiler.applyOptimizationPasses(irProgram,
+          this.assemblerOptions.getOptimizationPasses(),
+          this.assemblerOptions.shouldDumpIR());
+    }
+
     if (this.assemblerOptions.shouldOptimize()) {
-      E2Compiler.performOptimizations(irProgram, this.assemblerOptions.shouldDumpIR());
+      E2Compiler.performOptimizations(irProgram,
+          this.assemblerOptions.shouldDumpOptimizationResults(),
+          this.assemblerOptions.shouldDumpIR());
     }
 
     if (this.assemblerOptions.shouldDumpIR()) {

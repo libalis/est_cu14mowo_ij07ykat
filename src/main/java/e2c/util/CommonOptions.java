@@ -44,6 +44,18 @@ public abstract class CommonOptions {
   protected final boolean optimize;
 
   /**
+   * True, if some of the optimization results (control flow graphs, dominator trees, ...) should be
+   * dumped to files.
+   */
+  protected final boolean optimizationDumps;
+
+  /**
+   * Comma separated list of optimization passes that should be applied to the program (or null if
+   * no passes were specified).
+   */
+  protected final String optimizationPasses;
+
+  /**
    * True, if the program should be interpreted.
    */
   protected final boolean interpret;
@@ -66,13 +78,16 @@ public abstract class CommonOptions {
    *                              should be kept (i.e., not deleted)
    * @param backendSelector       the backend selector
    * @param optimize              true, if the program should be optimized
+   * @param optimizationDumps     true, if some of the optimization results should be dumped
+   * @param optimizationPasses    comma separated list of optimization passes that should be applied
    * @param interpret             true, if the program should be interpreted
    * @param fileNameIRDump        the file name for the IR dump
    */
   public CommonOptions(final String fileNameInput, final String fileNameOutput,
       final boolean stopBeforeAssembler, final boolean stopBeforeLinker,
       final boolean keepIntermediateFiles, final BackendSelector backendSelector,
-      final boolean optimize, final boolean interpret, final String fileNameIRDump) {
+      final boolean optimize, final boolean optimizationDumps, final String optimizationPasses,
+      final boolean interpret, final String fileNameIRDump) {
     this.fileNameInput = fileNameInput;
     this.fileNameOutput = fileNameOutput;
     this.stopBeforeAssembler = stopBeforeAssembler;
@@ -80,6 +95,8 @@ public abstract class CommonOptions {
     this.keepIntermediateFiles = keepIntermediateFiles;
     this.backendSelector = backendSelector;
     this.optimize = optimize;
+    this.optimizationDumps = optimizationDumps;
+    this.optimizationPasses = optimizationPasses;
     this.interpret = interpret;
     this.fileNameIRDump = fileNameIRDump;
   }
@@ -128,6 +145,25 @@ public abstract class CommonOptions {
    */
   public final boolean shouldOptimize() {
     return this.optimize;
+  }
+
+  /**
+   * Returns whether some of the optimization results (control flow graphs, dominator trees, ...)
+   * should be dumped.
+   *
+   * @return  true, if some of the optimization results should be dumped
+   */
+  public final boolean shouldDumpOptimizationResults() {
+    return this.optimizationDumps;
+  }
+
+  /**
+   * Returns whether a list of specific optimization passes should be applied.
+   *
+   * @return  true, if a list of specific optimization passes should be applied
+   */
+  public final boolean shouldApplyOptimizationPasses() {
+    return (this.optimizationPasses != null);
   }
 
   /**
@@ -181,6 +217,16 @@ public abstract class CommonOptions {
    */
   public final String getIRDumpFileName() {
     return this.fileNameIRDump;
+  }
+
+  /**
+   * Returns the comma separated list of specific optimization passes that should be applied (or
+   * null if no optimization passes were specified).
+   *
+   * @return  the comma separated list of optimization passes
+   */
+  public final String getOptimizationPasses() {
+    return this.optimizationPasses;
   }
 
 }

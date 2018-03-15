@@ -1,0 +1,35 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>jne _a, $1, L4<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>jeq _b, $1, L3<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>L4:<BR ALIGN="LEFT"/>jne _c, $1, L1<BR ALIGN="LEFT"/>>];
+  b5 [shape=box, label=<<B>B5</B><BR/>jne _d, $1, L1<BR ALIGN="LEFT"/>>];
+  b6 [shape=box, label=<<B>B6</B><BR/>L3:<BR ALIGN="LEFT"/>jeq _e, $1, L7<BR ALIGN="LEFT"/>>];
+  b7 [shape=box, label=<<B>B7</B><BR/>jne _f, $1, L1<BR ALIGN="LEFT"/>>];
+  b8 [shape=box, label=<<B>B8</B><BR/>L7:<BR ALIGN="LEFT"/>jeq _g, $1, L0<BR ALIGN="LEFT"/>>];
+  b9 [shape=box, label=<<B>B9</B><BR/>jne _h, $1, L1<BR ALIGN="LEFT"/>>];
+  b10 [shape=box, label=<<B>B10</B><BR/>L0:<BR ALIGN="LEFT"/>ret $1<BR ALIGN="LEFT"/>>];
+  b11 [shape=box, label=<<B>B11</B><BR/>L1:<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b3;
+  b2 -> b4;
+  b3 -> b4;
+  b3 -> b6;
+  b4 -> b5;
+  b4 -> b11;
+  b5 -> b6;
+  b5 -> b11;
+  b6 -> b7;
+  b6 -> b8;
+  b7 -> b8;
+  b7 -> b11;
+  b8 -> b9;
+  b8 -> b10;
+  b9 -> b10;
+  b9 -> b11;
+  b10 -> b1;
+  b11 -> b1;
+}

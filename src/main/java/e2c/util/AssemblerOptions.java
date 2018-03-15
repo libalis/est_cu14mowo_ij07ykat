@@ -20,15 +20,19 @@ public final class AssemblerOptions extends CommonOptions {
    *                              should be kept (i.e., not deleted)
    * @param backendSelector       the backend selector
    * @param optimize              true, if the program should be optimized
+   * @param optimizationDumps     true, if some of the optimization results should be dumped
+   * @param optimizationPasses    comma separated list of optimization passes that should be applied
    * @param interpret             true, if the program should be interpreted
    * @param fileNameIRDump        the file name for the IR dump
    */
   public AssemblerOptions(final String fileNameInput, final String fileNameOutput,
       final boolean stopBeforeAssembler, final boolean stopBeforeLinker,
       final boolean keepIntermediateFiles, final BackendSelector backendSelector,
-      final boolean optimize, final boolean interpret, final String fileNameIRDump) {
+      final boolean optimize, final boolean optimizationDumps, final String optimizationPasses,
+      final boolean interpret, final String fileNameIRDump) {
     super(fileNameInput, fileNameOutput, stopBeforeAssembler, stopBeforeLinker,
-        keepIntermediateFiles, backendSelector, optimize, interpret, fileNameIRDump);
+        keepIntermediateFiles, backendSelector, optimize, optimizationDumps, optimizationPasses,
+        interpret, fileNameIRDump);
   }
 
 }

@@ -1,0 +1,34 @@
+expectedErrors:
+expectedAST:
+  node: "Program"
+  value: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      value: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<main>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+        - node: "Block"
+          value: "Block"
+          children:
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<d>"
+                - node: "Constant"
+                  value: "<2>"
+            - node: "ReturnStatement"
+              value: "ReturnStatement"
+              children:
+                - node: "Identifier"
+                  value: "<d>"
+    - node: "VariableDeclaration"
+      value: "VariableDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<d>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"

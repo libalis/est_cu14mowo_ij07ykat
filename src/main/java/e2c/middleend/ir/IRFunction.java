@@ -6,6 +6,7 @@ import e2c.frontend.semantics.symbols.VariableSymbol;
 import e2c.frontend.semantics.types.FunctionType;
 import e2c.frontend.semantics.types.Type;
 import e2c.middleend.ir.visitors.IRVisitor;
+import e2c.middleend.optimizer.data.ControlFlowGraph;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,6 +15,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Represents a single IR function. This class also offers methods for creating and adding
@@ -42,6 +45,8 @@ public final class IRFunction {
   private int stackFrameSize;
   private final Set<HardwareRegister> usedCalleeSaveRegisters;
   private final Set<HardwareRegister> usedCallerSaveRegisters;
+
+  private ControlFlowGraph controlFlowGraph;
 
   /**
    * Creates a new IR function. Parameters, local variables, virtual registers and instructions are
@@ -94,10 +99,7 @@ public final class IRFunction {
     return this.instructions;
   }
 
-  private final IRVariable createIRVariable(final VariableSymbol variableSymbol) {
-    final String name = variableSymbol.getName();
-    final Type type = variableSymbol.getType();
-
+  private final IRVariable createIRVariable(final String name, final Type type) {
     final int nextNumberForVariableName = (this.variableNumbering.containsKey(name))
         ? (this.variableNumbering.get(name) + 1)
         : (0);
@@ -126,7 +128,24 @@ public final class IRFunction {
    * @return                the newly created local variable
    */
   public final IRVariable createLocalVariable(final VariableSymbol variableSymbol) {
-    final IRVariable localVariable = createIRVariable(variableSymbol);
+    final IRVariable localVariable =
+        createIRVariable(variableSymbol.getName(), variableSymbol.getType());
+    this.localVariables.add(localVariable);
+
+    return localVariable;
+  }
+
+  /**
+   * Creates a new local variable with the given name and type. This method automatically handles
+   * the renaming of the variable if multiple variables with the same name occur. The new variable
+   * is automatically added to the list of local variables of this function.
+   *
+   * @param name  the name of the new local variable
+   * @param type  the type of the new local variable
+   * @return      the newly created local variable
+   */
+  public final IRVariable createLocalVariable(final String name, final Type type) {
+    final IRVariable localVariable = createIRVariable(name, type);
     this.localVariables.add(localVariable);
 
     return localVariable;
@@ -151,7 +170,24 @@ public final class IRFunction {
    * @return                the newly created parameter
    */
   public final IRVariable createParameter(final VariableSymbol variableSymbol) {
-    final IRVariable parameter = createIRVariable(variableSymbol);
+    final IRVariable parameter =
+        createIRVariable(variableSymbol.getName(), variableSymbol.getType());
+    this.parameters.add(parameter);
+
+    return parameter;
+  }
+
+  /**
+   * Creates a new parameter with the given name and type. This method automatically handles the
+   * renaming of the parameter if multiple variables with the same name occur. The new parameter is
+   * automatically added to the list of parameters of this function.
+   *
+   * @param name  the name of the new parameter
+   * @param type  the type of the new parameter
+   * @return      the newly created parameter
+   */
+  public final IRVariable createParameter(final String name, final Type type) {
+    final IRVariable parameter = createIRVariable(name, type);
     this.parameters.add(parameter);
 
     return parameter;
@@ -178,10 +214,28 @@ public final class IRFunction {
     final String name = String.format("%%v%d", this.virtualRegisterCounter);
     ++this.virtualRegisterCounter;
 
-    final IRVariable virtualRegister = new IRVariable(name, type, false);
+    final IRVariable virtualRegister = new IRVariable(name, type, false, true);
     this.virtualRegisters.add(virtualRegister);
 
     return virtualRegister;
+  }
+
+  /**
+   * Removes a variable from this function's list of local variables.
+   *
+   * @param variable  the variable that should be removed
+   */
+  public final void removeLocalVariable(final IRVariable variable) {
+    this.localVariables.remove(variable);
+  }
+
+  /**
+   * Removes a virtual register from this function's list of virtual registers.
+   *
+   * @param virtualRegister the virtual register that should be removed
+   */
+  public final void removeVirtualRegister(final IRVariable virtualRegister) {
+    this.virtualRegisters.remove(virtualRegister);
   }
 
   /**
@@ -280,6 +334,26 @@ public final class IRFunction {
   }
 
   /**
+   * Returns the control flow graph of this IR function (or null if the control flow graph has not
+   * been computed yet).
+   *
+   * @return  the control flow graph this IR function (of null if the control flow graph has not
+   *          been computed yet)
+   */
+  public final ControlFlowGraph getControlFlowGraph() {
+    return this.controlFlowGraph;
+  }
+
+  /**
+   * Sets the control flow graph of this IR function.
+   *
+   * @param controlFlowGraph  the new control flow graph of this IR function
+   */
+  public final void setControlFlowGraph(final ControlFlowGraph controlFlowGraph) {
+    this.controlFlowGraph = controlFlowGraph;
+  }
+
+  /**
    * Creates a 'stub' IR function. Such a stub simplifies the handling of library functions which
    * are not defined inside the IR program itself (using stubs avoid some special cases).
    *
@@ -337,6 +411,62 @@ public final class IRFunction {
    */
   public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {
     return visitor.visit(this, parameter);
+  }
+
+  /**
+   * Restores the internal counters that are used to create (locally) unique names for local
+   * variables and virtual registers. This method is only needed after the deserialization of an IR
+   * program since in this case all counters are not initialized.
+   */
+  public final void restoreRenamingCounters() {
+    // restore counters for local variables and parameters
+    {
+      final Pattern pattern = Pattern.compile("^([a-z]*)\\$([0-9]*)$");
+
+      @SuppressWarnings("unchecked")
+      final List<IRVariable>[] variableSets = (List<IRVariable>[])
+          (new List[] {this.parameters, this.localVariables});
+      for (final List<IRVariable> variableSet : variableSets) {
+        for (final IRVariable variable : variableSet) {
+          final String name = variable.getName();
+          final Matcher matcher = pattern.matcher(name);
+
+          if (matcher.find()) {
+            final String baseName = matcher.group(1);
+            assert (baseName != null);
+            final String numberString = matcher.group(2);
+            assert (numberString != null);
+
+            final int number = Integer.parseInt(numberString);
+
+            if (this.variableNumbering.containsKey(baseName)) {
+              this.variableNumbering.put(
+                  baseName, Math.max(number, this.variableNumbering.get(baseName)));
+            } else {
+              this.variableNumbering.put(baseName, number);
+            }
+          }
+        }
+      }
+    }
+
+    // restore counters for virtual registers
+    {
+      final Pattern pattern = Pattern.compile("^%v([0-9]*)$");
+
+      for (final IRVariable virtualRegister : this.virtualRegisters) {
+        final String name = virtualRegister.getName();
+        final Matcher matcher = pattern.matcher(name);
+
+        if (matcher.find()) {
+          final String numberString = matcher.group(1);
+          assert (numberString != null);
+
+          final int number = Integer.parseInt(numberString);
+          this.virtualRegisterCounter = Math.max(this.virtualRegisterCounter, number);
+        }
+      }
+    }
   }
 
 }

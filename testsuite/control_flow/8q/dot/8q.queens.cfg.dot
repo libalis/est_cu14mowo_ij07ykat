@@ -1,0 +1,34 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>r$0 = mov $0<BR ALIGN="LEFT"/>jmp L4<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>L3:<BR ALIGN="LEFT"/>%v6 = load _rows[r$0]<BR ALIGN="LEFT"/>jeq %v6, $0, L7<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>%v7 = sub r$0, c$0<BR ALIGN="LEFT"/>%v8 = add %v7, $7<BR ALIGN="LEFT"/>%v9 = load _up[%v8]<BR ALIGN="LEFT"/>jeq %v9, $0, L7<BR ALIGN="LEFT"/>>];
+  b5 [shape=box, label=<<B>B5</B><BR/>%v10 = add r$0, c$0<BR ALIGN="LEFT"/>%v11 = load _down[%v10]<BR ALIGN="LEFT"/>jeq %v11, $0, L7<BR ALIGN="LEFT"/>>];
+  b6 [shape=box, label=<<B>B6</B><BR/>_rows[r$0] = store $0<BR ALIGN="LEFT"/>%v12 = sub r$0, c$0<BR ALIGN="LEFT"/>%v13 = add %v12, $7<BR ALIGN="LEFT"/>_up[%v13] = store $0<BR ALIGN="LEFT"/>%v14 = add r$0, c$0<BR ALIGN="LEFT"/>_down[%v14] = store $0<BR ALIGN="LEFT"/>_x[c$0] = store r$0<BR ALIGN="LEFT"/>jne c$0, $7, L12<BR ALIGN="LEFT"/>>];
+  b7 [shape=box, label=<<B>B7</B><BR/>%v15 = call print()<BR ALIGN="LEFT"/>d$0 = mov %v15<BR ALIGN="LEFT"/>jmp L13<BR ALIGN="LEFT"/>>];
+  b8 [shape=box, label=<<B>B8</B><BR/>L12:<BR ALIGN="LEFT"/>%v17 = add c$0, $1<BR ALIGN="LEFT"/>%v16 = call queens(%v17)<BR ALIGN="LEFT"/>d$0 = mov %v16<BR ALIGN="LEFT"/>>];
+  b9 [shape=box, label=<<B>B9</B><BR/>L13:<BR ALIGN="LEFT"/>_rows[r$0] = store $1<BR ALIGN="LEFT"/>%v18 = sub r$0, c$0<BR ALIGN="LEFT"/>%v19 = add %v18, $7<BR ALIGN="LEFT"/>_up[%v19] = store $1<BR ALIGN="LEFT"/>%v20 = add r$0, c$0<BR ALIGN="LEFT"/>_down[%v20] = store $1<BR ALIGN="LEFT"/>>];
+  b10 [shape=box, label=<<B>B10</B><BR/>L7:<BR ALIGN="LEFT"/>%v21 = add r$0, $1<BR ALIGN="LEFT"/>r$0 = mov %v21<BR ALIGN="LEFT"/>>];
+  b11 [shape=box, label=<<B>B11</B><BR/>L4:<BR ALIGN="LEFT"/>jlt r$0, $8, L3<BR ALIGN="LEFT"/>>];
+  b12 [shape=box, label=<<B>B12</B><BR/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b11;
+  b3 -> b4;
+  b3 -> b10;
+  b4 -> b5;
+  b4 -> b10;
+  b5 -> b6;
+  b5 -> b10;
+  b6 -> b7;
+  b6 -> b8;
+  b7 -> b9;
+  b8 -> b9;
+  b9 -> b10;
+  b10 -> b11;
+  b11 -> b3;
+  b11 -> b12;
+  b12 -> b1;
+}

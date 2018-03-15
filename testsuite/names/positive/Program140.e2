@@ -1,0 +1,3 @@
+func a(a : int): int
+  return 2;
+end

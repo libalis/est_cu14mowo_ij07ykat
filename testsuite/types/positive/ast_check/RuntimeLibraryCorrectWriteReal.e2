@@ -1,0 +1,6 @@
+func main(): int
+  var a : int;
+
+  a := writeReal(20.5);
+  return a;
+end

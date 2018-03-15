@@ -62,6 +62,15 @@ public final class IRProgram {
   }
 
   /**
+   * Removes an IR function from this program.
+   *
+   * @param function  the IR function that should be removed
+   */
+  public final void removeFunction(final IRFunction function) {
+    this.functions.remove(function);
+  }
+
+  /**
    * Returns a list of all the global variables of this program.
    *
    * @return a list of all the global variables of this program
@@ -102,6 +111,24 @@ public final class IRProgram {
    */
   public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {
     return visitor.visit(this, parameter);
+  }
+
+  /**
+   * Restores the internal counter that is used to create (globally) unique names for labels. This
+   * method is only needed after the deserialization of an IR program since in this case the counter
+   * is not initialized.
+   */
+  public final void restoreLabelCounter() {
+    for (final IRFunction function : this.functions) {
+      for (final IRInstruction instruction : function.getInstructions()) {
+        if (instruction instanceof LABEL) {
+          final LABEL label = (LABEL) instruction;
+          if (label.getNumber() >= this.labelCounter) {
+            this.labelCounter = label.getNumber() + 1;
+          }
+        }
+      }
+    }
   }
 
 }

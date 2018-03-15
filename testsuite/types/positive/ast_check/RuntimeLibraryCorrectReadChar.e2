@@ -1,0 +1,6 @@
+func main(): int
+  var a : int;
+
+  a := readChar();
+  return a;
+end

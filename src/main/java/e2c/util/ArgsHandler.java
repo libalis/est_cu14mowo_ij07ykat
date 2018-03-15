@@ -58,6 +58,8 @@ public abstract class ArgsHandler<T extends CommonOptions> {
       final boolean keepIntermediateFiles = getKeepIntermediateFiles(commandLine);
       final BackendSelector backendSelector = getBackendSelector(commandLine);
       final boolean optimize = getOptimize(commandLine);
+      final boolean optimizationDumps = getOptimizationDumps(commandLine);
+      final String optimizationPasses = getOptimizationPasses(commandLine);
       final boolean interpret = getInterpret(commandLine);
       final String fileNameIRDump = getIRDumpFileName(commandLine);
 
@@ -65,8 +67,8 @@ public abstract class ArgsHandler<T extends CommonOptions> {
       final String dotFileName = getDotFileName(commandLine);
 
       return new CompilerOptions(fileNameInput, fileNameOutput, stopBeforeAssembler,
-          stopBeforeLinker, keepIntermediateFiles, backendSelector, optimize, interpret,
-          fileNameIRDump, dotFileName);
+          stopBeforeLinker, keepIntermediateFiles, backendSelector, optimize, optimizationDumps,
+          optimizationPasses, interpret, fileNameIRDump, dotFileName);
     }
 
   };
@@ -93,12 +95,14 @@ public abstract class ArgsHandler<T extends CommonOptions> {
       final boolean keepIntermediateFiles = getKeepIntermediateFiles(commandLine);
       final BackendSelector backendSelector = getBackendSelector(commandLine);
       final boolean optimize = getOptimize(commandLine);
+      final boolean optimizationDumps = getOptimizationDumps(commandLine);
+      final String optimizationPasses = getOptimizationPasses(commandLine);
       final boolean interpret = getInterpret(commandLine);
       final String fileNameIRDump = getIRDumpFileName(commandLine);
 
       return new AssemblerOptions(fileNameInput, fileNameOutput, stopBeforeAssembler,
-          stopBeforeLinker, keepIntermediateFiles, backendSelector, optimize, interpret,
-          fileNameIRDump);
+          stopBeforeLinker, keepIntermediateFiles, backendSelector, optimize, optimizationDumps,
+          optimizationPasses, interpret, fileNameIRDump);
     }
 
   };
@@ -116,6 +120,10 @@ public abstract class ArgsHandler<T extends CommonOptions> {
 
   private static final String OPTION_OPTIMIZE = "O";
   private static final String OPTION_OPTIMIZE_LONG = "optimize";
+
+  private static final String OPTION_OPTIMIZATION_PASSES = "passes";
+
+  private static final String OPTION_OPTIMIZATION_DUMPS = "opt-dump";
 
   private static final String OPTION_INTERPRET = "x";
   private static final String OPTION_INTERPRET_LONG = "interpret";
@@ -171,6 +179,17 @@ public abstract class ArgsHandler<T extends CommonOptions> {
     this.commandLineOptions.addOption(
         Option.builder(OPTION_OPTIMIZE).longOpt(OPTION_OPTIMIZE_LONG)
             .desc("perform optimizations on the program's IR code")
+            .build());
+
+    this.commandLineOptions.addOption(
+        Option.builder(null).longOpt(OPTION_OPTIMIZATION_DUMPS)
+            .desc("dump some of the optimization results to files")
+            .build());
+
+    this.commandLineOptions.addOption(
+        Option.builder(null).longOpt(OPTION_OPTIMIZATION_PASSES)
+            .hasArg().argName("list of passes") 
+            .desc("perform optimization passes in the given order")
             .build());
 
     this.commandLineOptions.addOption(
@@ -321,6 +340,32 @@ public abstract class ArgsHandler<T extends CommonOptions> {
    */
   protected final boolean getOptimize(final CommandLine commandLine) {
     return commandLine.hasOption(OPTION_OPTIMIZE);
+  }
+
+  /**
+   * Returns the comma separated list of optimization passes that were specified via the 'passes'
+   * command line option.
+   *
+   * @param commandLine the parsed command line
+   * @return            comma separated list of optimization passes (or null if 'passes' option was
+   *                    not set)
+   */
+  protected final String getOptimizationPasses(final CommandLine commandLine) {
+    if (!commandLine.hasOption(OPTION_OPTIMIZATION_PASSES)) {
+      return null;
+    }
+
+    return commandLine.getOptionValue(OPTION_OPTIMIZATION_PASSES);
+  }
+
+  /**
+   * Returns whether the 'opt-dump' option was set as command line option.
+   *
+   * @param commandLine the parsed command line
+   * @return            true, if the 'opt-dump' option was set
+   */
+  protected final boolean getOptimizationDumps(final CommandLine commandLine) {
+    return commandLine.hasOption(OPTION_OPTIMIZATION_DUMPS);
   }
 
   /**

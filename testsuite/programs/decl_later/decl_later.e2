@@ -1,0 +1,10 @@
+func main(): int
+  a := 3;
+  return b(a);
+end
+
+var a : int;
+
+func b(c : int): int
+  return c;
+end

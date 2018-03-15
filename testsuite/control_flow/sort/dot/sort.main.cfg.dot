@@ -1,0 +1,23 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>_in[$0] = store $10<BR ALIGN="LEFT"/>_in[$1] = store $32<BR ALIGN="LEFT"/>_in[$2] = store $-1<BR ALIGN="LEFT"/>_in[$3] = store $567<BR ALIGN="LEFT"/>_in[$4] = store $3<BR ALIGN="LEFT"/>_in[$5] = store $18<BR ALIGN="LEFT"/>_in[$6] = store $1<BR ALIGN="LEFT"/>_in[$7] = store $-51<BR ALIGN="LEFT"/>_in[$8] = store $789<BR ALIGN="LEFT"/>_in[$9] = store $0<BR ALIGN="LEFT"/>i$0 = mov $0<BR ALIGN="LEFT"/>jmp L16<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>L15:<BR ALIGN="LEFT"/>%v25 = load _in[i$0]<BR ALIGN="LEFT"/>%v24 = call writeInt(%v25)<BR ALIGN="LEFT"/>d$0 = mov %v24<BR ALIGN="LEFT"/>%v26 = call writeChar($32)<BR ALIGN="LEFT"/>d$0 = mov %v26<BR ALIGN="LEFT"/>%v27 = add i$0, $1<BR ALIGN="LEFT"/>i$0 = mov %v27<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>L16:<BR ALIGN="LEFT"/>jlt i$0, $10, L15<BR ALIGN="LEFT"/>>];
+  b5 [shape=box, label=<<B>B5</B><BR/>%v28 = call writeChar($10)<BR ALIGN="LEFT"/>d$0 = mov %v28<BR ALIGN="LEFT"/>%v29 = call quick($0, $0, $9)<BR ALIGN="LEFT"/>d$0 = mov %v29<BR ALIGN="LEFT"/>i$0 = mov $0<BR ALIGN="LEFT"/>jmp L19<BR ALIGN="LEFT"/>>];
+  b6 [shape=box, label=<<B>B6</B><BR/>L18:<BR ALIGN="LEFT"/>%v31 = load _in[i$0]<BR ALIGN="LEFT"/>%v30 = call writeInt(%v31)<BR ALIGN="LEFT"/>d$0 = mov %v30<BR ALIGN="LEFT"/>%v32 = call writeChar($32)<BR ALIGN="LEFT"/>d$0 = mov %v32<BR ALIGN="LEFT"/>%v33 = add i$0, $1<BR ALIGN="LEFT"/>i$0 = mov %v33<BR ALIGN="LEFT"/>>];
+  b7 [shape=box, label=<<B>B7</B><BR/>L19:<BR ALIGN="LEFT"/>jlt i$0, $10, L18<BR ALIGN="LEFT"/>>];
+  b8 [shape=box, label=<<B>B8</B><BR/>%v34 = call writeChar($10)<BR ALIGN="LEFT"/>d$0 = mov %v34<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b4;
+  b3 -> b4;
+  b4 -> b3;
+  b4 -> b5;
+  b5 -> b7;
+  b6 -> b7;
+  b7 -> b6;
+  b7 -> b8;
+  b8 -> b1;
+}

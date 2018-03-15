@@ -1,0 +1,671 @@
+dataFlowResults:
+  mod2:
+    - instruction: '%v0 = div n$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v1 = mul %v0, $2'
+      results:
+        availableBefore: ['n$0 / $2']
+        liveAfter: ['%v1', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v2 = sub n$0, %v1'
+      results:
+        availableBefore: ['$2 * %v0', 'n$0 / $2']
+        liveAfter: ['%v2', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret %v2'
+      results:
+        availableBefore: ['$2 * %v0', 'n$0 - %v1', 'n$0 / $2']
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+  cond1:
+    - instruction: 'jne _a, $1, L4'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jeq _b, $1, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _c, $1, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _d, $1, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jeq _e, $1, L7'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _f, $1, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L7:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jeq _g, $1, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _h, $1, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+  cond2:
+    - instruction: 'jne _a, $1, L11'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _b, $1, L11'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _c, $1, L11'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L11:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+  cond3:
+    - instruction: 'jeq _a, $1, L15'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jeq _b, $1, L15'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _c, $1, L16'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L15:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L16:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+  cond4:
+    - instruction: 'jne _a, $1, L23'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jeq _b, $1, L20'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L23:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _c, $1, L21'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L20:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L21:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+  cond5:
+    - instruction: 'jeq _a, $1, L28'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _b, $1, L26'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L28:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _c, $1, L26'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L26:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+  cond6:
+    - instruction: 'jne _a, $1, L33'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jeq _b, $1, L30'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L33:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _c, $1, L31'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _d, $1, L31'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L30:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L31:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+  cond7:
+    - instruction: 'jeq _e, $1, L39'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _f, $1, L37'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L39:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jeq _g, $1, L36'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'jne _h, $1, L37'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L36:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'L37:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+  check:
+    - instruction: '%v3 = call writeInt(n$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'x$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v4 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'x$0 = mov %v4'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v5 = call mod2(n$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '_a = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v6 = div n$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'n$0 = mov %v6'
+      results:
+        availableBefore: ['n$0 / $2']
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v7 = call writeInt(_a)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'x$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v8 = call mod2(n$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8', '_a', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '_b = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v9 = div n$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'n$0 = mov %v9'
+      results:
+        availableBefore: ['n$0 / $2']
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v10 = call writeInt(_b)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'x$0 = mov %v10'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v11 = call mod2(n$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v11', '_a', '_b', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '_c = mov %v11'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v12 = div n$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'n$0 = mov %v12'
+      results:
+        availableBefore: ['n$0 / $2']
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v13 = call writeInt(_c)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'x$0 = mov %v13'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v14 = call mod2(n$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14', '_a', '_b', '_c', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '_d = mov %v14'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v15 = div n$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v15', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'n$0 = mov %v15'
+      results:
+        availableBefore: ['n$0 / $2']
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v16 = call writeInt(_d)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v16', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'x$0 = mov %v16'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v17 = call mod2(n$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v17', '_a', '_b', '_c', '_d', '_f', '_g', '_h', 'n$0']
+    - instruction: '_e = mov %v17'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v18 = div n$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v18', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'n$0 = mov %v18'
+      results:
+        availableBefore: ['n$0 / $2']
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v19 = call writeInt(_e)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v19', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'x$0 = mov %v19'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v20 = call mod2(n$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v20', '_a', '_b', '_c', '_d', '_e', '_g', '_h', 'n$0']
+    - instruction: '_f = mov %v20'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v21 = div n$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v21', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'n$0 = mov %v21'
+      results:
+        availableBefore: ['n$0 / $2']
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v22 = call writeInt(_f)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v22', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'x$0 = mov %v22'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v23 = call mod2(n$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v23', '_a', '_b', '_c', '_d', '_e', '_f', '_h', 'n$0']
+    - instruction: '_g = mov %v23'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v24 = div n$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v24', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'n$0 = mov %v24'
+      results:
+        availableBefore: ['n$0 / $2']
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v25 = call writeInt(_g)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v25', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'x$0 = mov %v25'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v26 = call mod2(n$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v26', '_a', '_b', '_c', '_d', '_e', '_f', '_g', 'n$0']
+    - instruction: '_h = mov %v26'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v27 = div n$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v27', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'n$0 = mov %v27'
+      results:
+        availableBefore: ['n$0 / $2']
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v28 = call writeInt(_h)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v28', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v28'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v29 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v29', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v29'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v31 = call cond1()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v31', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v30 = call writeInt(%v31)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v30', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v30'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v32 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v32', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v32'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v34 = call cond2()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v34', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v33 = call writeInt(%v34)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v33', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v33'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v35 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v35', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v35'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v37 = call cond3()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v37', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v36 = call writeInt(%v37)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v36', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v36'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v38 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v38', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v38'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v40 = call cond4()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v40', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v39 = call writeInt(%v40)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v39', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v39'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v41 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v41', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v41'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v43 = call cond5()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v43', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v42 = call writeInt(%v43)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v42', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v42'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v44 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v44', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v44'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v46 = call cond6()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v46', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v45 = call writeInt(%v46)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v45', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v45'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v47 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v47', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v47'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v49 = call cond7()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v49', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v48 = call writeInt(%v49)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v48', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v48'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: '%v50 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v50', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'x$0 = mov %v50'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+  main:
+    - instruction: 'n$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'jmp L43'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'L42:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v51 = call check(n$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v51', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'dummy$0 = mov %v51'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: '%v52 = add n$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v52', '_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
+    - instruction: 'n$0 = mov %v52'
+      results:
+        availableBefore: ['$1 + n$0']
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'L43:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'jle n$0, $255, L42'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']

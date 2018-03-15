@@ -77,6 +77,13 @@ public abstract class IRInstruction {
   public abstract IROperand[] getWrittenOperands();
 
   /**
+   * Returns an identical copy of the instruction using the same operands.
+   *
+   * @return  the copy of the instruction
+   */
+  public abstract IRInstruction clone();
+
+  /**
    * 'accept' method for the visitor pattern (necessary for double dispatch).
    *
    * @param visitor   the visitor that visits this instruction
@@ -460,6 +467,11 @@ public abstract class IRInstruction {
     }
 
     @Override
+    public final NOP clone() {
+      return new NOP();
+    }
+
+    @Override
     public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {
       return visitor.visit(this, parameter);
     }
@@ -509,6 +521,11 @@ public abstract class IRInstruction {
     @Override
     public final IROperand[] getWrittenOperands() {
       return new IROperand[0];
+    }
+
+    @Override
+    public final LABEL clone() {
+      return new LABEL(this.number);
     }
 
     @Override
@@ -568,6 +585,11 @@ public abstract class IRInstruction {
     @Override
     public final String mnemonic() {
       return "mov";
+    }
+
+    @Override
+    public final MOV clone() {
+      return new MOV(this.targetVariable, this.sourceOperand);
     }
 
     @Override
@@ -664,6 +686,11 @@ public abstract class IRInstruction {
     @Override
     public final String mnemonic() {
       return "phi";
+    }
+
+    @Override
+    public final PHI clone() {
+      return new PHI(this.targetVariable, new ArrayList<>(this.sourceOperands));
     }
 
     @Override
@@ -774,6 +801,11 @@ public abstract class IRInstruction {
     }
 
     @Override
+    public final LOAD clone() {
+      return new LOAD(this.targetVariable, this.arrayVariable, this.index);
+    }
+
+    @Override
     public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {
       return visitor.visit(this, parameter);
     }
@@ -872,17 +904,22 @@ public abstract class IRInstruction {
 
     @Override
     public final IROperand[] getReadOperands() {
-      return new IROperand[] {this.index, this.sourceOperand};
+      return new IROperand[] {this.index, this.sourceOperand, this.arrayVariable};
     }
 
     @Override
     public final IROperand[] getWrittenOperands() {
-      return new IROperand[] {this.arrayVariable};
+      return new IROperand[] {};
     }
 
     @Override
     public final String mnemonic() {
       return "store";
+    }
+
+    @Override
+    public final STORE clone() {
+      return new STORE(this.arrayVariable, this.index, this.sourceOperand);
     }
 
     @Override
@@ -922,6 +959,11 @@ public abstract class IRInstruction {
     }
 
     @Override
+    public final ADD clone() {
+      return new ADD(this.targetVariable, this.leftOperand, this.rightOperand);
+    }
+
+    @Override
     public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {
       return visitor.visit(this, parameter);
     }
@@ -948,6 +990,11 @@ public abstract class IRInstruction {
     @Override
     public final String mnemonic() {
       return "sub";
+    }
+
+    @Override
+    public final SUB clone() {
+      return new SUB(this.targetVariable, this.leftOperand, this.rightOperand);
     }
 
     @Override
@@ -980,6 +1027,11 @@ public abstract class IRInstruction {
     }
 
     @Override
+    public final MUL clone() {
+      return new MUL(this.targetVariable, this.leftOperand, this.rightOperand);
+    }
+
+    @Override
     public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {
       return visitor.visit(this, parameter);
     }
@@ -1006,6 +1058,11 @@ public abstract class IRInstruction {
     @Override
     public final String mnemonic() {
       return "div";
+    }
+
+    @Override
+    public final DIV clone() {
+      return new DIV(this.targetVariable, this.leftOperand, this.rightOperand);
     }
 
     @Override
@@ -1046,6 +1103,11 @@ public abstract class IRInstruction {
     }
 
     @Override
+    public final JMP clone() {
+      return new JMP(this.target);
+    }
+
+    @Override
     public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {
       return visitor.visit(this, parameter);
     }
@@ -1079,6 +1141,11 @@ public abstract class IRInstruction {
     }
 
     @Override
+    public final JEQ clone() {
+      return new JEQ(this.target, this.leftOperand, this.rightOperand);
+    }
+
+    @Override
     public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {
       return visitor.visit(this, parameter);
     }
@@ -1104,6 +1171,11 @@ public abstract class IRInstruction {
     @Override
     public final String mnemonic() {
       return "jne";
+    }
+
+    @Override
+    public final JNE clone() {
+      return new JNE(this.target, this.leftOperand, this.rightOperand);
     }
 
     @Override
@@ -1135,6 +1207,11 @@ public abstract class IRInstruction {
     }
 
     @Override
+    public final JLT clone() {
+      return new JLT(this.target, this.leftOperand, this.rightOperand);
+    }
+
+    @Override
     public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {
       return visitor.visit(this, parameter);
     }
@@ -1160,6 +1237,11 @@ public abstract class IRInstruction {
     @Override
     public final String mnemonic() {
       return "jle";
+    }
+
+    @Override
+    public final JLE clone() {
+      return new JLE(this.target, this.leftOperand, this.rightOperand);
     }
 
     @Override
@@ -1191,6 +1273,11 @@ public abstract class IRInstruction {
     }
 
     @Override
+    public final JGT clone() {
+      return new JGT(this.target, this.leftOperand, this.rightOperand);
+    }
+
+    @Override
     public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {
       return visitor.visit(this, parameter);
     }
@@ -1216,6 +1303,11 @@ public abstract class IRInstruction {
     @Override
     public final String mnemonic() {
       return "jge";
+    }
+
+    @Override
+    public final JGE clone() {
+      return new JGE(this.target, this.leftOperand, this.rightOperand);
     }
 
     @Override
@@ -1325,7 +1417,7 @@ public abstract class IRInstruction {
      *                  an argument operand that has already been added before)
      * @param argument  the new argument operand that replaces the old one
      */
-    public final void setArgument(final int index, final IRVariable argument) {
+    public final void setArgument(final int index, final IROperand argument) {
       if (index < 0 || index >= this.arguments.size()) {
         throw new InternalCompilerException("no argument at position " + index);
       }
@@ -1341,6 +1433,12 @@ public abstract class IRInstruction {
     @Override
     public final IROperand[] getReadOperands() {
       return this.arguments.toArray(new IROperand[this.arguments.size()]);
+    }
+
+    @Override
+    public final CALL clone() {
+      return new CALL(this.targetVariable, this.callee, this.returnType,
+          new ArrayList<>(this.arguments));
     }
 
     @Override
@@ -1451,6 +1549,11 @@ public abstract class IRInstruction {
     }
 
     @Override
+    public final RET clone() {
+      return new RET(this.returnValue);
+    }
+
+    @Override
     public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {
       return visitor.visit(this, parameter);
     }
@@ -1487,6 +1590,11 @@ public abstract class IRInstruction {
     }
 
     @Override
+    public final I2R clone() {
+      return new I2R(this.targetVariable, this.castedOperand);
+    }
+
+    @Override
     public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {
       return visitor.visit(this, parameter);
     }
@@ -1511,6 +1619,11 @@ public abstract class IRInstruction {
     @Override
     public final String mnemonic() {
       return "r2i";
+    }
+
+    @Override
+    public final R2I clone() {
+      return new R2I(this.targetVariable, this.castedOperand);
     }
 
     @Override

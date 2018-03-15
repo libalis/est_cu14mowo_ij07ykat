@@ -46,6 +46,7 @@ import static e2c.middleend.ir.IRInstruction.LABEL;
 import static e2c.middleend.ir.IRInstruction.LOAD;
 import static e2c.middleend.ir.IRInstruction.MOV;
 import static e2c.middleend.ir.IRInstruction.MUL;
+import static e2c.middleend.ir.IRInstruction.NOP;
 import static e2c.middleend.ir.IRInstruction.PHI;
 import static e2c.middleend.ir.IRInstruction.R2I;
 import static e2c.middleend.ir.IRInstruction.RET;
@@ -214,8 +215,8 @@ public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
 
     this.callInstructionsToPatch = new ArrayList<CALL>();
 
-    for (final GlobalVariableDeclarationContext globalVariableContext : context
-        .globalVariableDeclaration()) {
+    for (final GlobalVariableDeclarationContext globalVariableContext :
+        context.globalVariableDeclaration()) {
       visit(globalVariableContext);
     }
 
@@ -236,12 +237,15 @@ public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
       call.setReturnType(returnType);
     }
 
+    // restore internal counter for the creation of (globally) unique label names
+    program.restoreLabelCounter();
+
     return new ReturnValue(program);
   }
 
   @Override
-  public final ReturnValue visitGlobalVariableDeclaration(final GlobalVariableDeclarationContext
-      context) {
+  public final ReturnValue visitGlobalVariableDeclaration(
+      final GlobalVariableDeclarationContext context) {
     assert (this.currentProgram != null);
 
     final Type type = visit(context.typeName()).type;
@@ -312,6 +316,9 @@ public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
       function.getInstructions().append(instruction);
     }
 
+    // restore internal counters for the creation of (locally) unique variable names
+    function.restoreRenamingCounters();
+
     defineFunction(function);
 
     return new ReturnValue(function);
@@ -335,8 +342,8 @@ public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
   }
 
   @Override
-  public final ReturnValue visitLocalVariableDeclaration(final LocalVariableDeclarationContext
-      context) {
+  public final ReturnValue visitLocalVariableDeclaration(
+      final LocalVariableDeclarationContext context) {
     assert (this.currentFunction != null);
 
     final Type type = visit(context.typeName()).type;
@@ -409,6 +416,12 @@ public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
   }
 
   @Override
+  public final ReturnValue visitInstructionAlternativeNop(
+      final InstructionAlternativeNopContext context) {
+    return visit(context.nopInstruction());
+  }
+
+  @Override
   public final ReturnValue visitInstructionAlternativeMov(
       final InstructionAlternativeMovContext context) {
     return visit(context.movInstruction());
@@ -472,6 +485,11 @@ public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
   public final ReturnValue visitInstructionAlternativeLabel(
       final InstructionAlternativeLabelContext context) {
     return visit(context.label());
+  }
+
+  @Override
+  public final ReturnValue visitNopInstruction(final NopInstructionContext context) {
+    return new ReturnValue(new NOP());
   }
 
   @Override

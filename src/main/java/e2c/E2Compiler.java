@@ -12,7 +12,11 @@ import e2c.info.SourceInfo;
 import e2c.middleend.interpreter.Interpreter;
 import e2c.middleend.ir.IRProgram;
 import e2c.middleend.ir.visitors.DumpIR;
+import e2c.middleend.optimizer.OptimizationPass;
 import e2c.middleend.optimizer.Optimizer;
+import e2c.middleend.optimizer.analysis.*;
+import e2c.middleend.optimizer.dump.*;
+import e2c.middleend.optimizer.transformation.*;
 import e2c.util.ArgsHandler;
 import e2c.util.CommonOptions;
 import e2c.util.CompilerOptions;
@@ -47,6 +51,7 @@ public final class E2Compiler {
       System.exit(exception.exitCode());
     } catch (final InternalCompilerException exception) {
       System.err.println("[!] an error occured: " + exception.getMessage());
+      exception.printStackTrace();
       System.exit(1);
     }
   }
@@ -98,7 +103,13 @@ public final class E2Compiler {
     final IRProgram irProgram = null;
 
     if (this.compilerOptions.shouldOptimize()) {
-      performOptimizations(irProgram, this.compilerOptions.shouldDumpIR());
+      performOptimizations(irProgram, this.compilerOptions.shouldDumpOptimizationResults(),
+          this.compilerOptions.shouldDumpIR());
+    }
+
+    if (this.compilerOptions.shouldApplyOptimizationPasses()) {
+      applyOptimizationPasses(irProgram, this.compilerOptions.getOptimizationPasses(),
+          this.compilerOptions.shouldDumpIR());
     }
 
     if (this.compilerOptions.shouldDumpIR()) {
@@ -152,13 +163,46 @@ public final class E2Compiler {
    * Applies optimization passes to the given IR program.
    *
    * @param program           the IR program that should be optimized
+   * @param optimizationDumps true, if some of the optimization results should be dumped to files
    * @param dumpAfterEachPass true, if the program's IR code should be dumped to file after each
    *                          optimization pass
    */
   public static final void performOptimizations(final IRProgram program,
-      final boolean dumpAfterEachPass) {
+      final boolean optimizationDumps, final boolean dumpAfterEachPass) {
     final Optimizer optimizer = new Optimizer(dumpAfterEachPass);
-    // TODO add optimization passes here
+
+    // TODO add optimization passes
+
+    if (optimizationDumps) {
+      optimizer.addOptimizationPass(new DumpControlFlowGraph(true));
+    }
+
+    if (optimizationDumps) {
+      optimizer.addOptimizationPass(new DumpDominatorTree());
+    }
+
+    optimizer.optimize(program);
+  }
+
+  /**
+   * Applies a list of specific optimization passes to the given IR program.
+   *
+   * @param program             the IR program that should be optimized
+   * @param optimizationPasses  comma separated list of optimization passes that should be applied
+   * @param dumpAfterEachPass   true, if the program's IR code should be dumped to file after each
+   *                            optimization pass
+   */
+  public static final void applyOptimizationPasses(final IRProgram program,
+      final String optimizationPasses, final boolean dumpAfterEachPass) {
+    final Optimizer optimizer = new Optimizer(dumpAfterEachPass);
+    
+    final String[] passNames = optimizationPasses.split(",");
+    for (final String passName : passNames) {
+      // throws an UnknownOptimizationPassException if pass with the given name does not exist
+      final OptimizationPass optimizationPass = optimizer.createOptimizationPass(passName);
+      optimizer.addOptimizationPass(optimizationPass);
+    }
+
     optimizer.optimize(program);
   }
 
@@ -224,7 +268,7 @@ public final class E2Compiler {
 
     backend.runAssembler(assemblerCodeFileName, objectFileName);
 
-    if (!options.shouldKeepIntermediateFiles()) {
+    if (!options.shouldKeepIntermediateFiles() && !assemblerCodeFileName.equals(objectFileName)) {
       FileUtil.deleteFile(assemblerCodeFileName);
     }
 
@@ -234,7 +278,7 @@ public final class E2Compiler {
 
     backend.runLinker(objectFileName, outputFileName);
 
-    if (!options.shouldKeepIntermediateFiles()) {
+    if (!options.shouldKeepIntermediateFiles() && !objectFileName.equals(outputFileName)) {
       FileUtil.deleteFile(objectFileName);
     }
   }

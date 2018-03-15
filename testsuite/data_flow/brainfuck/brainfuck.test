@@ -1,0 +1,625 @@
+dataFlowResults:
+  searchEnd:
+    - instruction: 'cnt$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: 'jmp L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: '%v0 = load _src[x$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: 'jne %v0, $91, L4'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: '%v1 = add cnt$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_data', '_jmp', '_src', '_srclen', 'x$0']
+    - instruction: 'cnt$0 = mov %v1'
+      results:
+        availableBefore: ['$1 + cnt$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: '%v2 = load _src[x$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', '_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: 'jne %v2, $93, L7'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: 'jne cnt$0, $0, L10'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: 'ret x$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
+    - instruction: 'L10:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: '%v3 = sub cnt$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', '_data', '_jmp', '_src', '_srclen', 'x$0']
+    - instruction: 'cnt$0 = mov %v3'
+      results:
+        availableBefore: ['cnt$0 - $1']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: 'L7:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: '%v4 = add x$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', '_data', '_jmp', '_src', '_srclen', 'cnt$0']
+    - instruction: 'x$0 = mov %v4'
+      results:
+        availableBefore: ['$1 + x$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: 'jlt x$0, _srclen, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: '%v5 = call exit($12)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', '_data', '_jmp', '_src', '_srclen']
+    - instruction: 'cnt$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
+  readInput:
+    - instruction: '_srclen = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
+    - instruction: '%v6 = call readChar()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', '_data', '_jmp', '_src', '_srclen']
+    - instruction: 'inch$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'jmp L13'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'L12:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'jlt _srclen, $10000, L16'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: '%v7 = call exit($11)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7', '_data', '_jmp', '_src', '_srclen']
+    - instruction: 'inch$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'L16:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: '_src[_srclen] = store inch$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
+    - instruction: '%v8 = add _srclen, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8', '_data', '_jmp', '_src']
+    - instruction: '_srclen = mov %v8'
+      results:
+        availableBefore: ['$1 + _srclen']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
+    - instruction: '%v9 = call readChar()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9', '_data', '_jmp', '_src', '_srclen']
+    - instruction: 'inch$0 = mov %v9'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'L13:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'jeq inch$0, $11, L14'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'jeq inch$0, $0, L14'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'jne inch$0, $-1, L12'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'L14:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
+    - instruction: 'inch$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'jmp L21'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'L20:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: '%v10 = load _src[inch$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10', '_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'jne %v10, $91, L24'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: '%v12 = add inch$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12', '_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: '%v11 = call searchEnd(%v12)'
+      results:
+        availableBefore: ['$1 + inch$0']
+        liveAfter: ['%v11', '_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'other$0 = mov %v11'
+      results:
+        availableBefore: ['$1 + inch$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0', 'other$0']
+    - instruction: '_jmp[other$0] = store inch$0'
+      results:
+        availableBefore: ['$1 + inch$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0', 'other$0']
+    - instruction: '_jmp[inch$0] = store other$0'
+      results:
+        availableBefore: ['$1 + inch$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'L24:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: '%v13 = add inch$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', '_data', '_jmp', '_src', '_srclen']
+    - instruction: 'inch$0 = mov %v13'
+      results:
+        availableBefore: ['$1 + inch$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'L21:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'jne inch$0, _srclen, L20'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
+  run:
+    - instruction: 'ip$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'ip$0']
+    - instruction: 'dp$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jmp L67'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L26:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v14 = load _src[ip$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14', '_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'ins$0 = mov %v14'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: 'jne ins$0, $46, L30'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: '%v16 = load _data[dp$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v16', '_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v15 = call writeChar(%v16)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v15', '_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'dummy$0 = mov %v15'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v17 = add ip$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v17', '_data', '_jmp', '_src', '_srclen', 'dp$0']
+    - instruction: 'ip$0 = mov %v17'
+      results:
+        availableBefore: ['$1 + ip$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jmp L67'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L30:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: 'jne ins$0, $44, L33'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: '%v18 = call readChar()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v18', '_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '_data[dp$0] = store %v18'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v19 = add ip$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v19', '_data', '_jmp', '_src', '_srclen', 'dp$0']
+    - instruction: 'ip$0 = mov %v19'
+      results:
+        availableBefore: ['$1 + ip$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jmp L67'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L33:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: 'jne ins$0, $60, L36'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: '%v20 = sub dp$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v20', '_data', '_jmp', '_src', '_srclen', 'ip$0']
+    - instruction: 'dp$0 = mov %v20'
+      results:
+        availableBefore: ['dp$0 - $1']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jge dp$0, $0, L39'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'dp$0 = mov $9999'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L39:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v21 = add ip$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v21', '_data', '_jmp', '_src', '_srclen', 'dp$0']
+    - instruction: 'ip$0 = mov %v21'
+      results:
+        availableBefore: ['$1 + ip$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jmp L67'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L36:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: 'jne ins$0, $62, L42'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: '%v22 = add dp$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v22', '_data', '_jmp', '_src', '_srclen', 'ip$0']
+    - instruction: 'dp$0 = mov %v22'
+      results:
+        availableBefore: ['$1 + dp$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jne dp$0, $10000, L45'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'dp$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L45:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v23 = add ip$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v23', '_data', '_jmp', '_src', '_srclen', 'dp$0']
+    - instruction: 'ip$0 = mov %v23'
+      results:
+        availableBefore: ['$1 + ip$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jmp L67'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L42:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: 'jne ins$0, $43, L48'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: '%v24 = load _data[dp$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v24', '_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v25 = add %v24, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v25', '_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'tmp$0 = mov %v25'
+      results:
+        availableBefore: ['$1 + %v24']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0', 'tmp$0']
+    - instruction: 'jne tmp$0, $256, L51'
+      results:
+        availableBefore: ['$1 + %v24']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0', 'tmp$0']
+    - instruction: '_data[dp$0] = store $0'
+      results:
+        availableBefore: ['$1 + %v24']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jmp L52'
+      results:
+        availableBefore: ['$1 + %v24']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L51:'
+      results:
+        availableBefore: ['$1 + %v24']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0', 'tmp$0']
+    - instruction: '_data[dp$0] = store tmp$0'
+      results:
+        availableBefore: ['$1 + %v24']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L52:'
+      results:
+        availableBefore: ['$1 + %v24']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v26 = add ip$0, $1'
+      results:
+        availableBefore: ['$1 + %v24']
+        liveAfter: ['%v26', '_data', '_jmp', '_src', '_srclen', 'dp$0']
+    - instruction: 'ip$0 = mov %v26'
+      results:
+        availableBefore: ['$1 + %v24', '$1 + ip$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jmp L67'
+      results:
+        availableBefore: ['$1 + %v24']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L48:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: 'jne ins$0, $45, L54'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: '%v27 = load _data[dp$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v27', '_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v28 = sub %v27, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v28', '_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'tmp$1 = mov %v28'
+      results:
+        availableBefore: ['%v27 - $1']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0', 'tmp$1']
+    - instruction: 'jne tmp$1, $-1, L57'
+      results:
+        availableBefore: ['%v27 - $1']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0', 'tmp$1']
+    - instruction: '_data[dp$0] = store $255'
+      results:
+        availableBefore: ['%v27 - $1']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jmp L58'
+      results:
+        availableBefore: ['%v27 - $1']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L57:'
+      results:
+        availableBefore: ['%v27 - $1']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0', 'tmp$1']
+    - instruction: '_data[dp$0] = store tmp$1'
+      results:
+        availableBefore: ['%v27 - $1']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L58:'
+      results:
+        availableBefore: ['%v27 - $1']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v29 = add ip$0, $1'
+      results:
+        availableBefore: ['%v27 - $1']
+        liveAfter: ['%v29', '_data', '_jmp', '_src', '_srclen', 'dp$0']
+    - instruction: 'ip$0 = mov %v29'
+      results:
+        availableBefore: ['$1 + ip$0', '%v27 - $1']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jmp L67'
+      results:
+        availableBefore: ['%v27 - $1']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L54:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: 'jne ins$0, $91, L60'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: '%v30 = load _data[dp$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v30', '_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jne %v30, $0, L63'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v31 = load _jmp[ip$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v31', '_data', '_jmp', '_src', '_srclen', 'dp$0']
+    - instruction: '%v32 = add %v31, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v32', '_data', '_jmp', '_src', '_srclen', 'dp$0']
+    - instruction: 'ip$0 = mov %v32'
+      results:
+        availableBefore: ['$1 + %v31']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jmp L64'
+      results:
+        availableBefore: ['$1 + %v31']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L63:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v33 = add ip$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v33', '_data', '_jmp', '_src', '_srclen', 'dp$0']
+    - instruction: 'ip$0 = mov %v33'
+      results:
+        availableBefore: ['$1 + ip$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L64:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jmp L67'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L60:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
+    - instruction: 'jne ins$0, $93, L66'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v34 = load _jmp[ip$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v34', '_data', '_jmp', '_src', '_srclen', 'dp$0']
+    - instruction: 'ip$0 = mov %v34'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jmp L67'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L66:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: '%v35 = add ip$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v35', '_data', '_jmp', '_src', '_srclen', 'dp$0']
+    - instruction: 'ip$0 = mov %v35'
+      results:
+        availableBefore: ['$1 + ip$0']
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L67:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'jlt ip$0, _srclen, L26'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
+  main:
+    - instruction: '%v36 = call readInput()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v36', '_data', '_jmp', '_src', '_srclen']
+    - instruction: 'dummy$0 = mov %v36'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
+    - instruction: '%v37 = call run()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v37', '_data', '_jmp', '_src', '_srclen']
+    - instruction: 'dummy$0 = mov %v37'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']

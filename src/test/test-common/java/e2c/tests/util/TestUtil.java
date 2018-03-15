@@ -2,6 +2,8 @@ package e2c.tests.util;
 
 import e2c.errors.CompilationError;
 import e2c.info.SourcePosition;
+import e2c.middleend.ir.IRFunction;
+import e2c.middleend.ir.IRInstruction;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -122,6 +124,20 @@ public final class TestUtil {
    */
   public static final void findTestResources(final String resourcePath,
       final List<String[]> testResources) throws IOException {
+    findTestResources(resourcePath, "e2", testResources);
+  }
+
+  /**
+   * Finds all test files (*.test) in the given resource path and adds them to the given list.
+   *
+   * @param resourcePath          the resource path in which the test files should be searched for
+   * @param programFileExtension  the file extension of the corresponding input program ("e2" or
+   *                              "ir")
+   * @param testResources         the list to which the test files should be added
+   * @throws IOException          if some IO operation fails
+   */
+  public static final void findTestResources(final String resourcePath,
+      final String programFileExtension, final List<String[]> testResources) throws IOException {
     final List<String> resourceFileNames = TestUtil.getResourceFileNames(resourcePath, false);
 
     for (final String resourceFileName : resourceFileNames) {
@@ -129,7 +145,7 @@ public final class TestUtil {
       if (resourceFileName.matches(FILENAME_PATTERN)) {
         final String resourceNameTestData = resourceFileName;
         final String resourceNameProgram =
-            resourceNameTestData.replaceAll(FILENAME_PATTERN, "$1.e2");
+            resourceNameTestData.replaceAll(FILENAME_PATTERN, "$1." + programFileExtension);
         testResources.add(new String[] {resourceNameProgram, resourceNameTestData});
       }
     }
@@ -144,15 +160,40 @@ public final class TestUtil {
    */
   public static final void findTestPrograms(final String resourcePath,
       final List<String[]> testPrograms) throws IOException {
+    findTestPrograms(resourcePath, "e2", true, testPrograms);
+  }
+
+  /**
+   * Finds all test programs (*.e2 or *.ir) in the given resource path and adds them to the given
+   * list.
+   *
+   * @param resourcePath          the resource path in which the test programs should be searched
+                                  for
+   * @param programFileExtension  the file extension of the program files that should be searched
+   *                              for
+   * @param needsTestData         specifies whether the test programs need additional test data
+   *                              stored in sub directories
+   * @param testPrograms          the list to which the test programs should be added
+   * @throws IOException          if some IO operation fails
+   */
+  public static final void findTestPrograms(final String resourcePath,
+      final String programFileExtension, final boolean needsTestData,
+      final List<String[]> testPrograms) throws IOException {
     final List<String> resourceFileNames = TestUtil.getResourceFileNames(resourcePath, false);
 
     for (final String resourceFileName : resourceFileNames) {
-      if (resourceFileName.endsWith(".e2")) {
+      if (resourceFileName.endsWith("." + programFileExtension)) {
         final String testProgramDirectory = (new File(resourceFileName)).getParent();
+
         final List<String> testSubDirectories =
             TestUtil.getResourceFileNames(testProgramDirectory, true);
-        for (final String testSubDirectory : testSubDirectories) {
-          testPrograms.add(new String[] {resourceFileName, testSubDirectory});
+
+        if (needsTestData) {
+          for (final String testSubDirectory : testSubDirectories) {
+            testPrograms.add(new String[] {resourceFileName, testSubDirectory});
+          }
+        } else {
+          testPrograms.add(new String[] {resourceFileName, testProgramDirectory});
         }
       }
     }
@@ -276,6 +317,22 @@ public final class TestUtil {
     }
 
     return errorPositions;
+  }
+
+  /**
+   * Returns the number of instructions of a IR function.
+   *
+   * @param function  the IR function for which the number of instructions should be determined
+   * @return          the number of instructions of the given IR function
+   */
+  public static final int numberOfInstructions(final IRFunction function) {
+    int count = 0;
+
+    for (final IRInstruction instruction : function.getInstructions()) {
+      ++count;
+    }
+
+    return count;
   }
 
 }

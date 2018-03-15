@@ -1,0 +1,131 @@
+# source program: /home/kreutzer/teaching/e2/examples/sort.e2
+
+.global _in : int[10]
+
+.func exchange : int
+  .param x$0 : int
+  .param y$0 : int
+  .local t$0 : int
+  .virt %v0 %v1 : int
+  .code
+      %v0 = load _in[x$0]
+      t$0 = mov %v0
+      %v1 = load _in[y$0]
+      _in[x$0] = store %v1
+      _in[y$0] = store t$0
+      ret $0
+
+.func partition : int
+  .param a$0 : int
+  .param i$0 : int
+  .param j$0 : int
+  .local v$0 k$0 d$0 : int
+  .virt %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 : int
+  .code
+      %v2 = add j$0, $1
+      j$0 = mov %v2
+      k$0 = mov i$0
+      %v3 = add a$0, k$0
+      %v4 = load _in[%v3]
+      v$0 = mov %v4
+      jmp L10
+    L0:
+      %v5 = add i$0, $1
+      i$0 = mov %v5
+      jmp L4
+    L3:
+      %v6 = add i$0, $1
+      i$0 = mov %v6
+    L4:
+      %v7 = add a$0, i$0
+      %v8 = load _in[%v7]
+      jlt %v8, v$0, L3
+      %v9 = sub j$0, $1
+      j$0 = mov %v9
+      jmp L7
+    L6:
+      %v10 = sub j$0, $1
+      j$0 = mov %v10
+    L7:
+      %v11 = add a$0, j$0
+      %v12 = load _in[%v11]
+      jgt %v12, v$0, L6
+      jge i$0, j$0, L10
+      %v14 = add a$0, i$0
+      %v15 = add a$0, j$0
+      %v13 = call exchange(%v14, %v15)
+      d$0 = mov %v13
+    L10:
+      jlt i$0, j$0, L0
+      %v17 = add a$0, k$0
+      %v18 = add a$0, j$0
+      %v16 = call exchange(%v17, %v18)
+      d$0 = mov %v16
+      ret j$0
+
+.func quick : int
+  .param a$0 : int
+  .param lb$0 : int
+  .param ub$0 : int
+  .local k$0 d$0 : int
+  .virt %v19 %v20 %v21 %v22 %v23 : int
+  .code
+      jlt lb$0, ub$0, L13
+      ret $0
+    L13:
+      %v19 = call partition(a$0, lb$0, ub$0)
+      k$0 = mov %v19
+      %v21 = sub k$0, $1
+      %v20 = call quick(a$0, lb$0, %v21)
+      d$0 = mov %v20
+      %v23 = add k$0, $1
+      %v22 = call quick(a$0, %v23, ub$0)
+      d$0 = mov %v22
+      ret $0
+
+.func main : int
+  .local i$0 d$0 : int
+  .virt %v24 %v25 %v26 %v27 %v28 %v29 %v30 %v31 %v32 %v33 %v34 : int
+  .code
+      _in[$0] = store $10
+      _in[$1] = store $32
+      _in[$2] = store $-1
+      _in[$3] = store $567
+      _in[$4] = store $3
+      _in[$5] = store $18
+      _in[$6] = store $1
+      _in[$7] = store $-51
+      _in[$8] = store $789
+      _in[$9] = store $0
+      i$0 = mov $0
+      jmp L16
+    L15:
+      %v25 = load _in[i$0]
+      %v24 = call writeInt(%v25)
+      d$0 = mov %v24
+      %v26 = call writeChar($32)
+      d$0 = mov %v26
+      %v27 = add i$0, $1
+      i$0 = mov %v27
+    L16:
+      jlt i$0, $10, L15
+      %v28 = call writeChar($10)
+      d$0 = mov %v28
+      %v29 = call quick($0, $0, $9)
+      d$0 = mov %v29
+      i$0 = mov $0
+      jmp L19
+    L18:
+      %v31 = load _in[i$0]
+      %v30 = call writeInt(%v31)
+      d$0 = mov %v30
+      %v32 = call writeChar($32)
+      d$0 = mov %v32
+      %v33 = add i$0, $1
+      i$0 = mov %v33
+    L19:
+      jlt i$0, $10, L18
+      %v34 = call writeChar($10)
+      d$0 = mov %v34
+      ret $0
+

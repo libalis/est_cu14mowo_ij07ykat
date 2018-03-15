@@ -5,13 +5,11 @@ import e2c.errors.middleend.InvalidIRException;
 import e2c.errors.middleend.InvalidIRInstructionException;
 import e2c.frontend.ast.Program;
 import e2c.frontend.parser.E2Parser;
-import e2c.frontend.semantics.values.IntValue;
-import e2c.frontend.semantics.values.RealValue;
 import e2c.info.SourceInfo;
 import e2c.middleend.interpreter.Interpreter;
-import e2c.middleend.interpreter.LibraryImplementation;
 import e2c.middleend.ir.IRProgram;
 import e2c.middleend.ir.visitors.IRSanitizer;
+import e2c.tests.util.TestLibraryImplementation;
 import e2c.tests.util.TestUtil;
 import e2c.util.FileUtil;
 
@@ -20,13 +18,10 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.junit.runners.Parameterized.Parameters;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
@@ -74,106 +69,6 @@ public final class IRGeneratorTest {
   public IRGeneratorTest(final String resourceNameProgram, final String resourceNameSubDirectory) {
     this.resourceNameProgram = resourceNameProgram;
     this.resourceNameSubDirectory = resourceNameSubDirectory;
-  }
-
-  private static final class TestLibraryImplementation implements LibraryImplementation {
-
-    private final Scanner inputScanner;
-    private final BufferedReader inputReader;
-
-    private final StringBuilder outputBuilder;
-
-    private int timeCounter;
-
-    public TestLibraryImplementation(final File inputFile) throws Throwable {
-      this.inputReader = new BufferedReader(new FileReader(inputFile));
-      this.inputScanner = new Scanner(this.inputReader);
-
-      this.outputBuilder = new StringBuilder();
-      this.timeCounter = 130391;
-    }
-
-    @Override
-    public final IntValue writeChar(final IntValue value) {
-      final char character = value.toChar();
-      this.outputBuilder.append(character);
-
-      return IntValue.ONE;
-    }
-
-    @Override
-    public final IntValue readChar() {
-      try {
-        this.inputScanner.useDelimiter("");
-        if (this.inputScanner.hasNext()) {
-          final long characterValue = this.inputScanner.next().charAt(0);
-          this.inputScanner.reset();
-
-          return IntValue.valueOf(characterValue);
-        } else {
-          this.inputScanner.reset();
-
-          fail("no more character to read");
-          return IntValue.ZERO;
-        }
-      } catch (final Throwable throwable) {
-        fail("unable to read next character: " + throwable.getMessage());
-        return IntValue.ZERO;
-      }
-    }
-
-    @Override
-    public final IntValue writeInt(final IntValue value) {
-      final String string = value.toString();
-      this.outputBuilder.append(string);
-
-      return IntValue.valueOf(string.length());
-    }
-
-    @Override
-    public final IntValue readInt() {
-      if (this.inputScanner.hasNextLong()) {
-        final long value = this.inputScanner.nextLong();
-        return IntValue.valueOf(value);
-      } else {
-        fail("no more int to read");
-        return IntValue.ZERO;
-      }
-    }
-
-    @Override
-    public final IntValue writeReal(final RealValue value) {
-      final String string = value.toString();
-      this.outputBuilder.append(string);
-
-      return IntValue.valueOf(string.length());
-    }
-
-    @Override
-    public final RealValue readReal() {
-      if (this.inputScanner.hasNextDouble()) {
-        return RealValue.valueOf(this.inputScanner.nextDouble());
-      } else {
-        fail("no more real to read");
-        return RealValue.ZERO;
-      }
-    }
-
-    @Override
-    public final IntValue exit(final IntValue value) {
-      // do nothing -- exiting the program is handled in the interpreter
-      return value;
-    }
-
-    @Override
-    public final IntValue time() {
-      return IntValue.valueOf(++this.timeCounter);
-    }
-
-    public final String getOutput() {
-      return this.outputBuilder.toString();
-    }
-
   }
 
   private static final byte getExpectedExitCode(final File resourceExitCode) {

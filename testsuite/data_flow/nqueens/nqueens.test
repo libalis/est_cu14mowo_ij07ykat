@@ -1,0 +1,558 @@
+dataFlowResults:
+  queensMessage:
+    - instruction: '%v0 = call writeChar($62)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v1 = call writeChar($62)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v2 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v2'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v3 = call writeChar($83)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v4 = call writeChar($116)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v4'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v5 = call writeChar($97)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v6 = call writeChar($114)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v7 = call writeChar($116)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v8 = call writeChar($105)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v9 = call writeChar($110)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v9'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v10 = call writeChar($103)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v10'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v11 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v11', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v11'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v12 = call writeChar($110)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v12'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v13 = call writeChar($81)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v13'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v14 = call writeChar($117)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v14'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v15 = call writeChar($101)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v15', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v15'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v16 = call writeChar($101)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v16', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v16'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v17 = call writeChar($110)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v17', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v17'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v18 = call writeChar($115)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v18', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v18'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v19 = call writeChar($46)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v19', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v19'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v20 = call writeChar($46)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v20', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v20'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v21 = call writeChar($46)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v21', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v21'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v22 = call writeChar($9)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v22', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v22'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v23 = call writeChar($9)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v23', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v23'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v24 = call writeChar($9)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v24', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v24'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'dummy$0']
+    - instruction: 'ret dummy$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+  finished:
+    - instruction: '%v26 = call time()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v26', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v27 = sub %v26, _startTime'
+      results:
+        availableBefore: []
+        liveAfter: ['%v27', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v25 = call writeInt(%v27)'
+      results:
+        availableBefore: ['%v26 - _startTime']
+        liveAfter: ['%v25', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v25'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v28 = call writeChar($109)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v28', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v28'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v29 = call writeChar($115)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v29', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v29'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v30 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v30', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v30'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'dummy$0']
+    - instruction: 'ret dummy$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+  queens:
+    - instruction: 'r$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'n$0', 'r$0']
+    - instruction: 'd$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: 'jmp L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v31 = load _rows[r$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v31', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: 'jeq %v31, $0, L4'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v32 = sub r$0, c$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v32', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v33 = add %v32, n$0'
+      results:
+        availableBefore: ['r$0 - c$0']
+        liveAfter: ['%v33', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v34 = sub %v33, $1'
+      results:
+        availableBefore: ['%v32 + n$0', 'r$0 - c$0']
+        liveAfter: ['%v34', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v35 = load _up[%v34]'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', 'r$0 - c$0']
+        liveAfter: ['%v35', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: 'jeq %v35, $0, L4'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', 'r$0 - c$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v36 = add r$0, c$0'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', 'r$0 - c$0']
+        liveAfter: ['%v36', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v37 = load _down[%v36]'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v37', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: 'jeq %v37, $0, L4'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '_rows[r$0] = store $0'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v38 = sub r$0, c$0'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v38', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v39 = add %v38, n$0'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v39', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v40 = sub %v39, $1'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', '%v38 + n$0', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v40', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '_up[%v40] = store $0'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v41 = add r$0, c$0'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v41', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '_down[%v41] = store $0'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v42 = sub n$0, $1'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v42', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: 'jne c$0, %v42, L9'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'L9:'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v44 = add c$0, $1'
+      results:
+        availableBefore: ['%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['%v44', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v43 = call queens(%v44, n$0)'
+      results:
+        availableBefore: ['$1 + c$0', '%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['%v43', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v45 = add d$0, %v43'
+      results:
+        availableBefore: ['$1 + c$0', '%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['%v45', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'n$0', 'r$0']
+    - instruction: 'd$0 = mov %v45'
+      results:
+        availableBefore: ['$1 + c$0', '%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', '%v43 + d$0', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '_rows[r$0] = store $1'
+      results:
+        availableBefore: ['$1 + c$0', '%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v46 = sub r$0, c$0'
+      results:
+        availableBefore: ['$1 + c$0', '%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['%v46', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v47 = add %v46, n$0'
+      results:
+        availableBefore: ['$1 + c$0', '%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['%v47', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v48 = sub %v47, $1'
+      results:
+        availableBefore: ['$1 + c$0', '%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', '%v46 + n$0', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['%v48', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '_up[%v48] = store $1'
+      results:
+        availableBefore: ['$1 + c$0', '%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', '%v46 + n$0', '%v47 - $1', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v49 = add r$0, c$0'
+      results:
+        availableBefore: ['$1 + c$0', '%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', '%v46 + n$0', '%v47 - $1', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['%v49', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '_down[%v49] = store $1'
+      results:
+        availableBefore: ['$1 + c$0', '%v32 + n$0', '%v33 - $1', '%v38 + n$0', '%v39 - $1', '%v46 + n$0', '%v47 - $1', 'c$0 + r$0', 'n$0 - $1', 'r$0 - c$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: '%v50 = add r$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v50', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0']
+    - instruction: 'r$0 = mov %v50'
+      results:
+        availableBefore: ['$1 + r$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: 'jlt r$0, n$0, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'c$0', 'd$0', 'n$0', 'r$0']
+    - instruction: 'ret d$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+  queensWrapper:
+    - instruction: '%v51 = call queensMessage()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v51', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'n$0']
+    - instruction: 'i$0 = mov %v51'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'n$0']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: 'jmp L12'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: 'L11:'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: '_up[i$0] = store $1'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: '_down[i$0] = store $1'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: '%v52 = add i$0, $1'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['%v52', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'n$0']
+    - instruction: 'i$0 = mov %v52'
+      results:
+        availableBefore: ['$1 + i$0', '$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: 'L12:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: '%v53 = mul $2, n$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v53', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: 'jlt i$0, %v53, L11'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: 'jmp L15'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: 'L14:'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: '_rows[i$0] = store $1'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: '%v54 = add i$0, $1'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['%v54', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'n$0']
+    - instruction: 'i$0 = mov %v54'
+      results:
+        availableBefore: ['$1 + i$0', '$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: 'L15:'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: 'jlt i$0, n$0, L14'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'i$0', 'n$0']
+    - instruction: '%v55 = call queens($0, n$0)'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['%v55', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'j$0 = mov %v55'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'j$0']
+    - instruction: '%v56 = call finished()'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['%v56', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'j$0']
+    - instruction: 'i$0 = mov %v56'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width', 'j$0']
+    - instruction: '%v57 = call writeInt(j$0)'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['%v57', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'i$0 = mov %v57'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v58 = call writeChar($10)'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['%v58', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'i$0 = mov %v58'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: ['$2 * n$0']
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+  main:
+    - instruction: '%v59 = call time()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v59', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_up', '_width']
+    - instruction: '_startTime = mov %v59'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: '%v60 = call queensWrapper($12)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v60', '_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'dummy$0 = mov %v60'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_globalSeed', '_height', '_maxValue', '_rows', '_startTime', '_up', '_width']

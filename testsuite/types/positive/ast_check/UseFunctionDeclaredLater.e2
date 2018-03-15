@@ -1,0 +1,7 @@
+func main(): int
+  return d();
+end
+
+func d(): int
+  return 2;
+end

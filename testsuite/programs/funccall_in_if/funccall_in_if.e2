@@ -1,0 +1,15 @@
+func d(): int
+  if c() > 0 then
+    return 2;
+  end
+end
+
+func c(): int
+  if 1 < 2 then
+    return 1;
+  end
+end
+
+func main(): int
+  return d();
+end

@@ -1,0 +1,121 @@
+# source program: /home/kreutzer/teaching/e2/examples/unionfind.e2
+
+.global _parent : int[10]
+
+.func reset : int
+  .local i$0 : int
+  .virt %v0 : int
+  .code
+      i$0 = mov $0
+      jmp L1
+    L0:
+      _parent[i$0] = store i$0
+      %v0 = add i$0, $1
+      i$0 = mov %v0
+    L1:
+      jlt i$0, $10, L0
+      ret $0
+
+.func printParent : int
+  .local i$0 dummy$0 : int
+  .virt %v1 %v2 %v3 %v4 %v5 %v6 %v7 : int
+  .code
+      %v1 = call writeChar($91)
+      dummy$0 = mov %v1
+      i$0 = mov $0
+      jmp L4
+    L3:
+      %v3 = load _parent[i$0]
+      %v2 = call writeInt(%v3)
+      dummy$0 = mov %v2
+      %v4 = call writeChar($32)
+      dummy$0 = mov %v4
+      %v5 = add i$0, $1
+      i$0 = mov %v5
+    L4:
+      jlt i$0, $10, L3
+      %v6 = call writeChar($93)
+      dummy$0 = mov %v6
+      %v7 = call writeChar($10)
+      dummy$0 = mov %v7
+      ret $0
+
+.func find : int
+  .param i$0 : int
+  .virt %v8 %v9 %v10 %v11 %v12 %v13 : int
+  .code
+      %v8 = load _parent[i$0]
+      %v9 = load _parent[%v8]
+      %v10 = load _parent[i$0]
+      jeq %v9, %v10, L7
+      %v12 = load _parent[i$0]
+      %v11 = call find(%v12)
+      _parent[i$0] = store %v11
+    L7:
+      %v13 = load _parent[i$0]
+      ret %v13
+
+.func union : int
+  .param i$0 : int
+  .param j$0 : int
+  .virt %v14 %v15 %v16 : int
+  .code
+      %v14 = call find(j$0)
+      %v15 = call find(i$0)
+      _parent[%v15] = store %v14
+      %v16 = call find(j$0)
+      ret %v16
+
+.func main : int
+  .local dummy$0 inChar$0 i$0 j$0 i$1 : int
+  .virt %v17 %v18 %v19 %v20 %v21 %v22 %v23 %v24 %v25 %v26 %v27 %v28 %v29 %v30 %v31 : int
+  .code
+      %v17 = call reset()
+      dummy$0 = mov %v17
+      jmp L26
+    L9:
+      %v18 = call readChar()
+      inChar$0 = mov %v18
+      jeq inChar$0, $32, L13
+      jeq inChar$0, $10, L13
+      %v19 = call printParent()
+      dummy$0 = mov %v19
+    L13:
+      jne inChar$0, $113, L17
+      ret $0
+    L17:
+      jne inChar$0, $114, L20
+      %v20 = call reset()
+      dummy$0 = mov %v20
+      %v21 = call readChar()
+      dummy$0 = mov %v21
+      jmp L26
+    L20:
+      jne inChar$0, $117, L23
+      %v22 = call readChar()
+      dummy$0 = mov %v22
+      %v23 = call readInt()
+      i$0 = mov %v23
+      %v24 = call readInt()
+      j$0 = mov %v24
+      %v25 = call union(i$0, j$0)
+      i$0 = mov %v25
+      %v26 = call writeInt(i$0)
+      dummy$0 = mov %v26
+      %v27 = call writeChar($10)
+      dummy$0 = mov %v27
+      jmp L26
+    L23:
+      jne inChar$0, $102, L26
+      %v28 = call readInt()
+      i$1 = mov %v28
+      %v29 = call find(i$1)
+      i$1 = mov %v29
+      %v30 = call writeInt(i$1)
+      dummy$0 = mov %v30
+      %v31 = call writeChar($10)
+      dummy$0 = mov %v31
+    L26:
+      jeq $1, $1, L9
+      ret $0
+

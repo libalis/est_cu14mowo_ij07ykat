@@ -115,8 +115,12 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
     protected final Map<IRVariable, NumericValue<?>> primitiveValues;
     protected final Map<IRVariable, InterpreterArray> arrayValues;
 
-    public VariableValues(final Interpreter.ProgramState programState) {
+    protected final boolean warnIfUnitialized;
+
+    public VariableValues(final Interpreter.ProgramState programState,
+        final boolean warnIfUnitialized) {
       this.programState = programState;
+      this.warnIfUnitialized = warnIfUnitialized;
 
       this.primitiveValues = new HashMap<IRVariable, NumericValue<?>>();
       this.arrayValues = new HashMap<IRVariable, InterpreterArray>();
@@ -137,18 +141,22 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
         if (this.primitiveValues.containsKey(variable)) {
           return this.primitiveValues.get(variable);
         } else {
-          System.out.format(
-              "WARNING: access of uninitialized variable '%s' at instruction '%s'\n",
-              variable, this.programState.currentInstruction);
+          if (this.warnIfUnitialized) {
+            System.out.format(
+                "WARNING: access of uninitialized variable '%s' at instruction '%s'\n",
+                variable, this.programState.currentInstruction);
+          }
           return IntValue.ZERO;
         }
       } else if (RealType.equals(type)) {
         if (this.primitiveValues.containsKey(variable)) {
           return this.primitiveValues.get(variable);
         } else {
-          System.out.format(
-              "WARNING: access of uninitialized variable '%s' at instruction '%s'\n",
-              variable, this.programState.currentInstruction);
+          if (this.warnIfUnitialized) {
+            System.out.format(
+                "WARNING: access of uninitialized variable '%s' at instruction '%s'\n",
+                variable, this.programState.currentInstruction);
+          }
           return RealValue.ZERO;
         }
       } else {
@@ -203,9 +211,9 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
     private final CALL returnAddress;
 
-    public StackFrame(final Interpreter.ProgramState programState,
+    public StackFrame(final Interpreter.ProgramState programState, final boolean warnIfUnitialized,
         final IRFunction function, final CALL returnAddress) {
-      super(programState);
+      super(programState, warnIfUnitialized);
 
       this.function = function;
       this.returnAddress = returnAddress;
@@ -234,10 +242,10 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
     private IRInstruction currentInstruction;
 
-    public ProgramState(final IRProgram program, final LibraryImplementation
-        libraryImplementation) {
+    public ProgramState(final IRProgram program, final boolean warnIfUnitialized,
+        final LibraryImplementation libraryImplementation) {
       this.program = program;
-      this.globalVariables = new VariableValues(this);
+      this.globalVariables = new VariableValues(this, warnIfUnitialized);
       this.stackFrames = new ArrayList<StackFrame>();
       this.libraryImplementation = libraryImplementation;
     }
@@ -334,6 +342,30 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
   }
 
+
+  // ***********************************************************************************************
+
+
+  private final boolean warnIfUnitialized;
+
+
+  /**
+   * Creates a new instance of the interpreter that warns if uninitialized variables are accessed.
+   */
+  public Interpreter() {
+    this(true);
+  }
+
+  /**
+   * Creates a new instance of the interpreter.
+   *
+   * @param warnIfUnitialized specifies whether the interpreter should print warnings if
+   *                          uninitialized variables are accessed
+   */
+  public Interpreter(final boolean warnIfUnitialized) {
+    this.warnIfUnitialized = warnIfUnitialized;
+  }
+
   private final IRFunction findFunction(final String functionName, final ProgramState
       programState) {
     for (final IRFunction function : programState.getProgram().getFunctions()) {
@@ -353,7 +385,8 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
   private final StackFrame createStackFrame(final ProgramState programState,
       final IRFunction function, final CALL call) {
-    final StackFrame stackFrame = new StackFrame(programState, function, call);
+    final StackFrame stackFrame =
+        new StackFrame(programState, this.warnIfUnitialized, function, call);
 
     final List<IRVariable> localVariables = function.getLocalVariables();
     for (final IRVariable localVariable : localVariables) {
@@ -427,7 +460,8 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
    */
   public final IntValue interpret(final IRProgram program,
       final LibraryImplementation libraryImplementation) {
-    final ProgramState programState = new ProgramState(program, libraryImplementation);
+    final ProgramState programState =
+        new ProgramState(program, this.warnIfUnitialized, libraryImplementation);
     program.accept(this, programState);
 
     return programState.getExitCode();

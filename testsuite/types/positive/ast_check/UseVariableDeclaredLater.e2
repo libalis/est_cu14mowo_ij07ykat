@@ -1,0 +1,5 @@
+func main(): int
+  d := 2;
+  return d;
+end
+var d : int;

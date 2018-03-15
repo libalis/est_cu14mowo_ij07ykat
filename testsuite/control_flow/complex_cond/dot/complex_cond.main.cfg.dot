@@ -1,0 +1,16 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>n$0 = mov $0<BR ALIGN="LEFT"/>jmp L43<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>L42:<BR ALIGN="LEFT"/>%v51 = call check(n$0)<BR ALIGN="LEFT"/>dummy$0 = mov %v51<BR ALIGN="LEFT"/>%v52 = add n$0, $1<BR ALIGN="LEFT"/>n$0 = mov %v52<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>L43:<BR ALIGN="LEFT"/>jle n$0, $255, L42<BR ALIGN="LEFT"/>>];
+  b5 [shape=box, label=<<B>B5</B><BR/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b4;
+  b3 -> b4;
+  b4 -> b3;
+  b4 -> b5;
+  b5 -> b1;
+}

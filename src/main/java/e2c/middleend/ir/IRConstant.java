@@ -38,4 +38,19 @@ public abstract class IRConstant<V extends NumericValue> extends IROperand {
   @Override
   public abstract String toString();
 
+  @Override
+  public final int hashCode() {
+    return this.value.hashCode();
+  }
+
+  @Override
+  public final boolean equals(final Object other) {
+    if (!(other instanceof IRConstant)) {
+      return false;
+    }
+
+    final IRConstant<?> otherConstant = (IRConstant) other;
+    return this.value.equals(otherConstant.value);
+  }
+
 }

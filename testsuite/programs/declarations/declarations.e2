@@ -1,0 +1,14 @@
+func main(): int
+  var a : int;
+
+  a := b;
+  b := a;
+  a := d();
+  return a;
+end
+
+func d(): int
+  return 2;
+end
+
+var b : int;

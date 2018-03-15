@@ -1,0 +1,118 @@
+expectedCFGs:
+  print:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['B4']
+      'B3': ['B4']
+      'B4': ['B3', 'B5']
+      'B5': ['EXIT']
+  queens:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['B11']
+      'B3': ['B4', 'B10']
+      'B4': ['B5', 'B10']
+      'B5': ['B6', 'B10']
+      'B6': ['B7', 'B8']
+      'B7': ['B9']
+      'B8': ['B9']
+      'B9': ['B10']
+      'B10': ['B11']
+      'B11': ['B3', 'B12']
+      'B12': ['EXIT']
+  main:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['B4']
+      'B3': ['B4']
+      'B4': ['B3', 'B5']
+      'B5': ['B7']
+      'B6': ['B7']
+      'B7': ['B6', 'B8']
+      'B8': ['EXIT']
+expectedDomTrees:
+  print:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        children:
+          - block: 'B4'
+            children:
+              - block: 'B3'
+                frontier: ['B4']
+              - block: 'B5'
+                frontier: ['EXIT']
+            frontier: ['EXIT', 'B4']
+        frontier: ['EXIT']
+    frontier: []
+  queens:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        children:
+          - block: 'B11'
+            children:
+              - block: 'B3'
+                children:
+                  - block: 'B4'
+                    children:
+                      - block: 'B5'
+                        children:
+                          - block: 'B6'
+                            children:
+                              - block: 'B7'
+                                frontier: ['B9']
+                              - block: 'B8'
+                                frontier: ['B9']
+                              - block: 'B9'
+                                frontier: ['B10']
+                            frontier: ['B10']
+                        frontier: ['B10']
+                    frontier: ['B10']
+                  - block: 'B10'
+                    frontier: ['B11']
+                frontier: ['B11']
+              - block: 'B12'
+                frontier: ['EXIT']
+            frontier: ['EXIT', 'B11']
+        frontier: ['EXIT']
+    frontier: []
+  main:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        children:
+          - block: 'B4'
+            children:
+              - block: 'B3'
+                frontier: ['B4']
+              - block: 'B5'
+                children:
+                  - block: 'B7'
+                    children:
+                      - block: 'B6'
+                        frontier: ['B7']
+                      - block: 'B8'
+                        frontier: ['EXIT']
+                    frontier: ['EXIT', 'B7']
+                frontier: ['EXIT']
+            frontier: ['EXIT', 'B4']
+        frontier: ['EXIT']
+    frontier: []
+naturalLoops:
+  print:
+    - ['B3', 'B4']
+  queens:
+    - ['B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11']
+  main:
+    - ['B3', 'B4']
+    - ['B6', 'B7']

@@ -1,0 +1,54 @@
+# source program: /home/kreutzer/teaching/e2/examples/matmult.e2
+
+.global _dim : int
+.global _A _B _C : int[10][10]
+
+.func matmult : int
+  .local i$0 j$0 k$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 : int
+  .code
+      i$0 = mov $0
+      jmp L1
+    L0:
+      j$0 = mov $0
+      jmp L4
+    L3:
+      k$0 = mov $0
+      jmp L7
+    L6:
+      %v0 = mul i$0, $10
+      %v1 = mul j$0, $1
+      %v2 = add %v1, %v0
+      %v3 = load _C[%v2]
+      %v4 = mul i$0, $10
+      %v5 = mul k$0, $1
+      %v6 = add %v5, %v4
+      %v7 = load _A[%v6]
+      %v8 = mul k$0, $10
+      %v9 = mul j$0, $1
+      %v10 = add %v9, %v8
+      %v11 = load _B[%v10]
+      %v12 = mul %v7, %v11
+      %v13 = add %v3, %v12
+      %v14 = mul i$0, $10
+      %v15 = mul j$0, $1
+      %v16 = add %v15, %v14
+      _C[%v16] = store %v13
+      %v17 = add k$0, $1
+      k$0 = mov %v17
+    L7:
+      jlt k$0, _dim, L6
+      %v18 = add j$0, $1
+      j$0 = mov %v18
+    L4:
+      jlt j$0, _dim, L3
+      %v19 = add i$0, $1
+      i$0 = mov %v19
+    L1:
+      jlt i$0, _dim, L0
+      ret $0
+
+.func main : int
+  .code
+      ret $0
+

@@ -1,0 +1,131 @@
+expectedCFGs:
+  exchange:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['EXIT']
+  partition:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['B11']
+      'B3': ['B5']
+      'B4': ['B5']
+      'B5': ['B4', 'B6']
+      'B6': ['B8']
+      'B7': ['B8']
+      'B8': ['B7', 'B9']
+      'B9': ['B10', 'B11']
+      'B10': ['B11']
+      'B11': ['B3', 'B12']
+      'B12': ['EXIT']
+  quick:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['B3', 'B4']
+      'B3': ['EXIT']
+      'B4': ['EXIT']
+  main:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['B4']
+      'B3': ['B4']
+      'B4': ['B3', 'B5']
+      'B5': ['B7']
+      'B6': ['B7']
+      'B7': ['B6', 'B8']
+      'B8': ['EXIT']
+expectedDomTrees:
+  exchange:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        frontier: ['EXIT']
+    frontier: []
+  partition:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        children:
+          - block: 'B11'
+            children:
+              - block: 'B3'
+                children:
+                  - block: 'B5'
+                    children:
+                      - block: 'B4'
+                        frontier: ['B5']
+                      - block: 'B6'
+                        children:
+                          - block: 'B8'
+                            children:
+                              - block: 'B7'
+                                frontier: ['B8']
+                              - block: 'B9'
+                                children:
+                                  - block: 'B10'
+                                    frontier: ['B11']
+                                frontier: ['B11']
+                            frontier: ['B8', 'B11']
+                        frontier: ['B11']
+                    frontier: ['B5', 'B11']
+                frontier: ['B11']
+              - block: 'B12'
+                frontier: ['EXIT']
+            frontier: ['EXIT', 'B11']
+        frontier: ['EXIT']
+    frontier: []
+  quick:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        children:
+          - block: 'B3'
+            frontier: ['EXIT']
+          - block: 'B4'
+            frontier: ['EXIT']
+        frontier: ['EXIT']
+    frontier: []
+  main:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        children:
+          - block: 'B4'
+            children:
+              - block: 'B3'
+                frontier: ['B4']
+              - block: 'B5'
+                children:
+                  - block: 'B7'
+                    children:
+                      - block: 'B6'
+                        frontier: ['B7']
+                      - block: 'B8'
+                        frontier: ['EXIT']
+                    frontier: ['EXIT', 'B7']
+                frontier: ['EXIT']
+            frontier: ['EXIT', 'B4']
+        frontier: ['EXIT']
+    frontier: []
+naturalLoops:
+  exchange:
+  partition:
+    - ['B4', 'B5']
+    - ['B7', 'B8']
+    - ['B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B11']
+    - ['B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11']
+  quick:
+  main:
+    - ['B3', 'B4']
+    - ['B6', 'B7']

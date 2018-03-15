@@ -1,0 +1,308 @@
+dataFlowResults:
+  print:
+    - instruction: 'k$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: 'jmp L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: '%v1 = load _x[k$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: '%v2 = add %v1, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', '_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: '%v0 = call writeInt(%v2)'
+      results:
+        availableBefore: ['$1 + %v1']
+        liveAfter: ['%v0', '_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: 'd$0 = mov %v0'
+      results:
+        availableBefore: ['$1 + %v1']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: '%v3 = call writeChar($32)'
+      results:
+        availableBefore: ['$1 + %v1']
+        liveAfter: ['%v3', '_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: 'd$0 = mov %v3'
+      results:
+        availableBefore: ['$1 + %v1']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: '%v4 = add k$0, $1'
+      results:
+        availableBefore: ['$1 + %v1']
+        liveAfter: ['%v4', '_down', '_rows', '_up', '_x']
+    - instruction: 'k$0 = mov %v4'
+      results:
+        availableBefore: ['$1 + %v1', '$1 + k$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: 'jlt k$0, $8, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: '%v5 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', '_down', '_rows', '_up', '_x']
+    - instruction: 'd$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x']
+  queens:
+    - instruction: 'r$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'jmp L4'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v6 = load _rows[r$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'jeq %v6, $0, L7'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v7 = sub r$0, c$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v8 = add %v7, $7'
+      results:
+        availableBefore: ['r$0 - c$0']
+        liveAfter: ['%v8', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v9 = load _up[%v8]'
+      results:
+        availableBefore: ['$7 + %v7', 'r$0 - c$0']
+        liveAfter: ['%v9', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'jeq %v9, $0, L7'
+      results:
+        availableBefore: ['$7 + %v7', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v10 = add r$0, c$0'
+      results:
+        availableBefore: ['$7 + %v7', 'r$0 - c$0']
+        liveAfter: ['%v10', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v11 = load _down[%v10]'
+      results:
+        availableBefore: ['$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v11', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'jeq %v11, $0, L7'
+      results:
+        availableBefore: ['$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '_rows[r$0] = store $0'
+      results:
+        availableBefore: ['$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v12 = sub r$0, c$0'
+      results:
+        availableBefore: ['$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v12', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v13 = add %v12, $7'
+      results:
+        availableBefore: ['$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v13', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '_up[%v13] = store $0'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v14 = add r$0, c$0'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v14', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '_down[%v14] = store $0'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '_x[c$0] = store r$0'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'jne c$0, $7, L12'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v15 = call print()'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v15', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'd$0 = mov %v15'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'jmp L13'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'L12:'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v17 = add c$0, $1'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v17', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v16 = call queens(%v17)'
+      results:
+        availableBefore: ['$1 + c$0', '$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v16', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'd$0 = mov %v16'
+      results:
+        availableBefore: ['$1 + c$0', '$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'L13:'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '_rows[r$0] = store $1'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v18 = sub r$0, c$0'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v18', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v19 = add %v18, $7'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v19', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '_up[%v19] = store $1'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v18', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v20 = add r$0, c$0'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v18', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['%v20', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '_down[%v20] = store $1'
+      results:
+        availableBefore: ['$7 + %v12', '$7 + %v18', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'L7:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: '%v21 = add r$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v21', '_down', '_rows', '_up', '_x', 'c$0']
+    - instruction: 'r$0 = mov %v21'
+      results:
+        availableBefore: ['$1 + r$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'jlt r$0, $8, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x']
+  main:
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: 'jmp L15'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: 'L14:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: '_up[i$0] = store $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: '_down[i$0] = store $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: '%v22 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v22', '_down', '_rows', '_up', '_x']
+    - instruction: 'i$0 = mov %v22'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: 'L15:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: 'jlt i$0, $15, L14'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: 'jmp L18'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: 'L17:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: '_rows[i$0] = store $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: '%v23 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v23', '_down', '_rows', '_up', '_x']
+    - instruction: 'i$0 = mov %v23'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: 'L18:'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: 'jlt i$0, $8, L17'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+    - instruction: '%v24 = call queens($0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v24', '_down', '_rows', '_up', '_x']
+    - instruction: 'i$0 = mov %v24'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_down', '_rows', '_up', '_x']

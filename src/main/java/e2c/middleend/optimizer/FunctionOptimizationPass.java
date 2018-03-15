@@ -9,10 +9,14 @@ import e2c.middleend.ir.IRProgram;
 public abstract class FunctionOptimizationPass extends OptimizationPass {
 
   @Override
-  public final void optimize(final IRProgram program) {
+  public final boolean optimize(final IRProgram program) {
+    boolean change = false;
+    
     for (final IRFunction function : program.getFunctions()) {
-      optimize(function, program);
+      change |= optimize(function, program);
     }
+
+    return change;
   }
 
   /**
@@ -20,7 +24,9 @@ public abstract class FunctionOptimizationPass extends OptimizationPass {
    *
    * @param function  the IR function that should be optimized
    * @param program   the IR program that the function belongs to
+   *
+   * @return          true if the optimization changed the IR code
    */
-  public abstract void optimize(final IRFunction function, final IRProgram program);
+  public abstract boolean optimize(final IRFunction function, final IRProgram program);
 
 }

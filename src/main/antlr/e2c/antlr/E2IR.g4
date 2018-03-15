@@ -44,7 +44,8 @@ primitiveTypeName
   ;
 
 instruction
-  : movInstruction                # instructionAlternativeMov
+  : nopInstruction                # instructionAlternativeNop
+  | movInstruction                # instructionAlternativeMov
   | phiInstruction                # instructionAlternativePhi
   | arithmeticInstruction         # instructionAlternativeArithmetic
   | unconditionalJumpInstruction  # instructionAlternativeUnconditionalJump
@@ -55,6 +56,10 @@ instruction
   | storeInstruction              # instructionAlternativeStore
   | castInstruction               # instructionAlternativeCast
   | label                         # instructionAlternativeLabel
+  ;
+
+nopInstruction
+  : NOP
   ;
 
 movInstruction
@@ -147,6 +152,8 @@ RBRACK: ']';
 
 INT: 'int';
 REAL: 'real';
+
+NOP: 'nop';
 
 MOV: 'mov';
 PHI: 'phi';

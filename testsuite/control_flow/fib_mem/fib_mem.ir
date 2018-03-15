@@ -1,0 +1,33 @@
+# source program: /home/kreutzer/teaching/e2/examples/fib_mem.e2
+
+.global _mem : int[51]
+
+.func fib : int
+  .param n$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 : int
+  .code
+      jeq n$0, $0, L0
+      jne n$0, $1, L1
+    L0:
+      ret n$0
+    L1:
+      %v0 = load _mem[n$0]
+      jne %v0, $0, L5
+      %v2 = sub n$0, $1
+      %v1 = call fib(%v2)
+      %v4 = sub n$0, $2
+      %v3 = call fib(%v4)
+      %v5 = add %v1, %v3
+      _mem[n$0] = store %v5
+    L5:
+      %v6 = load _mem[n$0]
+      ret %v6
+
+.func main : int
+  .virt %v7 %v8 %v9 : int
+  .code
+      %v8 = call fib($50)
+      %v7 = call writeInt(%v8)
+      %v9 = call writeChar($10)
+      ret $0
+

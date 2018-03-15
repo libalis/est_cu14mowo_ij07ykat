@@ -1,0 +1,9 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>%v26 = call time()<BR ALIGN="LEFT"/>%v27 = sub %v26, _startTime<BR ALIGN="LEFT"/>%v25 = call writeInt(%v27)<BR ALIGN="LEFT"/>dummy$0 = mov %v25<BR ALIGN="LEFT"/>%v28 = call writeChar($109)<BR ALIGN="LEFT"/>dummy$0 = mov %v28<BR ALIGN="LEFT"/>%v29 = call writeChar($115)<BR ALIGN="LEFT"/>dummy$0 = mov %v29<BR ALIGN="LEFT"/>%v30 = call writeChar($10)<BR ALIGN="LEFT"/>dummy$0 = mov %v30<BR ALIGN="LEFT"/>ret dummy$0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b1;
+}
