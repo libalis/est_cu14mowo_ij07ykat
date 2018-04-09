@@ -31,9 +31,20 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
   @Override
   public final IntValue readChar() {
     try {
-      return IntValue.valueOf(System.in.read());
-    } catch (final IOException exception) {
-      System.out.println("WARNING: reading character failed");
+      this.scanner.useDelimiter("");
+      if (this.scanner.hasNext()) {
+        final long characterValue = this.scanner.next().charAt(0);
+        this.scanner.reset();
+
+        return IntValue.valueOf(characterValue);
+      } else {
+        this.scanner.reset();
+
+        System.out.println("WARNING: no more character to read");
+        return IntValue.ZERO;
+      }
+    } catch (final Throwable throwable) {
+      System.out.println("WARNING: unable to read next character: " + throwable.getMessage());
       return IntValue.ZERO;
     }
   }
