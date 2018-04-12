@@ -1,0 +1,59 @@
+dataFlowResults:
+  fak:
+    - instruction: 'jgt n$0, $1, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['n$0']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['n$0']
+    - instruction: '%v1 = sub n$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'n$0']
+    - instruction: '%v0 = call fak(%v1)'
+      results:
+        availableBefore: ['n$0 - $1']
+        liveAfter: ['%v0', 'n$0']
+    - instruction: '%v2 = mul n$0, %v0'
+      results:
+        availableBefore: ['n$0 - $1']
+        liveAfter: ['%v2']
+    - instruction: 'ret %v2'
+      results:
+        availableBefore: ['%v0 * n$0', 'n$0 - $1']
+        liveAfter: []
+  main:
+    - instruction: '%v5 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5']
+    - instruction: '%v4 = call fak(%v5)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4']
+    - instruction: '%v3 = call writeInt(%v4)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3']
+    - instruction: 'dummy$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v6 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6']
+    - instruction: 'dummy$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

@@ -2,9 +2,9 @@ digraph G {
   node [fontname="Droid Sans Mono"];
   b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
   b1 [shape=box, label=<<B>EXIT</B><BR/>>];
-  b2 [shape=box, label=<<B>B2</B><BR/>jlt lb$0, ub$0, L13<BR ALIGN="LEFT"/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>jlt lb$0, ub$0, L10<BR ALIGN="LEFT"/>>];
   b3 [shape=box, label=<<B>B3</B><BR/>ret $0<BR ALIGN="LEFT"/>>];
-  b4 [shape=box, label=<<B>B4</B><BR/>L13:<BR ALIGN="LEFT"/>%v19 = call partition(a$0, lb$0, ub$0)<BR ALIGN="LEFT"/>k$0 = mov %v19<BR ALIGN="LEFT"/>%v21 = sub k$0, $1<BR ALIGN="LEFT"/>%v20 = call quick(a$0, lb$0, %v21)<BR ALIGN="LEFT"/>d$0 = mov %v20<BR ALIGN="LEFT"/>%v23 = add k$0, $1<BR ALIGN="LEFT"/>%v22 = call quick(a$0, %v23, ub$0)<BR ALIGN="LEFT"/>d$0 = mov %v22<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>L10:<BR ALIGN="LEFT"/>%v23 = call partition(a$0, lb$0, ub$0)<BR ALIGN="LEFT"/>k$0 = mov %v23<BR ALIGN="LEFT"/>%v25 = sub k$0, $1<BR ALIGN="LEFT"/>%v24 = call quick(a$0, lb$0, %v25)<BR ALIGN="LEFT"/>d$0 = mov %v24<BR ALIGN="LEFT"/>%v27 = add k$0, $1<BR ALIGN="LEFT"/>%v26 = call quick(a$0, %v27, ub$0)<BR ALIGN="LEFT"/>d$0 = mov %v26<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
   b0 -> b1;
   b0 -> b2;
   b2 -> b3;

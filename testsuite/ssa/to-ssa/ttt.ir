@@ -1,0 +1,727 @@
+.global _bi _bj : int
+.global _f : int[3][3]
+
+.func win : int
+  .local i$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 %v20 %v21 %v22 %v23 %v24 %v25 %v26 %v27 %v28 %v29 %v30 %v31 %v32 %v33 %v34 %v35 %v36 %v37 %v38 %v39 %v40 %v41 %v42 %v43 %v44 %v45 %v46 %v47 %v48 %v49 %v50 %v51 %v52 %v53 %v54 %v55 %v56 %v57 %v58 %v59 %v60 %v61 %v62 %v63 %v64 %v65 %v66 %v67 %v68 %v69 %v70 %v71 %v72 %v73 %v74 %v75 %v76 %v77 %v78 %v79 %v80 %v81 %v82 %v83 %v84 %v85 %v86 %v87 %v88 %v89 %v90 %v91 %v92 %v93 %v94 %v95 %v96 : int
+  .code
+      i$0 = mov $0
+      jge i$0, $3, L1
+    L0:
+      %v0 = mul i$0, $3
+      %v1 = mul $0, $1
+      %v2 = add %v1, %v0
+      %v3 = load _f[%v2]
+      jne %v3, $1, L3
+      %v4 = mul i$0, $3
+      %v5 = mul $1, $1
+      %v6 = add %v5, %v4
+      %v7 = load _f[%v6]
+      jne %v7, $1, L3
+      %v8 = mul i$0, $3
+      %v9 = mul $2, $1
+      %v10 = add %v9, %v8
+      %v11 = load _f[%v10]
+      jne %v11, $1, L3
+      ret $1
+    L3:
+      %v12 = mul i$0, $3
+      %v13 = mul $0, $1
+      %v14 = add %v13, %v12
+      %v15 = load _f[%v14]
+      jne %v15, $-1, L8
+      %v16 = mul i$0, $3
+      %v17 = mul $1, $1
+      %v18 = add %v17, %v16
+      %v19 = load _f[%v18]
+      jne %v19, $-1, L8
+      %v20 = mul i$0, $3
+      %v21 = mul $2, $1
+      %v22 = add %v21, %v20
+      %v23 = load _f[%v22]
+      jne %v23, $-1, L8
+      ret $-1
+    L8:
+      %v24 = mul $0, $3
+      %v25 = mul i$0, $1
+      %v26 = add %v25, %v24
+      %v27 = load _f[%v26]
+      jne %v27, $1, L13
+      %v28 = mul $1, $3
+      %v29 = mul i$0, $1
+      %v30 = add %v29, %v28
+      %v31 = load _f[%v30]
+      jne %v31, $1, L13
+      %v32 = mul $2, $3
+      %v33 = mul i$0, $1
+      %v34 = add %v33, %v32
+      %v35 = load _f[%v34]
+      jne %v35, $1, L13
+      ret $1
+    L13:
+      %v36 = mul $0, $3
+      %v37 = mul i$0, $1
+      %v38 = add %v37, %v36
+      %v39 = load _f[%v38]
+      jne %v39, $-1, L18
+      %v40 = mul $1, $3
+      %v41 = mul i$0, $1
+      %v42 = add %v41, %v40
+      %v43 = load _f[%v42]
+      jne %v43, $-1, L18
+      %v44 = mul $2, $3
+      %v45 = mul i$0, $1
+      %v46 = add %v45, %v44
+      %v47 = load _f[%v46]
+      jne %v47, $-1, L18
+      ret $-1
+    L18:
+      %v48 = add i$0, $1
+      i$0 = mov %v48
+      jlt i$0, $3, L0
+    L1:
+      %v49 = mul $0, $3
+      %v50 = mul $0, $1
+      %v51 = add %v50, %v49
+      %v52 = load _f[%v51]
+      jne %v52, $1, L23
+      %v53 = mul $1, $3
+      %v54 = mul $1, $1
+      %v55 = add %v54, %v53
+      %v56 = load _f[%v55]
+      jne %v56, $1, L23
+      %v57 = mul $2, $3
+      %v58 = mul $2, $1
+      %v59 = add %v58, %v57
+      %v60 = load _f[%v59]
+      jne %v60, $1, L23
+      ret $1
+    L23:
+      %v61 = mul $0, $3
+      %v62 = mul $0, $1
+      %v63 = add %v62, %v61
+      %v64 = load _f[%v63]
+      jne %v64, $-1, L28
+      %v65 = mul $1, $3
+      %v66 = mul $1, $1
+      %v67 = add %v66, %v65
+      %v68 = load _f[%v67]
+      jne %v68, $-1, L28
+      %v69 = mul $2, $3
+      %v70 = mul $2, $1
+      %v71 = add %v70, %v69
+      %v72 = load _f[%v71]
+      jne %v72, $-1, L28
+      ret $-1
+    L28:
+      %v73 = mul $0, $3
+      %v74 = mul $2, $1
+      %v75 = add %v74, %v73
+      %v76 = load _f[%v75]
+      jne %v76, $1, L33
+      %v77 = mul $1, $3
+      %v78 = mul $1, $1
+      %v79 = add %v78, %v77
+      %v80 = load _f[%v79]
+      jne %v80, $1, L33
+      %v81 = mul $2, $3
+      %v82 = mul $0, $1
+      %v83 = add %v82, %v81
+      %v84 = load _f[%v83]
+      jne %v84, $1, L33
+      ret $1
+    L33:
+      %v85 = mul $0, $3
+      %v86 = mul $2, $1
+      %v87 = add %v86, %v85
+      %v88 = load _f[%v87]
+      jne %v88, $-1, L38
+      %v89 = mul $1, $3
+      %v90 = mul $1, $1
+      %v91 = add %v90, %v89
+      %v92 = load _f[%v91]
+      jne %v92, $-1, L38
+      %v93 = mul $2, $3
+      %v94 = mul $0, $1
+      %v95 = add %v94, %v93
+      %v96 = load _f[%v95]
+      jne %v96, $-1, L38
+      ret $-1
+    L38:
+      ret $0
+
+.func printfield : int
+  .local i$0 j$0 dummy$0 : int
+  .virt %v97 %v98 %v99 %v100 %v101 %v102 %v103 %v104 %v105 %v106 %v107 %v108 %v109 %v110 %v111 %v112 %v113 %v114 %v115 %v116 %v117 %v118 %v119 %v120 %v121 %v122 %v123 %v124 %v125 %v126 %v127 %v128 %v129 %v130 %v131 : int
+  .code
+      i$0 = mov $0
+      jge i$0, $3, L43
+    L42:
+      %v98 = add i$0, $1
+      %v97 = call writeInt(%v98)
+      dummy$0 = mov %v97
+      j$0 = mov $0
+      jge j$0, $3, L45
+    L44:
+      %v99 = call writeChar($124)
+      dummy$0 = mov %v99
+      %v100 = mul i$0, $3
+      %v101 = mul j$0, $1
+      %v102 = add %v101, %v100
+      %v103 = load _f[%v102]
+      jne %v103, $1, L47
+      %v104 = call writeChar($88)
+      dummy$0 = mov %v104
+      jmp L51
+    L47:
+      %v105 = mul i$0, $3
+      %v106 = mul j$0, $1
+      %v107 = add %v106, %v105
+      %v108 = load _f[%v107]
+      jne %v108, $-1, L50
+      %v109 = call writeChar($79)
+      dummy$0 = mov %v109
+      jmp L51
+    L50:
+      %v110 = call writeChar($32)
+      dummy$0 = mov %v110
+    L51:
+      %v111 = add j$0, $1
+      j$0 = mov %v111
+      jlt j$0, $3, L44
+    L45:
+      %v112 = add i$0, $1
+      i$0 = mov %v112
+      %v113 = call writeChar($124)
+      dummy$0 = mov %v113
+      %v114 = call writeChar($10)
+      dummy$0 = mov %v114
+      %v115 = call writeChar($32)
+      dummy$0 = mov %v115
+      %v116 = call writeChar($45)
+      dummy$0 = mov %v116
+      %v117 = call writeChar($45)
+      dummy$0 = mov %v117
+      %v118 = call writeChar($45)
+      dummy$0 = mov %v118
+      %v119 = call writeChar($45)
+      dummy$0 = mov %v119
+      %v120 = call writeChar($45)
+      dummy$0 = mov %v120
+      %v121 = call writeChar($45)
+      dummy$0 = mov %v121
+      %v122 = call writeChar($45)
+      dummy$0 = mov %v122
+      %v123 = call writeChar($10)
+      dummy$0 = mov %v123
+      jlt i$0, $3, L42
+    L43:
+      %v124 = call writeChar($32)
+      dummy$0 = mov %v124
+      %v125 = call writeChar($32)
+      dummy$0 = mov %v125
+      %v126 = call writeChar($49)
+      dummy$0 = mov %v126
+      %v127 = call writeChar($32)
+      dummy$0 = mov %v127
+      %v128 = call writeChar($50)
+      dummy$0 = mov %v128
+      %v129 = call writeChar($32)
+      dummy$0 = mov %v129
+      %v130 = call writeChar($51)
+      dummy$0 = mov %v130
+      %v131 = call writeChar($10)
+      dummy$0 = mov %v131
+      ret $0
+
+.func rek : int
+  .param t$0 : int
+  .local i$0 j$0 z$0 bw$0 w$0 s$0 : int
+  .virt %v132 %v133 %v134 %v135 %v136 %v137 %v138 %v139 %v140 %v141 %v142 %v143 %v144 %v145 %v146 %v147 %v148 %v149 %v150 %v151 %v152 %v153 %v154 : int
+  .code
+      z$0 = mov $0
+      %v132 = call win()
+      w$0 = mov %v132
+      jeq w$0, $0, L53
+      ret w$0
+    L53:
+      %v133 = div t$0, $2
+      %v134 = mul %v133, $2
+      %v135 = sub t$0, %v134
+      jne %v135, $1, L56
+      s$0 = mov $-1
+      jmp L57
+    L56:
+      s$0 = mov $1
+    L57:
+      %v136 = sub $0, s$0
+      bw$0 = mov %v136
+      i$0 = mov $0
+      jge i$0, $3, L59
+    L58:
+      j$0 = mov $0
+      jge j$0, $3, L61
+    L60:
+      %v137 = mul i$0, $3
+      %v138 = mul j$0, $1
+      %v139 = add %v138, %v137
+      %v140 = load _f[%v139]
+      jne %v140, $0, L63
+      z$0 = mov $1
+      %v141 = mul i$0, $3
+      %v142 = mul j$0, $1
+      %v143 = add %v142, %v141
+      _f[%v143] = store s$0
+      %v145 = add t$0, $1
+      %v144 = call rek(%v145)
+      w$0 = mov %v144
+      jlt w$0, bw$0, L68
+      jeq s$0, $1, L65
+    L68:
+      jgt w$0, bw$0, L75
+      jne s$0, $-1, L75
+    L65:
+      bw$0 = mov w$0
+      jne t$0, $0, L72
+      _bi = mov i$0
+      _bj = mov j$0
+    L72:
+      jne bw$0, s$0, L75
+      %v146 = mul i$0, $3
+      %v147 = mul j$0, $1
+      %v148 = add %v147, %v146
+      _f[%v148] = store $0
+      ret bw$0
+    L75:
+      %v149 = mul i$0, $3
+      %v150 = mul j$0, $1
+      %v151 = add %v150, %v149
+      _f[%v151] = store $0
+    L63:
+      %v152 = add j$0, $1
+      j$0 = mov %v152
+      jlt j$0, $3, L60
+    L61:
+      %v153 = add i$0, $1
+      i$0 = mov %v153
+      jlt i$0, $3, L58
+    L59:
+      jne z$0, $0, L78
+      %v154 = call win()
+      bw$0 = mov %v154
+    L78:
+      ret bw$0
+
+.func main : int
+  .local dummy$0 i$0 j$0 w$0 amzug$0 zug$0 : int
+  .virt %v155 %v156 %v157 %v158 %v159 %v160 %v161 %v162 %v163 %v164 %v165 %v166 %v167 %v168 %v169 %v170 %v171 %v172 %v173 %v174 %v175 %v176 %v177 %v178 %v179 %v180 %v181 %v182 %v183 %v184 %v185 %v186 %v187 %v188 %v189 %v190 %v191 %v192 %v193 %v194 %v195 %v196 %v197 %v198 %v199 %v200 %v201 %v202 %v203 %v204 %v205 %v206 %v207 %v208 %v209 %v210 %v211 %v212 %v213 %v214 %v215 %v216 %v217 %v218 %v219 %v220 %v221 %v222 %v223 %v224 %v225 %v226 %v227 %v228 %v229 %v230 %v231 %v232 %v233 %v234 %v235 %v236 %v237 %v238 %v239 %v240 %v241 %v242 %v243 %v244 %v245 %v246 %v247 %v248 %v249 %v250 %v251 %v252 %v253 %v254 %v255 %v256 %v257 %v258 %v259 %v260 %v261 %v262 %v263 %v264 %v265 %v266 %v267 %v268 %v269 %v270 %v271 %v272 %v273 %v274 %v275 %v276 %v277 %v278 %v279 %v280 %v281 %v282 %v283 %v284 %v285 %v286 %v287 %v288 %v289 %v290 %v291 %v292 %v293 %v294 %v295 %v296 %v297 %v298 %v299 %v300 %v301 %v302 %v303 %v304 %v305 %v306 %v307 %v308 %v309 %v310 %v311 %v312 %v313 %v314 %v315 %v316 %v317 %v318 %v319 %v320 %v321 %v322 %v323 %v324 %v325 %v326 %v327 %v328 %v329 %v330 %v331 %v332 %v333 %v334 %v335 %v336 %v337 %v338 %v339 %v340 : int
+  .code
+      i$0 = mov $0
+      jge i$0, $3, L81
+    L80:
+      j$0 = mov $0
+      jge j$0, $3, L83
+    L82:
+      %v155 = mul i$0, $3
+      %v156 = mul j$0, $1
+      %v157 = add %v156, %v155
+      _f[%v157] = store $0
+      %v158 = add j$0, $1
+      j$0 = mov %v158
+      jlt j$0, $3, L82
+    L83:
+      %v159 = add i$0, $1
+      i$0 = mov %v159
+      jlt i$0, $3, L80
+    L81:
+      %v160 = call writeChar($68)
+      dummy$0 = mov %v160
+      %v161 = call writeChar($97)
+      dummy$0 = mov %v161
+      %v162 = call writeChar($114)
+      dummy$0 = mov %v162
+      %v163 = call writeChar($102)
+      dummy$0 = mov %v163
+      %v164 = call writeChar($32)
+      dummy$0 = mov %v164
+      %v165 = call writeChar($105)
+      dummy$0 = mov %v165
+      %v166 = call writeChar($99)
+      dummy$0 = mov %v166
+      %v167 = call writeChar($104)
+      dummy$0 = mov %v167
+      %v168 = call writeChar($32)
+      dummy$0 = mov %v168
+      %v169 = call writeChar($97)
+      dummy$0 = mov %v169
+      %v170 = call writeChar($110)
+      dummy$0 = mov %v170
+      %v171 = call writeChar($102)
+      dummy$0 = mov %v171
+      %v172 = call writeChar($97)
+      dummy$0 = mov %v172
+      %v173 = call writeChar($110)
+      dummy$0 = mov %v173
+      %v174 = call writeChar($103)
+      dummy$0 = mov %v174
+      %v175 = call writeChar($101)
+      dummy$0 = mov %v175
+      %v176 = call writeChar($110)
+      dummy$0 = mov %v176
+      %v177 = call writeChar($32)
+      dummy$0 = mov %v177
+      %v178 = call writeChar($40)
+      dummy$0 = mov %v178
+      %v179 = call writeChar($106)
+      dummy$0 = mov %v179
+      %v180 = call writeChar($47)
+      dummy$0 = mov %v180
+      %v181 = call writeChar($110)
+      dummy$0 = mov %v181
+      %v182 = call writeChar($41)
+      dummy$0 = mov %v182
+      %v183 = call writeChar($63)
+      dummy$0 = mov %v183
+      %v184 = call writeChar($10)
+      dummy$0 = mov %v184
+      %v185 = call readChar()
+      jeq %v185, $110, L85
+      amzug$0 = mov $1
+      jmp L86
+    L85:
+      amzug$0 = mov $0
+    L86:
+      zug$0 = mov $0
+      %v186 = call printfield()
+      dummy$0 = mov %v186
+      jne $1, $1, L88
+    L87:
+      _bi = mov $4
+      _bj = mov $4
+      %v187 = add zug$0, $1
+      zug$0 = mov %v187
+      jle zug$0, $9, L90
+      %v188 = call writeChar($85)
+      dummy$0 = mov %v188
+      %v189 = call writeChar($110)
+      dummy$0 = mov %v189
+      %v190 = call writeChar($101)
+      dummy$0 = mov %v190
+      %v191 = call writeChar($110)
+      dummy$0 = mov %v191
+      %v192 = call writeChar($116)
+      dummy$0 = mov %v192
+      %v193 = call writeChar($115)
+      dummy$0 = mov %v193
+      %v194 = call writeChar($99)
+      dummy$0 = mov %v194
+      %v195 = call writeChar($104)
+      dummy$0 = mov %v195
+      %v196 = call writeChar($105)
+      dummy$0 = mov %v196
+      %v197 = call writeChar($101)
+      dummy$0 = mov %v197
+      %v198 = call writeChar($100)
+      dummy$0 = mov %v198
+      %v199 = call writeChar($101)
+      dummy$0 = mov %v199
+      %v200 = call writeChar($110)
+      dummy$0 = mov %v200
+      %v201 = call writeChar($10)
+      dummy$0 = mov %v201
+      ret $0
+    L90:
+      %v202 = call win()
+      w$0 = mov %v202
+      jeq w$0, $0, L93
+      jle w$0, $0, L96
+      %v203 = call writeChar($73)
+      dummy$0 = mov %v203
+      %v204 = call writeChar($99)
+      dummy$0 = mov %v204
+      %v205 = call writeChar($104)
+      dummy$0 = mov %v205
+      %v206 = call writeChar($32)
+      dummy$0 = mov %v206
+      %v207 = call writeChar($104)
+      dummy$0 = mov %v207
+      %v208 = call writeChar($97)
+      dummy$0 = mov %v208
+      %v209 = call writeChar($98)
+      dummy$0 = mov %v209
+      %v210 = call writeChar($101)
+      dummy$0 = mov %v210
+      %v211 = call writeChar($32)
+      dummy$0 = mov %v211
+      %v212 = call writeChar($103)
+      dummy$0 = mov %v212
+      %v213 = call writeChar($101)
+      dummy$0 = mov %v213
+      %v214 = call writeChar($119)
+      dummy$0 = mov %v214
+      %v215 = call writeChar($111)
+      dummy$0 = mov %v215
+      %v216 = call writeChar($110)
+      dummy$0 = mov %v216
+      %v217 = call writeChar($110)
+      dummy$0 = mov %v217
+      %v218 = call writeChar($101)
+      dummy$0 = mov %v218
+      %v219 = call writeChar($110)
+      dummy$0 = mov %v219
+      %v220 = call writeChar($10)
+      dummy$0 = mov %v220
+      ret $0
+    L96:
+      %v221 = call writeChar($83)
+      dummy$0 = mov %v221
+      %v222 = call writeChar($105)
+      dummy$0 = mov %v222
+      %v223 = call writeChar($101)
+      dummy$0 = mov %v223
+      %v224 = call writeChar($32)
+      dummy$0 = mov %v224
+      %v225 = call writeChar($104)
+      dummy$0 = mov %v225
+      %v226 = call writeChar($97)
+      dummy$0 = mov %v226
+      %v227 = call writeChar($98)
+      dummy$0 = mov %v227
+      %v228 = call writeChar($101)
+      dummy$0 = mov %v228
+      %v229 = call writeChar($110)
+      dummy$0 = mov %v229
+      %v230 = call writeChar($32)
+      dummy$0 = mov %v230
+      %v231 = call writeChar($103)
+      dummy$0 = mov %v231
+      %v232 = call writeChar($101)
+      dummy$0 = mov %v232
+      %v233 = call writeChar($119)
+      dummy$0 = mov %v233
+      %v234 = call writeChar($111)
+      dummy$0 = mov %v234
+      %v235 = call writeChar($110)
+      dummy$0 = mov %v235
+      %v236 = call writeChar($110)
+      dummy$0 = mov %v236
+      %v237 = call writeChar($101)
+      dummy$0 = mov %v237
+      %v238 = call writeChar($110)
+      dummy$0 = mov %v238
+      %v239 = call writeChar($44)
+      dummy$0 = mov %v239
+      %v240 = call writeChar($32)
+      dummy$0 = mov %v240
+      %v241 = call writeChar($100)
+      dummy$0 = mov %v241
+      %v242 = call writeChar($97)
+      dummy$0 = mov %v242
+      %v243 = call writeChar($115)
+      dummy$0 = mov %v243
+      %v244 = call writeChar($32)
+      dummy$0 = mov %v244
+      %v245 = call writeChar($100)
+      dummy$0 = mov %v245
+      %v246 = call writeChar($97)
+      dummy$0 = mov %v246
+      %v247 = call writeChar($114)
+      dummy$0 = mov %v247
+      %v248 = call writeChar($102)
+      dummy$0 = mov %v248
+      %v249 = call writeChar($32)
+      dummy$0 = mov %v249
+      %v250 = call writeChar($110)
+      dummy$0 = mov %v250
+      %v251 = call writeChar($105)
+      dummy$0 = mov %v251
+      %v252 = call writeChar($99)
+      dummy$0 = mov %v252
+      %v253 = call writeChar($104)
+      dummy$0 = mov %v253
+      %v254 = call writeChar($116)
+      dummy$0 = mov %v254
+      %v255 = call writeChar($32)
+      dummy$0 = mov %v255
+      %v256 = call writeChar($115)
+      dummy$0 = mov %v256
+      %v257 = call writeChar($101)
+      dummy$0 = mov %v257
+      %v258 = call writeChar($105)
+      dummy$0 = mov %v258
+      %v259 = call writeChar($110)
+      dummy$0 = mov %v259
+      %v260 = call writeChar($33)
+      dummy$0 = mov %v260
+      %v261 = call writeChar($10)
+      dummy$0 = mov %v261
+      ret $0
+    L93:
+      jeq amzug$0, $0, L99
+      jle zug$0, $1, L102
+      %v262 = call rek($0)
+      w$0 = mov %v262
+      jmp L103
+    L102:
+      w$0 = mov $0
+      _bi = mov $1
+      _bj = mov $1
+    L103:
+      %v263 = call writeChar($73)
+      dummy$0 = mov %v263
+      %v264 = call writeChar($99)
+      dummy$0 = mov %v264
+      %v265 = call writeChar($104)
+      dummy$0 = mov %v265
+      %v266 = call writeChar($32)
+      dummy$0 = mov %v266
+      %v267 = call writeChar($115)
+      dummy$0 = mov %v267
+      %v268 = call writeChar($101)
+      dummy$0 = mov %v268
+      %v269 = call writeChar($116)
+      dummy$0 = mov %v269
+      %v270 = call writeChar($122)
+      dummy$0 = mov %v270
+      %v271 = call writeChar($101)
+      dummy$0 = mov %v271
+      %v272 = call writeChar($32)
+      dummy$0 = mov %v272
+      %v273 = call writeChar($97)
+      dummy$0 = mov %v273
+      %v274 = call writeChar($117)
+      dummy$0 = mov %v274
+      %v275 = call writeChar($102)
+      dummy$0 = mov %v275
+      %v276 = call writeChar($32)
+      dummy$0 = mov %v276
+      %v278 = add _bi, $1
+      %v277 = call writeInt(%v278)
+      dummy$0 = mov %v277
+      %v279 = call writeChar($44)
+      dummy$0 = mov %v279
+      %v281 = add _bj, $1
+      %v280 = call writeInt(%v281)
+      dummy$0 = mov %v280
+      %v282 = call writeChar($10)
+      dummy$0 = mov %v282
+      %v283 = mul _bi, $3
+      %v284 = mul _bj, $1
+      %v285 = add %v284, %v283
+      _f[%v285] = store $1
+      jeq w$0, $0, L105
+      jge zug$0, $9, L105
+      %v286 = call writeChar($85)
+      dummy$0 = mov %v286
+      %v287 = call writeChar($110)
+      dummy$0 = mov %v287
+      %v288 = call writeChar($100)
+      dummy$0 = mov %v288
+      %v289 = call writeChar($32)
+      dummy$0 = mov %v289
+      %v290 = call writeChar($119)
+      dummy$0 = mov %v290
+      %v291 = call writeChar($101)
+      dummy$0 = mov %v291
+      %v292 = call writeChar($114)
+      dummy$0 = mov %v292
+      %v293 = call writeChar($100)
+      dummy$0 = mov %v293
+      %v294 = call writeChar($101)
+      dummy$0 = mov %v294
+      %v295 = call writeChar($32)
+      dummy$0 = mov %v295
+      %v296 = call writeChar($103)
+      dummy$0 = mov %v296
+      %v297 = call writeChar($101)
+      dummy$0 = mov %v297
+      %v298 = call writeChar($119)
+      dummy$0 = mov %v298
+      %v299 = call writeChar($105)
+      dummy$0 = mov %v299
+      %v300 = call writeChar($110)
+      dummy$0 = mov %v300
+      %v301 = call writeChar($110)
+      dummy$0 = mov %v301
+      %v302 = call writeChar($101)
+      dummy$0 = mov %v302
+      %v303 = call writeChar($110)
+      dummy$0 = mov %v303
+      %v304 = call writeChar($10)
+      dummy$0 = mov %v304
+    L105:
+      jmp L100
+    L99:
+      jlt _bi, $1, L108
+      jgt _bi, $3, L108
+      jlt _bj, $1, L108
+      jgt _bj, $3, L108
+      %v305 = sub _bi, $1
+      %v306 = mul %v305, $3
+      %v307 = sub _bj, $1
+      %v308 = mul %v307, $1
+      %v309 = add %v308, %v306
+      %v310 = load _f[%v309]
+      jeq %v310, $0, L109
+    L108:
+      %v311 = call writeChar($73)
+      dummy$0 = mov %v311
+      %v312 = call writeChar($104)
+      dummy$0 = mov %v312
+      %v313 = call writeChar($114)
+      dummy$0 = mov %v313
+      %v314 = call writeChar($32)
+      dummy$0 = mov %v314
+      %v315 = call writeChar($90)
+      dummy$0 = mov %v315
+      %v316 = call writeChar($117)
+      dummy$0 = mov %v316
+      %v317 = call writeChar($103)
+      dummy$0 = mov %v317
+      %v318 = call writeChar($32)
+      dummy$0 = mov %v318
+      %v319 = call writeChar($40)
+      dummy$0 = mov %v319
+      %v320 = call writeChar($120)
+      dummy$0 = mov %v320
+      %v321 = call writeChar($32)
+      dummy$0 = mov %v321
+      %v322 = call writeChar($121)
+      dummy$0 = mov %v322
+      %v323 = call writeChar($41)
+      dummy$0 = mov %v323
+      %v324 = call writeChar($58)
+      dummy$0 = mov %v324
+      %v325 = call writeChar($32)
+      dummy$0 = mov %v325
+      %v326 = call readInt()
+      _bj = mov %v326
+      %v327 = call readInt()
+      _bi = mov %v327
+      jlt _bi, $1, L108
+      jgt _bi, $3, L108
+      jlt _bj, $1, L108
+      jgt _bj, $3, L108
+      %v328 = sub _bi, $1
+      %v329 = mul %v328, $3
+      %v330 = sub _bj, $1
+      %v331 = mul %v330, $1
+      %v332 = add %v331, %v329
+      %v333 = load _f[%v332]
+      jne %v333, $0, L108
+    L109:
+      %v334 = sub _bi, $1
+      %v335 = mul %v334, $3
+      %v336 = sub _bj, $1
+      %v337 = mul %v336, $1
+      %v338 = add %v337, %v335
+      _f[%v338] = store $-1
+    L100:
+      %v339 = call printfield()
+      dummy$0 = mov %v339
+      %v340 = sub $1, amzug$0
+      amzug$0 = mov %v340
+      jeq $1, $1, L87
+    L88:
+      ret $0
+

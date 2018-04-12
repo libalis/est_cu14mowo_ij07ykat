@@ -1,9 +1,0 @@
-digraph G {
-  node [fontname="Droid Sans Mono"];
-  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
-  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
-  b2 [shape=box, label=<<B>B2</B><BR/>%v59 = call time()<BR ALIGN="LEFT"/>_startTime = mov %v59<BR ALIGN="LEFT"/>%v60 = call queensWrapper($12)<BR ALIGN="LEFT"/>dummy$0 = mov %v60<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
-  b0 -> b1;
-  b0 -> b2;
-  b2 -> b1;
-}

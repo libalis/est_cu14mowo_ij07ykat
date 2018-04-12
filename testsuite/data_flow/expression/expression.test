@@ -1,0 +1,58 @@
+dataFlowResults:
+  main:
+    - instruction: 'a$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'b$0 = mov $2'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v0 = add a$0, b$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'a$0', 'b$0']
+    - instruction: '%v1 = mul a$0, b$0'
+      results:
+        availableBefore: ['a$0 + b$0']
+        liveAfter: ['%v0', '%v1', 'a$0', 'b$0']
+    - instruction: '%v2 = add %v0, %v1'
+      results:
+        availableBefore: ['a$0 * b$0', 'a$0 + b$0']
+        liveAfter: ['%v2', 'a$0', 'b$0']
+    - instruction: '%v3 = div a$0, b$0'
+      results:
+        availableBefore: ['%v0 + %v1', 'a$0 * b$0', 'a$0 + b$0']
+        liveAfter: ['%v2', '%v3', 'a$0', 'b$0']
+    - instruction: '%v4 = add %v2, %v3'
+      results:
+        availableBefore: ['%v0 + %v1', 'a$0 * b$0', 'a$0 + b$0', 'a$0 / b$0']
+        liveAfter: ['%v4', 'a$0', 'b$0']
+    - instruction: '%v5 = div b$0, a$0'
+      results:
+        availableBefore: ['%v0 + %v1', '%v2 + %v3', 'a$0 * b$0', 'a$0 + b$0', 'a$0 / b$0']
+        liveAfter: ['%v4', '%v5', 'a$0', 'b$0']
+    - instruction: '%v6 = add %v4, %v5'
+      results:
+        availableBefore: ['%v0 + %v1', '%v2 + %v3', 'a$0 * b$0', 'a$0 + b$0', 'a$0 / b$0', 'b$0 / a$0']
+        liveAfter: ['%v6', 'a$0', 'b$0']
+    - instruction: '%v7 = mul a$0, b$0'
+      results:
+        availableBefore: ['%v0 + %v1', '%v2 + %v3', '%v4 + %v5', 'a$0 * b$0', 'a$0 + b$0', 'a$0 / b$0', 'b$0 / a$0']
+        liveAfter: ['%v6', '%v7']
+    - instruction: '%v8 = div $1, %v7'
+      results:
+        availableBefore: ['%v0 + %v1', '%v2 + %v3', '%v4 + %v5', 'a$0 * b$0', 'a$0 + b$0', 'a$0 / b$0', 'b$0 / a$0']
+        liveAfter: ['%v6', '%v8']
+    - instruction: '%v9 = add %v6, %v8'
+      results:
+        availableBefore: ['$1 / %v7', '%v0 + %v1', '%v2 + %v3', '%v4 + %v5', 'a$0 * b$0', 'a$0 + b$0', 'a$0 / b$0', 'b$0 / a$0']
+        liveAfter: ['%v9']
+    - instruction: 'f$0 = mov %v9'
+      results:
+        availableBefore: ['$1 / %v7', '%v0 + %v1', '%v2 + %v3', '%v4 + %v5', '%v6 + %v8', 'a$0 * b$0', 'a$0 + b$0', 'a$0 / b$0', 'b$0 / a$0']
+        liveAfter: ['f$0']
+    - instruction: 'ret f$0'
+      results:
+        availableBefore: ['$1 / %v7', '%v0 + %v1', '%v2 + %v3', '%v4 + %v5', '%v6 + %v8', 'a$0 * b$0', 'a$0 + b$0', 'a$0 / b$0', 'b$0 / a$0']
+        liveAfter: []

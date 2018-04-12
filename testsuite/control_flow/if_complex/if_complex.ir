@@ -1,0 +1,40 @@
+.func main : int
+  .local a$0 b$0 c$0 d$0 e$0 f$0 g$0 h$0 : int
+  .virt %v0 : int
+  .code
+      a$0 = mov $1
+      b$0 = mov $2
+      c$0 = mov $1
+      d$0 = mov $4
+      e$0 = mov $1
+      f$0 = mov $6
+      g$0 = mov $7
+      h$0 = mov $1
+      jge a$0, $7, L3
+      jeq b$0, $2, L2
+    L3:
+      jne c$0, $3, L1
+      jne d$0, $4, L1
+    L2:
+      jeq e$0, $5, L6
+      jne f$0, $6, L1
+    L6:
+      jeq g$0, $7, L0
+      jne h$0, $8, L1
+    L0:
+      %v0 = add $1, a$0
+      a$0 = mov %v0
+      jge a$0, $7, L10
+      jeq b$0, $2, L9
+    L10:
+      jne c$0, $3, L1
+      jne d$0, $4, L1
+    L9:
+      jeq e$0, $5, L13
+      jne f$0, $6, L1
+    L13:
+      jeq g$0, $7, L0
+      jeq h$0, $8, L0
+    L1:
+      ret a$0
+

@@ -1,0 +1,23 @@
+.func main : int
+  .local i$0 dummy$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 : int
+  .code
+      i$0 = mov $2147483647
+      %v0 = call writeInt(i$0)
+      dummy$0 = mov %v0
+      %v1 = call writeChar($10)
+      dummy$0 = mov %v1
+      %v2 = sub $0, i$0
+      i$0 = mov %v2
+      %v3 = call writeInt(i$0)
+      dummy$0 = mov %v3
+      %v4 = call writeChar($10)
+      dummy$0 = mov %v4
+      %v5 = sub i$0, $1
+      i$0 = mov %v5
+      %v6 = call writeInt(i$0)
+      dummy$0 = mov %v6
+      %v7 = call writeChar($10)
+      dummy$0 = mov %v7
+      ret $0
+

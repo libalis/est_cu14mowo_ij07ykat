@@ -1,0 +1,1036 @@
+dataFlowResults:
+  simplify0:
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify1:
+    - instruction: 'ret $17'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify2:
+    - instruction: 'ret $11'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify3:
+    - instruction: 'ret $6'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify4:
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify5:
+    - instruction: 'ret $6'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify5b:
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify6:
+    - instruction: 'ret $4'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify7:
+    - instruction: 'ret $2'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify8:
+    - instruction: 'ret $2'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify9:
+    - instruction: 'ret $2'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify10:
+    - instruction: 'ret $4'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify11:
+    - instruction: 'ret $5'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  simplify12:
+    - instruction: 'ret $2'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  s01:
+    - instruction: 'ret $9223372036854775807'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  s02:
+    - instruction: 'ret $-9223372036854775808'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  s03:
+    - instruction: 'ret $-9223372036854775808'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  s04:
+    - instruction: 'ret $9223372036854775807'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  s05:
+    - instruction: 'ret $-1'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  s06:
+    - instruction: 'ret $9223372036854775807'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  s07:
+    - instruction: 'ret $9223372036854775807'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  s08:
+    - instruction: 'ret $9223372036854775806'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  s09:
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  s10:
+    - instruction: 'ret $-9223372036854775808'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  s11:
+    - instruction: 'ret $-9223372036854775808'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  s12:
+    - instruction: 'ret $-9223372036854775808'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  k01:
+    - instruction: 'ret _max'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  k02:
+    - instruction: 'ret _min'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+  k03:
+    - instruction: '%v0 = add _max, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_max', '_min']
+    - instruction: 'ret %v0'
+      results:
+        availableBefore: ['$1 + _max']
+        liveAfter: ['_max', '_min']
+  k04:
+    - instruction: '%v1 = sub _min, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_max', '_min']
+    - instruction: 'ret %v1'
+      results:
+        availableBefore: ['_min - $1']
+        liveAfter: ['_max', '_min']
+  k05:
+    - instruction: '%v2 = mul _max, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', '_max', '_min']
+    - instruction: '%v3 = div %v2, $2'
+      results:
+        availableBefore: ['$2 * _max']
+        liveAfter: ['%v3', '_max', '_min']
+    - instruction: 'ret %v3'
+      results:
+        availableBefore: ['$2 * _max', '%v2 / $2']
+        liveAfter: ['_max', '_min']
+  k06:
+    - instruction: '%v4 = add _max, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', '_max', '_min']
+    - instruction: '%v5 = sub %v4, $2'
+      results:
+        availableBefore: ['$2 + _max']
+        liveAfter: ['%v5', '_max', '_min']
+    - instruction: 'ret %v5'
+      results:
+        availableBefore: ['$2 + _max', '%v4 - $2']
+        liveAfter: ['_max', '_min']
+  k07:
+    - instruction: '%v6 = sub _max, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', '_max', '_min']
+    - instruction: '%v7 = add %v6, $2'
+      results:
+        availableBefore: ['_max - $2']
+        liveAfter: ['%v7', '_max', '_min']
+    - instruction: 'ret %v7'
+      results:
+        availableBefore: ['$2 + %v6', '_max - $2']
+        liveAfter: ['_max', '_min']
+  k08:
+    - instruction: '%v8 = div _max, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8', '_max', '_min']
+    - instruction: '%v9 = mul %v8, $2'
+      results:
+        availableBefore: ['_max / $2']
+        liveAfter: ['%v9', '_max', '_min']
+    - instruction: 'ret %v9'
+      results:
+        availableBefore: ['$2 * %v8', '_max / $2']
+        liveAfter: ['_max', '_min']
+  k09:
+    - instruction: '%v10 = mul _min, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10', '_max', '_min']
+    - instruction: '%v11 = div %v10, $2'
+      results:
+        availableBefore: ['$2 * _min']
+        liveAfter: ['%v11', '_max', '_min']
+    - instruction: 'ret %v11'
+      results:
+        availableBefore: ['$2 * _min', '%v10 / $2']
+        liveAfter: ['_max', '_min']
+  k10:
+    - instruction: '%v12 = add _min, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12', '_max', '_min']
+    - instruction: '%v13 = sub %v12, $2'
+      results:
+        availableBefore: ['$2 + _min']
+        liveAfter: ['%v13', '_max', '_min']
+    - instruction: 'ret %v13'
+      results:
+        availableBefore: ['$2 + _min', '%v12 - $2']
+        liveAfter: ['_max', '_min']
+  k11:
+    - instruction: '%v14 = sub _min, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14', '_max', '_min']
+    - instruction: '%v15 = add %v14, $2'
+      results:
+        availableBefore: ['_min - $2']
+        liveAfter: ['%v15', '_max', '_min']
+    - instruction: 'ret %v15'
+      results:
+        availableBefore: ['$2 + %v14', '_min - $2']
+        liveAfter: ['_max', '_min']
+  k12:
+    - instruction: '%v16 = div _min, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v16', '_max', '_min']
+    - instruction: '%v17 = mul %v16, $2'
+      results:
+        availableBefore: ['_min / $2']
+        liveAfter: ['%v17', '_max', '_min']
+    - instruction: 'ret %v17'
+      results:
+        availableBefore: ['$2 * %v16', '_min / $2']
+        liveAfter: ['_max', '_min']
+  main:
+    - instruction: '_max = mov $9223372036854775807'
+      results:
+        availableBefore: []
+        liveAfter: ['_max']
+    - instruction: '_min = mov $-9223372036854775808'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v19 = call simplify0()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v19', '_max', '_min']
+    - instruction: '%v18 = call writeInt(%v19)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v18', '_max', '_min']
+    - instruction: 'd$0 = mov %v18'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v20 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v20', '_max', '_min']
+    - instruction: 'd$0 = mov %v20'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v22 = call simplify1()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v22', '_max', '_min']
+    - instruction: '%v21 = call writeInt(%v22)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v21', '_max', '_min']
+    - instruction: 'd$0 = mov %v21'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v23 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v23', '_max', '_min']
+    - instruction: 'd$0 = mov %v23'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v25 = call simplify2()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v25', '_max', '_min']
+    - instruction: '%v24 = call writeInt(%v25)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v24', '_max', '_min']
+    - instruction: 'd$0 = mov %v24'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v26 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v26', '_max', '_min']
+    - instruction: 'd$0 = mov %v26'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v28 = call simplify3()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v28', '_max', '_min']
+    - instruction: '%v27 = call writeInt(%v28)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v27', '_max', '_min']
+    - instruction: 'd$0 = mov %v27'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v29 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v29', '_max', '_min']
+    - instruction: 'd$0 = mov %v29'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v31 = call simplify4()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v31', '_max', '_min']
+    - instruction: '%v30 = call writeInt(%v31)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v30', '_max', '_min']
+    - instruction: 'd$0 = mov %v30'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v32 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v32', '_max', '_min']
+    - instruction: 'd$0 = mov %v32'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v34 = call simplify5()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v34', '_max', '_min']
+    - instruction: '%v33 = call writeInt(%v34)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v33', '_max', '_min']
+    - instruction: 'd$0 = mov %v33'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v35 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v35', '_max', '_min']
+    - instruction: 'd$0 = mov %v35'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v37 = call simplify5b()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v37', '_max', '_min']
+    - instruction: '%v36 = call writeInt(%v37)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v36', '_max', '_min']
+    - instruction: 'd$0 = mov %v36'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v38 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v38', '_max', '_min']
+    - instruction: 'd$0 = mov %v38'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v40 = call simplify6()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v40', '_max', '_min']
+    - instruction: '%v39 = call writeInt(%v40)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v39', '_max', '_min']
+    - instruction: 'd$0 = mov %v39'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v41 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v41', '_max', '_min']
+    - instruction: 'd$0 = mov %v41'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v43 = call simplify7()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v43', '_max', '_min']
+    - instruction: '%v42 = call writeInt(%v43)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v42', '_max', '_min']
+    - instruction: 'd$0 = mov %v42'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v44 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v44', '_max', '_min']
+    - instruction: 'd$0 = mov %v44'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v46 = call simplify8()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v46', '_max', '_min']
+    - instruction: '%v45 = call writeInt(%v46)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v45', '_max', '_min']
+    - instruction: 'd$0 = mov %v45'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v47 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v47', '_max', '_min']
+    - instruction: 'd$0 = mov %v47'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v49 = call simplify9()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v49', '_max', '_min']
+    - instruction: '%v48 = call writeInt(%v49)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v48', '_max', '_min']
+    - instruction: 'd$0 = mov %v48'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v50 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v50', '_max', '_min']
+    - instruction: 'd$0 = mov %v50'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v52 = call simplify10()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v52', '_max', '_min']
+    - instruction: '%v51 = call writeInt(%v52)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v51', '_max', '_min']
+    - instruction: 'd$0 = mov %v51'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v53 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v53', '_max', '_min']
+    - instruction: 'd$0 = mov %v53'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v55 = call simplify11()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v55', '_max', '_min']
+    - instruction: '%v54 = call writeInt(%v55)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v54', '_max', '_min']
+    - instruction: 'd$0 = mov %v54'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v56 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v56', '_max', '_min']
+    - instruction: 'd$0 = mov %v56'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v58 = call simplify12()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v58', '_max', '_min']
+    - instruction: '%v57 = call writeInt(%v58)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v57', '_max', '_min']
+    - instruction: 'd$0 = mov %v57'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v59 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v59', '_max', '_min']
+    - instruction: 'd$0 = mov %v59'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v61 = call s01()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v61', '_max', '_min']
+    - instruction: '%v60 = call writeInt(%v61)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v60', '_max', '_min']
+    - instruction: 'd$0 = mov %v60'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v62 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v62', '_max', '_min']
+    - instruction: 'd$0 = mov %v62'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v64 = call k01()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v64', '_max', '_min']
+    - instruction: '%v63 = call writeInt(%v64)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v63', '_max', '_min']
+    - instruction: 'd$0 = mov %v63'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v65 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v65', '_max', '_min']
+    - instruction: 'd$0 = mov %v65'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v67 = call s02()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v67', '_max', '_min']
+    - instruction: '%v66 = call writeInt(%v67)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v66', '_max', '_min']
+    - instruction: 'd$0 = mov %v66'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v68 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v68', '_max', '_min']
+    - instruction: 'd$0 = mov %v68'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v70 = call k02()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v70', '_max', '_min']
+    - instruction: '%v69 = call writeInt(%v70)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v69', '_max', '_min']
+    - instruction: 'd$0 = mov %v69'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v71 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v71', '_max', '_min']
+    - instruction: 'd$0 = mov %v71'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v73 = call s03()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v73', '_max', '_min']
+    - instruction: '%v72 = call writeInt(%v73)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v72', '_max', '_min']
+    - instruction: 'd$0 = mov %v72'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v74 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v74', '_max', '_min']
+    - instruction: 'd$0 = mov %v74'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v76 = call k03()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v76', '_max', '_min']
+    - instruction: '%v75 = call writeInt(%v76)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v75', '_max', '_min']
+    - instruction: 'd$0 = mov %v75'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v77 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v77', '_max', '_min']
+    - instruction: 'd$0 = mov %v77'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v79 = call s04()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v79', '_max', '_min']
+    - instruction: '%v78 = call writeInt(%v79)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v78', '_max', '_min']
+    - instruction: 'd$0 = mov %v78'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v80 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v80', '_max', '_min']
+    - instruction: 'd$0 = mov %v80'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v82 = call k04()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v82', '_max', '_min']
+    - instruction: '%v81 = call writeInt(%v82)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v81', '_max', '_min']
+    - instruction: 'd$0 = mov %v81'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v83 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v83', '_max', '_min']
+    - instruction: 'd$0 = mov %v83'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v85 = call s05()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v85', '_max', '_min']
+    - instruction: '%v84 = call writeInt(%v85)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v84', '_max', '_min']
+    - instruction: 'd$0 = mov %v84'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v86 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v86', '_max', '_min']
+    - instruction: 'd$0 = mov %v86'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v88 = call k05()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v88', '_max', '_min']
+    - instruction: '%v87 = call writeInt(%v88)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v87', '_max', '_min']
+    - instruction: 'd$0 = mov %v87'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v89 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v89', '_max', '_min']
+    - instruction: 'd$0 = mov %v89'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v91 = call s06()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v91', '_max', '_min']
+    - instruction: '%v90 = call writeInt(%v91)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v90', '_max', '_min']
+    - instruction: 'd$0 = mov %v90'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v92 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v92', '_max', '_min']
+    - instruction: 'd$0 = mov %v92'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v94 = call k06()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v94', '_max', '_min']
+    - instruction: '%v93 = call writeInt(%v94)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v93', '_max', '_min']
+    - instruction: 'd$0 = mov %v93'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v95 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v95', '_max', '_min']
+    - instruction: 'd$0 = mov %v95'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v97 = call s07()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v97', '_max', '_min']
+    - instruction: '%v96 = call writeInt(%v97)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v96', '_max', '_min']
+    - instruction: 'd$0 = mov %v96'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v98 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v98', '_max', '_min']
+    - instruction: 'd$0 = mov %v98'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v100 = call k07()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v100', '_max', '_min']
+    - instruction: '%v99 = call writeInt(%v100)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v99', '_max', '_min']
+    - instruction: 'd$0 = mov %v99'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v101 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v101', '_max', '_min']
+    - instruction: 'd$0 = mov %v101'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v103 = call s08()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v103', '_max', '_min']
+    - instruction: '%v102 = call writeInt(%v103)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v102', '_max', '_min']
+    - instruction: 'd$0 = mov %v102'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v104 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v104', '_max', '_min']
+    - instruction: 'd$0 = mov %v104'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v106 = call k08()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v106', '_max', '_min']
+    - instruction: '%v105 = call writeInt(%v106)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v105', '_max', '_min']
+    - instruction: 'd$0 = mov %v105'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v107 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v107', '_max', '_min']
+    - instruction: 'd$0 = mov %v107'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v109 = call s09()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v109', '_max', '_min']
+    - instruction: '%v108 = call writeInt(%v109)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v108', '_max', '_min']
+    - instruction: 'd$0 = mov %v108'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v110 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v110', '_max', '_min']
+    - instruction: 'd$0 = mov %v110'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v112 = call k09()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v112', '_max', '_min']
+    - instruction: '%v111 = call writeInt(%v112)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v111', '_max', '_min']
+    - instruction: 'd$0 = mov %v111'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v113 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v113', '_max', '_min']
+    - instruction: 'd$0 = mov %v113'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v115 = call s10()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v115', '_max', '_min']
+    - instruction: '%v114 = call writeInt(%v115)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v114', '_max', '_min']
+    - instruction: 'd$0 = mov %v114'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v116 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v116', '_max', '_min']
+    - instruction: 'd$0 = mov %v116'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v118 = call k10()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v118', '_max', '_min']
+    - instruction: '%v117 = call writeInt(%v118)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v117', '_max', '_min']
+    - instruction: 'd$0 = mov %v117'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v119 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v119', '_max', '_min']
+    - instruction: 'd$0 = mov %v119'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v121 = call s11()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v121', '_max', '_min']
+    - instruction: '%v120 = call writeInt(%v121)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v120', '_max', '_min']
+    - instruction: 'd$0 = mov %v120'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v122 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v122', '_max', '_min']
+    - instruction: 'd$0 = mov %v122'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v124 = call k11()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v124', '_max', '_min']
+    - instruction: '%v123 = call writeInt(%v124)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v123', '_max', '_min']
+    - instruction: 'd$0 = mov %v123'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v125 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v125', '_max', '_min']
+    - instruction: 'd$0 = mov %v125'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v127 = call s12()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v127', '_max', '_min']
+    - instruction: '%v126 = call writeInt(%v127)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v126', '_max', '_min']
+    - instruction: 'd$0 = mov %v126'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v128 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v128', '_max', '_min']
+    - instruction: 'd$0 = mov %v128'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v130 = call k12()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v130', '_max', '_min']
+    - instruction: '%v129 = call writeInt(%v130)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v129', '_max', '_min']
+    - instruction: 'd$0 = mov %v129'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: '%v131 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v131', '_max', '_min']
+    - instruction: 'd$0 = mov %v131'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_max', '_min']

@@ -1,0 +1,63 @@
+dataFlowResults:
+  identity:
+    - instruction: 'ret id$0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  main:
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0']
+    - instruction: 'sum$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0', 'sum$0']
+    - instruction: 'jge i$0, $100000000, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0', 'sum$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0', 'sum$0']
+    - instruction: '%v0 = call identity($1)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'i$0', 'sum$0']
+    - instruction: '%v1 = add sum$0, %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'i$0']
+    - instruction: 'sum$0 = mov %v1'
+      results:
+        availableBefore: ['%v0 + sum$0']
+        liveAfter: ['i$0', 'sum$0']
+    - instruction: '%v2 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', 'sum$0']
+    - instruction: 'i$0 = mov %v2'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['i$0', 'sum$0']
+    - instruction: 'jlt i$0, $100000000, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0', 'sum$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['sum$0']
+    - instruction: '%v3 = call writeInt(sum$0)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v4 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

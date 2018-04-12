@@ -1,0 +1,14 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>a$0 = mov $5<BR ALIGN="LEFT"/>jne a$0, $5, L4<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>a$1 = mov $7<BR ALIGN="LEFT"/>ff$0 = mov $7<BR ALIGN="LEFT"/>%v3 = mul $1000, a$1<BR ALIGN="LEFT"/>%v4 = add ff$0, %v3<BR ALIGN="LEFT"/>%v2 = call writeInt(%v4)<BR ALIGN="LEFT"/>d$0 = mov %v2<BR ALIGN="LEFT"/>%v5 = call writeChar($10)<BR ALIGN="LEFT"/>d$0 = mov %v5<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>L4:<BR ALIGN="LEFT"/>%v6 = call writeInt(a$0)<BR ALIGN="LEFT"/>d$0 = mov %v6<BR ALIGN="LEFT"/>%v7 = call writeChar($10)<BR ALIGN="LEFT"/>d$0 = mov %v7<BR ALIGN="LEFT"/>%v9 = call f(a$0)<BR ALIGN="LEFT"/>%v10 = add %v9, $1000<BR ALIGN="LEFT"/>%v8 = call writeInt(%v10)<BR ALIGN="LEFT"/>d$0 = mov %v8<BR ALIGN="LEFT"/>%v11 = call writeChar($10)<BR ALIGN="LEFT"/>d$0 = mov %v11<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b3;
+  b2 -> b4;
+  b3 -> b4;
+  b4 -> b1;
+}

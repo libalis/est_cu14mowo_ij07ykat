@@ -1,0 +1,132 @@
+dataFlowResults:
+  fak:
+    - instruction: 'jgt n$0, $1, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['n$0']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['n$0']
+    - instruction: '%v1 = sub n$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'n$0']
+    - instruction: '%v0 = call fak(%v1)'
+      results:
+        availableBefore: ['n$0 - $1']
+        liveAfter: ['%v0', 'n$0']
+    - instruction: '%v2 = mul n$0, %v0'
+      results:
+        availableBefore: ['n$0 - $1']
+        liveAfter: ['%v2']
+    - instruction: 'ret %v2'
+      results:
+        availableBefore: ['%v0 * n$0', 'n$0 - $1']
+        liveAfter: []
+  dumm:
+    - instruction: 'ret $123'
+      results:
+        availableBefore: []
+        liveAfter: []
+  main:
+    - instruction: 'a$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'b$0 = mov $3'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v3 = add a$0, b$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', 'a$0', 'b$0']
+    - instruction: '%v4 = call fak($6)'
+      results:
+        availableBefore: ['a$0 + b$0']
+        liveAfter: ['%v3', '%v4', 'a$0', 'b$0']
+    - instruction: '%v5 = add %v4, $2'
+      results:
+        availableBefore: ['a$0 + b$0']
+        liveAfter: ['%v3', '%v5', 'a$0', 'b$0']
+    - instruction: '%v6 = mul %v5, $4'
+      results:
+        availableBefore: ['$2 + %v4', 'a$0 + b$0']
+        liveAfter: ['%v3', '%v6', 'a$0', 'b$0']
+    - instruction: '%v7 = add %v6, $5'
+      results:
+        availableBefore: ['$2 + %v4', '$4 * %v5', 'a$0 + b$0']
+        liveAfter: ['%v3', '%v7', 'a$0', 'b$0']
+    - instruction: '%v8 = sub %v3, %v7'
+      results:
+        availableBefore: ['$2 + %v4', '$4 * %v5', '$5 + %v6', 'a$0 + b$0']
+        liveAfter: ['%v8', 'a$0', 'b$0']
+    - instruction: '%v9 = call dumm()'
+      results:
+        availableBefore: ['$2 + %v4', '$4 * %v5', '$5 + %v6', '%v3 - %v7', 'a$0 + b$0']
+        liveAfter: ['%v8', '%v9', 'a$0', 'b$0']
+    - instruction: '%v10 = add %v8, %v9'
+      results:
+        availableBefore: ['$2 + %v4', '$4 * %v5', '$5 + %v6', '%v3 - %v7', 'a$0 + b$0']
+        liveAfter: ['%v10', 'a$0', 'b$0']
+    - instruction: 'x$0 = mov %v10'
+      results:
+        availableBefore: ['$2 + %v4', '$4 * %v5', '$5 + %v6', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['a$0', 'b$0', 'x$0']
+    - instruction: '%v11 = call writeInt(x$0)'
+      results:
+        availableBefore: ['$2 + %v4', '$4 * %v5', '$5 + %v6', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['%v11', 'a$0', 'b$0']
+    - instruction: 'x$0 = mov %v11'
+      results:
+        availableBefore: ['$2 + %v4', '$4 * %v5', '$5 + %v6', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v12 = call writeChar($10)'
+      results:
+        availableBefore: ['$2 + %v4', '$4 * %v5', '$5 + %v6', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['%v12', 'a$0', 'b$0']
+    - instruction: 'x$0 = mov %v12'
+      results:
+        availableBefore: ['$2 + %v4', '$4 * %v5', '$5 + %v6', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v13 = add a$0, b$0'
+      results:
+        availableBefore: ['$2 + %v4', '$4 * %v5', '$5 + %v6', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['%v13']
+    - instruction: '%v14 = call fak($14)'
+      results:
+        availableBefore: ['$2 + %v4', '$4 * %v5', '$5 + %v6', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['%v13', '%v14']
+    - instruction: '%v15 = add %v14, $2'
+      results:
+        availableBefore: ['$2 + %v4', '$4 * %v5', '$5 + %v6', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['%v13', '%v15']
+    - instruction: '%v16 = mul %v15, $4'
+      results:
+        availableBefore: ['$2 + %v14', '$2 + %v4', '$4 * %v5', '$5 + %v6', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['%v13', '%v16']
+    - instruction: '%v17 = add %v16, $5'
+      results:
+        availableBefore: ['$2 + %v14', '$2 + %v4', '$4 * %v15', '$4 * %v5', '$5 + %v6', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['%v13', '%v17']
+    - instruction: '%v18 = sub %v13, %v17'
+      results:
+        availableBefore: ['$2 + %v14', '$2 + %v4', '$4 * %v15', '$4 * %v5', '$5 + %v16', '$5 + %v6', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['%v18']
+    - instruction: '%v19 = call dumm()'
+      results:
+        availableBefore: ['$2 + %v14', '$2 + %v4', '$4 * %v15', '$4 * %v5', '$5 + %v16', '$5 + %v6', '%v13 - %v17', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['%v18', '%v19']
+    - instruction: '%v20 = add %v18, %v19'
+      results:
+        availableBefore: ['$2 + %v14', '$2 + %v4', '$4 * %v15', '$4 * %v5', '$5 + %v16', '$5 + %v6', '%v13 - %v17', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: ['%v20']
+    - instruction: 'ret %v20'
+      results:
+        availableBefore: ['$2 + %v14', '$2 + %v4', '$4 * %v15', '$4 * %v5', '$5 + %v16', '$5 + %v6', '%v13 - %v17', '%v18 + %v19', '%v3 - %v7', '%v8 + %v9', 'a$0 + b$0']
+        liveAfter: []

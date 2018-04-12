@@ -4,7 +4,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
-    - instruction: 'jmp L1'
+    - instruction: 'jge x$0, _srclen, L1'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
@@ -16,7 +16,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['%v0', '_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
-    - instruction: 'jne %v0, $91, L4'
+    - instruction: 'jne %v0, $91, L3'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
@@ -28,7 +28,7 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + cnt$0']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
-    - instruction: 'L4:'
+    - instruction: 'L3:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
@@ -36,11 +36,11 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['%v2', '_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
-    - instruction: 'jne %v2, $93, L7'
+    - instruction: 'jne %v2, $93, L6'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
-    - instruction: 'jne cnt$0, $0, L10'
+    - instruction: 'jne cnt$0, $0, L9'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
@@ -48,7 +48,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen']
-    - instruction: 'L10:'
+    - instruction: 'L9:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
@@ -60,7 +60,7 @@ dataFlowResults:
       results:
         availableBefore: ['cnt$0 - $1']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
-    - instruction: 'L7:'
+    - instruction: 'L6:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
@@ -72,14 +72,14 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + x$0']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
-    - instruction: 'L1:'
-      results:
-        availableBefore: []
-        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
     - instruction: 'jlt x$0, _srclen, L0'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'cnt$0', 'x$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
     - instruction: '%v5 = call exit($12)'
       results:
         availableBefore: []
@@ -105,11 +105,19 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
-    - instruction: 'jmp L13'
+    - instruction: 'jeq inch$0, $11, L12'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
-    - instruction: 'L12:'
+    - instruction: 'jeq inch$0, $0, L12'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'jeq inch$0, $-1, L12'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'L11:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
@@ -149,23 +157,19 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
-    - instruction: 'L13:'
+    - instruction: 'jeq inch$0, $11, L12'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
-    - instruction: 'jeq inch$0, $11, L14'
+    - instruction: 'jeq inch$0, $0, L12'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
-    - instruction: 'jeq inch$0, $0, L14'
+    - instruction: 'jne inch$0, $-1, L11'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
-    - instruction: 'jne inch$0, $-1, L12'
-      results:
-        availableBefore: []
-        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
-    - instruction: 'L14:'
+    - instruction: 'L12:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen']
@@ -173,7 +177,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
-    - instruction: 'jmp L21'
+    - instruction: 'jeq inch$0, _srclen, L21'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
@@ -185,7 +189,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['%v10', '_data', '_jmp', '_src', '_srclen', 'inch$0']
-    - instruction: 'jne %v10, $91, L24'
+    - instruction: 'jne %v10, $91, L23'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
@@ -209,7 +213,7 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + inch$0']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
-    - instruction: 'L24:'
+    - instruction: 'L23:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
@@ -221,14 +225,14 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + inch$0']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
-    - instruction: 'L21:'
-      results:
-        availableBefore: []
-        liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
     - instruction: 'jne inch$0, _srclen, L20'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'inch$0']
+    - instruction: 'L21:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
     - instruction: 'ret $0'
       results:
         availableBefore: []
@@ -242,11 +246,11 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jmp L67'
+    - instruction: 'jge ip$0, _srclen, L26'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L26:'
+    - instruction: 'L25:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
@@ -258,7 +262,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
-    - instruction: 'jne ins$0, $46, L30'
+    - instruction: 'jne ins$0, $46, L28'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
@@ -282,15 +286,15 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + ip$0']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jmp L67'
+    - instruction: 'jmp L65'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L30:'
+    - instruction: 'L28:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
-    - instruction: 'jne ins$0, $44, L33'
+    - instruction: 'jne ins$0, $44, L31'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
@@ -310,15 +314,15 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + ip$0']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jmp L67'
+    - instruction: 'jmp L65'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L33:'
+    - instruction: 'L31:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
-    - instruction: 'jne ins$0, $60, L36'
+    - instruction: 'jne ins$0, $60, L34'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
@@ -330,7 +334,7 @@ dataFlowResults:
       results:
         availableBefore: ['dp$0 - $1']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jge dp$0, $0, L39'
+    - instruction: 'jge dp$0, $0, L37'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
@@ -338,7 +342,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L39:'
+    - instruction: 'L37:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
@@ -350,15 +354,15 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + ip$0']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jmp L67'
+    - instruction: 'jmp L65'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L36:'
+    - instruction: 'L34:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
-    - instruction: 'jne ins$0, $62, L42'
+    - instruction: 'jne ins$0, $62, L40'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
@@ -370,7 +374,7 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + dp$0']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jne dp$0, $10000, L45'
+    - instruction: 'jne dp$0, $10000, L43'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
@@ -378,7 +382,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L45:'
+    - instruction: 'L43:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
@@ -390,15 +394,15 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + ip$0']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jmp L67'
+    - instruction: 'jmp L65'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L42:'
+    - instruction: 'L40:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
-    - instruction: 'jne ins$0, $43, L48'
+    - instruction: 'jne ins$0, $43, L46'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
@@ -414,7 +418,7 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + %v24']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0', 'tmp$0']
-    - instruction: 'jne tmp$0, $256, L51'
+    - instruction: 'jne tmp$0, $256, L49'
       results:
         availableBefore: ['$1 + %v24']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0', 'tmp$0']
@@ -422,11 +426,11 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + %v24']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jmp L52'
+    - instruction: 'jmp L50'
       results:
         availableBefore: ['$1 + %v24']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L51:'
+    - instruction: 'L49:'
       results:
         availableBefore: ['$1 + %v24']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0', 'tmp$0']
@@ -434,7 +438,7 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + %v24']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L52:'
+    - instruction: 'L50:'
       results:
         availableBefore: ['$1 + %v24']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
@@ -446,15 +450,15 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + %v24', '$1 + ip$0']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jmp L67'
+    - instruction: 'jmp L65'
       results:
         availableBefore: ['$1 + %v24']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L48:'
+    - instruction: 'L46:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
-    - instruction: 'jne ins$0, $45, L54'
+    - instruction: 'jne ins$0, $45, L52'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
@@ -470,7 +474,7 @@ dataFlowResults:
       results:
         availableBefore: ['%v27 - $1']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0', 'tmp$1']
-    - instruction: 'jne tmp$1, $-1, L57'
+    - instruction: 'jne tmp$1, $-1, L55'
       results:
         availableBefore: ['%v27 - $1']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0', 'tmp$1']
@@ -478,11 +482,11 @@ dataFlowResults:
       results:
         availableBefore: ['%v27 - $1']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jmp L58'
+    - instruction: 'jmp L56'
       results:
         availableBefore: ['%v27 - $1']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L57:'
+    - instruction: 'L55:'
       results:
         availableBefore: ['%v27 - $1']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0', 'tmp$1']
@@ -490,7 +494,7 @@ dataFlowResults:
       results:
         availableBefore: ['%v27 - $1']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L58:'
+    - instruction: 'L56:'
       results:
         availableBefore: ['%v27 - $1']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
@@ -502,15 +506,15 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + ip$0', '%v27 - $1']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jmp L67'
+    - instruction: 'jmp L65'
       results:
         availableBefore: ['%v27 - $1']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L54:'
+    - instruction: 'L52:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
-    - instruction: 'jne ins$0, $91, L60'
+    - instruction: 'jne ins$0, $91, L58'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
@@ -518,7 +522,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['%v30', '_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jne %v30, $0, L63'
+    - instruction: 'jne %v30, $0, L61'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
@@ -534,11 +538,11 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + %v31']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jmp L64'
+    - instruction: 'jmp L62'
       results:
         availableBefore: ['$1 + %v31']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L63:'
+    - instruction: 'L61:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
@@ -550,19 +554,19 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + ip$0']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L64:'
+    - instruction: 'L62:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jmp L67'
+    - instruction: 'jmp L65'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L60:'
+    - instruction: 'L58:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ins$0', 'ip$0']
-    - instruction: 'jne ins$0, $93, L66'
+    - instruction: 'jne ins$0, $93, L64'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
@@ -574,11 +578,11 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jmp L67'
+    - instruction: 'jmp L65'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L66:'
+    - instruction: 'L64:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
@@ -590,14 +594,18 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + ip$0']
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'L67:'
+    - instruction: 'L65:'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
-    - instruction: 'jlt ip$0, _srclen, L26'
+    - instruction: 'jlt ip$0, _srclen, L25'
       results:
         availableBefore: []
         liveAfter: ['_data', '_jmp', '_src', '_srclen', 'dp$0', 'ip$0']
+    - instruction: 'L26:'
+      results:
+        availableBefore: []
+        liveAfter: ['_data', '_jmp', '_src', '_srclen']
     - instruction: 'ret $0'
       results:
         availableBefore: []

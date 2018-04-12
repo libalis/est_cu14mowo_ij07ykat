@@ -1,0 +1,38 @@
+.func toinline : int
+  .local i$0 sum$0 : int
+  .local arr$0 : int[1987]
+  .virt %v0 %v1 %v2 : int
+  .code
+      i$0 = mov $0
+      sum$0 = mov $0
+      jge i$0, $1987, L1
+    L0:
+      arr$0[i$0] = store i$0
+      %v0 = load arr$0[i$0]
+      %v1 = add sum$0, %v0
+      sum$0 = mov %v1
+      %v2 = add i$0, $1
+      i$0 = mov %v2
+      jlt i$0, $1987, L0
+    L1:
+      ret sum$0
+
+.func main : int
+  .local d$0 ges$0 : int
+  .virt %v3 %v4 %v5 %v6 %v7 : int
+  .code
+      ges$0 = mov $0
+      d$0 = mov $10
+      jge d$0, $345, L3
+    L2:
+      %v3 = call toinline()
+      %v4 = add ges$0, %v3
+      ges$0 = mov %v4
+      %v5 = add d$0, $1
+      d$0 = mov %v5
+      jlt d$0, $345, L2
+    L3:
+      %v6 = call writeInt(ges$0)
+      %v7 = call writeChar($10)
+      ret $0
+

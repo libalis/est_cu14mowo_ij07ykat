@@ -1,0 +1,59 @@
+expectedCFGs:
+  setA:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['EXIT']
+  setB:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['EXIT']
+  dumpBoth:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['EXIT']
+  main:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['EXIT']
+expectedDomTrees:
+  setA:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        frontier: ['EXIT']
+    frontier: []
+  setB:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        frontier: ['EXIT']
+    frontier: []
+  dumpBoth:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        frontier: ['EXIT']
+    frontier: []
+  main:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        frontier: ['EXIT']
+    frontier: []
+naturalLoops:
+  setA:
+  setB:
+  dumpBoth:
+  main:

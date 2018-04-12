@@ -1,0 +1,30 @@
+.func main : int
+  .local d$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 : int
+  .code
+      %v0 = call writeChar($72)
+      d$0 = mov %v0
+      %v1 = call writeChar($97)
+      d$0 = mov %v1
+      %v2 = call writeChar($108)
+      d$0 = mov %v2
+      %v3 = call writeChar($108)
+      d$0 = mov %v3
+      %v4 = call writeChar($111)
+      d$0 = mov %v4
+      %v5 = call writeChar($32)
+      d$0 = mov %v5
+      %v6 = call writeChar($87)
+      d$0 = mov %v6
+      %v7 = call writeChar($101)
+      d$0 = mov %v7
+      %v8 = call writeChar($108)
+      d$0 = mov %v8
+      %v9 = call writeChar($116)
+      d$0 = mov %v9
+      %v10 = call writeChar($33)
+      d$0 = mov %v10
+      %v11 = call writeChar($10)
+      d$0 = mov %v11
+      ret $0
+

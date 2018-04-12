@@ -1,0 +1,93 @@
+.func f : int
+  .param a$0 : int
+  .local x$0 y$0 y2$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 %v20 %v21 : int
+  .code
+      x$0 = mov $1000000000000
+      %v0 = sub x$0, a$0
+      y$0 = mov %v0
+      %v1 = sub $1000000000000, a$0
+      y2$0 = mov %v1
+      jeq y$0, y2$0, L1
+      ret $42
+    L1:
+      %v2 = sub a$0, x$0
+      y$0 = mov %v2
+      %v3 = sub a$0, $1000000000000
+      y2$0 = mov %v3
+      jeq y$0, y2$0, L4
+      ret $42
+    L4:
+      %v4 = mul a$0, x$0
+      y$0 = mov %v4
+      %v5 = mul a$0, $1000
+      %v6 = mul %v5, $1000
+      %v7 = mul %v6, $1000
+      %v8 = mul %v7, $1000
+      y2$0 = mov %v8
+      jeq y$0, y2$0, L7
+      ret $42
+    L7:
+      %v9 = mul x$0, a$0
+      y$0 = mov %v9
+      %v10 = mul $1000000000000, a$0
+      y2$0 = mov %v10
+      jeq y$0, y2$0, L10
+      ret $42
+    L10:
+      %v11 = div a$0, x$0
+      y$0 = mov %v11
+      %v12 = div a$0, $1000
+      %v13 = mul %v12, $1000
+      %v14 = mul %v13, $1000
+      %v15 = mul %v14, $1000
+      y2$0 = mov %v15
+      jeq y$0, y2$0, L13
+      ret $42
+    L13:
+      %v16 = div x$0, a$0
+      y$0 = mov %v16
+      %v17 = div $1000000000000, a$0
+      y2$0 = mov %v17
+      jeq y$0, y2$0, L16
+      ret $42
+    L16:
+      y$0 = mov $1000000000001
+      jeq y$0, $1000000000001, L19
+      ret $42
+    L19:
+      y$0 = mov $1000000000001
+      jeq $1000000000001, y$0, L22
+      ret $42
+    L22:
+      jeq $1000000000001, $1000000000001, L25
+      ret $42
+    L25:
+      %v18 = add a$0, x$0
+      y$0 = mov %v18
+      %v19 = add x$0, a$0
+      y2$0 = mov %v19
+      jeq y$0, y2$0, L28
+      ret $42
+    L28:
+      %v20 = add a$0, $1000000000000
+      y2$0 = mov %v20
+      jeq y$0, y2$0, L31
+      ret $42
+    L31:
+      %v21 = add $1000000000000, a$0
+      y2$0 = mov %v21
+      jeq y$0, y2$0, L34
+      ret $42
+    L34:
+      ret y$0
+
+.func main : int
+  .local dummy$0 : int
+  .virt %v22 %v23 : int
+  .code
+      %v23 = call f($13)
+      %v22 = call writeInt(%v23)
+      dummy$0 = mov %v22
+      ret $0
+

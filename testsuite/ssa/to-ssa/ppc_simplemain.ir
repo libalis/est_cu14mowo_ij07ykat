@@ -1,0 +1,63 @@
+.func tester : int
+  .code
+      ret $66
+
+.func XXX : int
+  .code
+      ret $65
+
+.func zehn : int
+  .code
+      ret $10
+
+.func main : int
+  .local d$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 %v20 %v21 %v22 %v23 %v24 %v25 : int
+  .code
+      d$0 = mov $4
+      jgt d$0, $4, L1
+      %v0 = call writeChar($71)
+      d$0 = mov %v0
+    L1:
+      d$0 = mov $4
+      jlt d$0, $4, L4
+      %v1 = call writeChar($72)
+      d$0 = mov %v1
+    L4:
+      %v3 = call tester()
+      %v2 = call writeChar(%v3)
+      d$0 = mov %v2
+      %v5 = call tester()
+      %v4 = call writeChar(%v5)
+      d$0 = mov %v4
+      %v7 = call tester()
+      %v6 = call writeChar(%v7)
+      d$0 = mov %v6
+      %v9 = call tester()
+      %v8 = call writeChar(%v9)
+      d$0 = mov %v8
+      %v11 = call tester()
+      %v10 = call writeChar(%v11)
+      d$0 = mov %v10
+      %v13 = call tester()
+      %v12 = call writeChar(%v13)
+      d$0 = mov %v12
+      %v15 = call XXX()
+      %v14 = call writeChar(%v15)
+      d$0 = mov %v14
+      %v17 = call tester()
+      %v16 = call writeChar(%v17)
+      d$0 = mov %v16
+      %v19 = call tester()
+      %v20 = add %v19, $1
+      %v18 = call writeChar(%v20)
+      d$0 = mov %v18
+      %v22 = call tester()
+      %v23 = sub %v22, $1
+      %v21 = call writeChar(%v23)
+      d$0 = mov %v21
+      %v25 = call zehn()
+      %v24 = call writeChar(%v25)
+      d$0 = mov %v24
+      ret $0
+

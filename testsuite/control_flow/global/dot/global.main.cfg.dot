@@ -1,0 +1,9 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>_glob = mov $12345<BR ALIGN="LEFT"/>%v0 = call test2()<BR ALIGN="LEFT"/>_x = mov %v0<BR ALIGN="LEFT"/>%v1 = call writeInt(_glob)<BR ALIGN="LEFT"/>_glob = mov %v1<BR ALIGN="LEFT"/>ret _glob<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b1;
+}

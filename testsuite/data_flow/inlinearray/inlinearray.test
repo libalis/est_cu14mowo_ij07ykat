@@ -1,0 +1,111 @@
+dataFlowResults:
+  toinline:
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: 'sum$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'sum$0']
+    - instruction: 'jge i$0, $1987, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'sum$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'sum$0']
+    - instruction: 'arr$0[i$0] = store i$0'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'sum$0']
+    - instruction: '%v0 = load arr$0[i$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'arr$0', 'i$0', 'sum$0']
+    - instruction: '%v1 = add sum$0, %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'arr$0', 'i$0']
+    - instruction: 'sum$0 = mov %v1'
+      results:
+        availableBefore: ['%v0 + sum$0']
+        liveAfter: ['arr$0', 'i$0', 'sum$0']
+    - instruction: '%v2 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', 'arr$0', 'sum$0']
+    - instruction: 'i$0 = mov %v2'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['arr$0', 'i$0', 'sum$0']
+    - instruction: 'jlt i$0, $1987, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'sum$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['sum$0']
+    - instruction: 'ret sum$0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  main:
+    - instruction: 'ges$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['ges$0']
+    - instruction: 'd$0 = mov $10'
+      results:
+        availableBefore: []
+        liveAfter: ['d$0', 'ges$0']
+    - instruction: 'jge d$0, $345, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['d$0', 'ges$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: ['d$0', 'ges$0']
+    - instruction: '%v3 = call toinline()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', 'd$0', 'ges$0']
+    - instruction: '%v4 = add ges$0, %v3'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', 'd$0']
+    - instruction: 'ges$0 = mov %v4'
+      results:
+        availableBefore: ['%v3 + ges$0']
+        liveAfter: ['d$0', 'ges$0']
+    - instruction: '%v5 = add d$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', 'ges$0']
+    - instruction: 'd$0 = mov %v5'
+      results:
+        availableBefore: ['$1 + d$0']
+        liveAfter: ['d$0', 'ges$0']
+    - instruction: 'jlt d$0, $345, L2'
+      results:
+        availableBefore: []
+        liveAfter: ['d$0', 'ges$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['ges$0']
+    - instruction: '%v6 = call writeInt(ges$0)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v7 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

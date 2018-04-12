@@ -1,0 +1,13 @@
+func main(): int
+  var i : int;
+  var y : int;
+  var z : int;
+
+  i := 1;
+  while i < 10 do
+    y := i;
+    i := i + 1;
+  end
+  z := y + 13;
+  return z;
+end

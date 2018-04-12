@@ -1,0 +1,15 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>_nev = mov $0<BR ALIGN="LEFT"/>_tc = mov $0<BR ALIGN="LEFT"/>i$0 = mov $0<BR ALIGN="LEFT"/>%v65 = call readInt()<BR ALIGN="LEFT"/>ninp$0 = mov %v65<BR ALIGN="LEFT"/>jge i$0, ninp$0, L49<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>L48:<BR ALIGN="LEFT"/>%v66 = call readInt()<BR ALIGN="LEFT"/>a$0 = mov %v66<BR ALIGN="LEFT"/>%v67 = call readInt()<BR ALIGN="LEFT"/>b$0 = mov %v67<BR ALIGN="LEFT"/>%v68 = call readInt()<BR ALIGN="LEFT"/>c$0 = mov %v68<BR ALIGN="LEFT"/>%v69 = call doTest(a$0, b$0, c$0)<BR ALIGN="LEFT"/>dummy$0 = mov %v69<BR ALIGN="LEFT"/>%v70 = add i$0, $1<BR ALIGN="LEFT"/>i$0 = mov %v70<BR ALIGN="LEFT"/>jlt i$0, ninp$0, L48<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>L49:<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b3;
+  b2 -> b4;
+  b3 -> b3;
+  b3 -> b4;
+  b4 -> b1;
+}

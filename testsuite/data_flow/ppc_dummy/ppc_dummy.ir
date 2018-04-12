@@ -1,0 +1,85 @@
+.global _glob _globber : int
+.global _arr : int[10]
+
+.func yyy : int
+  .local d$0 : int
+  .virt %v0 %v1 %v2 %v3 : int
+  .code
+      %v0 = call writeInt(_glob)
+      d$0 = mov %v0
+      %v1 = call writeChar($10)
+      d$0 = mov %v1
+      %v2 = call writeInt(_globber)
+      d$0 = mov %v2
+      %v3 = call writeChar($10)
+      d$0 = mov %v3
+      ret $0
+
+.func xxx : int
+  .local r$0 : int
+  .virt %v4 : int
+  .code
+      _glob = mov $1234
+      _globber = mov $25
+      %v4 = call yyy()
+      r$0 = mov %v4
+      ret $0
+
+.func arrTest : int
+  .local d$0 r$0 : int
+  .virt %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 %v20 %v21 %v22 : int
+  .code
+      r$0 = mov $0
+      jge r$0, $10, L1
+    L0:
+      _arr[r$0] = store r$0
+      %v5 = call writeInt(r$0)
+      d$0 = mov %v5
+      %v6 = call writeChar($45)
+      d$0 = mov %v6
+      %v7 = sub $9, r$0
+      %v8 = load _arr[%v7]
+      d$0 = mov %v8
+      %v10 = load _arr[r$0]
+      %v9 = call writeInt(%v10)
+      d$0 = mov %v9
+      %v11 = call writeChar($10)
+      d$0 = mov %v11
+      %v12 = add r$0, $1
+      r$0 = mov %v12
+      jlt r$0, $10, L0
+    L1:
+      %v13 = call writeChar($10)
+      d$0 = mov %v13
+      %v14 = call writeChar($45)
+      d$0 = mov %v14
+      %v15 = call writeChar($10)
+      d$0 = mov %v15
+      %v16 = call writeChar($10)
+      d$0 = mov %v16
+      r$0 = mov $0
+      jge r$0, $10, L3
+    L2:
+      %v17 = call writeInt(r$0)
+      d$0 = mov %v17
+      %v18 = call writeChar($45)
+      d$0 = mov %v18
+      %v20 = load _arr[r$0]
+      %v19 = call writeInt(%v20)
+      d$0 = mov %v19
+      %v21 = call writeChar($10)
+      d$0 = mov %v21
+      %v22 = add r$0, $1
+      r$0 = mov %v22
+      jlt r$0, $10, L2
+    L3:
+      ret $0
+
+.func main : int
+  .local d$0 : int
+  .virt %v23 : int
+  .code
+      %v23 = call arrTest()
+      d$0 = mov %v23
+      ret $0
+

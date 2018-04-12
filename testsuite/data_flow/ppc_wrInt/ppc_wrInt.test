@@ -1,0 +1,144 @@
+dataFlowResults:
+  mywriteInt:
+    - instruction: 'div$0 = mov $10000000'
+      results:
+        availableBefore: []
+        liveAfter: ['div$0', 'number$0']
+    - instruction: 'started$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['div$0', 'number$0', 'started$0']
+    - instruction: 'jle div$0, $0, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['div$0', 'number$0', 'started$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['div$0', 'number$0', 'started$0']
+    - instruction: 'jle div$0, number$0, L2'
+      results:
+        availableBefore: []
+        liveAfter: ['div$0', 'number$0', 'started$0']
+    - instruction: 'jne started$0, $1, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['div$0', 'number$0', 'started$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: ['div$0', 'number$0']
+    - instruction: '%v1 = div number$0, div$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'div$0', 'number$0']
+    - instruction: '%v2 = add %v1, $48'
+      results:
+        availableBefore: ['number$0 / div$0']
+        liveAfter: ['%v2', 'div$0', 'number$0']
+    - instruction: '%v0 = call writeChar(%v2)'
+      results:
+        availableBefore: ['$48 + %v1', 'number$0 / div$0']
+        liveAfter: ['%v0', 'div$0', 'number$0']
+    - instruction: 'dummy$0 = mov %v0'
+      results:
+        availableBefore: ['$48 + %v1', 'number$0 / div$0']
+        liveAfter: ['div$0', 'number$0']
+    - instruction: 'jle number$0, div$0, L7'
+      results:
+        availableBefore: ['$48 + %v1', 'number$0 / div$0']
+        liveAfter: ['div$0', 'number$0']
+    - instruction: 'L6:'
+      results:
+        availableBefore: ['$48 + %v1']
+        liveAfter: ['div$0', 'number$0']
+    - instruction: '%v3 = sub number$0, div$0'
+      results:
+        availableBefore: ['$48 + %v1']
+        liveAfter: ['%v3', 'div$0']
+    - instruction: 'number$0 = mov %v3'
+      results:
+        availableBefore: ['$48 + %v1', 'number$0 - div$0']
+        liveAfter: ['div$0', 'number$0']
+    - instruction: 'jgt number$0, div$0, L6'
+      results:
+        availableBefore: ['$48 + %v1']
+        liveAfter: ['div$0', 'number$0']
+    - instruction: 'L7:'
+      results:
+        availableBefore: ['$48 + %v1']
+        liveAfter: ['div$0', 'number$0']
+    - instruction: 'started$0 = mov $1'
+      results:
+        availableBefore: ['$48 + %v1']
+        liveAfter: ['div$0', 'number$0', 'started$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['div$0', 'number$0', 'started$0']
+    - instruction: '%v4 = div div$0, $10'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', 'number$0', 'started$0']
+    - instruction: 'div$0 = mov %v4'
+      results:
+        availableBefore: ['div$0 / $10']
+        liveAfter: ['div$0', 'number$0', 'started$0']
+    - instruction: 'jgt div$0, $0, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['div$0', 'number$0', 'started$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  tester:
+    - instruction: 'axxx$0 = mov $4'
+      results:
+        availableBefore: []
+        liveAfter: ['axxx$0']
+    - instruction: '%v6 = add axxx$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6']
+    - instruction: '%v7 = add %v6, $48'
+      results:
+        availableBefore: ['$1 + axxx$0']
+        liveAfter: ['%v7']
+    - instruction: '%v5 = call writeChar(%v7)'
+      results:
+        availableBefore: ['$1 + axxx$0', '$48 + %v6']
+        liveAfter: ['%v5']
+    - instruction: 'axxx$0 = mov %v5'
+      results:
+        availableBefore: ['$1 + axxx$0', '$48 + %v6']
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: ['$48 + %v6']
+        liveAfter: []
+  main:
+    - instruction: '%v8 = call mywriteInt($86419754)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8']
+    - instruction: 'd$0 = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v9 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9']
+    - instruction: 'd$0 = mov %v9'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

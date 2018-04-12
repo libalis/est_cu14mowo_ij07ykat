@@ -1,0 +1,85 @@
+dataFlowResults:
+  setA:
+    - instruction: '_a = mov $25'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: 'ret _a'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+  setB:
+    - instruction: '_b = mov $171'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: 'ret _b'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+  dumpBoth:
+    - instruction: '%v0 = call writeInt(_a)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_a', '_b']
+    - instruction: 'd$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: '%v1 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_a', '_b']
+    - instruction: 'd$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: '%v2 = call writeInt(_b)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', '_a', '_b']
+    - instruction: 'd$0 = mov %v2'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: '%v3 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', '_a', '_b']
+    - instruction: 'd$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+  main:
+    - instruction: '%v4 = call setA()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', '_a', '_b']
+    - instruction: 'd$0 = mov %v4'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: '%v5 = call setB()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', '_a', '_b']
+    - instruction: 'd$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: '%v6 = call dumpBoth()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', '_a', '_b']
+    - instruction: 'd$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']

@@ -1,0 +1,9 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>%v0 = call writeChar($72)<BR ALIGN="LEFT"/>d$0 = mov %v0<BR ALIGN="LEFT"/>%v1 = call writeChar($97)<BR ALIGN="LEFT"/>d$0 = mov %v1<BR ALIGN="LEFT"/>%v2 = call writeChar($108)<BR ALIGN="LEFT"/>d$0 = mov %v2<BR ALIGN="LEFT"/>%v3 = call writeChar($108)<BR ALIGN="LEFT"/>d$0 = mov %v3<BR ALIGN="LEFT"/>%v4 = call writeChar($111)<BR ALIGN="LEFT"/>d$0 = mov %v4<BR ALIGN="LEFT"/>%v5 = call writeChar($32)<BR ALIGN="LEFT"/>d$0 = mov %v5<BR ALIGN="LEFT"/>%v6 = call writeChar($87)<BR ALIGN="LEFT"/>d$0 = mov %v6<BR ALIGN="LEFT"/>%v7 = call writeChar($101)<BR ALIGN="LEFT"/>d$0 = mov %v7<BR ALIGN="LEFT"/>%v8 = call writeChar($108)<BR ALIGN="LEFT"/>d$0 = mov %v8<BR ALIGN="LEFT"/>%v9 = call writeChar($116)<BR ALIGN="LEFT"/>d$0 = mov %v9<BR ALIGN="LEFT"/>%v10 = call writeChar($33)<BR ALIGN="LEFT"/>d$0 = mov %v10<BR ALIGN="LEFT"/>%v11 = call writeChar($10)<BR ALIGN="LEFT"/>d$0 = mov %v11<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b1;
+}

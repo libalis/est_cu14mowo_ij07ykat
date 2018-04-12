@@ -8,7 +8,7 @@ dataFlowResults:
       results:
         availableBefore: ['n$0 - $1']
         liveAfter: ['_a', 'i$0']
-    - instruction: 'jmp L1'
+    - instruction: 'jlt i$0, $1, L1'
       results:
         availableBefore: ['n$0 - $1']
         liveAfter: ['_a', 'i$0']
@@ -20,11 +20,11 @@ dataFlowResults:
       results:
         availableBefore: ['n$0 - $1']
         liveAfter: ['_a', 'i$0', 'j$0']
-    - instruction: 'jmp L4'
+    - instruction: 'jge j$0, i$0, L3'
       results:
         availableBefore: ['n$0 - $1']
         liveAfter: ['_a', 'i$0', 'j$0']
-    - instruction: 'L3:'
+    - instruction: 'L2:'
       results:
         availableBefore: ['n$0 - $1']
         liveAfter: ['_a', 'i$0', 'j$0']
@@ -40,7 +40,7 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + j$0', 'n$0 - $1']
         liveAfter: ['%v1', '%v3', '_a', 'i$0', 'j$0']
-    - instruction: 'jle %v1, %v3, L7'
+    - instruction: 'jle %v1, %v3, L5'
       results:
         availableBefore: ['$1 + j$0', 'n$0 - $1']
         liveAfter: ['_a', 'i$0', 'j$0']
@@ -72,7 +72,7 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + j$0', 'n$0 - $1']
         liveAfter: ['_a', 'i$0', 'j$0']
-    - instruction: 'L7:'
+    - instruction: 'L5:'
       results:
         availableBefore: ['$1 + j$0', 'n$0 - $1']
         liveAfter: ['_a', 'i$0', 'j$0']
@@ -84,14 +84,14 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + j$0', 'n$0 - $1']
         liveAfter: ['_a', 'i$0', 'j$0']
-    - instruction: 'L4:'
+    - instruction: 'jlt j$0, i$0, L2'
       results:
         availableBefore: ['n$0 - $1']
         liveAfter: ['_a', 'i$0', 'j$0']
-    - instruction: 'jlt j$0, i$0, L3'
+    - instruction: 'L3:'
       results:
         availableBefore: ['n$0 - $1']
-        liveAfter: ['_a', 'i$0', 'j$0']
+        liveAfter: ['_a', 'i$0']
     - instruction: '%v9 = sub i$0, $1'
       results:
         availableBefore: ['n$0 - $1']
@@ -100,14 +100,14 @@ dataFlowResults:
       results:
         availableBefore: ['i$0 - $1', 'n$0 - $1']
         liveAfter: ['_a', 'i$0']
-    - instruction: 'L1:'
-      results:
-        availableBefore: ['n$0 - $1']
-        liveAfter: ['_a', 'i$0']
     - instruction: 'jge i$0, $1, L0'
       results:
         availableBefore: ['n$0 - $1']
         liveAfter: ['_a', 'i$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: ['n$0 - $1']
+        liveAfter: ['_a']
     - instruction: 'ret $0'
       results:
         availableBefore: ['n$0 - $1']
@@ -165,11 +165,11 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_a', 'i$0']
-    - instruction: 'jmp L10'
+    - instruction: 'jge i$0, $10, L8'
       results:
         availableBefore: []
         liveAfter: ['_a', 'i$0']
-    - instruction: 'L9:'
+    - instruction: 'L7:'
       results:
         availableBefore: []
         liveAfter: ['_a', 'i$0']
@@ -201,14 +201,14 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + i$0']
         liveAfter: ['_a', 'i$0']
-    - instruction: 'L10:'
+    - instruction: 'jlt i$0, $10, L7'
       results:
         availableBefore: []
         liveAfter: ['_a', 'i$0']
-    - instruction: 'jlt i$0, $10, L9'
+    - instruction: 'L8:'
       results:
         availableBefore: []
-        liveAfter: ['_a', 'i$0']
+        liveAfter: ['_a']
     - instruction: '%v15 = call writeChar($10)'
       results:
         availableBefore: []

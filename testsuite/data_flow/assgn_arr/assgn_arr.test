@@ -1,0 +1,204 @@
+dataFlowResults:
+  x:
+    - instruction: 'ret $5'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr']
+  y:
+    - instruction: '%v0 = mul a$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_arr2', '_rrr']
+    - instruction: 'ret %v0'
+      results:
+        availableBefore: ['$2 * a$0']
+        liveAfter: ['_arr2', '_rrr']
+  main:
+    - instruction: 'a$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: 'jge a$0, $100, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: '_arr2[a$0] = store a$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: '%v1 = call writeInt(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_arr2', '_rrr', 'a$0']
+    - instruction: 'c$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: '%v2 = call writeChar($45)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', '_arr2', '_rrr', 'a$0']
+    - instruction: 'c$0 = mov %v2'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: '%v4 = load _arr2[a$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', '_arr2', '_rrr', 'a$0']
+    - instruction: '%v3 = call writeInt(%v4)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', '_arr2', '_rrr', 'a$0']
+    - instruction: 'c$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: '%v5 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', '_arr2', '_rrr', 'a$0']
+    - instruction: 'c$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: '%v6 = add a$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', '_arr2', '_rrr']
+    - instruction: 'a$0 = mov %v6'
+      results:
+        availableBefore: ['$1 + a$0']
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: 'jlt a$0, $100, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr']
+    - instruction: '%v7 = call writeChar($45)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7', '_arr2', '_rrr']
+    - instruction: 'c$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr']
+    - instruction: '%v8 = call writeChar($45)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8', '_arr2', '_rrr']
+    - instruction: 'c$0 = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr']
+    - instruction: '%v9 = call writeChar($45)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9', '_arr2', '_rrr']
+    - instruction: 'c$0 = mov %v9'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr']
+    - instruction: '%v10 = call writeChar($45)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10', '_arr2', '_rrr']
+    - instruction: 'c$0 = mov %v10'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr']
+    - instruction: '%v11 = call writeChar($45)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v11', '_arr2', '_rrr']
+    - instruction: 'c$0 = mov %v11'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr']
+    - instruction: '%v12 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12', '_arr2', '_rrr']
+    - instruction: 'c$0 = mov %v12'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr']
+    - instruction: 'a$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: 'jge a$0, $100, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: '%v14 = load _arr2[a$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14', '_arr2', '_rrr', 'a$0']
+    - instruction: '%v13 = call writeInt(%v14)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', '_arr2', '_rrr', 'a$0']
+    - instruction: 'c$0 = mov %v13'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: '%v15 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v15', '_arr2', '_rrr', 'a$0']
+    - instruction: 'c$0 = mov %v15'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: '%v16 = add a$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v16', '_arr2', '_rrr']
+    - instruction: 'a$0 = mov %v16'
+      results:
+        availableBefore: ['$1 + a$0']
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: 'jlt a$0, $100, L2'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr', 'a$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2']
+    - instruction: '_rrr = mov $25'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr']
+    - instruction: '%v17 = call writeInt(_rrr)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v17', '_arr2', '_rrr']
+    - instruction: 'c$0 = mov %v17'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr']
+    - instruction: '%v18 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v18', '_arr2', '_rrr']
+    - instruction: 'c$0 = mov %v18'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_arr2', '_rrr']

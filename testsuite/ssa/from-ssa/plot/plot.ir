@@ -1,0 +1,90 @@
+.func funktion : int
+  .param x$0 : int
+  .virt %v0 %v0_0 : int
+  .code
+      %v0_0 = mul x$0, x$0
+      ret %v0_0
+
+.func zeile : int
+  .param start$0 : int
+  .param _end$0 : int
+  .param step$0 : int
+  .param schwelle$0 : int
+  .local dummy$0 x$0 x$0_0 x$0_1 dummy$0_0 dummy$0_1 dummy$0_2 x$0_2 x$0_3 dummy$0_3 dummy$0_4 : int
+  .virt %v1 %v2 %v3 %v4 %v5 %v1_0 %v4_0 %v3_0 %v2_0 %v1_1 %v2_1 %v2_2 %v3_1 %v4_1 %v1_2 %v4_2 %v3_2 %v2_3 %v5_0 %v3_3 : int
+  .code
+      x$0_0 = mov start$0
+      jgt start$0, _end$0, L1
+    L0:
+      %v1_0 = phi(%v1, %v1_1)
+      x$0_1 = phi(start$0, %v4_1)
+      %v4_0 = phi(%v4, %v4_1)
+      %v3_0 = phi(%v3, %v3_1)
+      dummy$0_0 = phi(dummy$0, dummy$0_2)
+      %v2_0 = phi(%v2, %v2_2)
+      %v1_1 = call funktion(x$0_1)
+      jlt %v1_1, schwelle$0, L3
+      %v2_1 = call writeChar($42)
+      dummy$0_1 = mov %v2_1
+      jmp L4
+    L3:
+      %v3_3 = call writeChar($32)
+      dummy$0_4 = mov %v3_3
+    L4:
+      %v2_2 = phi(%v2_1, %v2_0)
+      dummy$0_2 = phi(%v2_1, %v3_3)
+      %v3_1 = phi(%v3_0, %v3_3)
+      %v4_1 = add x$0_1, step$0
+      x$0_2 = mov %v4_1
+      jle %v4_1, _end$0, L0
+    L1:
+      %v1_2 = phi(%v1, %v1_1)
+      x$0_3 = phi(start$0, %v4_1)
+      %v4_2 = phi(%v4, %v4_1)
+      %v3_2 = phi(%v3, %v3_1)
+      dummy$0_3 = phi(dummy$0, dummy$0_2)
+      %v2_3 = phi(%v2, %v2_2)
+      %v5_0 = call writeChar($10)
+      ret %v5_0
+
+.func zeichnen : int
+  .param x1$0 : int
+  .param x2$0 : int
+  .param spalten$0 : int
+  .param y1$0 : int
+  .param y2$0 : int
+  .param zeilen$0 : int
+  .local xstep$0 ystep$0 y$0 dummy$0 xstep$0_0 ystep$0_0 y$0_0 y$0_1 dummy$0_0 dummy$0_1 y$0_2 y$0_3 dummy$0_2 : int
+  .virt %v6 %v7 %v8 %v9 %v10 %v11 %v6_0 %v7_0 %v8_0 %v9_0 %v11_0 %v10_0 %v10_1 %v11_1 %v11_2 %v10_2 : int
+  .code
+      %v6_0 = sub x2$0, x1$0
+      %v7_0 = div %v6_0, spalten$0
+      xstep$0_0 = mov %v7_0
+      %v8_0 = sub y2$0, y1$0
+      %v9_0 = div %v8_0, zeilen$0
+      ystep$0_0 = mov %v9_0
+      y$0_0 = mov y2$0
+      jlt y2$0, y1$0, L6
+    L5:
+      y$0_1 = phi(y2$0, %v11_1)
+      %v11_0 = phi(%v11, %v11_1)
+      dummy$0_0 = phi(dummy$0, %v10_1)
+      %v10_0 = phi(%v10, %v10_1)
+      %v10_1 = call zeile(x1$0, x2$0, %v7_0, y$0_1)
+      dummy$0_1 = mov %v10_1
+      %v11_1 = sub y$0_1, %v9_0
+      y$0_2 = mov %v11_1
+      jge %v11_1, y1$0, L5
+    L6:
+      y$0_3 = phi(y2$0, %v11_1)
+      %v11_2 = phi(%v11, %v11_1)
+      dummy$0_2 = phi(dummy$0, %v10_1)
+      %v10_2 = phi(%v10, %v10_1)
+      ret $0
+
+.func main : int
+  .virt %v12 %v12_0 : int
+  .code
+      %v12_0 = call zeichnen($-2000, $2000, $64, $0, $4000000, $20)
+      ret %v12_0
+

@@ -1,0 +1,67 @@
+.func printSomething : int
+  .param a$0 : int
+  .param b$0 : int
+  .local d$0 e$0 : int
+  .virt %v0 %v1 : int
+  .code
+      e$0 = mov $65
+      jge e$0, $91, L1
+    L0:
+      %v0 = call writeChar(e$0)
+      d$0 = mov %v0
+      %v1 = add e$0, $1
+      e$0 = mov %v1
+      jlt e$0, $91, L0
+    L1:
+      ret $0
+
+.func callPrintSomething : int
+  .param c$0 : int
+  .param d$0 : int
+  .local f$0 a$0 : int
+  .virt %v2 %v3 %v4 : int
+  .code
+      a$0 = mov $0
+      jge a$0, $100, L3
+    L2:
+      %v2 = call printSomething($3, $5)
+      f$0 = mov %v2
+      %v3 = call writeChar($10)
+      f$0 = mov %v3
+      %v4 = add a$0, $1
+      a$0 = mov %v4
+      jlt a$0, $100, L2
+    L3:
+      ret $0
+
+.func main : int
+  .local a$0 b$0 c$0 : int
+  .virt %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 : int
+  .code
+      b$0 = mov $2
+      a$0 = mov $9
+      %v5 = call writeChar($65)
+      c$0 = mov %v5
+      %v6 = call writeChar($10)
+      c$0 = mov %v6
+      jeq a$0, $5, L5
+    L4:
+      %v8 = add a$0, $48
+      %v7 = call writeChar(%v8)
+      c$0 = mov %v7
+      %v9 = call writeChar($10)
+      c$0 = mov %v9
+      %v10 = sub a$0, $1
+      a$0 = mov %v10
+      jne a$0, $5, L4
+    L5:
+      %v11 = call writeChar($66)
+      c$0 = mov %v11
+      %v12 = call writeChar($10)
+      c$0 = mov %v12
+      %v13 = call callPrintSomething(a$0, b$0)
+      c$0 = mov %v13
+      %v14 = call writeChar($10)
+      c$0 = mov %v14
+      ret a$0
+

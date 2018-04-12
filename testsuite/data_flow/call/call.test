@@ -1,0 +1,196 @@
+dataFlowResults:
+  printSomething:
+    - instruction: 'e$0 = mov $65'
+      results:
+        availableBefore: []
+        liveAfter: ['e$0']
+    - instruction: 'jge e$0, $91, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['e$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['e$0']
+    - instruction: '%v0 = call writeChar(e$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'e$0']
+    - instruction: 'd$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['e$0']
+    - instruction: '%v1 = add e$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1']
+    - instruction: 'e$0 = mov %v1'
+      results:
+        availableBefore: ['$1 + e$0']
+        liveAfter: ['e$0']
+    - instruction: 'jlt e$0, $91, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['e$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  callPrintSomething:
+    - instruction: 'a$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'jge a$0, $100, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v2 = call printSomething($3, $5)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', 'a$0']
+    - instruction: 'f$0 = mov %v2'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v3 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', 'a$0']
+    - instruction: 'f$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v4 = add a$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4']
+    - instruction: 'a$0 = mov %v4'
+      results:
+        availableBefore: ['$1 + a$0']
+        liveAfter: ['a$0']
+    - instruction: 'jlt a$0, $100, L2'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  main:
+    - instruction: 'b$0 = mov $2'
+      results:
+        availableBefore: []
+        liveAfter: ['b$0']
+    - instruction: 'a$0 = mov $9'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v5 = call writeChar($65)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', 'a$0', 'b$0']
+    - instruction: 'c$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v6 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', 'a$0', 'b$0']
+    - instruction: 'c$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'jeq a$0, $5, L5'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v8 = add a$0, $48'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8', 'a$0', 'b$0']
+    - instruction: '%v7 = call writeChar(%v8)'
+      results:
+        availableBefore: ['$48 + a$0']
+        liveAfter: ['%v7', 'a$0', 'b$0']
+    - instruction: 'c$0 = mov %v7'
+      results:
+        availableBefore: ['$48 + a$0']
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v9 = call writeChar($10)'
+      results:
+        availableBefore: ['$48 + a$0']
+        liveAfter: ['%v9', 'a$0', 'b$0']
+    - instruction: 'c$0 = mov %v9'
+      results:
+        availableBefore: ['$48 + a$0']
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v10 = sub a$0, $1'
+      results:
+        availableBefore: ['$48 + a$0']
+        liveAfter: ['%v10', 'b$0']
+    - instruction: 'a$0 = mov %v10'
+      results:
+        availableBefore: ['$48 + a$0', 'a$0 - $1']
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'jne a$0, $5, L4'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'L5:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v11 = call writeChar($66)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v11', 'a$0', 'b$0']
+    - instruction: 'c$0 = mov %v11'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v12 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12', 'a$0', 'b$0']
+    - instruction: 'c$0 = mov %v12'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v13 = call callPrintSomething(a$0, b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', 'a$0']
+    - instruction: 'c$0 = mov %v13'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v14 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14', 'a$0']
+    - instruction: 'c$0 = mov %v14'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'ret a$0'
+      results:
+        availableBefore: []
+        liveAfter: []

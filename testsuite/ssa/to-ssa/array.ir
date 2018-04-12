@@ -1,0 +1,102 @@
+.func test1 : int
+  .local f$0 g$0 a$0 b$0 i$0 : int
+  .local arr$0 : int[10]
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 : int
+  .code
+      f$0 = mov $25
+      g$0 = mov $125
+      %v0 = call writeInt(f$0)
+      b$0 = mov %v0
+      %v1 = call writeChar($10)
+      b$0 = mov %v1
+      %v2 = call writeInt(g$0)
+      b$0 = mov %v2
+      %v3 = call writeChar($10)
+      b$0 = mov %v3
+      i$0 = mov $0
+      jge i$0, $10, L1
+    L0:
+      %v4 = call writeInt(i$0)
+      b$0 = mov %v4
+      %v5 = call writeChar($10)
+      b$0 = mov %v5
+      %v6 = sub $10, i$0
+      arr$0[i$0] = store %v6
+      %v7 = add i$0, $1
+      i$0 = mov %v7
+      jlt i$0, $10, L0
+    L1:
+      i$0 = mov $0
+      jge i$0, $10, L3
+    L2:
+      %v9 = load arr$0[i$0]
+      %v8 = call writeInt(%v9)
+      b$0 = mov %v8
+      %v10 = call writeChar($10)
+      b$0 = mov %v10
+      %v11 = add i$0, $1
+      i$0 = mov %v11
+      jlt i$0, $10, L2
+    L3:
+      %v12 = call writeInt(f$0)
+      b$0 = mov %v12
+      %v13 = call writeChar($10)
+      b$0 = mov %v13
+      %v14 = call writeInt(g$0)
+      b$0 = mov %v14
+      %v15 = call writeChar($10)
+      b$0 = mov %v15
+      ret $0
+
+.func test3 : int
+  .local a$0 b$0 : int
+  .local arr$0 : int[10]
+  .virt %v16 %v17 %v18 %v19 %v20 %v21 %v22 %v23 %v24 %v25 %v26 %v27 : int
+  .code
+      arr$0[$0] = store $1
+      %v17 = load arr$0[$0]
+      %v16 = call writeInt(%v17)
+      b$0 = mov %v16
+      %v18 = call writeChar($10)
+      b$0 = mov %v18
+      arr$0[$1] = store $2
+      %v20 = load arr$0[$1]
+      %v19 = call writeInt(%v20)
+      b$0 = mov %v19
+      %v21 = call writeChar($10)
+      b$0 = mov %v21
+      arr$0[$2] = store $3
+      %v22 = call writeInt($3)
+      b$0 = mov %v22
+      %v23 = call writeChar($10)
+      b$0 = mov %v23
+      arr$0[$3] = store $4
+      %v24 = call writeInt($4)
+      b$0 = mov %v24
+      %v25 = call writeChar($10)
+      b$0 = mov %v25
+      arr$0[$4] = store $5
+      %v26 = call writeInt($5)
+      b$0 = mov %v26
+      %v27 = call writeChar($10)
+      b$0 = mov %v27
+      ret $0
+
+.func test2 : int
+  .local a$0 b$0 : int
+  .code
+      a$0 = mov $1
+      ret $0
+
+.func main : int
+  .local d$0 : int
+  .virt %v28 %v29 %v30 : int
+  .code
+      %v28 = call test1()
+      d$0 = mov %v28
+      %v29 = call test2()
+      d$0 = mov %v29
+      %v30 = call test3()
+      d$0 = mov %v30
+      ret $1
+

@@ -1,0 +1,60 @@
+dataFlowResults:
+  f:
+    - instruction: '%v0 = load _a[$2]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_a', 'x$0', 'y$0', 'z$0']
+    - instruction: '%v1 = mul %v0, x$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_a', 'y$0', 'z$0']
+    - instruction: '%v2 = mul y$0, z$0'
+      results:
+        availableBefore: ['%v0 * x$0']
+        liveAfter: ['%v1', '%v2', '_a']
+    - instruction: '%v3 = add %v1, %v2'
+      results:
+        availableBefore: ['%v0 * x$0', 'y$0 * z$0']
+        liveAfter: ['%v3', '_a']
+    - instruction: 'ret %v3'
+      results:
+        availableBefore: ['%v0 * x$0', '%v1 + %v2', 'y$0 * z$0']
+        liveAfter: ['_a']
+  g:
+    - instruction: '%v4 = call f($1, $2, $3)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', '_a']
+    - instruction: 'ret %v4'
+      results:
+        availableBefore: []
+        liveAfter: ['_a']
+  main:
+    - instruction: '_a[$2] = store $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a']
+    - instruction: '%v6 = call g()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', '_a']
+    - instruction: '%v5 = call writeInt(%v6)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', '_a']
+    - instruction: 'dummy$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: ['_a']
+    - instruction: '%v7 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7', '_a']
+    - instruction: 'dummy$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: ['_a']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a']

@@ -1,0 +1,102 @@
+dataFlowResults:
+  main:
+    - instruction: 'a$0 = mov $2'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'b$0 = mov $3'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'jne a$0, $1, L2'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'jeq b$0, $2, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'jne b$0, $2, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['b$0']
+    - instruction: 'a$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'jne a$0, $1, L4'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'jeq b$0, $2, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'jeq b$0, $2, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'jne a$0, b$0, L7'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v0 = add a$0, b$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0']
+    - instruction: 'ret %v0'
+      results:
+        availableBefore: ['a$0 + b$0']
+        liveAfter: []
+    - instruction: 'L7:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'jge a$0, b$0, L10'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v1 = mul a$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1']
+    - instruction: 'a$0 = mov %v1'
+      results:
+        availableBefore: ['$2 * a$0']
+        liveAfter: ['a$0']
+    - instruction: 'ret a$0'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L10:'
+      results:
+        availableBefore: []
+        liveAfter: ['b$0']
+    - instruction: '%v2 = mul b$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2']
+    - instruction: 'b$0 = mov %v2'
+      results:
+        availableBefore: ['$2 * b$0']
+        liveAfter: ['b$0']
+    - instruction: 'ret b$0'
+      results:
+        availableBefore: []
+        liveAfter: []

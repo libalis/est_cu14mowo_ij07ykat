@@ -1,0 +1,42 @@
+.func f : int
+  .param a$0 : int
+  .local b$0 a$1 : int
+  .virt %v0 %v1 : int
+  .code
+      b$0 = mov $4
+      jne b$0, $4, L1
+      a$1 = mov $-4
+      %v0 = add a$1, b$0
+      b$0 = mov %v0
+    L1:
+      %v1 = add a$0, b$0
+      b$0 = mov %v1
+      ret b$0
+
+.func main : int
+  .local a$0 d$0 a$1 ff$0 : int
+  .virt %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 : int
+  .code
+      a$0 = mov $5
+      jne a$0, $5, L4
+      a$1 = mov $7
+      ff$0 = mov $7
+      %v3 = mul $1000, a$1
+      %v4 = add ff$0, %v3
+      %v2 = call writeInt(%v4)
+      d$0 = mov %v2
+      %v5 = call writeChar($10)
+      d$0 = mov %v5
+    L4:
+      %v6 = call writeInt(a$0)
+      d$0 = mov %v6
+      %v7 = call writeChar($10)
+      d$0 = mov %v7
+      %v9 = call f(a$0)
+      %v10 = add %v9, $1000
+      %v8 = call writeInt(%v10)
+      d$0 = mov %v8
+      %v11 = call writeChar($10)
+      d$0 = mov %v11
+      ret $0
+

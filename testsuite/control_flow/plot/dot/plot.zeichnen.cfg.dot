@@ -1,0 +1,15 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>%v6 = sub x2$0, x1$0<BR ALIGN="LEFT"/>%v7 = div %v6, spalten$0<BR ALIGN="LEFT"/>xstep$0 = mov %v7<BR ALIGN="LEFT"/>%v8 = sub y2$0, y1$0<BR ALIGN="LEFT"/>%v9 = div %v8, zeilen$0<BR ALIGN="LEFT"/>ystep$0 = mov %v9<BR ALIGN="LEFT"/>y$0 = mov y2$0<BR ALIGN="LEFT"/>jlt y$0, y1$0, L6<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>L5:<BR ALIGN="LEFT"/>%v10 = call zeile(x1$0, x2$0, xstep$0, y$0)<BR ALIGN="LEFT"/>dummy$0 = mov %v10<BR ALIGN="LEFT"/>%v11 = sub y$0, ystep$0<BR ALIGN="LEFT"/>y$0 = mov %v11<BR ALIGN="LEFT"/>jge y$0, y1$0, L5<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>L6:<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b3;
+  b2 -> b4;
+  b3 -> b3;
+  b3 -> b4;
+  b4 -> b1;
+}

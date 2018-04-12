@@ -1,0 +1,40 @@
+dataFlowResults:
+  foo:
+    - instruction: '%v0 = call writeInt(p1$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['p2$0']
+    - instruction: '%v1 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['p2$0']
+    - instruction: '%v2 = call writeInt(p2$0)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v3 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret'
+      results:
+        availableBefore: []
+        liveAfter: []
+  bar:
+    - instruction: 'call foo(p2$0, p1$0)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret'
+      results:
+        availableBefore: []
+        liveAfter: []
+  main:
+    - instruction: 'call bar($3, $13)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

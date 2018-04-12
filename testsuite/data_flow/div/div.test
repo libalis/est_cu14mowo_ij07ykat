@@ -1,0 +1,22 @@
+dataFlowResults:
+  main:
+    - instruction: 'a$0 = mov $25'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'b$0 = mov $5'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v0 = div a$0, b$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0']
+    - instruction: 'c$0 = mov %v0'
+      results:
+        availableBefore: ['a$0 / b$0']
+        liveAfter: ['c$0']
+    - instruction: 'ret c$0'
+      results:
+        availableBefore: ['a$0 / b$0']
+        liveAfter: []

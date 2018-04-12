@@ -1,0 +1,124 @@
+.global _dim : int
+.global _A _B _C : int[1000][1000]
+
+.func matmult : int
+  .local i$0 j$0 k$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 %v20 %v21 %v22 : int
+  .code
+      i$0 = mov $0
+      jge i$0, _dim, L1
+    L0:
+      j$0 = mov $0
+      jge j$0, _dim, L3
+    L2:
+      %v0 = mul i$0, $1000
+      %v1 = mul j$0, $1
+      %v2 = add %v1, %v0
+      _C[%v2] = store $0
+      k$0 = mov $0
+      jge k$0, _dim, L5
+    L4:
+      %v3 = mul i$0, $1000
+      %v4 = mul j$0, $1
+      %v5 = add %v4, %v3
+      %v6 = load _C[%v5]
+      %v7 = mul i$0, $1000
+      %v8 = mul k$0, $1
+      %v9 = add %v8, %v7
+      %v10 = load _A[%v9]
+      %v11 = mul k$0, $1000
+      %v12 = mul j$0, $1
+      %v13 = add %v12, %v11
+      %v14 = load _B[%v13]
+      %v15 = mul %v10, %v14
+      %v16 = add %v6, %v15
+      %v17 = mul i$0, $1000
+      %v18 = mul j$0, $1
+      %v19 = add %v18, %v17
+      _C[%v19] = store %v16
+      %v20 = add k$0, $1
+      k$0 = mov %v20
+      jlt k$0, _dim, L4
+    L5:
+      %v21 = add j$0, $1
+      j$0 = mov %v21
+      jlt j$0, _dim, L2
+    L3:
+      %v22 = add i$0, $1
+      i$0 = mov %v22
+      jlt i$0, _dim, L0
+    L1:
+      ret $0
+
+.func main : int
+  .local dummy$0 i$0 j$0 : int
+  .virt %v23 %v24 %v25 %v26 %v27 %v28 %v29 %v30 %v31 %v32 %v33 %v34 %v35 %v36 %v37 %v38 %v39 %v40 %v41 %v42 %v43 %v44 %v45 : int
+  .code
+      %v23 = call readInt()
+      _dim = mov %v23
+      i$0 = mov $0
+      jge i$0, _dim, L7
+    L6:
+      j$0 = mov $0
+      jge j$0, _dim, L9
+    L8:
+      %v24 = call readInt()
+      %v25 = mul i$0, $1000
+      %v26 = mul j$0, $1
+      %v27 = add %v26, %v25
+      _A[%v27] = store %v24
+      %v28 = add j$0, $1
+      j$0 = mov %v28
+      jlt j$0, _dim, L8
+    L9:
+      %v29 = add i$0, $1
+      i$0 = mov %v29
+      jlt i$0, _dim, L6
+    L7:
+      i$0 = mov $0
+      jge i$0, _dim, L11
+    L10:
+      j$0 = mov $0
+      jge j$0, _dim, L13
+    L12:
+      %v30 = call readInt()
+      %v31 = mul i$0, $1000
+      %v32 = mul j$0, $1
+      %v33 = add %v32, %v31
+      _B[%v33] = store %v30
+      %v34 = add j$0, $1
+      j$0 = mov %v34
+      jlt j$0, _dim, L12
+    L13:
+      %v35 = add i$0, $1
+      i$0 = mov %v35
+      jlt i$0, _dim, L10
+    L11:
+      %v36 = call matmult()
+      dummy$0 = mov %v36
+      i$0 = mov $0
+      jge i$0, _dim, L15
+    L14:
+      j$0 = mov $0
+      jge j$0, _dim, L17
+    L16:
+      %v38 = mul i$0, $1000
+      %v39 = mul j$0, $1
+      %v40 = add %v39, %v38
+      %v41 = load _C[%v40]
+      %v37 = call writeInt(%v41)
+      dummy$0 = mov %v37
+      %v42 = call writeChar($32)
+      dummy$0 = mov %v42
+      %v43 = add j$0, $1
+      j$0 = mov %v43
+      jlt j$0, _dim, L16
+    L17:
+      %v44 = call writeChar($10)
+      dummy$0 = mov %v44
+      %v45 = add i$0, $1
+      i$0 = mov %v45
+      jlt i$0, _dim, L14
+    L15:
+      ret $0
+

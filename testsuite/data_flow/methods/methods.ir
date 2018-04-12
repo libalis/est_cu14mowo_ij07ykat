@@ -1,0 +1,33 @@
+.global _i _rx : int
+
+.func m1 : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .virt %v0 : int
+  .code
+      %v0 = call m1(a$0, b$0, b$0)
+      ret %v0
+
+.func m2 : int
+  .param r1$0 : int
+  .param r2$0 : int
+  .virt %v1 : int
+  .code
+      %v1 = add r1$0, r2$0
+      ret %v1
+
+.func main : int
+  .local a$0 : int
+  .virt %v2 %v3 %v4 %v5 : int
+  .code
+      a$0 = mov $7
+      jne a$0, $1, L1
+      %v2 = mul $5, a$0
+      %v3 = add %v2, $5
+      %v4 = add %v3, $21
+      %v5 = mul %v4, a$0
+      a$0 = mov %v5
+    L1:
+      ret a$0
+

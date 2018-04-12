@@ -633,7 +633,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
-    - instruction: 'jmp L43'
+    - instruction: 'jgt n$0, $255, L43'
       results:
         availableBefore: []
         liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
@@ -657,14 +657,14 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + n$0']
         liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
-    - instruction: 'L43:'
-      results:
-        availableBefore: []
-        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
     - instruction: 'jle n$0, $255, L42'
       results:
         availableBefore: []
         liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h', 'n$0']
+    - instruction: 'L43:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_c', '_d', '_e', '_f', '_g', '_h']
     - instruction: 'ret $0'
       results:
         availableBefore: []

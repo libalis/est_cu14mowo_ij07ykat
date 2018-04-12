@@ -1,0 +1,118 @@
+dataFlowResults:
+  main:
+    - instruction: 'k$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['k$0']
+    - instruction: '%v0 = add k$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0']
+    - instruction: 'j$0 = mov %v0'
+      results:
+        availableBefore: ['$2 + k$0']
+        liveAfter: ['j$0']
+    - instruction: '%v1 = add j$0, $2'
+      results:
+        availableBefore: ['$2 + k$0']
+        liveAfter: ['%v1', 'j$0']
+    - instruction: 'i$0 = mov %v1'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0']
+        liveAfter: ['i$0', 'j$0']
+    - instruction: '%v2 = add j$0, $2'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0']
+        liveAfter: ['%v2', 'i$0', 'j$0']
+    - instruction: 'k$0 = mov %v2'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0']
+        liveAfter: ['i$0', 'j$0', 'k$0']
+    - instruction: 'n$0 = mov $1'
+      results:
+        availableBefore: ['$2 + j$0']
+        liveAfter: ['i$0', 'j$0', 'k$0', 'n$0']
+    - instruction: 'jne i$0, k$0, L1'
+      results:
+        availableBefore: ['$2 + j$0']
+        liveAfter: ['j$0', 'k$0', 'n$0']
+    - instruction: '%v3 = add k$0, $2'
+      results:
+        availableBefore: ['$2 + j$0']
+        liveAfter: ['%v3', 'j$0', 'k$0', 'n$0']
+    - instruction: 'jne j$0, %v3, L4'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0']
+        liveAfter: ['j$0', 'k$0', 'n$0']
+    - instruction: '%v4 = add n$0, $2'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0']
+        liveAfter: ['%v4', 'j$0', 'k$0', 'n$0']
+    - instruction: 'm$0 = mov %v4'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0', '$2 + n$0']
+        liveAfter: ['j$0', 'k$0', 'n$0']
+    - instruction: '%v5 = add n$0, $3'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0', '$2 + n$0']
+        liveAfter: ['%v5', 'j$0', 'k$0']
+    - instruction: 'l$0 = mov %v5'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0', '$2 + n$0', '$3 + n$0']
+        liveAfter: ['j$0', 'k$0']
+    - instruction: 'jmp L5'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0', '$2 + n$0', '$3 + n$0']
+        liveAfter: ['j$0', 'k$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0']
+        liveAfter: ['j$0', 'k$0', 'n$0']
+    - instruction: '%v6 = add n$0, $3'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0']
+        liveAfter: ['%v6', 'j$0', 'k$0', 'n$0']
+    - instruction: 'l$0 = mov %v6'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0', '$3 + n$0']
+        liveAfter: ['j$0', 'k$0', 'n$0']
+    - instruction: '%v7 = add n$0, $2'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0', '$3 + n$0']
+        liveAfter: ['%v7', 'j$0', 'k$0']
+    - instruction: 'm$0 = mov %v7'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0', '$2 + n$0', '$3 + n$0']
+        liveAfter: ['j$0', 'k$0']
+    - instruction: 'L5:'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0', '$2 + n$0', '$3 + n$0']
+        liveAfter: ['j$0', 'k$0']
+    - instruction: 'jmp L2'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + k$0', '$2 + n$0', '$3 + n$0']
+        liveAfter: ['j$0', 'k$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: ['$2 + j$0']
+        liveAfter: ['j$0', 'k$0', 'n$0']
+    - instruction: '%v8 = add n$0, $2'
+      results:
+        availableBefore: ['$2 + j$0']
+        liveAfter: ['%v8', 'j$0', 'k$0']
+    - instruction: 'm$0 = mov %v8'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + n$0']
+        liveAfter: ['j$0', 'k$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + n$0']
+        liveAfter: ['j$0', 'k$0']
+    - instruction: '%v9 = add j$0, k$0'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + n$0']
+        liveAfter: ['%v9']
+    - instruction: 'ret %v9'
+      results:
+        availableBefore: ['$2 + j$0', '$2 + n$0', 'j$0 + k$0']
+        liveAfter: []

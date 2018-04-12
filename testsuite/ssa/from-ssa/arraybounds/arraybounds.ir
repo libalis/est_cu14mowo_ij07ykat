@@ -1,0 +1,422 @@
+.global _x _z _z2 : int
+.global _y _y2 : int[10]
+
+.func test1 : int
+  .local dummy$0 dummy$0_0 dummy$0_1 dummy$0_2 dummy$0_3 dummy$0_4 dummy$0_5 dummy$0_6 dummy$0_7 dummy$0_8 dummy$0_9 dummy$0_10 dummy$0_11 dummy$0_12 dummy$0_13 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v0_0 %v1_0 %v3_0 %v2_0 %v4_0 %v6_0 %v5_0 %v7_0 %v8_0 %v9_0 %v11_0 %v10_0 %v12_0 %v14_0 %v13_0 %v15_0 %v16_0 %v17_0 : int
+  .code
+      _x = mov $1717986918
+      _z = mov $1061109567
+      _z2 = mov $1717986918
+      _y[$0] = store $-1
+      _y[$9] = store $-1
+      _y2[$0] = store $-1
+      _y2[$9] = store $-1
+      %v0_0 = call writeInt(_x)
+      dummy$0_0 = mov %v0_0
+      %v1_0 = call writeChar($32)
+      dummy$0_1 = mov %v1_0
+      %v3_0 = load _y[$0]
+      %v2_0 = call writeInt(%v3_0)
+      dummy$0_2 = mov %v2_0
+      %v4_0 = call writeChar($32)
+      dummy$0_3 = mov %v4_0
+      %v6_0 = load _y[$9]
+      %v5_0 = call writeInt(%v6_0)
+      dummy$0_4 = mov %v5_0
+      %v7_0 = call writeChar($32)
+      dummy$0_5 = mov %v7_0
+      %v8_0 = call writeInt(_z)
+      dummy$0_6 = mov %v8_0
+      %v9_0 = call writeChar($32)
+      dummy$0_7 = mov %v9_0
+      %v11_0 = load _y2[$0]
+      %v10_0 = call writeInt(%v11_0)
+      dummy$0_8 = mov %v10_0
+      %v12_0 = call writeChar($32)
+      dummy$0_9 = mov %v12_0
+      %v14_0 = load _y2[$9]
+      %v13_0 = call writeInt(%v14_0)
+      dummy$0_10 = mov %v13_0
+      %v15_0 = call writeChar($32)
+      dummy$0_11 = mov %v15_0
+      %v16_0 = call writeInt(_z2)
+      dummy$0_12 = mov %v16_0
+      %v17_0 = call writeChar($10)
+      dummy$0_13 = mov %v17_0
+      ret $0
+
+.func test2child : int
+  .param par1$0 : int
+  .param par2$0 : int
+  .local pre$0 inter$0 post$0 i$0 j$0 par1$0_0 par2$0_0 pre$0_0 inter$0_0 post$0_0 i$0_0 i$0_1 i$0_2 i$0_3 i$0_4 i$0_5 i$0_6 i$0_7 i$0_8 i$0_9 i$0_10 i$0_11 i$0_12 i$0_13 j$0_0 j$0_1 j$0_2 j$0_3 j$0_4 i$0_14 i$0_15 j$0_5 i$0_16 i$0_17 i$0_18 i$0_19 i$0_20 i$0_21 i$0_22 i$0_23 i$0_24 i$0_25 i$0_26 i$0_27 i$0_28 i$0_29 i$0_30 i$0_31 i$0_32 i$0_33 i$0_34 i$0_35 : int
+  .local a1$0 : int[131]
+  .local a2$0 : int[7][13]
+  .virt %v18 %v19 %v20 %v21 %v22 %v23 %v24 %v25 %v26 %v27 %v28 %v29 %v30 %v31 %v32 %v33 %v34 %v35 %v36 %v37 %v38 %v39 %v40 %v41 %v42 %v43 %v44 %v45 %v46 %v47 %v48 %v49 %v50 %v51 %v52 %v53 %v54 %v55 %v56 %v57 %v58 %v59 %v60 %v61 %v62 %v63 %v64 %v65 %v66 %v67 %v68 %v69 %v70 %v71 %v72 %v73 %v74 %v75 %v19_0 %v18_0 %v18_1 %v19_1 %v19_2 %v18_2 %v20_0 %v21_0 %v23_0 %v22_0 %v24_0 %v26_0 %v25_0 %v27_0 %v28_0 %v29_0 %v37_0 %v30_0 %v31_0 %v32_0 %v33_0 %v34_0 %v35_0 %v36_0 %v36_1 %v35_1 %v34_1 %v33_1 %v32_1 %v31_1 %v30_1 %v30_2 %v31_2 %v32_2 %v33_2 %v34_2 %v35_2 %v36_2 %v36_3 %v35_3 %v34_3 %v33_3 %v32_3 %v31_3 %v30_3 %v37_1 %v37_2 %v30_4 %v31_4 %v32_4 %v33_4 %v34_4 %v35_4 %v36_4 %v38_0 %v39_0 %v41_0 %v40_0 %v42_0 %v44_0 %v43_0 %v45_0 %v46_0 %v47_0 %v48_0 %v49_0 %v51_0 %v52_0 %v53_0 %v54_0 %v50_0 %v55_0 %v57_0 %v58_0 %v59_0 %v60_0 %v56_0 %v61_0 %v63_0 %v64_0 %v65_0 %v66_0 %v62_0 %v67_0 %v69_0 %v70_0 %v71_0 %v72_0 %v68_0 %v73_0 %v74_0 %v75_0 : int
+  .code
+      par1$0_0 = mov $1195853639
+      par2$0_0 = mov $421075225
+      pre$0_0 = mov $1701143909
+      inter$0_0 = mov $1448498774
+      post$0_0 = mov $1701143909
+      i$0_0 = mov $0
+      jge $0, $131, L1
+    L0:
+      i$0_1 = phi($0, %v19_1)
+      %v19_0 = phi(%v19, %v19_1)
+      %v18_0 = phi(%v18, %v18_1)
+      %v18_1 = add $656877351, i$0_1
+      a1$0[i$0_1] = store %v18_1
+      %v19_1 = add i$0_1, $1
+      i$0_2 = mov %v19_1
+      jlt %v19_1, $131, L0
+    L1:
+      i$0_3 = phi($0, %v19_1)
+      %v19_2 = phi(%v19, %v19_1)
+      %v18_2 = phi(%v18, %v18_1)
+      %v20_0 = call writeInt($1701143909)
+      i$0_4 = mov %v20_0
+      %v21_0 = call writeChar($32)
+      i$0_5 = mov %v21_0
+      %v23_0 = load a1$0[$0]
+      %v22_0 = call writeInt(%v23_0)
+      i$0_6 = mov %v22_0
+      %v24_0 = call writeChar($32)
+      i$0_7 = mov %v24_0
+      %v26_0 = load a1$0[$130]
+      %v25_0 = call writeInt(%v26_0)
+      i$0_8 = mov %v25_0
+      %v27_0 = call writeChar($32)
+      i$0_9 = mov %v27_0
+      %v28_0 = call writeInt($1448498774)
+      i$0_10 = mov %v28_0
+      %v29_0 = call writeChar($10)
+      i$0_11 = mov %v29_0
+      i$0_12 = mov $0
+      jge $0, $7, L3
+    L2:
+      i$0_13 = phi($0, %v37_1)
+      %v37_0 = phi(%v37, %v37_1)
+      %v30_0 = phi(%v30, %v30_3)
+      %v31_0 = phi(%v31, %v31_3)
+      %v32_0 = phi(%v32, %v32_3)
+      %v33_0 = phi(%v33, %v33_3)
+      %v34_0 = phi(%v34, %v34_3)
+      %v35_0 = phi(%v35, %v35_3)
+      %v36_0 = phi(%v36, %v36_3)
+      j$0_0 = phi(j$0, j$0_4)
+      j$0_1 = mov $0
+      jge $0, $13, L5
+    L4:
+      j$0_2 = phi($0, %v36_2)
+      %v36_1 = phi(%v36_0, %v36_2)
+      %v35_1 = phi(%v35_0, %v35_2)
+      %v34_1 = phi(%v34_0, %v34_2)
+      %v33_1 = phi(%v33_0, %v33_2)
+      %v32_1 = phi(%v32_0, %v32_2)
+      %v31_1 = phi(%v31_0, %v31_2)
+      %v30_1 = phi(%v30_0, %v30_2)
+      %v30_2 = mul i$0_13, $13
+      %v31_2 = add $33686018, %v30_2
+      %v32_2 = add %v31_2, j$0_2
+      %v33_2 = mul i$0_13, $13
+      %v34_2 = mul j$0_2, $1
+      %v35_2 = add %v34_2, %v33_2
+      a2$0[%v35_2] = store %v32_2
+      %v36_2 = add j$0_2, $1
+      j$0_3 = mov %v36_2
+      jlt %v36_2, $13, L4
+    L5:
+      j$0_4 = phi($0, %v36_2)
+      %v36_3 = phi(%v36_0, %v36_2)
+      %v35_3 = phi(%v35_0, %v35_2)
+      %v34_3 = phi(%v34_0, %v34_2)
+      %v33_3 = phi(%v33_0, %v33_2)
+      %v32_3 = phi(%v32_0, %v32_2)
+      %v31_3 = phi(%v31_0, %v31_2)
+      %v30_3 = phi(%v30_0, %v30_2)
+      %v37_1 = add i$0_13, $1
+      i$0_14 = mov %v37_1
+      jlt %v37_1, $7, L2
+    L3:
+      i$0_15 = phi($0, %v37_1)
+      %v37_2 = phi(%v37, %v37_1)
+      %v30_4 = phi(%v30, %v30_3)
+      %v31_4 = phi(%v31, %v31_3)
+      %v32_4 = phi(%v32, %v32_3)
+      %v33_4 = phi(%v33, %v33_3)
+      %v34_4 = phi(%v34, %v34_3)
+      %v35_4 = phi(%v35, %v35_3)
+      %v36_4 = phi(%v36, %v36_3)
+      j$0_5 = phi(j$0, j$0_4)
+      %v38_0 = call writeInt($1701143909)
+      i$0_16 = mov %v38_0
+      %v39_0 = call writeChar($32)
+      i$0_17 = mov %v39_0
+      %v41_0 = load a1$0[$0]
+      %v40_0 = call writeInt(%v41_0)
+      i$0_18 = mov %v40_0
+      %v42_0 = call writeChar($32)
+      i$0_19 = mov %v42_0
+      %v44_0 = load a1$0[$130]
+      %v43_0 = call writeInt(%v44_0)
+      i$0_20 = mov %v43_0
+      %v45_0 = call writeChar($32)
+      i$0_21 = mov %v45_0
+      %v46_0 = call writeInt($1448498774)
+      i$0_22 = mov %v46_0
+      %v47_0 = call writeChar($10)
+      i$0_23 = mov %v47_0
+      %v48_0 = call writeInt($1448498774)
+      i$0_24 = mov %v48_0
+      %v49_0 = call writeChar($32)
+      i$0_25 = mov %v49_0
+      %v51_0 = mul $0, $13
+      %v52_0 = mul $0, $1
+      %v53_0 = add %v52_0, %v51_0
+      %v54_0 = load a2$0[%v53_0]
+      %v50_0 = call writeInt(%v54_0)
+      i$0_26 = mov %v50_0
+      %v55_0 = call writeChar($32)
+      i$0_27 = mov %v55_0
+      %v57_0 = mul $6, $13
+      %v58_0 = mul $0, $1
+      %v59_0 = add %v58_0, %v57_0
+      %v60_0 = load a2$0[%v59_0]
+      %v56_0 = call writeInt(%v60_0)
+      i$0_28 = mov %v56_0
+      %v61_0 = call writeChar($32)
+      i$0_29 = mov %v61_0
+      %v63_0 = mul $0, $13
+      %v64_0 = mul $12, $1
+      %v65_0 = add %v64_0, %v63_0
+      %v66_0 = load a2$0[%v65_0]
+      %v62_0 = call writeInt(%v66_0)
+      i$0_30 = mov %v62_0
+      %v67_0 = call writeChar($32)
+      i$0_31 = mov %v67_0
+      %v69_0 = mul $6, $13
+      %v70_0 = mul $12, $1
+      %v71_0 = add %v70_0, %v69_0
+      %v72_0 = load a2$0[%v71_0]
+      %v68_0 = call writeInt(%v72_0)
+      i$0_32 = mov %v68_0
+      %v73_0 = call writeChar($32)
+      i$0_33 = mov %v73_0
+      %v74_0 = call writeInt($1701143909)
+      i$0_34 = mov %v74_0
+      %v75_0 = call writeChar($10)
+      i$0_35 = mov %v75_0
+      ret $875836468
+
+.func test2 : int
+  .local pre$0 inter$0 post$0 i$0 j$0 pre$0_0 inter$0_0 post$0_0 i$0_0 i$0_1 i$0_2 i$0_3 i$0_4 i$0_5 i$0_6 i$0_7 i$0_8 i$0_9 i$0_10 i$0_11 i$0_12 i$0_13 j$0_0 j$0_1 j$0_2 j$0_3 j$0_4 i$0_14 i$0_15 j$0_5 i$0_16 i$0_17 i$0_18 i$0_19 i$0_20 i$0_21 i$0_22 i$0_23 i$0_24 i$0_25 i$0_26 i$0_27 i$0_28 i$0_29 i$0_30 i$0_31 i$0_32 i$0_33 i$0_34 i$0_35 i$0_36 i$0_37 i$0_38 i$0_39 i$0_40 i$0_41 i$0_42 i$0_43 i$0_44 i$0_45 i$0_46 i$0_47 i$0_48 i$0_49 i$0_50 i$0_51 i$0_52 i$0_53 i$0_54 i$0_55 i$0_56 : int
+  .local a1$0 : int[131]
+  .local a2$0 : int[7][13]
+  .virt %v76 %v77 %v78 %v79 %v80 %v81 %v82 %v83 %v84 %v85 %v86 %v87 %v88 %v89 %v90 %v91 %v92 %v93 %v94 %v95 %v96 %v97 %v98 %v99 %v100 %v101 %v102 %v103 %v104 %v105 %v106 %v107 %v108 %v109 %v110 %v111 %v112 %v113 %v114 %v115 %v116 %v117 %v118 %v119 %v120 %v121 %v122 %v123 %v124 %v125 %v126 %v127 %v128 %v129 %v130 %v131 %v132 %v133 %v134 %v135 %v136 %v137 %v138 %v139 %v140 %v141 %v142 %v143 %v144 %v145 %v146 %v147 %v148 %v149 %v150 %v151 %v152 %v153 %v154 %v155 %v156 %v157 %v158 %v159 %v160 %v161 %v162 %v163 %v164 %v165 %v166 %v167 %v168 %v76_0 %v76_1 %v76_2 %v77_0 %v78_0 %v80_0 %v79_0 %v81_0 %v83_0 %v82_0 %v84_0 %v85_0 %v86_0 %v87_0 %v88_0 %v89_0 %v90_0 %v91_0 %v90_1 %v89_1 %v88_1 %v87_1 %v87_2 %v88_2 %v89_2 %v90_2 %v90_3 %v89_3 %v88_3 %v87_3 %v91_1 %v87_4 %v88_4 %v89_4 %v90_4 %v91_2 %v92_0 %v93_0 %v95_0 %v94_0 %v96_0 %v98_0 %v97_0 %v99_0 %v100_0 %v101_0 %v102_0 %v103_0 %v105_0 %v106_0 %v107_0 %v108_0 %v104_0 %v109_0 %v111_0 %v112_0 %v113_0 %v114_0 %v110_0 %v115_0 %v117_0 %v118_0 %v119_0 %v120_0 %v116_0 %v121_0 %v123_0 %v124_0 %v125_0 %v126_0 %v122_0 %v127_0 %v128_0 %v129_0 %v130_0 %v131_0 %v132_0 %v134_0 %v133_0 %v135_0 %v137_0 %v136_0 %v138_0 %v139_0 %v140_0 %v141_0 %v142_0 %v144_0 %v145_0 %v146_0 %v147_0 %v143_0 %v148_0 %v150_0 %v151_0 %v152_0 %v153_0 %v149_0 %v154_0 %v156_0 %v157_0 %v158_0 %v159_0 %v155_0 %v160_0 %v162_0 %v163_0 %v164_0 %v165_0 %v161_0 %v166_0 %v167_0 %v168_0 : int
+  .code
+      pre$0_0 = mov $1717986918
+      inter$0_0 = mov $1061109567
+      post$0_0 = mov $1717986918
+      i$0_0 = mov $0
+      jge $0, $131, L7
+    L6:
+      i$0_1 = phi($0, %v76_1)
+      %v76_0 = phi(%v76, %v76_1)
+      a1$0[i$0_1] = store $808464432
+      %v76_1 = add i$0_1, $1
+      i$0_2 = mov %v76_1
+      jlt %v76_1, $131, L6
+    L7:
+      i$0_3 = phi($0, %v76_1)
+      %v76_2 = phi(%v76, %v76_1)
+      %v77_0 = call writeInt($1717986918)
+      i$0_4 = mov %v77_0
+      %v78_0 = call writeChar($32)
+      i$0_5 = mov %v78_0
+      %v80_0 = load a1$0[$0]
+      %v79_0 = call writeInt(%v80_0)
+      i$0_6 = mov %v79_0
+      %v81_0 = call writeChar($32)
+      i$0_7 = mov %v81_0
+      %v83_0 = load a1$0[$130]
+      %v82_0 = call writeInt(%v83_0)
+      i$0_8 = mov %v82_0
+      %v84_0 = call writeChar($32)
+      i$0_9 = mov %v84_0
+      %v85_0 = call writeInt($1061109567)
+      i$0_10 = mov %v85_0
+      %v86_0 = call writeChar($10)
+      i$0_11 = mov %v86_0
+      i$0_12 = mov $0
+      jge $0, $7, L9
+    L8:
+      %v87_0 = phi(%v87, %v87_3)
+      %v88_0 = phi(%v88, %v88_3)
+      %v89_0 = phi(%v89, %v89_3)
+      %v90_0 = phi(%v90, %v90_3)
+      i$0_13 = phi($0, %v91_1)
+      %v91_0 = phi(%v91, %v91_1)
+      j$0_0 = phi(j$0, j$0_4)
+      j$0_1 = mov $0
+      jge $0, $13, L11
+    L10:
+      j$0_2 = phi($0, %v90_2)
+      %v90_1 = phi(%v90_0, %v90_2)
+      %v89_1 = phi(%v89_0, %v89_2)
+      %v88_1 = phi(%v88_0, %v88_2)
+      %v87_1 = phi(%v87_0, %v87_2)
+      %v87_2 = mul i$0_13, $13
+      %v88_2 = mul j$0_2, $1
+      %v89_2 = add %v88_2, %v87_2
+      a2$0[%v89_2] = store $1347440720
+      %v90_2 = add j$0_2, $1
+      j$0_3 = mov %v90_2
+      jlt %v90_2, $13, L10
+    L11:
+      j$0_4 = phi($0, %v90_2)
+      %v90_3 = phi(%v90_0, %v90_2)
+      %v89_3 = phi(%v89_0, %v89_2)
+      %v88_3 = phi(%v88_0, %v88_2)
+      %v87_3 = phi(%v87_0, %v87_2)
+      %v91_1 = add i$0_13, $1
+      i$0_14 = mov %v91_1
+      jlt %v91_1, $7, L8
+    L9:
+      %v87_4 = phi(%v87, %v87_3)
+      %v88_4 = phi(%v88, %v88_3)
+      %v89_4 = phi(%v89, %v89_3)
+      %v90_4 = phi(%v90, %v90_3)
+      i$0_15 = phi($0, %v91_1)
+      %v91_2 = phi(%v91, %v91_1)
+      j$0_5 = phi(j$0, j$0_4)
+      %v92_0 = call writeInt($1717986918)
+      i$0_16 = mov %v92_0
+      %v93_0 = call writeChar($32)
+      i$0_17 = mov %v93_0
+      %v95_0 = load a1$0[$0]
+      %v94_0 = call writeInt(%v95_0)
+      i$0_18 = mov %v94_0
+      %v96_0 = call writeChar($32)
+      i$0_19 = mov %v96_0
+      %v98_0 = load a1$0[$130]
+      %v97_0 = call writeInt(%v98_0)
+      i$0_20 = mov %v97_0
+      %v99_0 = call writeChar($32)
+      i$0_21 = mov %v99_0
+      %v100_0 = call writeInt($1061109567)
+      i$0_22 = mov %v100_0
+      %v101_0 = call writeChar($10)
+      i$0_23 = mov %v101_0
+      %v102_0 = call writeInt($1061109567)
+      i$0_24 = mov %v102_0
+      %v103_0 = call writeChar($32)
+      i$0_25 = mov %v103_0
+      %v105_0 = mul $0, $13
+      %v106_0 = mul $0, $1
+      %v107_0 = add %v106_0, %v105_0
+      %v108_0 = load a2$0[%v107_0]
+      %v104_0 = call writeInt(%v108_0)
+      i$0_26 = mov %v104_0
+      %v109_0 = call writeChar($32)
+      i$0_27 = mov %v109_0
+      %v111_0 = mul $6, $13
+      %v112_0 = mul $0, $1
+      %v113_0 = add %v112_0, %v111_0
+      %v114_0 = load a2$0[%v113_0]
+      %v110_0 = call writeInt(%v114_0)
+      i$0_28 = mov %v110_0
+      %v115_0 = call writeChar($32)
+      i$0_29 = mov %v115_0
+      %v117_0 = mul $0, $13
+      %v118_0 = mul $12, $1
+      %v119_0 = add %v118_0, %v117_0
+      %v120_0 = load a2$0[%v119_0]
+      %v116_0 = call writeInt(%v120_0)
+      i$0_30 = mov %v116_0
+      %v121_0 = call writeChar($32)
+      i$0_31 = mov %v121_0
+      %v123_0 = mul $6, $13
+      %v124_0 = mul $12, $1
+      %v125_0 = add %v124_0, %v123_0
+      %v126_0 = load a2$0[%v125_0]
+      %v122_0 = call writeInt(%v126_0)
+      i$0_32 = mov %v122_0
+      %v127_0 = call writeChar($32)
+      i$0_33 = mov %v127_0
+      %v128_0 = call writeInt($1717986918)
+      i$0_34 = mov %v128_0
+      %v129_0 = call writeChar($10)
+      i$0_35 = mov %v129_0
+      %v130_0 = call test2child($555819297, $303174162)
+      i$0_36 = mov %v130_0
+      %v131_0 = call writeInt($1717986918)
+      i$0_37 = mov %v131_0
+      %v132_0 = call writeChar($32)
+      i$0_38 = mov %v132_0
+      %v134_0 = load a1$0[$0]
+      %v133_0 = call writeInt(%v134_0)
+      i$0_39 = mov %v133_0
+      %v135_0 = call writeChar($32)
+      i$0_40 = mov %v135_0
+      %v137_0 = load a1$0[$130]
+      %v136_0 = call writeInt(%v137_0)
+      i$0_41 = mov %v136_0
+      %v138_0 = call writeChar($32)
+      i$0_42 = mov %v138_0
+      %v139_0 = call writeInt($1061109567)
+      i$0_43 = mov %v139_0
+      %v140_0 = call writeChar($10)
+      i$0_44 = mov %v140_0
+      %v141_0 = call writeInt($1061109567)
+      i$0_45 = mov %v141_0
+      %v142_0 = call writeChar($32)
+      i$0_46 = mov %v142_0
+      %v144_0 = mul $0, $13
+      %v145_0 = mul $0, $1
+      %v146_0 = add %v145_0, %v144_0
+      %v147_0 = load a2$0[%v146_0]
+      %v143_0 = call writeInt(%v147_0)
+      i$0_47 = mov %v143_0
+      %v148_0 = call writeChar($32)
+      i$0_48 = mov %v148_0
+      %v150_0 = mul $6, $13
+      %v151_0 = mul $0, $1
+      %v152_0 = add %v151_0, %v150_0
+      %v153_0 = load a2$0[%v152_0]
+      %v149_0 = call writeInt(%v153_0)
+      i$0_49 = mov %v149_0
+      %v154_0 = call writeChar($32)
+      i$0_50 = mov %v154_0
+      %v156_0 = mul $0, $13
+      %v157_0 = mul $12, $1
+      %v158_0 = add %v157_0, %v156_0
+      %v159_0 = load a2$0[%v158_0]
+      %v155_0 = call writeInt(%v159_0)
+      i$0_51 = mov %v155_0
+      %v160_0 = call writeChar($32)
+      i$0_52 = mov %v160_0
+      %v162_0 = mul $6, $13
+      %v163_0 = mul $12, $1
+      %v164_0 = add %v163_0, %v162_0
+      %v165_0 = load a2$0[%v164_0]
+      %v161_0 = call writeInt(%v165_0)
+      i$0_53 = mov %v161_0
+      %v166_0 = call writeChar($32)
+      i$0_54 = mov %v166_0
+      %v167_0 = call writeInt($1717986918)
+      i$0_55 = mov %v167_0
+      %v168_0 = call writeChar($10)
+      i$0_56 = mov %v168_0
+      ret $1
+
+.func main : int
+  .local dummy$0 dummy$0_0 dummy$0_1 : int
+  .virt %v169 %v170 %v169_0 %v170_0 : int
+  .code
+      %v169_0 = call test1()
+      dummy$0_0 = mov %v169_0
+      %v170_0 = call test2()
+      dummy$0_1 = mov %v170_0
+      ret $0
+

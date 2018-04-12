@@ -1,0 +1,202 @@
+dataFlowResults:
+  main:
+    - instruction: '%v0 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_array']
+    - instruction: 'n$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0']
+    - instruction: 'x$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: 'jgt x$0, n$0, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: 'y$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: 'jgt y$0, n$0, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v1 = mul x$0, y$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v2 = sub x$0, $1'
+      results:
+        availableBefore: ['x$0 * y$0']
+        liveAfter: ['%v1', '%v2', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v3 = mul %v2, $10'
+      results:
+        availableBefore: ['x$0 * y$0', 'x$0 - $1']
+        liveAfter: ['%v1', '%v3', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v4 = sub y$0, $1'
+      results:
+        availableBefore: ['$10 * %v2', 'x$0 * y$0', 'x$0 - $1']
+        liveAfter: ['%v1', '%v3', '%v4', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v5 = mul %v4, $1'
+      results:
+        availableBefore: ['$10 * %v2', 'x$0 * y$0', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['%v1', '%v3', '%v5', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v6 = add %v5, %v3'
+      results:
+        availableBefore: ['$1 * %v4', '$10 * %v2', 'x$0 * y$0', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['%v1', '%v6', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '_array[%v6] = store %v1'
+      results:
+        availableBefore: ['$1 * %v4', '$10 * %v2', '%v3 + %v5', 'x$0 * y$0', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v7 = add y$0, $1'
+      results:
+        availableBefore: ['$1 * %v4', '$10 * %v2', '%v3 + %v5', 'x$0 * y$0', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['%v7', '_array', 'n$0', 'x$0']
+    - instruction: 'y$0 = mov %v7'
+      results:
+        availableBefore: ['$1 * %v4', '$1 + y$0', '$10 * %v2', '%v3 + %v5', 'x$0 * y$0', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: 'jle y$0, n$0, L2'
+      results:
+        availableBefore: ['$1 * %v4', '$10 * %v2', '%v3 + %v5', 'x$0 - $1']
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: '%v8 = add x$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8', '_array', 'n$0']
+    - instruction: 'x$0 = mov %v8'
+      results:
+        availableBefore: ['$1 + x$0']
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: 'jle x$0, n$0, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0']
+    - instruction: 'x$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: 'jgt x$0, n$0, L5'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: 'y$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: 'jgt y$0, n$0, L7'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: 'L6:'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v10 = sub x$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v11 = mul %v10, $10'
+      results:
+        availableBefore: ['x$0 - $1']
+        liveAfter: ['%v11', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v12 = sub y$0, $1'
+      results:
+        availableBefore: ['$10 * %v10', 'x$0 - $1']
+        liveAfter: ['%v11', '%v12', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v13 = mul %v12, $1'
+      results:
+        availableBefore: ['$10 * %v10', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['%v11', '%v13', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v14 = add %v13, %v11'
+      results:
+        availableBefore: ['$1 * %v12', '$10 * %v10', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['%v14', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v15 = load _array[%v14]'
+      results:
+        availableBefore: ['$1 * %v12', '$10 * %v10', '%v11 + %v13', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['%v15', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v9 = call writeInt(%v15)'
+      results:
+        availableBefore: ['$1 * %v12', '$10 * %v10', '%v11 + %v13', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['%v9', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: 'dummy$0 = mov %v9'
+      results:
+        availableBefore: ['$1 * %v12', '$10 * %v10', '%v11 + %v13', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v16 = call writeChar($32)'
+      results:
+        availableBefore: ['$1 * %v12', '$10 * %v10', '%v11 + %v13', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['%v16', '_array', 'n$0', 'x$0', 'y$0']
+    - instruction: 'dummy$0 = mov %v16'
+      results:
+        availableBefore: ['$1 * %v12', '$10 * %v10', '%v11 + %v13', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: '%v17 = add y$0, $1'
+      results:
+        availableBefore: ['$1 * %v12', '$10 * %v10', '%v11 + %v13', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['%v17', '_array', 'n$0', 'x$0']
+    - instruction: 'y$0 = mov %v17'
+      results:
+        availableBefore: ['$1 * %v12', '$1 + y$0', '$10 * %v10', '%v11 + %v13', 'x$0 - $1', 'y$0 - $1']
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: 'jle y$0, n$0, L6'
+      results:
+        availableBefore: ['$1 * %v12', '$10 * %v10', '%v11 + %v13', 'x$0 - $1']
+        liveAfter: ['_array', 'n$0', 'x$0', 'y$0']
+    - instruction: 'L7:'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: '%v18 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v18', '_array', 'n$0', 'x$0']
+    - instruction: 'dummy$0 = mov %v18'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: '%v19 = add x$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v19', '_array', 'n$0']
+    - instruction: 'x$0 = mov %v19'
+      results:
+        availableBefore: ['$1 + x$0']
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: 'jle x$0, n$0, L4'
+      results:
+        availableBefore: []
+        liveAfter: ['_array', 'n$0', 'x$0']
+    - instruction: 'L5:'
+      results:
+        availableBefore: []
+        liveAfter: ['_array']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_array']

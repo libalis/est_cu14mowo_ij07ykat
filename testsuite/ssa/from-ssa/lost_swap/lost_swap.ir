@@ -1,0 +1,29 @@
+.func main : int
+  .local x$0 y$0 z$0 t$0 i$0 x$0_0 y$0_0 i$0_0 i$0_1 y$0_1 x$0_1 t$0_0 t$0_1 x$0_2 y$0_2 i$0_2 i$0_3 y$0_3 x$0_3 t$0_2 z$0_0 : int
+  .virt %v0 %v0_0 %v0_1 %v0_2 : int
+  .code
+      x$0_0 = mov $2
+      y$0_0 = mov $5
+      i$0_0 = mov $0
+      jge $0, $3, L1
+    L0:
+      i$0_1 = phi($0, %v0_1)
+      %v0_0 = phi(%v0, %v0_1)
+      y$0_1 = phi($5, x$0_1)
+      x$0_1 = phi($2, y$0_1)
+      t$0_0 = phi(t$0, x$0_1)
+      t$0_1 = mov x$0_1
+      x$0_2 = mov y$0_1
+      y$0_2 = mov x$0_1
+      %v0_1 = add i$0_1, $1
+      i$0_2 = mov %v0_1
+      jlt %v0_1, $3, L0
+    L1:
+      i$0_3 = phi($0, %v0_1)
+      %v0_2 = phi(%v0, %v0_1)
+      y$0_3 = phi($5, x$0_1)
+      x$0_3 = phi($2, y$0_1)
+      t$0_2 = phi(t$0, x$0_1)
+      z$0_0 = mov x$0_3
+      ret x$0_3
+

@@ -1,0 +1,42 @@
+.func exp : int
+  .param a$0 : int
+  .param e$0 : int
+  .local d$0 : int
+  .virt %v0 %v1 %v2 : int
+  .code
+      jne e$0, $0, L1
+      ret $1
+    L1:
+      %v1 = sub e$0, $1
+      %v0 = call exp(a$0, %v1)
+      d$0 = mov %v0
+      %v2 = mul a$0, d$0
+      ret %v2
+
+.func main : int
+  .local dummy$0 : int
+  .virt %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 : int
+  .code
+      %v4 = call exp($2, $0)
+      %v3 = call writeInt(%v4)
+      dummy$0 = mov %v3
+      %v5 = call writeChar($10)
+      dummy$0 = mov %v5
+      %v7 = call exp($2, $1)
+      %v6 = call writeInt(%v7)
+      dummy$0 = mov %v6
+      %v8 = call writeChar($10)
+      dummy$0 = mov %v8
+      %v10 = call exp($2, $2)
+      %v9 = call writeInt(%v10)
+      dummy$0 = mov %v9
+      %v11 = call writeChar($10)
+      dummy$0 = mov %v11
+      %v13 = call exp($2, $3)
+      %v12 = call writeInt(%v13)
+      dummy$0 = mov %v12
+      %v14 = call writeChar($10)
+      dummy$0 = mov %v14
+      %v15 = call exp($2, $3)
+      ret %v15
+

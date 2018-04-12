@@ -1,0 +1,69 @@
+.func f11 : int
+  .param x$0 : int
+  .param y$0 : int
+  .param z$0 : int
+  .code
+      ret x$0
+
+.func f12 : int
+  .param x$0 : int
+  .param y$0 : int
+  .param z$0 : int
+  .code
+      ret y$0
+
+.func f13 : int
+  .param x$0 : int
+  .param y$0 : int
+  .param z$0 : int
+  .code
+      ret z$0
+
+.func f2 : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .virt %v0 %v1 %v2 %v3 %v0_0 %v1_0 %v2_0 %v3_0 : int
+  .code
+      %v0_0 = mul $100, a$0
+      %v1_0 = mul $10, b$0
+      %v2_0 = add %v0_0, %v1_0
+      %v3_0 = add %v2_0, c$0
+      ret %v3_0
+
+.func f3 : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .virt %v4 %v5 %v6 %v7 %v4_0 %v5_0 %v6_0 %v7_0 : int
+  .code
+      %v4_0 = mul $1000000, a$0
+      %v5_0 = mul $1000, b$0
+      %v6_0 = add %v4_0, %v5_0
+      %v7_0 = add %v6_0, c$0
+      ret %v7_0
+
+.func main : int
+  .local dummy$0 dummy$0_0 dummy$0_1 dummy$0_2 : int
+  .virt %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 %v20 %v21 %v22 %v10_0 %v11_0 %v12_0 %v9_0 %v14_0 %v15_0 %v16_0 %v13_0 %v18_0 %v19_0 %v20_0 %v17_0 %v8_0 %v21_0 %v22_0 : int
+  .code
+      %v10_0 = call f11($1, $0, $0)
+      %v11_0 = call f12($0, $2, $0)
+      %v12_0 = call f13($0, $0, $3)
+      %v9_0 = call f2(%v10_0, %v11_0, %v12_0)
+      %v14_0 = call f11($4, $0, $0)
+      %v15_0 = call f12($0, $5, $0)
+      %v16_0 = call f13($0, $0, $6)
+      %v13_0 = call f2(%v14_0, %v15_0, %v16_0)
+      %v18_0 = call f11($7, $0, $0)
+      %v19_0 = call f12($0, $8, $0)
+      %v20_0 = call f13($0, $0, $9)
+      %v17_0 = call f2(%v18_0, %v19_0, %v20_0)
+      %v8_0 = call f3(%v9_0, %v13_0, %v17_0)
+      dummy$0_0 = mov %v8_0
+      %v21_0 = call writeInt(%v8_0)
+      dummy$0_1 = mov %v21_0
+      %v22_0 = call writeChar($10)
+      dummy$0_2 = mov %v22_0
+      ret $23
+

@@ -1,0 +1,15 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>ges$0 = mov $0<BR ALIGN="LEFT"/>d$0 = mov $10<BR ALIGN="LEFT"/>jge d$0, $345, L3<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>L2:<BR ALIGN="LEFT"/>%v3 = call toinline()<BR ALIGN="LEFT"/>%v4 = add ges$0, %v3<BR ALIGN="LEFT"/>ges$0 = mov %v4<BR ALIGN="LEFT"/>%v5 = add d$0, $1<BR ALIGN="LEFT"/>d$0 = mov %v5<BR ALIGN="LEFT"/>jlt d$0, $345, L2<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>L3:<BR ALIGN="LEFT"/>%v6 = call writeInt(ges$0)<BR ALIGN="LEFT"/>%v7 = call writeChar($10)<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b3;
+  b2 -> b4;
+  b3 -> b3;
+  b3 -> b4;
+  b4 -> b1;
+}

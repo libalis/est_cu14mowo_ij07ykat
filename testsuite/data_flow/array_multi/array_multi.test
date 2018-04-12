@@ -1,0 +1,262 @@
+dataFlowResults:
+  main:
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: 'jge i$0, $10, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: 'j$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: 'jge j$0, $10, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: 'k$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: 'jge k$0, $10, L5'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v0 = mul i$0, j$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v1 = mul %v0, k$0'
+      results:
+        availableBefore: ['i$0 * j$0']
+        liveAfter: ['%v1', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v2 = mul i$0, $100'
+      results:
+        availableBefore: ['%v0 * k$0', 'i$0 * j$0']
+        liveAfter: ['%v1', '%v2', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v3 = mul j$0, $10'
+      results:
+        availableBefore: ['$100 * i$0', '%v0 * k$0', 'i$0 * j$0']
+        liveAfter: ['%v1', '%v2', '%v3', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v4 = add %v3, %v2'
+      results:
+        availableBefore: ['$10 * j$0', '$100 * i$0', '%v0 * k$0', 'i$0 * j$0']
+        liveAfter: ['%v1', '%v4', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v5 = mul k$0, $1'
+      results:
+        availableBefore: ['$10 * j$0', '$100 * i$0', '%v0 * k$0', '%v2 + %v3', 'i$0 * j$0']
+        liveAfter: ['%v1', '%v4', '%v5', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v6 = add %v5, %v4'
+      results:
+        availableBefore: ['$1 * k$0', '$10 * j$0', '$100 * i$0', '%v0 * k$0', '%v2 + %v3', 'i$0 * j$0']
+        liveAfter: ['%v1', '%v6', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: 'arr$0[%v6] = store %v1'
+      results:
+        availableBefore: ['$1 * k$0', '$10 * j$0', '$100 * i$0', '%v0 * k$0', '%v2 + %v3', '%v4 + %v5', 'i$0 * j$0']
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v7 = add k$0, $1'
+      results:
+        availableBefore: ['$1 * k$0', '$10 * j$0', '$100 * i$0', '%v0 * k$0', '%v2 + %v3', '%v4 + %v5', 'i$0 * j$0']
+        liveAfter: ['%v7', 'arr$0', 'i$0', 'j$0']
+    - instruction: 'k$0 = mov %v7'
+      results:
+        availableBefore: ['$1 * k$0', '$1 + k$0', '$10 * j$0', '$100 * i$0', '%v0 * k$0', '%v2 + %v3', '%v4 + %v5', 'i$0 * j$0']
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: 'jlt k$0, $10, L4'
+      results:
+        availableBefore: ['$10 * j$0', '$100 * i$0', '%v2 + %v3', '%v4 + %v5', 'i$0 * j$0']
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: 'L5:'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: '%v8 = add j$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8', 'arr$0', 'i$0']
+    - instruction: 'j$0 = mov %v8'
+      results:
+        availableBefore: ['$1 + j$0']
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: 'jlt j$0, $10, L2'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: '%v9 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9', 'arr$0']
+    - instruction: 'i$0 = mov %v9'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: 'jlt i$0, $10, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: 'jge i$0, $10, L7'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: 'L6:'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: 'j$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: 'jge j$0, $10, L9'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: 'L8:'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: 'k$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: 'jge k$0, $10, L11'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: 'L10:'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v11 = mul i$0, $100'
+      results:
+        availableBefore: []
+        liveAfter: ['%v11', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v12 = mul j$0, $10'
+      results:
+        availableBefore: ['$100 * i$0']
+        liveAfter: ['%v11', '%v12', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v13 = add %v12, %v11'
+      results:
+        availableBefore: ['$10 * j$0', '$100 * i$0']
+        liveAfter: ['%v13', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v14 = mul k$0, $1'
+      results:
+        availableBefore: ['$10 * j$0', '$100 * i$0', '%v11 + %v12']
+        liveAfter: ['%v13', '%v14', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v15 = add %v14, %v13'
+      results:
+        availableBefore: ['$1 * k$0', '$10 * j$0', '$100 * i$0', '%v11 + %v12']
+        liveAfter: ['%v15', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v16 = load arr$0[%v15]'
+      results:
+        availableBefore: ['$1 * k$0', '$10 * j$0', '$100 * i$0', '%v11 + %v12', '%v13 + %v14']
+        liveAfter: ['%v16', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v10 = call writeInt(%v16)'
+      results:
+        availableBefore: ['$1 * k$0', '$10 * j$0', '$100 * i$0', '%v11 + %v12', '%v13 + %v14']
+        liveAfter: ['%v10', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: 'd$0 = mov %v10'
+      results:
+        availableBefore: ['$1 * k$0', '$10 * j$0', '$100 * i$0', '%v11 + %v12', '%v13 + %v14']
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v17 = call writeChar($32)'
+      results:
+        availableBefore: ['$1 * k$0', '$10 * j$0', '$100 * i$0', '%v11 + %v12', '%v13 + %v14']
+        liveAfter: ['%v17', 'arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: 'd$0 = mov %v17'
+      results:
+        availableBefore: ['$1 * k$0', '$10 * j$0', '$100 * i$0', '%v11 + %v12', '%v13 + %v14']
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v18 = add k$0, $1'
+      results:
+        availableBefore: ['$1 * k$0', '$10 * j$0', '$100 * i$0', '%v11 + %v12', '%v13 + %v14']
+        liveAfter: ['%v18', 'arr$0', 'i$0', 'j$0']
+    - instruction: 'k$0 = mov %v18'
+      results:
+        availableBefore: ['$1 * k$0', '$1 + k$0', '$10 * j$0', '$100 * i$0', '%v11 + %v12', '%v13 + %v14']
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: 'jlt k$0, $10, L10'
+      results:
+        availableBefore: ['$10 * j$0', '$100 * i$0', '%v11 + %v12', '%v13 + %v14']
+        liveAfter: ['arr$0', 'i$0', 'j$0', 'k$0']
+    - instruction: 'L11:'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: '%v19 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v19', 'arr$0', 'i$0', 'j$0']
+    - instruction: 'd$0 = mov %v19'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: '%v20 = add j$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v20', 'arr$0', 'i$0']
+    - instruction: 'j$0 = mov %v20'
+      results:
+        availableBefore: ['$1 + j$0']
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: 'jlt j$0, $10, L8'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0', 'j$0']
+    - instruction: 'L9:'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: '%v21 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v21', 'arr$0', 'i$0']
+    - instruction: 'd$0 = mov %v21'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: '%v22 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v22', 'arr$0']
+    - instruction: 'i$0 = mov %v22'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: 'jlt i$0, $10, L6'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0', 'i$0']
+    - instruction: 'L7:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

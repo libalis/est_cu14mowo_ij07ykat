@@ -1,0 +1,33 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>i$0 = mov $0<BR ALIGN="LEFT"/>jge i$0, $12, L1<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>L0:<BR ALIGN="LEFT"/>j$0 = mov $0<BR ALIGN="LEFT"/>jge j$0, $2, L3<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>L2:<BR ALIGN="LEFT"/>%v72 = mul i$0, $2<BR ALIGN="LEFT"/>%v73 = mul j$0, $1<BR ALIGN="LEFT"/>%v74 = add %v73, %v72<BR ALIGN="LEFT"/>_argsave[%v74] = store $0<BR ALIGN="LEFT"/>%v75 = add j$0, $1<BR ALIGN="LEFT"/>j$0 = mov %v75<BR ALIGN="LEFT"/>jlt j$0, $2, L2<BR ALIGN="LEFT"/>>];
+  b5 [shape=box, label=<<B>B5</B><BR/>L3:<BR ALIGN="LEFT"/>%v76 = add i$0, $1<BR ALIGN="LEFT"/>i$0 = mov %v76<BR ALIGN="LEFT"/>jlt i$0, $12, L0<BR ALIGN="LEFT"/>>];
+  b6 [shape=box, label=<<B>B6</B><BR/>L1:<BR ALIGN="LEFT"/>%v77 = call twelveArgs($121000, $121001, $121002, $121003, $121004, $121005, $121006, $121007, $121008, $121009, $121010, $121011)<BR ALIGN="LEFT"/>dummy$0 = mov %v77<BR ALIGN="LEFT"/>i$0 = mov $0<BR ALIGN="LEFT"/>jge i$0, $12, L5<BR ALIGN="LEFT"/>>];
+  b7 [shape=box, label=<<B>B7</B><BR/>L4:<BR ALIGN="LEFT"/>j$0 = mov $0<BR ALIGN="LEFT"/>jge j$0, $2, L7<BR ALIGN="LEFT"/>>];
+  b8 [shape=box, label=<<B>B8</B><BR/>L6:<BR ALIGN="LEFT"/>%v79 = mul i$0, $2<BR ALIGN="LEFT"/>%v80 = mul j$0, $1<BR ALIGN="LEFT"/>%v81 = add %v80, %v79<BR ALIGN="LEFT"/>%v82 = load _argsave[%v81]<BR ALIGN="LEFT"/>%v78 = call writeInt(%v82)<BR ALIGN="LEFT"/>dummy$0 = mov %v78<BR ALIGN="LEFT"/>%v83 = call writeChar($32)<BR ALIGN="LEFT"/>dummy$0 = mov %v83<BR ALIGN="LEFT"/>%v84 = add j$0, $1<BR ALIGN="LEFT"/>j$0 = mov %v84<BR ALIGN="LEFT"/>jlt j$0, $2, L6<BR ALIGN="LEFT"/>>];
+  b9 [shape=box, label=<<B>B9</B><BR/>L7:<BR ALIGN="LEFT"/>%v85 = call writeChar($10)<BR ALIGN="LEFT"/>dummy$0 = mov %v85<BR ALIGN="LEFT"/>%v86 = add i$0, $1<BR ALIGN="LEFT"/>i$0 = mov %v86<BR ALIGN="LEFT"/>jlt i$0, $12, L4<BR ALIGN="LEFT"/>>];
+  b10 [shape=box, label=<<B>B10</B><BR/>L5:<BR ALIGN="LEFT"/>ret $41<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b3;
+  b2 -> b6;
+  b3 -> b4;
+  b3 -> b5;
+  b4 -> b4;
+  b4 -> b5;
+  b5 -> b3;
+  b5 -> b6;
+  b6 -> b7;
+  b6 -> b10;
+  b7 -> b8;
+  b7 -> b9;
+  b8 -> b8;
+  b8 -> b9;
+  b9 -> b7;
+  b9 -> b10;
+  b10 -> b1;
+}

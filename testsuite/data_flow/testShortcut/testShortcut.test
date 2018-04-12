@@ -1,0 +1,743 @@
+dataFlowResults:
+  f:
+    - instruction: '%v0 = add _nev, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_tc', 'x$0']
+    - instruction: '_nev = mov %v0'
+      results:
+        availableBefore: ['$1 + _nev']
+        liveAfter: ['_nev', '_tc', 'x$0']
+    - instruction: 'ret x$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  printnev:
+    - instruction: '%v1 = call writeInt(_tc)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_nev', '_tc', 'a$0', 'b$0', 'c$0', 'ret$0']
+    - instruction: 'dummy$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0', 'ret$0']
+    - instruction: '%v2 = call writeChar($58)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', '_nev', '_tc', 'a$0', 'b$0', 'c$0', 'ret$0']
+    - instruction: 'dummy$0 = mov %v2'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0', 'ret$0']
+    - instruction: '%v3 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', '_nev', '_tc', 'a$0', 'b$0', 'c$0', 'ret$0']
+    - instruction: 'dummy$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0', 'ret$0']
+    - instruction: '%v4 = call writeInt(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', '_nev', '_tc', 'b$0', 'c$0', 'ret$0']
+    - instruction: 'dummy$0 = mov %v4'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'b$0', 'c$0', 'ret$0']
+    - instruction: '%v5 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', '_nev', '_tc', 'b$0', 'c$0', 'ret$0']
+    - instruction: 'dummy$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'b$0', 'c$0', 'ret$0']
+    - instruction: '%v6 = call writeInt(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', '_nev', '_tc', 'c$0', 'ret$0']
+    - instruction: 'dummy$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'c$0', 'ret$0']
+    - instruction: '%v7 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7', '_nev', '_tc', 'c$0', 'ret$0']
+    - instruction: 'dummy$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'c$0', 'ret$0']
+    - instruction: '%v8 = call writeInt(c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8', '_nev', '_tc', 'ret$0']
+    - instruction: 'dummy$0 = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'ret$0']
+    - instruction: '%v9 = call writeChar($58)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9', '_nev', '_tc', 'ret$0']
+    - instruction: 'dummy$0 = mov %v9'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'ret$0']
+    - instruction: '%v10 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10', '_nev', '_tc', 'ret$0']
+    - instruction: 'dummy$0 = mov %v10'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'ret$0']
+    - instruction: '%v11 = call writeInt(_nev)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v11', '_nev', '_tc', 'ret$0']
+    - instruction: 'dummy$0 = mov %v11'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'ret$0']
+    - instruction: '%v12 = call writeChar($58)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12', '_nev', '_tc', 'ret$0']
+    - instruction: 'dummy$0 = mov %v12'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'ret$0']
+    - instruction: '%v13 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', '_nev', '_tc', 'ret$0']
+    - instruction: 'dummy$0 = mov %v13'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'ret$0']
+    - instruction: '%v14 = call writeInt(ret$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14', '_nev', '_tc']
+    - instruction: 'dummy$0 = mov %v14'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: '%v15 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v15', '_tc']
+    - instruction: 'dummy$0 = mov %v15'
+      results:
+        availableBefore: []
+        liveAfter: ['_tc']
+    - instruction: '_nev = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: '%v16 = add _tc, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v16', '_nev']
+    - instruction: '_tc = mov %v16'
+      results:
+        availableBefore: ['$1 + _tc']
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  and1:
+    - instruction: '%v17 = call f(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v17', '_nev', '_tc', 'b$0']
+    - instruction: 'jne %v17, $1, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'b$0']
+    - instruction: '%v18 = call f(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v18', '_nev', '_tc']
+    - instruction: 'jne %v18, $1, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  or1:
+    - instruction: '%v19 = call f(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v19', '_nev', '_tc', 'b$0']
+    - instruction: 'jeq %v19, $1, L4'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'b$0']
+    - instruction: '%v20 = call f(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v20', '_nev', '_tc']
+    - instruction: 'jne %v20, $1, L5'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L5:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  andand1:
+    - instruction: '%v21 = call f(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v21', '_nev', '_tc', 'b$0', 'c$0']
+    - instruction: 'jne %v21, $1, L9'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'b$0', 'c$0']
+    - instruction: '%v22 = call f(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v22', '_nev', '_tc', 'c$0']
+    - instruction: 'jne %v22, $1, L9'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'c$0']
+    - instruction: '%v23 = call f(c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v23', '_nev', '_tc']
+    - instruction: 'jne %v23, $1, L9'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L9:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  andand2:
+    - instruction: '%v24 = call f(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v24', '_nev', '_tc', 'b$0', 'c$0']
+    - instruction: 'jne %v24, $1, L14'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'b$0', 'c$0']
+    - instruction: '%v25 = call f(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v25', '_nev', '_tc', 'c$0']
+    - instruction: 'jne %v25, $1, L14'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'c$0']
+    - instruction: '%v26 = call f(c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v26', '_nev', '_tc']
+    - instruction: 'jne %v26, $1, L14'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L14:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  oror1:
+    - instruction: '%v27 = call f(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v27', '_nev', '_tc', 'b$0', 'c$0']
+    - instruction: 'jeq %v27, $1, L18'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'b$0', 'c$0']
+    - instruction: '%v28 = call f(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v28', '_nev', '_tc', 'c$0']
+    - instruction: 'jeq %v28, $1, L18'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'c$0']
+    - instruction: '%v29 = call f(c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v29', '_nev', '_tc']
+    - instruction: 'jne %v29, $1, L19'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L18:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L19:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  oror2:
+    - instruction: '%v30 = call f(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v30', '_nev', '_tc', 'b$0', 'c$0']
+    - instruction: 'jeq %v30, $1, L23'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'b$0', 'c$0']
+    - instruction: '%v31 = call f(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v31', '_nev', '_tc', 'c$0']
+    - instruction: 'jeq %v31, $1, L23'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'c$0']
+    - instruction: '%v32 = call f(c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v32', '_nev', '_tc']
+    - instruction: 'jne %v32, $1, L24'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L23:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L24:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  andor1:
+    - instruction: '%v33 = call f(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v33', '_nev', '_tc', 'b$0', 'c$0']
+    - instruction: 'jne %v33, $1, L31'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'b$0', 'c$0']
+    - instruction: '%v34 = call f(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v34', '_nev', '_tc', 'c$0']
+    - instruction: 'jeq %v34, $1, L28'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'c$0']
+    - instruction: 'L31:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'c$0']
+    - instruction: '%v35 = call f(c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v35', '_nev', '_tc']
+    - instruction: 'jne %v35, $1, L29'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L28:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L29:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  andor2:
+    - instruction: '%v36 = call f(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v36', '_nev', '_tc', 'b$0', 'c$0']
+    - instruction: 'jne %v36, $1, L34'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'b$0', 'c$0']
+    - instruction: '%v37 = call f(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v37', '_nev', '_tc', 'c$0']
+    - instruction: 'jeq %v37, $1, L33'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'c$0']
+    - instruction: '%v38 = call f(c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v38', '_nev', '_tc']
+    - instruction: 'jne %v38, $1, L34'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L33:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L34:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  orand1:
+    - instruction: '%v39 = call f(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v39', '_nev', '_tc', 'b$0', 'c$0']
+    - instruction: 'jeq %v39, $1, L41'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'b$0', 'c$0']
+    - instruction: '%v40 = call f(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v40', '_nev', '_tc', 'c$0']
+    - instruction: 'jne %v40, $1, L39'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'c$0']
+    - instruction: 'L41:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'c$0']
+    - instruction: '%v41 = call f(c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v41', '_nev', '_tc']
+    - instruction: 'jne %v41, $1, L39'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L39:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  orand2:
+    - instruction: '%v42 = call f(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v42', '_nev', '_tc', 'b$0', 'c$0']
+    - instruction: 'jeq %v42, $1, L43'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'b$0', 'c$0']
+    - instruction: '%v43 = call f(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v43', '_nev', '_tc', 'c$0']
+    - instruction: 'jne %v43, $1, L44'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'c$0']
+    - instruction: '%v44 = call f(c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v44', '_nev', '_tc']
+    - instruction: 'jne %v44, $1, L44'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L43:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'L44:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  doTest:
+    - instruction: '%v46 = call and1(a$0, b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v46', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v45 = call printnev(a$0, b$0, c$0, %v46)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v45', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: 'dummy$0 = mov %v45'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v48 = call or1(a$0, b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v48', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v47 = call printnev(a$0, b$0, c$0, %v48)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v47', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: 'dummy$0 = mov %v47'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v50 = call andand1(a$0, b$0, c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v50', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v49 = call printnev(a$0, b$0, c$0, %v50)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v49', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: 'dummy$0 = mov %v49'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v52 = call andand2(a$0, b$0, c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v52', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v51 = call printnev(a$0, b$0, c$0, %v52)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v51', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: 'dummy$0 = mov %v51'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v54 = call oror1(a$0, b$0, c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v54', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v53 = call printnev(a$0, b$0, c$0, %v54)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v53', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: 'dummy$0 = mov %v53'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v56 = call oror2(a$0, b$0, c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v56', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v55 = call printnev(a$0, b$0, c$0, %v56)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v55', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: 'dummy$0 = mov %v55'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v58 = call andor1(a$0, b$0, c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v58', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v57 = call printnev(a$0, b$0, c$0, %v58)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v57', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: 'dummy$0 = mov %v57'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v60 = call andor2(a$0, b$0, c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v60', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v59 = call printnev(a$0, b$0, c$0, %v60)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v59', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: 'dummy$0 = mov %v59'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v62 = call orand1(a$0, b$0, c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v62', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v61 = call printnev(a$0, b$0, c$0, %v62)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v61', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: 'dummy$0 = mov %v61'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v64 = call orand2(a$0, b$0, c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v64', '_nev', '_tc', 'a$0', 'b$0', 'c$0']
+    - instruction: '%v63 = call printnev(a$0, b$0, c$0, %v64)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v63', '_nev', '_tc']
+    - instruction: 'dummy$0 = mov %v63'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+  main:
+    - instruction: '_nev = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev']
+    - instruction: '_tc = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'i$0']
+    - instruction: '%v65 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v65', '_nev', '_tc', 'i$0']
+    - instruction: 'ninp$0 = mov %v65'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'i$0', 'ninp$0']
+    - instruction: 'jge i$0, ninp$0, L49'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'i$0', 'ninp$0']
+    - instruction: 'L48:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'i$0', 'ninp$0']
+    - instruction: '%v66 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v66', '_nev', '_tc', 'i$0', 'ninp$0']
+    - instruction: 'a$0 = mov %v66'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'i$0', 'ninp$0']
+    - instruction: '%v67 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v67', '_nev', '_tc', 'a$0', 'i$0', 'ninp$0']
+    - instruction: 'b$0 = mov %v67'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'i$0', 'ninp$0']
+    - instruction: '%v68 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v68', '_nev', '_tc', 'a$0', 'b$0', 'i$0', 'ninp$0']
+    - instruction: 'c$0 = mov %v68'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'a$0', 'b$0', 'c$0', 'i$0', 'ninp$0']
+    - instruction: '%v69 = call doTest(a$0, b$0, c$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v69', '_nev', '_tc', 'i$0', 'ninp$0']
+    - instruction: 'dummy$0 = mov %v69'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'i$0', 'ninp$0']
+    - instruction: '%v70 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v70', '_nev', '_tc', 'ninp$0']
+    - instruction: 'i$0 = mov %v70'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['_nev', '_tc', 'i$0', 'ninp$0']
+    - instruction: 'jlt i$0, ninp$0, L48'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc', 'i$0', 'ninp$0']
+    - instruction: 'L49:'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_nev', '_tc']

@@ -1,0 +1,535 @@
+dataFlowResults:
+  x:
+    - instruction: 'ret $5'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr']
+  y:
+    - instruction: '%v0 = mul a$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_globctr']
+    - instruction: 'ret %v0'
+      results:
+        availableBefore: ['$2 * a$0']
+        liveAfter: ['_globctr']
+  writeA:
+    - instruction: '%v1 = call writeChar($97)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_globctr', 'a$0']
+    - instruction: 'd$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0', 'd$0']
+    - instruction: '%v2 = call writeChar($58)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', '_globctr', 'a$0', 'd$0']
+    - instruction: '%v3 = add d$0, %v2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', '_globctr', 'a$0']
+    - instruction: 'd$0 = mov %v3'
+      results:
+        availableBefore: ['%v2 + d$0']
+        liveAfter: ['_globctr', 'a$0', 'd$0']
+    - instruction: '%v4 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', '_globctr', 'a$0', 'd$0']
+    - instruction: '%v5 = add d$0, %v4'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', '_globctr', 'a$0']
+    - instruction: 'd$0 = mov %v5'
+      results:
+        availableBefore: ['%v4 + d$0']
+        liveAfter: ['_globctr', 'a$0', 'd$0']
+    - instruction: '%v6 = call writeInt(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', '_globctr', 'd$0']
+    - instruction: '%v7 = add d$0, %v6'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7', '_globctr']
+    - instruction: 'd$0 = mov %v7'
+      results:
+        availableBefore: ['%v6 + d$0']
+        liveAfter: ['_globctr', 'd$0']
+    - instruction: '%v8 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8', '_globctr', 'd$0']
+    - instruction: '%v9 = add d$0, %v8'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9', '_globctr']
+    - instruction: 'd$0 = mov %v9'
+      results:
+        availableBefore: ['%v8 + d$0']
+        liveAfter: ['_globctr', 'd$0']
+    - instruction: '%v10 = add _globctr, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10', 'd$0']
+    - instruction: '_globctr = mov %v10'
+      results:
+        availableBefore: ['$1 + _globctr']
+        liveAfter: ['_globctr', 'd$0']
+    - instruction: 'ret d$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr']
+  dummy:
+    - instruction: 'a$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v11 = call writeA(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v11', '_globctr']
+    - instruction: 'b$0 = mov %v11'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr']
+    - instruction: 'a$0 = mov $2'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v12 = call writeA(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12', '_globctr']
+    - instruction: 'b$0 = mov %v12'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr']
+    - instruction: 'a$0 = mov $13'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v13 = call writeA(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', '_globctr', 'a$0']
+    - instruction: 'b$0 = mov %v13'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v14 = add a$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14', '_globctr']
+    - instruction: 'a$0 = mov %v14'
+      results:
+        availableBefore: ['$2 + a$0']
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v15 = call writeA(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v15', '_globctr', 'a$0']
+    - instruction: 'b$0 = mov %v15'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v16 = add $2, a$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v16', '_globctr']
+    - instruction: 'a$0 = mov %v16'
+      results:
+        availableBefore: ['$2 + a$0']
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v17 = call writeA(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v17', '_globctr', 'a$0']
+    - instruction: 'b$0 = mov %v17'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v18 = mul a$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v18', '_globctr']
+    - instruction: '%v19 = add %v18, $5'
+      results:
+        availableBefore: ['$2 * a$0']
+        liveAfter: ['%v19', '_globctr']
+    - instruction: 'a$0 = mov %v19'
+      results:
+        availableBefore: ['$2 * a$0', '$5 + %v18']
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v20 = call writeA(a$0)'
+      results:
+        availableBefore: ['$5 + %v18']
+        liveAfter: ['%v20', '_globctr']
+    - instruction: 'b$0 = mov %v20'
+      results:
+        availableBefore: ['$5 + %v18']
+        liveAfter: ['_globctr']
+    - instruction: '%v21 = call x()'
+      results:
+        availableBefore: ['$5 + %v18']
+        liveAfter: ['%v21', '_globctr']
+    - instruction: 'a$0 = mov %v21'
+      results:
+        availableBefore: ['$5 + %v18']
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v22 = call writeA(a$0)'
+      results:
+        availableBefore: ['$5 + %v18']
+        liveAfter: ['%v22', '_globctr']
+    - instruction: 'b$0 = mov %v22'
+      results:
+        availableBefore: ['$5 + %v18']
+        liveAfter: ['_globctr']
+    - instruction: '%v23 = call x()'
+      results:
+        availableBefore: ['$5 + %v18']
+        liveAfter: ['%v23', '_globctr']
+    - instruction: '%v24 = mul %v23, $2'
+      results:
+        availableBefore: ['$5 + %v18']
+        liveAfter: ['%v24', '_globctr']
+    - instruction: 'a$0 = mov %v24'
+      results:
+        availableBefore: ['$2 * %v23', '$5 + %v18']
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v25 = call writeA(a$0)'
+      results:
+        availableBefore: ['$2 * %v23', '$5 + %v18']
+        liveAfter: ['%v25', '_globctr']
+    - instruction: 'b$0 = mov %v25'
+      results:
+        availableBefore: ['$2 * %v23', '$5 + %v18']
+        liveAfter: ['_globctr']
+    - instruction: '%v26 = call y($1)'
+      results:
+        availableBefore: ['$2 * %v23', '$5 + %v18']
+        liveAfter: ['%v26', '_globctr']
+    - instruction: '%v27 = mul %v26, $2'
+      results:
+        availableBefore: ['$2 * %v23', '$5 + %v18']
+        liveAfter: ['%v27', '_globctr']
+    - instruction: 'a$0 = mov %v27'
+      results:
+        availableBefore: ['$2 * %v23', '$2 * %v26', '$5 + %v18']
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v28 = call writeA(a$0)'
+      results:
+        availableBefore: ['$2 * %v23', '$2 * %v26', '$5 + %v18']
+        liveAfter: ['%v28', '_globctr']
+    - instruction: 'b$0 = mov %v28'
+      results:
+        availableBefore: ['$2 * %v23', '$2 * %v26', '$5 + %v18']
+        liveAfter: ['_globctr']
+    - instruction: 'b$0 = mov $0'
+      results:
+        availableBefore: ['$2 * %v23', '$2 * %v26', '$5 + %v18']
+        liveAfter: ['_globctr']
+    - instruction: 'ret $6'
+      results:
+        availableBefore: ['$2 * %v23', '$2 * %v26', '$5 + %v18']
+        liveAfter: ['_globctr']
+  dummt_2:
+    - instruction: 'b$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'arr$0', 'b$0']
+    - instruction: 'yy$0 = mov $3773773'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'yy$0']
+    - instruction: 'xx$0 = mov $3773773'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: 'arr$0[$0] = store $12'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: 'arr$0[$101] = store $12'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: 'a$0 = mov $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v29 = call writeA(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v29', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v30 = add b$0, %v29'
+      results:
+        availableBefore: []
+        liveAfter: ['%v30', '_globctr', 'arr$0', 'xx$0', 'yy$0']
+    - instruction: 'b$0 = mov %v30'
+      results:
+        availableBefore: ['%v29 + b$0']
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: 'a$0 = mov $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v31 = call writeA(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v31', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v32 = add b$0, %v31'
+      results:
+        availableBefore: []
+        liveAfter: ['%v32', '_globctr', 'arr$0', 'xx$0', 'yy$0']
+    - instruction: 'b$0 = mov %v32'
+      results:
+        availableBefore: ['%v31 + b$0']
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: 'arr$0[$24] = store $24'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v34 = load arr$0[$24]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v34', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v33 = call writeA(%v34)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v33', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v35 = add b$0, %v33'
+      results:
+        availableBefore: []
+        liveAfter: ['%v35', '_globctr', 'arr$0', 'xx$0', 'yy$0']
+    - instruction: 'b$0 = mov %v35'
+      results:
+        availableBefore: ['%v33 + b$0']
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: 'arr$0[$25] = store $25'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v37 = load arr$0[$25]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v37', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v36 = call writeA(%v37)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v36', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v38 = add b$0, %v36'
+      results:
+        availableBefore: []
+        liveAfter: ['%v38', '_globctr', 'arr$0', 'xx$0', 'yy$0']
+    - instruction: 'b$0 = mov %v38'
+      results:
+        availableBefore: ['%v36 + b$0']
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: 'arr$0[$25] = store $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v40 = load arr$0[$25]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v40', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v39 = call writeA(%v40)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v39', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v41 = add b$0, %v39'
+      results:
+        availableBefore: []
+        liveAfter: ['%v41', '_globctr', 'arr$0', 'xx$0', 'yy$0']
+    - instruction: 'b$0 = mov %v41'
+      results:
+        availableBefore: ['%v39 + b$0']
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: 'arr$0[$26] = store $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v43 = load arr$0[$26]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v43', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v42 = call writeA(%v43)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v42', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v44 = add b$0, %v42'
+      results:
+        availableBefore: []
+        liveAfter: ['%v44', '_globctr', 'arr$0', 'xx$0', 'yy$0']
+    - instruction: 'b$0 = mov %v44'
+      results:
+        availableBefore: ['%v42 + b$0']
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v46 = load arr$0[$24]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v46', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v45 = call writeA(%v46)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v45', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v47 = add b$0, %v45'
+      results:
+        availableBefore: []
+        liveAfter: ['%v47', '_globctr', 'arr$0', 'xx$0', 'yy$0']
+    - instruction: 'b$0 = mov %v47'
+      results:
+        availableBefore: ['%v45 + b$0']
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v49 = load arr$0[$25]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v49', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v48 = call writeA(%v49)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v48', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v50 = add b$0, %v48'
+      results:
+        availableBefore: []
+        liveAfter: ['%v50', '_globctr', 'arr$0', 'xx$0', 'yy$0']
+    - instruction: 'b$0 = mov %v50'
+      results:
+        availableBefore: ['%v48 + b$0']
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v52 = load arr$0[$26]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v52', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v51 = call writeA(%v52)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v51', '_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v53 = add b$0, %v51'
+      results:
+        availableBefore: []
+        liveAfter: ['%v53', '_globctr', 'arr$0', 'xx$0', 'yy$0']
+    - instruction: 'b$0 = mov %v53'
+      results:
+        availableBefore: ['%v51 + b$0']
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'xx$0', 'yy$0']
+    - instruction: '%v54 = call writeA(xx$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v54', '_globctr', 'arr$0', 'b$0', 'yy$0']
+    - instruction: '%v55 = add b$0, %v54'
+      results:
+        availableBefore: []
+        liveAfter: ['%v55', '_globctr', 'arr$0', 'yy$0']
+    - instruction: 'b$0 = mov %v55'
+      results:
+        availableBefore: ['%v54 + b$0']
+        liveAfter: ['_globctr', 'arr$0', 'b$0', 'yy$0']
+    - instruction: '%v56 = call writeA(yy$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v56', '_globctr', 'arr$0', 'b$0']
+    - instruction: '%v57 = add b$0, %v56'
+      results:
+        availableBefore: []
+        liveAfter: ['%v57', '_globctr', 'arr$0']
+    - instruction: 'b$0 = mov %v57'
+      results:
+        availableBefore: ['%v56 + b$0']
+        liveAfter: ['_globctr', 'arr$0', 'b$0']
+    - instruction: '%v59 = load arr$0[$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v59', '_globctr', 'arr$0', 'b$0']
+    - instruction: '%v58 = call writeA(%v59)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v58', '_globctr', 'arr$0', 'b$0']
+    - instruction: '%v60 = add b$0, %v58'
+      results:
+        availableBefore: []
+        liveAfter: ['%v60', '_globctr', 'arr$0']
+    - instruction: 'b$0 = mov %v60'
+      results:
+        availableBefore: ['%v58 + b$0']
+        liveAfter: ['_globctr', 'arr$0', 'b$0']
+    - instruction: '%v62 = load arr$0[$101]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v62', '_globctr', 'b$0']
+    - instruction: '%v61 = call writeA(%v62)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v61', '_globctr', 'b$0']
+    - instruction: '%v63 = add b$0, %v61'
+      results:
+        availableBefore: []
+        liveAfter: ['%v63', '_globctr']
+    - instruction: 'b$0 = mov %v63'
+      results:
+        availableBefore: ['%v61 + b$0']
+        liveAfter: ['_globctr', 'b$0']
+    - instruction: 'ret b$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr']
+  main:
+    - instruction: '%v64 = call dummy()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v64', '_globctr']
+    - instruction: 'a$0 = mov %v64'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v65 = call writeA(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v65', '_globctr']
+    - instruction: 'b$0 = mov %v65'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr']
+    - instruction: '%v66 = call dummt_2()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v66', '_globctr']
+    - instruction: 'a$0 = mov %v66'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: '%v67 = call writeA(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v67', '_globctr']
+    - instruction: 'b$0 = mov %v67'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'b$0']
+    - instruction: '%v68 = call writeA(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v68', '_globctr']
+    - instruction: 'b$0 = mov %v68'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr']
+    - instruction: 'a$0 = mov $5'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0']
+    - instruction: 'b$0 = mov $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_globctr', 'a$0', 'b$0']
+    - instruction: '%v69 = add a$0, b$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v69', '_globctr']
+    - instruction: 'ret %v69'
+      results:
+        availableBefore: ['a$0 + b$0']
+        liveAfter: ['_globctr']

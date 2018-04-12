@@ -1,0 +1,9 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>a$0 = mov $1<BR ALIGN="LEFT"/>b$0 = mov $3<BR ALIGN="LEFT"/>%v3 = add a$0, b$0<BR ALIGN="LEFT"/>%v4 = call fak($6)<BR ALIGN="LEFT"/>%v5 = add %v4, $2<BR ALIGN="LEFT"/>%v6 = mul %v5, $4<BR ALIGN="LEFT"/>%v7 = add %v6, $5<BR ALIGN="LEFT"/>%v8 = sub %v3, %v7<BR ALIGN="LEFT"/>%v9 = call dumm()<BR ALIGN="LEFT"/>%v10 = add %v8, %v9<BR ALIGN="LEFT"/>x$0 = mov %v10<BR ALIGN="LEFT"/>%v11 = call writeInt(x$0)<BR ALIGN="LEFT"/>x$0 = mov %v11<BR ALIGN="LEFT"/>%v12 = call writeChar($10)<BR ALIGN="LEFT"/>x$0 = mov %v12<BR ALIGN="LEFT"/>%v13 = add a$0, b$0<BR ALIGN="LEFT"/>%v14 = call fak($14)<BR ALIGN="LEFT"/>%v15 = add %v14, $2<BR ALIGN="LEFT"/>%v16 = mul %v15, $4<BR ALIGN="LEFT"/>%v17 = add %v16, $5<BR ALIGN="LEFT"/>%v18 = sub %v13, %v17<BR ALIGN="LEFT"/>%v19 = call dumm()<BR ALIGN="LEFT"/>%v20 = add %v18, %v19<BR ALIGN="LEFT"/>ret %v20<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b1;
+}

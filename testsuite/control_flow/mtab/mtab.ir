@@ -1,0 +1,57 @@
+.global _array : int[10][10]
+
+.func main : int
+  .local dummy$0 x$0 y$0 n$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 : int
+  .code
+      %v0 = call readInt()
+      n$0 = mov %v0
+      x$0 = mov $1
+      jgt x$0, n$0, L1
+    L0:
+      y$0 = mov $1
+      jgt y$0, n$0, L3
+    L2:
+      %v1 = mul x$0, y$0
+      %v2 = sub x$0, $1
+      %v3 = mul %v2, $10
+      %v4 = sub y$0, $1
+      %v5 = mul %v4, $1
+      %v6 = add %v5, %v3
+      _array[%v6] = store %v1
+      %v7 = add y$0, $1
+      y$0 = mov %v7
+      jle y$0, n$0, L2
+    L3:
+      %v8 = add x$0, $1
+      x$0 = mov %v8
+      jle x$0, n$0, L0
+    L1:
+      x$0 = mov $1
+      jgt x$0, n$0, L5
+    L4:
+      y$0 = mov $1
+      jgt y$0, n$0, L7
+    L6:
+      %v10 = sub x$0, $1
+      %v11 = mul %v10, $10
+      %v12 = sub y$0, $1
+      %v13 = mul %v12, $1
+      %v14 = add %v13, %v11
+      %v15 = load _array[%v14]
+      %v9 = call writeInt(%v15)
+      dummy$0 = mov %v9
+      %v16 = call writeChar($32)
+      dummy$0 = mov %v16
+      %v17 = add y$0, $1
+      y$0 = mov %v17
+      jle y$0, n$0, L6
+    L7:
+      %v18 = call writeChar($10)
+      dummy$0 = mov %v18
+      %v19 = add x$0, $1
+      x$0 = mov %v19
+      jle x$0, n$0, L4
+    L5:
+      ret $0
+

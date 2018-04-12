@@ -1,0 +1,19 @@
+func main(): int
+  var x : int;
+  var y : int;
+  var z : int;
+  var t : int;
+  var i : int;
+
+  x := 2;
+  y := 5;
+  i := 0;
+  while i < 3 do
+    t := x;
+    x := y;
+    y := t;
+    i := i + 1;
+  end
+  z := x;
+  return z;
+end

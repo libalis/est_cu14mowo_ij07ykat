@@ -49,7 +49,7 @@ dataFlowResults:
       results:
         availableBefore: ['a$0 + k$0']
         liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: 'jmp L10'
+    - instruction: 'jge i$0, j$0, L1'
       results:
         availableBefore: ['a$0 + k$0']
         liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
@@ -65,119 +65,139 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + i$0', 'a$0 + k$0']
         liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: 'jmp L4'
+    - instruction: '%v6 = add a$0, i$0'
       results:
         availableBefore: ['a$0 + k$0']
+        liveAfter: ['%v6', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: '%v7 = load _in[%v6]'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + k$0']
+        liveAfter: ['%v7', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: 'jge %v7, v$0, L3'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + k$0']
+        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + k$0']
+        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: '%v8 = add i$0, $1'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + k$0']
+        liveAfter: ['%v8', '_in', 'a$0', 'j$0', 'k$0', 'v$0']
+    - instruction: 'i$0 = mov %v8'
+      results:
+        availableBefore: ['$1 + i$0', 'a$0 + i$0', 'a$0 + k$0']
+        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: '%v9 = add a$0, i$0'
+      results:
+        availableBefore: ['a$0 + k$0']
+        liveAfter: ['%v9', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: '%v10 = load _in[%v9]'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + k$0']
+        liveAfter: ['%v10', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: 'jlt %v10, v$0, L2'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + k$0']
         liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
     - instruction: 'L3:'
       results:
         availableBefore: ['a$0 + i$0', 'a$0 + k$0']
         liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: '%v6 = add i$0, $1'
+    - instruction: '%v11 = sub j$0, $1'
       results:
         availableBefore: ['a$0 + i$0', 'a$0 + k$0']
-        liveAfter: ['%v6', '_in', 'a$0', 'j$0', 'k$0', 'v$0']
-    - instruction: 'i$0 = mov %v6'
-      results:
-        availableBefore: ['$1 + i$0', 'a$0 + i$0', 'a$0 + k$0']
-        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: 'L4:'
-      results:
-        availableBefore: ['a$0 + k$0']
-        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: '%v7 = add a$0, i$0'
-      results:
-        availableBefore: ['a$0 + k$0']
-        liveAfter: ['%v7', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: '%v8 = load _in[%v7]'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + k$0']
-        liveAfter: ['%v8', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: 'jlt %v8, v$0, L3'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + k$0']
-        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: '%v9 = sub j$0, $1'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + k$0']
-        liveAfter: ['%v9', '_in', 'a$0', 'i$0', 'k$0', 'v$0']
-    - instruction: 'j$0 = mov %v9'
+        liveAfter: ['%v11', '_in', 'a$0', 'i$0', 'k$0', 'v$0']
+    - instruction: 'j$0 = mov %v11'
       results:
         availableBefore: ['a$0 + i$0', 'a$0 + k$0', 'j$0 - $1']
         liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: 'jmp L7'
+    - instruction: '%v12 = add a$0, j$0'
       results:
         availableBefore: ['a$0 + i$0', 'a$0 + k$0']
-        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: 'L6:'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
-        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: '%v10 = sub j$0, $1'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
-        liveAfter: ['%v10', '_in', 'a$0', 'i$0', 'k$0', 'v$0']
-    - instruction: 'j$0 = mov %v10'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0', 'j$0 - $1']
-        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: 'L7:'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + k$0']
-        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: '%v11 = add a$0, j$0'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + k$0']
-        liveAfter: ['%v11', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: '%v12 = load _in[%v11]'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
         liveAfter: ['%v12', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: 'jgt %v12, v$0, L6'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
-        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: 'jge i$0, j$0, L10'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
-        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: '%v14 = add a$0, i$0'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
-        liveAfter: ['%v14', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: '%v15 = add a$0, j$0'
-      results:
-        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
-        liveAfter: ['%v14', '%v15', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: '%v13 = call exchange(%v14, %v15)'
+    - instruction: '%v13 = load _in[%v12]'
       results:
         availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
         liveAfter: ['%v13', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: 'd$0 = mov %v13'
+    - instruction: 'jle %v13, v$0, L5'
       results:
         availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
         liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: 'L10:'
+    - instruction: 'L4:'
       results:
-        availableBefore: ['a$0 + k$0']
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
+        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: '%v14 = sub j$0, $1'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
+        liveAfter: ['%v14', '_in', 'a$0', 'i$0', 'k$0', 'v$0']
+    - instruction: 'j$0 = mov %v14'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0', 'j$0 - $1']
+        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: '%v15 = add a$0, j$0'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + k$0']
+        liveAfter: ['%v15', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: '%v16 = load _in[%v15]'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
+        liveAfter: ['%v16', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: 'jgt %v16, v$0, L4'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
+        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: 'L5:'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
+        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: 'jge i$0, j$0, L7'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
+        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: '%v18 = add a$0, i$0'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
+        liveAfter: ['%v18', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: '%v19 = add a$0, j$0'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
+        liveAfter: ['%v18', '%v19', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: '%v17 = call exchange(%v18, %v19)'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
+        liveAfter: ['%v17', '_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: 'd$0 = mov %v17'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
+        liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
+    - instruction: 'L7:'
+      results:
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
         liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
     - instruction: 'jlt i$0, j$0, L0'
       results:
-        availableBefore: ['a$0 + k$0']
+        availableBefore: ['a$0 + i$0', 'a$0 + j$0', 'a$0 + k$0']
         liveAfter: ['_in', 'a$0', 'i$0', 'j$0', 'k$0', 'v$0']
-    - instruction: '%v17 = add a$0, k$0'
+    - instruction: 'L1:'
       results:
         availableBefore: ['a$0 + k$0']
-        liveAfter: ['%v17', '_in', 'a$0', 'j$0']
-    - instruction: '%v18 = add a$0, j$0'
+        liveAfter: ['_in', 'a$0', 'j$0', 'k$0']
+    - instruction: '%v21 = add a$0, k$0'
       results:
         availableBefore: ['a$0 + k$0']
-        liveAfter: ['%v17', '%v18', '_in', 'j$0']
-    - instruction: '%v16 = call exchange(%v17, %v18)'
+        liveAfter: ['%v21', '_in', 'a$0', 'j$0']
+    - instruction: '%v22 = add a$0, j$0'
+      results:
+        availableBefore: ['a$0 + k$0']
+        liveAfter: ['%v21', '%v22', '_in', 'j$0']
+    - instruction: '%v20 = call exchange(%v21, %v22)'
       results:
         availableBefore: ['a$0 + j$0', 'a$0 + k$0']
-        liveAfter: ['%v16', '_in', 'j$0']
-    - instruction: 'd$0 = mov %v16'
+        liveAfter: ['%v20', '_in', 'j$0']
+    - instruction: 'd$0 = mov %v20'
       results:
         availableBefore: ['a$0 + j$0', 'a$0 + k$0']
         liveAfter: ['_in', 'j$0']
@@ -186,7 +206,7 @@ dataFlowResults:
         availableBefore: ['a$0 + j$0', 'a$0 + k$0']
         liveAfter: ['_in']
   quick:
-    - instruction: 'jlt lb$0, ub$0, L13'
+    - instruction: 'jlt lb$0, ub$0, L10'
       results:
         availableBefore: []
         liveAfter: ['_in', 'a$0', 'lb$0', 'ub$0']
@@ -194,39 +214,39 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_in']
-    - instruction: 'L13:'
+    - instruction: 'L10:'
       results:
         availableBefore: []
         liveAfter: ['_in', 'a$0', 'lb$0', 'ub$0']
-    - instruction: '%v19 = call partition(a$0, lb$0, ub$0)'
+    - instruction: '%v23 = call partition(a$0, lb$0, ub$0)'
       results:
         availableBefore: []
-        liveAfter: ['%v19', '_in', 'a$0', 'lb$0', 'ub$0']
-    - instruction: 'k$0 = mov %v19'
+        liveAfter: ['%v23', '_in', 'a$0', 'lb$0', 'ub$0']
+    - instruction: 'k$0 = mov %v23'
       results:
         availableBefore: []
         liveAfter: ['_in', 'a$0', 'k$0', 'lb$0', 'ub$0']
-    - instruction: '%v21 = sub k$0, $1'
+    - instruction: '%v25 = sub k$0, $1'
       results:
         availableBefore: []
-        liveAfter: ['%v21', '_in', 'a$0', 'k$0', 'lb$0', 'ub$0']
-    - instruction: '%v20 = call quick(a$0, lb$0, %v21)'
+        liveAfter: ['%v25', '_in', 'a$0', 'k$0', 'lb$0', 'ub$0']
+    - instruction: '%v24 = call quick(a$0, lb$0, %v25)'
       results:
         availableBefore: ['k$0 - $1']
-        liveAfter: ['%v20', '_in', 'a$0', 'k$0', 'ub$0']
-    - instruction: 'd$0 = mov %v20'
+        liveAfter: ['%v24', '_in', 'a$0', 'k$0', 'ub$0']
+    - instruction: 'd$0 = mov %v24'
       results:
         availableBefore: ['k$0 - $1']
         liveAfter: ['_in', 'a$0', 'k$0', 'ub$0']
-    - instruction: '%v23 = add k$0, $1'
+    - instruction: '%v27 = add k$0, $1'
       results:
         availableBefore: ['k$0 - $1']
-        liveAfter: ['%v23', '_in', 'a$0', 'ub$0']
-    - instruction: '%v22 = call quick(a$0, %v23, ub$0)'
+        liveAfter: ['%v27', '_in', 'a$0', 'ub$0']
+    - instruction: '%v26 = call quick(a$0, %v27, ub$0)'
       results:
         availableBefore: ['$1 + k$0', 'k$0 - $1']
-        liveAfter: ['%v22', '_in']
-    - instruction: 'd$0 = mov %v22'
+        liveAfter: ['%v26', '_in']
+    - instruction: 'd$0 = mov %v26'
       results:
         availableBefore: ['$1 + k$0', 'k$0 - $1']
         liveAfter: ['_in']
@@ -279,83 +299,27 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_in', 'i$0']
-    - instruction: 'jmp L16'
+    - instruction: 'jge i$0, $10, L13'
       results:
         availableBefore: []
         liveAfter: ['_in', 'i$0']
-    - instruction: 'L15:'
+    - instruction: 'L12:'
       results:
         availableBefore: []
         liveAfter: ['_in', 'i$0']
-    - instruction: '%v25 = load _in[i$0]'
+    - instruction: '%v29 = load _in[i$0]'
       results:
         availableBefore: []
-        liveAfter: ['%v25', '_in', 'i$0']
-    - instruction: '%v24 = call writeInt(%v25)'
+        liveAfter: ['%v29', '_in', 'i$0']
+    - instruction: '%v28 = call writeInt(%v29)'
       results:
         availableBefore: []
-        liveAfter: ['%v24', '_in', 'i$0']
-    - instruction: 'd$0 = mov %v24'
-      results:
-        availableBefore: []
-        liveAfter: ['_in', 'i$0']
-    - instruction: '%v26 = call writeChar($32)'
-      results:
-        availableBefore: []
-        liveAfter: ['%v26', '_in', 'i$0']
-    - instruction: 'd$0 = mov %v26'
-      results:
-        availableBefore: []
-        liveAfter: ['_in', 'i$0']
-    - instruction: '%v27 = add i$0, $1'
-      results:
-        availableBefore: []
-        liveAfter: ['%v27', '_in']
-    - instruction: 'i$0 = mov %v27'
-      results:
-        availableBefore: ['$1 + i$0']
-        liveAfter: ['_in', 'i$0']
-    - instruction: 'L16:'
-      results:
-        availableBefore: []
-        liveAfter: ['_in', 'i$0']
-    - instruction: 'jlt i$0, $10, L15'
-      results:
-        availableBefore: []
-        liveAfter: ['_in', 'i$0']
-    - instruction: '%v28 = call writeChar($10)'
-      results:
-        availableBefore: []
-        liveAfter: ['%v28', '_in']
+        liveAfter: ['%v28', '_in', 'i$0']
     - instruction: 'd$0 = mov %v28'
       results:
         availableBefore: []
-        liveAfter: ['_in']
-    - instruction: '%v29 = call quick($0, $0, $9)'
-      results:
-        availableBefore: []
-        liveAfter: ['%v29', '_in']
-    - instruction: 'd$0 = mov %v29'
-      results:
-        availableBefore: []
-        liveAfter: ['_in']
-    - instruction: 'i$0 = mov $0'
-      results:
-        availableBefore: []
         liveAfter: ['_in', 'i$0']
-    - instruction: 'jmp L19'
-      results:
-        availableBefore: []
-        liveAfter: ['_in', 'i$0']
-    - instruction: 'L18:'
-      results:
-        availableBefore: []
-        liveAfter: ['_in', 'i$0']
-    - instruction: '%v31 = load _in[i$0]'
-      results:
-        availableBefore: []
-        liveAfter: ['%v31', '_in', 'i$0']
-    - instruction: '%v30 = call writeInt(%v31)'
+    - instruction: '%v30 = call writeChar($32)'
       results:
         availableBefore: []
         liveAfter: ['%v30', '_in', 'i$0']
@@ -363,35 +327,91 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_in', 'i$0']
-    - instruction: '%v32 = call writeChar($32)'
+    - instruction: '%v31 = add i$0, $1'
       results:
         availableBefore: []
-        liveAfter: ['%v32', '_in', 'i$0']
-    - instruction: 'd$0 = mov %v32'
-      results:
-        availableBefore: []
-        liveAfter: ['_in', 'i$0']
-    - instruction: '%v33 = add i$0, $1'
-      results:
-        availableBefore: []
-        liveAfter: ['%v33', '_in']
-    - instruction: 'i$0 = mov %v33'
+        liveAfter: ['%v31', '_in']
+    - instruction: 'i$0 = mov %v31'
       results:
         availableBefore: ['$1 + i$0']
         liveAfter: ['_in', 'i$0']
-    - instruction: 'L19:'
+    - instruction: 'jlt i$0, $10, L12'
       results:
         availableBefore: []
         liveAfter: ['_in', 'i$0']
-    - instruction: 'jlt i$0, $10, L18'
+    - instruction: 'L13:'
+      results:
+        availableBefore: []
+        liveAfter: ['_in']
+    - instruction: '%v32 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v32', '_in']
+    - instruction: 'd$0 = mov %v32'
+      results:
+        availableBefore: []
+        liveAfter: ['_in']
+    - instruction: '%v33 = call quick($0, $0, $9)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v33', '_in']
+    - instruction: 'd$0 = mov %v33'
+      results:
+        availableBefore: []
+        liveAfter: ['_in']
+    - instruction: 'i$0 = mov $0'
       results:
         availableBefore: []
         liveAfter: ['_in', 'i$0']
-    - instruction: '%v34 = call writeChar($10)'
+    - instruction: 'jge i$0, $10, L15'
       results:
         availableBefore: []
-        liveAfter: ['%v34', '_in']
+        liveAfter: ['_in', 'i$0']
+    - instruction: 'L14:'
+      results:
+        availableBefore: []
+        liveAfter: ['_in', 'i$0']
+    - instruction: '%v35 = load _in[i$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v35', '_in', 'i$0']
+    - instruction: '%v34 = call writeInt(%v35)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v34', '_in', 'i$0']
     - instruction: 'd$0 = mov %v34'
+      results:
+        availableBefore: []
+        liveAfter: ['_in', 'i$0']
+    - instruction: '%v36 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v36', '_in', 'i$0']
+    - instruction: 'd$0 = mov %v36'
+      results:
+        availableBefore: []
+        liveAfter: ['_in', 'i$0']
+    - instruction: '%v37 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v37', '_in']
+    - instruction: 'i$0 = mov %v37'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['_in', 'i$0']
+    - instruction: 'jlt i$0, $10, L14'
+      results:
+        availableBefore: []
+        liveAfter: ['_in', 'i$0']
+    - instruction: 'L15:'
+      results:
+        availableBefore: []
+        liveAfter: ['_in']
+    - instruction: '%v38 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v38', '_in']
+    - instruction: 'd$0 = mov %v38'
       results:
         availableBefore: []
         liveAfter: ['_in']

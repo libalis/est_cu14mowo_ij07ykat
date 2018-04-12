@@ -1,0 +1,29 @@
+func toinline(): int
+  var arr : int[1987];
+  var i : int;
+  var sum : int;
+
+  i := 0;
+  sum := 0;
+  while i < 1987 do
+    arr[i] := i;
+    sum := sum + arr[i];
+    i := i + 1;
+  end
+  return sum;
+end
+
+func main(): int
+  var d : int;
+  var ges : int;
+
+  ges := 0;
+  d := 10;
+  while d < 345 do
+    ges := ges + toinline();
+    d := d + 1;
+  end
+  writeInt(ges);
+  writeChar(10);
+  return 0;
+end

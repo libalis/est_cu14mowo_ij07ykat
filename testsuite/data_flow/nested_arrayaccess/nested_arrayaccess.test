@@ -1,0 +1,54 @@
+dataFlowResults:
+  main:
+    - instruction: '%v0 = mul $2, $9'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_arr', 'poss$0']
+    - instruction: '%v1 = mul $3, $1'
+      results:
+        availableBefore: ['$2 * $9']
+        liveAfter: ['%v0', '%v1', '_arr', 'poss$0']
+    - instruction: '%v2 = add %v1, %v0'
+      results:
+        availableBefore: ['$1 * $3', '$2 * $9']
+        liveAfter: ['%v2', '_arr', 'poss$0']
+    - instruction: '_arr[%v2] = store $4'
+      results:
+        availableBefore: ['$1 * $3', '$2 * $9', '%v0 + %v1']
+        liveAfter: ['_arr', 'poss$0']
+    - instruction: '%v3 = mul $2, $9'
+      results:
+        availableBefore: ['$1 * $3', '$2 * $9', '%v0 + %v1']
+        liveAfter: ['%v3', '_arr', 'poss$0']
+    - instruction: '%v4 = mul $3, $1'
+      results:
+        availableBefore: ['$1 * $3', '$2 * $9', '%v0 + %v1']
+        liveAfter: ['%v3', '%v4', '_arr', 'poss$0']
+    - instruction: '%v5 = add %v4, %v3'
+      results:
+        availableBefore: ['$1 * $3', '$2 * $9', '%v0 + %v1']
+        liveAfter: ['%v5', '_arr', 'poss$0']
+    - instruction: '%v6 = load _arr[%v5]'
+      results:
+        availableBefore: ['$1 * $3', '$2 * $9', '%v0 + %v1', '%v3 + %v4']
+        liveAfter: ['%v6', '_arr', 'poss$0']
+    - instruction: 'poss$0[%v6] = store $7'
+      results:
+        availableBefore: ['$1 * $3', '$2 * $9', '%v0 + %v1', '%v3 + %v4']
+        liveAfter: ['_arr', 'poss$0']
+    - instruction: '%v8 = load poss$0[$4]'
+      results:
+        availableBefore: ['$1 * $3', '$2 * $9', '%v0 + %v1', '%v3 + %v4']
+        liveAfter: ['%v8', '_arr']
+    - instruction: '%v7 = call writeInt(%v8)'
+      results:
+        availableBefore: ['$1 * $3', '$2 * $9', '%v0 + %v1', '%v3 + %v4']
+        liveAfter: ['_arr']
+    - instruction: '%v9 = call writeChar($10)'
+      results:
+        availableBefore: ['$1 * $3', '$2 * $9', '%v0 + %v1', '%v3 + %v4']
+        liveAfter: ['_arr']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: ['$1 * $3', '$2 * $9', '%v0 + %v1', '%v3 + %v4']
+        liveAfter: ['_arr']

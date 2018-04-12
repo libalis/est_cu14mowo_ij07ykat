@@ -1,0 +1,33 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>%v0 = call readInt()<BR ALIGN="LEFT"/>n$0 = mov %v0<BR ALIGN="LEFT"/>x$0 = mov $1<BR ALIGN="LEFT"/>jgt x$0, n$0, L1<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>L0:<BR ALIGN="LEFT"/>y$0 = mov $1<BR ALIGN="LEFT"/>jgt y$0, n$0, L3<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>L2:<BR ALIGN="LEFT"/>%v1 = mul x$0, y$0<BR ALIGN="LEFT"/>%v2 = sub x$0, $1<BR ALIGN="LEFT"/>%v3 = mul %v2, $10<BR ALIGN="LEFT"/>%v4 = sub y$0, $1<BR ALIGN="LEFT"/>%v5 = mul %v4, $1<BR ALIGN="LEFT"/>%v6 = add %v5, %v3<BR ALIGN="LEFT"/>_array[%v6] = store %v1<BR ALIGN="LEFT"/>%v7 = add y$0, $1<BR ALIGN="LEFT"/>y$0 = mov %v7<BR ALIGN="LEFT"/>jle y$0, n$0, L2<BR ALIGN="LEFT"/>>];
+  b5 [shape=box, label=<<B>B5</B><BR/>L3:<BR ALIGN="LEFT"/>%v8 = add x$0, $1<BR ALIGN="LEFT"/>x$0 = mov %v8<BR ALIGN="LEFT"/>jle x$0, n$0, L0<BR ALIGN="LEFT"/>>];
+  b6 [shape=box, label=<<B>B6</B><BR/>L1:<BR ALIGN="LEFT"/>x$0 = mov $1<BR ALIGN="LEFT"/>jgt x$0, n$0, L5<BR ALIGN="LEFT"/>>];
+  b7 [shape=box, label=<<B>B7</B><BR/>L4:<BR ALIGN="LEFT"/>y$0 = mov $1<BR ALIGN="LEFT"/>jgt y$0, n$0, L7<BR ALIGN="LEFT"/>>];
+  b8 [shape=box, label=<<B>B8</B><BR/>L6:<BR ALIGN="LEFT"/>%v10 = sub x$0, $1<BR ALIGN="LEFT"/>%v11 = mul %v10, $10<BR ALIGN="LEFT"/>%v12 = sub y$0, $1<BR ALIGN="LEFT"/>%v13 = mul %v12, $1<BR ALIGN="LEFT"/>%v14 = add %v13, %v11<BR ALIGN="LEFT"/>%v15 = load _array[%v14]<BR ALIGN="LEFT"/>%v9 = call writeInt(%v15)<BR ALIGN="LEFT"/>dummy$0 = mov %v9<BR ALIGN="LEFT"/>%v16 = call writeChar($32)<BR ALIGN="LEFT"/>dummy$0 = mov %v16<BR ALIGN="LEFT"/>%v17 = add y$0, $1<BR ALIGN="LEFT"/>y$0 = mov %v17<BR ALIGN="LEFT"/>jle y$0, n$0, L6<BR ALIGN="LEFT"/>>];
+  b9 [shape=box, label=<<B>B9</B><BR/>L7:<BR ALIGN="LEFT"/>%v18 = call writeChar($10)<BR ALIGN="LEFT"/>dummy$0 = mov %v18<BR ALIGN="LEFT"/>%v19 = add x$0, $1<BR ALIGN="LEFT"/>x$0 = mov %v19<BR ALIGN="LEFT"/>jle x$0, n$0, L4<BR ALIGN="LEFT"/>>];
+  b10 [shape=box, label=<<B>B10</B><BR/>L5:<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b3;
+  b2 -> b6;
+  b3 -> b4;
+  b3 -> b5;
+  b4 -> b4;
+  b4 -> b5;
+  b5 -> b3;
+  b5 -> b6;
+  b6 -> b7;
+  b6 -> b10;
+  b7 -> b8;
+  b7 -> b9;
+  b8 -> b8;
+  b8 -> b9;
+  b9 -> b7;
+  b9 -> b10;
+  b10 -> b1;
+}

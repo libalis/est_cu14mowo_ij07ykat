@@ -4,7 +4,6 @@ digraph G {
   b1 [label=<<B>EXIT</B>>];
   b0 -> b1;
   b2 [label=<<B>B2</B>>];
-  b33 [label=<<B>B33</B>>];
   b3 [label=<<B>B3</B>>];
   b4 [label=<<B>B4</B>>];
   b3 -> b4;
@@ -64,9 +63,10 @@ digraph G {
   b7 -> b11;
   b5 -> b7;
   b3 -> b5;
-  b33 -> b3;
+  b33 [label=<<B>B33</B>>];
+  b3 -> b33;
+  b2 -> b3;
   b34 [label=<<B>B34</B>>];
-  b33 -> b34;
-  b2 -> b33;
+  b2 -> b34;
   b0 -> b2;
 }

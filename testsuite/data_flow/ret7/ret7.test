@@ -1,0 +1,6 @@
+dataFlowResults:
+  main:
+    - instruction: 'ret $7'
+      results:
+        availableBefore: []
+        liveAfter: []

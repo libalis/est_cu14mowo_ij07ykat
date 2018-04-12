@@ -1,0 +1,33 @@
+.func fak : int
+  .param n$0 : int
+  .virt %v0 %v1 %v2 : int
+  .code
+      jgt n$0, $1, L1
+      ret $1
+    L1:
+      %v1 = sub n$0, $1
+      %v0 = call fak(%v1)
+      %v2 = mul n$0, %v0
+      ret %v2
+
+.func main : int
+  .local a$0 d$0 : int
+  .virt %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 : int
+  .code
+      %v3 = call readInt()
+      a$0 = mov %v3
+      %v4 = call writeInt(a$0)
+      d$0 = mov %v4
+      %v5 = call writeChar($10)
+      d$0 = mov %v5
+      %v7 = call fak($6)
+      %v6 = call writeInt(%v7)
+      d$0 = mov %v6
+      %v8 = call writeChar($10)
+      d$0 = mov %v8
+      %v9 = call writeInt($101)
+      d$0 = mov %v9
+      %v10 = call writeChar($10)
+      d$0 = mov %v10
+      ret $0
+

@@ -1,0 +1,23 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>k$0 = mov $0<BR ALIGN="LEFT"/>%v0 = add k$0, $2<BR ALIGN="LEFT"/>j$0 = mov %v0<BR ALIGN="LEFT"/>%v1 = add j$0, $2<BR ALIGN="LEFT"/>i$0 = mov %v1<BR ALIGN="LEFT"/>%v2 = add j$0, $2<BR ALIGN="LEFT"/>k$0 = mov %v2<BR ALIGN="LEFT"/>n$0 = mov $1<BR ALIGN="LEFT"/>jne i$0, k$0, L1<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>%v3 = add k$0, $2<BR ALIGN="LEFT"/>jne j$0, %v3, L4<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>%v4 = add n$0, $2<BR ALIGN="LEFT"/>m$0 = mov %v4<BR ALIGN="LEFT"/>%v5 = add n$0, $3<BR ALIGN="LEFT"/>l$0 = mov %v5<BR ALIGN="LEFT"/>jmp L5<BR ALIGN="LEFT"/>>];
+  b5 [shape=box, label=<<B>B5</B><BR/>L4:<BR ALIGN="LEFT"/>%v6 = add n$0, $3<BR ALIGN="LEFT"/>l$0 = mov %v6<BR ALIGN="LEFT"/>%v7 = add n$0, $2<BR ALIGN="LEFT"/>m$0 = mov %v7<BR ALIGN="LEFT"/>>];
+  b6 [shape=box, label=<<B>B6</B><BR/>L5:<BR ALIGN="LEFT"/>jmp L2<BR ALIGN="LEFT"/>>];
+  b7 [shape=box, label=<<B>B7</B><BR/>L1:<BR ALIGN="LEFT"/>%v8 = add n$0, $2<BR ALIGN="LEFT"/>m$0 = mov %v8<BR ALIGN="LEFT"/>>];
+  b8 [shape=box, label=<<B>B8</B><BR/>L2:<BR ALIGN="LEFT"/>%v9 = add j$0, k$0<BR ALIGN="LEFT"/>ret %v9<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b3;
+  b2 -> b7;
+  b3 -> b4;
+  b3 -> b5;
+  b4 -> b6;
+  b5 -> b6;
+  b6 -> b8;
+  b7 -> b8;
+  b8 -> b1;
+}

@@ -1,0 +1,27 @@
+dataFlowResults:
+  main:
+    - instruction: 'a$0 = mov _b'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '_b = mov a$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_b']
+    - instruction: '%v0 = call d()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_b']
+    - instruction: 'a$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['_b', 'a$0']
+    - instruction: 'ret a$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_b']
+  d:
+    - instruction: 'ret $2'
+      results:
+        availableBefore: []
+        liveAfter: ['_b']

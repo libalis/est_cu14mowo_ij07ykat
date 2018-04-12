@@ -1,0 +1,447 @@
+dataFlowResults:
+  matmult:
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'jge i$0, _dim, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'j$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'jge j$0, _dim, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v0 = mul i$0, $1000'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v1 = mul j$0, $1'
+      results:
+        availableBefore: ['$1000 * i$0']
+        liveAfter: ['%v0', '%v1', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v2 = add %v1, %v0'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0']
+        liveAfter: ['%v2', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '_C[%v2] = store $0'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'k$0 = mov $0'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: 'jge k$0, _dim, L5'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v3 = mul i$0, $1000'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1']
+        liveAfter: ['%v3', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v4 = mul j$0, $1'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1']
+        liveAfter: ['%v3', '%v4', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v5 = add %v4, %v3'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1']
+        liveAfter: ['%v5', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v6 = load _C[%v5]'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1', '%v3 + %v4']
+        liveAfter: ['%v6', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v7 = mul i$0, $1000'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1', '%v3 + %v4']
+        liveAfter: ['%v6', '%v7', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v8 = mul k$0, $1'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1', '%v3 + %v4']
+        liveAfter: ['%v6', '%v7', '%v8', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v9 = add %v8, %v7'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '%v0 + %v1', '%v3 + %v4']
+        liveAfter: ['%v6', '%v9', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v10 = load _A[%v9]'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '%v0 + %v1', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['%v10', '%v6', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v11 = mul k$0, $1000'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '%v0 + %v1', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['%v10', '%v11', '%v6', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v12 = mul j$0, $1'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '$1000 * k$0', '%v0 + %v1', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['%v10', '%v11', '%v12', '%v6', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v13 = add %v12, %v11'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '$1000 * k$0', '%v0 + %v1', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['%v10', '%v13', '%v6', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v14 = load _B[%v13]'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '$1000 * k$0', '%v0 + %v1', '%v11 + %v12', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['%v10', '%v14', '%v6', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v15 = mul %v10, %v14'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '$1000 * k$0', '%v0 + %v1', '%v11 + %v12', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['%v15', '%v6', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v16 = add %v6, %v15'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '$1000 * k$0', '%v0 + %v1', '%v10 * %v14', '%v11 + %v12', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['%v16', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v17 = mul i$0, $1000'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '$1000 * k$0', '%v0 + %v1', '%v10 * %v14', '%v11 + %v12', '%v15 + %v6', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['%v16', '%v17', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v18 = mul j$0, $1'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '$1000 * k$0', '%v0 + %v1', '%v10 * %v14', '%v11 + %v12', '%v15 + %v6', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['%v16', '%v17', '%v18', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v19 = add %v18, %v17'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '$1000 * k$0', '%v0 + %v1', '%v10 * %v14', '%v11 + %v12', '%v15 + %v6', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['%v16', '%v19', '_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '_C[%v19] = store %v16'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '$1000 * k$0', '%v0 + %v1', '%v10 * %v14', '%v11 + %v12', '%v15 + %v6', '%v17 + %v18', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: '%v20 = add k$0, $1'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1000 * i$0', '$1000 * k$0', '%v0 + %v1', '%v10 * %v14', '%v11 + %v12', '%v15 + %v6', '%v17 + %v18', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['%v20', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'k$0 = mov %v20'
+      results:
+        availableBefore: ['$1 * j$0', '$1 * k$0', '$1 + k$0', '$1000 * i$0', '$1000 * k$0', '%v0 + %v1', '%v10 * %v14', '%v11 + %v12', '%v15 + %v6', '%v17 + %v18', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: 'jlt k$0, _dim, L4'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1', '%v10 * %v14', '%v11 + %v12', '%v15 + %v6', '%v17 + %v18', '%v3 + %v4', '%v7 + %v8']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0', 'k$0']
+    - instruction: 'L5:'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v21 = add j$0, $1'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v0 + %v1']
+        liveAfter: ['%v21', '_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'j$0 = mov %v21'
+      results:
+        availableBefore: ['$1 * j$0', '$1 + j$0', '$1000 * i$0', '%v0 + %v1']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'jlt j$0, _dim, L2'
+      results:
+        availableBefore: ['$1000 * i$0', '%v0 + %v1']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: '%v22 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v22', '_A', '_B', '_C', '_dim']
+    - instruction: 'i$0 = mov %v22'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'jlt i$0, _dim, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim']
+  main:
+    - instruction: '%v23 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v23', '_A', '_B', '_C']
+    - instruction: '_dim = mov %v23'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'jge i$0, _dim, L7'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'L6:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'j$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'jge j$0, _dim, L9'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'L8:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v24 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v24', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v25 = mul i$0, $1000'
+      results:
+        availableBefore: []
+        liveAfter: ['%v24', '%v25', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v26 = mul j$0, $1'
+      results:
+        availableBefore: ['$1000 * i$0']
+        liveAfter: ['%v24', '%v25', '%v26', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v27 = add %v26, %v25'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0']
+        liveAfter: ['%v24', '%v27', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '_A[%v27] = store %v24'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v25 + %v26']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v28 = add j$0, $1'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v25 + %v26']
+        liveAfter: ['%v28', '_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'j$0 = mov %v28'
+      results:
+        availableBefore: ['$1 * j$0', '$1 + j$0', '$1000 * i$0', '%v25 + %v26']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'jlt j$0, _dim, L8'
+      results:
+        availableBefore: ['$1000 * i$0', '%v25 + %v26']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'L9:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: '%v29 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v29', '_A', '_B', '_C', '_dim']
+    - instruction: 'i$0 = mov %v29'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'jlt i$0, _dim, L6'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'L7:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'jge i$0, _dim, L11'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'L10:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'j$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'jge j$0, _dim, L13'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'L12:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v30 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v30', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v31 = mul i$0, $1000'
+      results:
+        availableBefore: []
+        liveAfter: ['%v30', '%v31', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v32 = mul j$0, $1'
+      results:
+        availableBefore: ['$1000 * i$0']
+        liveAfter: ['%v30', '%v31', '%v32', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v33 = add %v32, %v31'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0']
+        liveAfter: ['%v30', '%v33', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '_B[%v33] = store %v30'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v31 + %v32']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v34 = add j$0, $1'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v31 + %v32']
+        liveAfter: ['%v34', '_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'j$0 = mov %v34'
+      results:
+        availableBefore: ['$1 * j$0', '$1 + j$0', '$1000 * i$0', '%v31 + %v32']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'jlt j$0, _dim, L12'
+      results:
+        availableBefore: ['$1000 * i$0', '%v31 + %v32']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'L13:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: '%v35 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v35', '_A', '_B', '_C', '_dim']
+    - instruction: 'i$0 = mov %v35'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'jlt i$0, _dim, L10'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'L11:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim']
+    - instruction: '%v36 = call matmult()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v36', '_A', '_B', '_C', '_dim']
+    - instruction: 'dummy$0 = mov %v36'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'jge i$0, _dim, L15'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'L14:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'j$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'jge j$0, _dim, L17'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'L16:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v38 = mul i$0, $1000'
+      results:
+        availableBefore: []
+        liveAfter: ['%v38', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v39 = mul j$0, $1'
+      results:
+        availableBefore: ['$1000 * i$0']
+        liveAfter: ['%v38', '%v39', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v40 = add %v39, %v38'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0']
+        liveAfter: ['%v40', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v41 = load _C[%v40]'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v38 + %v39']
+        liveAfter: ['%v41', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v37 = call writeInt(%v41)'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v38 + %v39']
+        liveAfter: ['%v37', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'dummy$0 = mov %v37'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v38 + %v39']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v42 = call writeChar($32)'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v38 + %v39']
+        liveAfter: ['%v42', '_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'dummy$0 = mov %v42'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v38 + %v39']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: '%v43 = add j$0, $1'
+      results:
+        availableBefore: ['$1 * j$0', '$1000 * i$0', '%v38 + %v39']
+        liveAfter: ['%v43', '_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'j$0 = mov %v43'
+      results:
+        availableBefore: ['$1 * j$0', '$1 + j$0', '$1000 * i$0', '%v38 + %v39']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'jlt j$0, _dim, L16'
+      results:
+        availableBefore: ['$1000 * i$0', '%v38 + %v39']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0', 'j$0']
+    - instruction: 'L17:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: '%v44 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v44', '_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'dummy$0 = mov %v44'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: '%v45 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v45', '_A', '_B', '_C', '_dim']
+    - instruction: 'i$0 = mov %v45'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'jlt i$0, _dim, L14'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim', 'i$0']
+    - instruction: 'L15:'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_A', '_B', '_C', '_dim']

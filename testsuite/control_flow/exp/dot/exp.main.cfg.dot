@@ -1,0 +1,9 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>%v4 = call exp($2, $0)<BR ALIGN="LEFT"/>%v3 = call writeInt(%v4)<BR ALIGN="LEFT"/>dummy$0 = mov %v3<BR ALIGN="LEFT"/>%v5 = call writeChar($10)<BR ALIGN="LEFT"/>dummy$0 = mov %v5<BR ALIGN="LEFT"/>%v7 = call exp($2, $1)<BR ALIGN="LEFT"/>%v6 = call writeInt(%v7)<BR ALIGN="LEFT"/>dummy$0 = mov %v6<BR ALIGN="LEFT"/>%v8 = call writeChar($10)<BR ALIGN="LEFT"/>dummy$0 = mov %v8<BR ALIGN="LEFT"/>%v10 = call exp($2, $2)<BR ALIGN="LEFT"/>%v9 = call writeInt(%v10)<BR ALIGN="LEFT"/>dummy$0 = mov %v9<BR ALIGN="LEFT"/>%v11 = call writeChar($10)<BR ALIGN="LEFT"/>dummy$0 = mov %v11<BR ALIGN="LEFT"/>%v13 = call exp($2, $3)<BR ALIGN="LEFT"/>%v12 = call writeInt(%v13)<BR ALIGN="LEFT"/>dummy$0 = mov %v12<BR ALIGN="LEFT"/>%v14 = call writeChar($10)<BR ALIGN="LEFT"/>dummy$0 = mov %v14<BR ALIGN="LEFT"/>%v15 = call exp($2, $3)<BR ALIGN="LEFT"/>ret %v15<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b1;
+}

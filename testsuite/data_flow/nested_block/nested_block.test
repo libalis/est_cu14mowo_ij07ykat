@@ -1,0 +1,127 @@
+dataFlowResults:
+  f:
+    - instruction: 'b$0 = mov $4'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'jne b$0, $4, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'a$1 = mov $-4'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'a$1', 'b$0']
+    - instruction: '%v0 = add a$1, b$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'a$0']
+    - instruction: 'b$0 = mov %v0'
+      results:
+        availableBefore: ['a$1 + b$0']
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v1 = add a$0, b$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1']
+    - instruction: 'b$0 = mov %v1'
+      results:
+        availableBefore: ['a$0 + b$0']
+        liveAfter: ['b$0']
+    - instruction: 'ret b$0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  main:
+    - instruction: 'a$0 = mov $5'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'jne a$0, $5, L4'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'a$1 = mov $7'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'a$1']
+    - instruction: 'ff$0 = mov $7'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'a$1', 'ff$0']
+    - instruction: '%v3 = mul $1000, a$1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', 'a$0', 'ff$0']
+    - instruction: '%v4 = add ff$0, %v3'
+      results:
+        availableBefore: ['$1000 * a$1']
+        liveAfter: ['%v4', 'a$0']
+    - instruction: '%v2 = call writeInt(%v4)'
+      results:
+        availableBefore: ['$1000 * a$1', '%v3 + ff$0']
+        liveAfter: ['%v2', 'a$0']
+    - instruction: 'd$0 = mov %v2'
+      results:
+        availableBefore: ['$1000 * a$1', '%v3 + ff$0']
+        liveAfter: ['a$0']
+    - instruction: '%v5 = call writeChar($10)'
+      results:
+        availableBefore: ['$1000 * a$1', '%v3 + ff$0']
+        liveAfter: ['%v5', 'a$0']
+    - instruction: 'd$0 = mov %v5'
+      results:
+        availableBefore: ['$1000 * a$1', '%v3 + ff$0']
+        liveAfter: ['a$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v6 = call writeInt(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', 'a$0']
+    - instruction: 'd$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v7 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7', 'a$0']
+    - instruction: 'd$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v9 = call f(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9']
+    - instruction: '%v10 = add %v9, $1000'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10']
+    - instruction: '%v8 = call writeInt(%v10)'
+      results:
+        availableBefore: ['$1000 + %v9']
+        liveAfter: ['%v8']
+    - instruction: 'd$0 = mov %v8'
+      results:
+        availableBefore: ['$1000 + %v9']
+        liveAfter: []
+    - instruction: '%v11 = call writeChar($10)'
+      results:
+        availableBefore: ['$1000 + %v9']
+        liveAfter: ['%v11']
+    - instruction: 'd$0 = mov %v11'
+      results:
+        availableBefore: ['$1000 + %v9']
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: ['$1000 + %v9']
+        liveAfter: []

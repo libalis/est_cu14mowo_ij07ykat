@@ -1,0 +1,29 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>div$0 = mov $10000000<BR ALIGN="LEFT"/>started$0 = mov $0<BR ALIGN="LEFT"/>jle div$0, $0, L1<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>L0:<BR ALIGN="LEFT"/>jle div$0, number$0, L2<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>jne started$0, $1, L3<BR ALIGN="LEFT"/>>];
+  b5 [shape=box, label=<<B>B5</B><BR/>L2:<BR ALIGN="LEFT"/>%v1 = div number$0, div$0<BR ALIGN="LEFT"/>%v2 = add %v1, $48<BR ALIGN="LEFT"/>%v0 = call writeChar(%v2)<BR ALIGN="LEFT"/>dummy$0 = mov %v0<BR ALIGN="LEFT"/>jle number$0, div$0, L7<BR ALIGN="LEFT"/>>];
+  b6 [shape=box, label=<<B>B6</B><BR/>L6:<BR ALIGN="LEFT"/>%v3 = sub number$0, div$0<BR ALIGN="LEFT"/>number$0 = mov %v3<BR ALIGN="LEFT"/>jgt number$0, div$0, L6<BR ALIGN="LEFT"/>>];
+  b7 [shape=box, label=<<B>B7</B><BR/>L7:<BR ALIGN="LEFT"/>started$0 = mov $1<BR ALIGN="LEFT"/>>];
+  b8 [shape=box, label=<<B>B8</B><BR/>L3:<BR ALIGN="LEFT"/>%v4 = div div$0, $10<BR ALIGN="LEFT"/>div$0 = mov %v4<BR ALIGN="LEFT"/>jgt div$0, $0, L0<BR ALIGN="LEFT"/>>];
+  b9 [shape=box, label=<<B>B9</B><BR/>L1:<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b3;
+  b2 -> b9;
+  b3 -> b4;
+  b3 -> b5;
+  b4 -> b5;
+  b4 -> b8;
+  b5 -> b6;
+  b5 -> b7;
+  b6 -> b6;
+  b6 -> b7;
+  b7 -> b8;
+  b8 -> b3;
+  b8 -> b9;
+  b9 -> b1;
+}

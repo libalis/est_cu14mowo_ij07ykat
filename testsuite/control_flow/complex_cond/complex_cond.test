@@ -83,10 +83,9 @@ expectedCFGs:
     edges:
       'ENTRY': ['EXIT', 'B2']
       'EXIT': []
-      'B2': ['B4']
-      'B3': ['B4']
-      'B4': ['B3', 'B5']
-      'B5': ['EXIT']
+      'B2': ['B3', 'B4']
+      'B3': ['B3', 'B4']
+      'B4': ['EXIT']
 expectedDomTrees:
   mod2:
     block: 'ENTRY'
@@ -255,13 +254,10 @@ expectedDomTrees:
         frontier: []
       - block: 'B2'
         children:
+          - block: 'B3'
+            frontier: ['B3', 'B4']
           - block: 'B4'
-            children:
-              - block: 'B3'
-                frontier: ['B4']
-              - block: 'B5'
-                frontier: ['EXIT']
-            frontier: ['EXIT', 'B4']
+            frontier: ['EXIT']
         frontier: ['EXIT']
     frontier: []
 naturalLoops:
@@ -275,4 +271,4 @@ naturalLoops:
   cond7:
   check:
   main:
-    - ['B3', 'B4']
+    - ['B3']

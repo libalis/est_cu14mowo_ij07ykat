@@ -1,0 +1,35 @@
+dataFlowResults:
+  test2:
+    - instruction: '_glob = mov $24'
+      results:
+        availableBefore: []
+        liveAfter: ['_glob', '_x']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_glob', '_x']
+  main:
+    - instruction: '_glob = mov $12345'
+      results:
+        availableBefore: []
+        liveAfter: ['_glob', '_x']
+    - instruction: '%v0 = call test2()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_glob']
+    - instruction: '_x = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['_glob', '_x']
+    - instruction: '%v1 = call writeInt(_glob)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_x']
+    - instruction: '_glob = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: ['_glob', '_x']
+    - instruction: 'ret _glob'
+      results:
+        availableBefore: []
+        liveAfter: ['_glob', '_x']

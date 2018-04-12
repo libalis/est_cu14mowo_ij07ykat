@@ -1,0 +1,123 @@
+dataFlowResults:
+  exp:
+    - instruction: 'jne e$0, $0, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'e$0']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'e$0']
+    - instruction: '%v1 = sub e$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'a$0']
+    - instruction: '%v0 = call exp(a$0, %v1)'
+      results:
+        availableBefore: ['e$0 - $1']
+        liveAfter: ['%v0', 'a$0']
+    - instruction: 'd$0 = mov %v0'
+      results:
+        availableBefore: ['e$0 - $1']
+        liveAfter: ['a$0', 'd$0']
+    - instruction: '%v2 = mul a$0, d$0'
+      results:
+        availableBefore: ['e$0 - $1']
+        liveAfter: ['%v2']
+    - instruction: 'ret %v2'
+      results:
+        availableBefore: ['a$0 * d$0', 'e$0 - $1']
+        liveAfter: []
+  main:
+    - instruction: '%v4 = call exp($2, $0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4']
+    - instruction: '%v3 = call writeInt(%v4)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3']
+    - instruction: 'dummy$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v5 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5']
+    - instruction: 'dummy$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v7 = call exp($2, $1)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7']
+    - instruction: '%v6 = call writeInt(%v7)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6']
+    - instruction: 'dummy$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v8 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8']
+    - instruction: 'dummy$0 = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v10 = call exp($2, $2)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10']
+    - instruction: '%v9 = call writeInt(%v10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9']
+    - instruction: 'dummy$0 = mov %v9'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v11 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v11']
+    - instruction: 'dummy$0 = mov %v11'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v13 = call exp($2, $3)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13']
+    - instruction: '%v12 = call writeInt(%v13)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12']
+    - instruction: 'dummy$0 = mov %v12'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v14 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14']
+    - instruction: 'dummy$0 = mov %v14'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v15 = call exp($2, $3)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v15']
+    - instruction: 'ret %v15'
+      results:
+        availableBefore: []
+        liveAfter: []

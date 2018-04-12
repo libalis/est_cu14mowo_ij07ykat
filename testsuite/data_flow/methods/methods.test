@@ -1,0 +1,56 @@
+dataFlowResults:
+  m1:
+    - instruction: '%v0 = call m1(a$0, b$0, b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_i', '_rx']
+    - instruction: 'ret %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['_i', '_rx']
+  m2:
+    - instruction: '%v1 = add r1$0, r2$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_i', '_rx']
+    - instruction: 'ret %v1'
+      results:
+        availableBefore: ['r1$0 + r2$0']
+        liveAfter: ['_i', '_rx']
+  main:
+    - instruction: 'a$0 = mov $7'
+      results:
+        availableBefore: []
+        liveAfter: ['_i', '_rx', 'a$0']
+    - instruction: 'jne a$0, $1, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_i', '_rx', 'a$0']
+    - instruction: '%v2 = mul $5, a$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', '_i', '_rx', 'a$0']
+    - instruction: '%v3 = add %v2, $5'
+      results:
+        availableBefore: ['$5 * a$0']
+        liveAfter: ['%v3', '_i', '_rx', 'a$0']
+    - instruction: '%v4 = add %v3, $21'
+      results:
+        availableBefore: ['$5 * a$0', '$5 + %v2']
+        liveAfter: ['%v4', '_i', '_rx', 'a$0']
+    - instruction: '%v5 = mul %v4, a$0'
+      results:
+        availableBefore: ['$21 + %v3', '$5 * a$0', '$5 + %v2']
+        liveAfter: ['%v5', '_i', '_rx']
+    - instruction: 'a$0 = mov %v5'
+      results:
+        availableBefore: ['$21 + %v3', '$5 * a$0', '$5 + %v2', '%v4 * a$0']
+        liveAfter: ['_i', '_rx', 'a$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_i', '_rx', 'a$0']
+    - instruction: 'ret a$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_i', '_rx']

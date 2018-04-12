@@ -1,0 +1,25 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>a$0 = mov $1<BR ALIGN="LEFT"/>b$0 = mov $2<BR ALIGN="LEFT"/>c$0 = mov $3<BR ALIGN="LEFT"/>%v0 = call readInt()<BR ALIGN="LEFT"/>d$0 = mov %v0<BR ALIGN="LEFT"/>jeq a$0, $2, L0<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>jeq b$0, $1, L0<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>jeq c$0, $4, L0<BR ALIGN="LEFT"/>>];
+  b5 [shape=box, label=<<B>B5</B><BR/>jne d$0, $3, L1<BR ALIGN="LEFT"/>>];
+  b6 [shape=box, label=<<B>B6</B><BR/>L0:<BR ALIGN="LEFT"/>%v1 = call writeInt($1)<BR ALIGN="LEFT"/>d$0 = mov %v1<BR ALIGN="LEFT"/>jmp L2<BR ALIGN="LEFT"/>>];
+  b7 [shape=box, label=<<B>B7</B><BR/>L1:<BR ALIGN="LEFT"/>%v2 = call writeInt($2)<BR ALIGN="LEFT"/>d$0 = mov %v2<BR ALIGN="LEFT"/>>];
+  b8 [shape=box, label=<<B>B8</B><BR/>L2:<BR ALIGN="LEFT"/>%v3 = call writeChar($10)<BR ALIGN="LEFT"/>d$0 = mov %v3<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b3;
+  b2 -> b6;
+  b3 -> b4;
+  b3 -> b6;
+  b4 -> b5;
+  b4 -> b6;
+  b5 -> b6;
+  b5 -> b7;
+  b6 -> b8;
+  b7 -> b8;
+  b8 -> b1;
+}

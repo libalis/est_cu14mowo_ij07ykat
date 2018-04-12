@@ -1,0 +1,17 @@
+.global _arr : int[10000][10000]
+
+.func main : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 : int
+  .code
+      %v0 = mul $2, $10000
+      %v1 = mul $3, $1
+      %v2 = add %v1, %v0
+      _arr[%v2] = store $4
+      %v4 = mul $2, $10000
+      %v5 = mul $3, $1
+      %v6 = add %v5, %v4
+      %v7 = load _arr[%v6]
+      %v3 = call writeInt(%v7)
+      %v8 = call writeChar($10)
+      ret $0
+

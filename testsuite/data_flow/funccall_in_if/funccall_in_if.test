@@ -1,0 +1,48 @@
+dataFlowResults:
+  d:
+    - instruction: '%v0 = call c()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0']
+    - instruction: 'jle %v0, $0, L1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $2'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  c:
+    - instruction: 'jge $1, $2, L4'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  main:
+    - instruction: '%v1 = call d()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1']
+    - instruction: 'ret %v1'
+      results:
+        availableBefore: []
+        liveAfter: []

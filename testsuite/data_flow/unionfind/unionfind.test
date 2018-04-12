@@ -4,7 +4,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_parent', 'i$0']
-    - instruction: 'jmp L1'
+    - instruction: 'jge i$0, $10, L1'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'i$0']
@@ -24,14 +24,14 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + i$0']
         liveAfter: ['_parent', 'i$0']
-    - instruction: 'L1:'
-      results:
-        availableBefore: []
-        liveAfter: ['_parent', 'i$0']
     - instruction: 'jlt i$0, $10, L0'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'i$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_parent']
     - instruction: 'ret $0'
       results:
         availableBefore: []
@@ -49,11 +49,11 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_parent', 'i$0']
-    - instruction: 'jmp L4'
+    - instruction: 'jge i$0, $10, L3'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'i$0']
-    - instruction: 'L3:'
+    - instruction: 'L2:'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'i$0']
@@ -85,14 +85,14 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + i$0']
         liveAfter: ['_parent', 'i$0']
-    - instruction: 'L4:'
+    - instruction: 'jlt i$0, $10, L2'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'i$0']
-    - instruction: 'jlt i$0, $10, L3'
+    - instruction: 'L3:'
       results:
         availableBefore: []
-        liveAfter: ['_parent', 'i$0']
+        liveAfter: ['_parent']
     - instruction: '%v6 = call writeChar($93)'
       results:
         availableBefore: []
@@ -126,7 +126,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['%v10', '%v9', '_parent', 'i$0']
-    - instruction: 'jeq %v9, %v10, L7'
+    - instruction: 'jeq %v9, %v10, L5'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'i$0']
@@ -142,7 +142,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_parent', 'i$0']
-    - instruction: 'L7:'
+    - instruction: 'L5:'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'i$0']
@@ -184,11 +184,11 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_parent']
-    - instruction: 'jmp L26'
+    - instruction: 'jne $1, $1, L8'
       results:
         availableBefore: []
         liveAfter: ['_parent']
-    - instruction: 'L9:'
+    - instruction: 'L7:'
       results:
         availableBefore: []
         liveAfter: ['_parent']
@@ -200,11 +200,11 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_parent', 'inChar$0']
-    - instruction: 'jeq inChar$0, $32, L13'
+    - instruction: 'jeq inChar$0, $32, L10'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'inChar$0']
-    - instruction: 'jeq inChar$0, $10, L13'
+    - instruction: 'jeq inChar$0, $10, L10'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'inChar$0']
@@ -216,11 +216,11 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_parent', 'inChar$0']
-    - instruction: 'L13:'
+    - instruction: 'L10:'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'inChar$0']
-    - instruction: 'jne inChar$0, $113, L17'
+    - instruction: 'jne inChar$0, $113, L14'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'inChar$0']
@@ -228,11 +228,11 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_parent']
-    - instruction: 'L17:'
+    - instruction: 'L14:'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'inChar$0']
-    - instruction: 'jne inChar$0, $114, L20'
+    - instruction: 'jne inChar$0, $114, L17'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'inChar$0']
@@ -252,15 +252,15 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_parent']
-    - instruction: 'jmp L26'
+    - instruction: 'jmp L23'
       results:
         availableBefore: []
         liveAfter: ['_parent']
-    - instruction: 'L20:'
+    - instruction: 'L17:'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'inChar$0']
-    - instruction: 'jne inChar$0, $117, L23'
+    - instruction: 'jne inChar$0, $117, L20'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'inChar$0']
@@ -312,15 +312,15 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_parent']
-    - instruction: 'jmp L26'
+    - instruction: 'jmp L23'
       results:
         availableBefore: []
         liveAfter: ['_parent']
-    - instruction: 'L23:'
+    - instruction: 'L20:'
       results:
         availableBefore: []
         liveAfter: ['_parent', 'inChar$0']
-    - instruction: 'jne inChar$0, $102, L26'
+    - instruction: 'jne inChar$0, $102, L23'
       results:
         availableBefore: []
         liveAfter: ['_parent']
@@ -356,11 +356,15 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_parent']
-    - instruction: 'L26:'
+    - instruction: 'L23:'
       results:
         availableBefore: []
         liveAfter: ['_parent']
-    - instruction: 'jeq $1, $1, L9'
+    - instruction: 'jeq $1, $1, L7'
+      results:
+        availableBefore: []
+        liveAfter: ['_parent']
+    - instruction: 'L8:'
       results:
         availableBefore: []
         liveAfter: ['_parent']

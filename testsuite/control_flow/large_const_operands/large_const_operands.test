@@ -1,0 +1,115 @@
+expectedCFGs:
+  f:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['B3', 'B4']
+      'B3': ['EXIT']
+      'B4': ['B5', 'B6']
+      'B5': ['EXIT']
+      'B6': ['B7', 'B8']
+      'B7': ['EXIT']
+      'B8': ['B9', 'B10']
+      'B9': ['EXIT']
+      'B10': ['B11', 'B12']
+      'B11': ['EXIT']
+      'B12': ['B13', 'B14']
+      'B13': ['EXIT']
+      'B14': ['B15', 'B16']
+      'B15': ['EXIT']
+      'B16': ['B17', 'B18']
+      'B17': ['EXIT']
+      'B18': ['B19', 'B20']
+      'B19': ['EXIT']
+      'B20': ['B21', 'B22']
+      'B21': ['EXIT']
+      'B22': ['B23', 'B24']
+      'B23': ['EXIT']
+      'B24': ['B25', 'B26']
+      'B25': ['EXIT']
+      'B26': ['EXIT']
+  main:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['EXIT']
+expectedDomTrees:
+  f:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        children:
+          - block: 'B3'
+            frontier: ['EXIT']
+          - block: 'B4'
+            children:
+              - block: 'B5'
+                frontier: ['EXIT']
+              - block: 'B6'
+                children:
+                  - block: 'B7'
+                    frontier: ['EXIT']
+                  - block: 'B8'
+                    children:
+                      - block: 'B9'
+                        frontier: ['EXIT']
+                      - block: 'B10'
+                        children:
+                          - block: 'B11'
+                            frontier: ['EXIT']
+                          - block: 'B12'
+                            children:
+                              - block: 'B13'
+                                frontier: ['EXIT']
+                              - block: 'B14'
+                                children:
+                                  - block: 'B15'
+                                    frontier: ['EXIT']
+                                  - block: 'B16'
+                                    children:
+                                      - block: 'B17'
+                                        frontier: ['EXIT']
+                                      - block: 'B18'
+                                        children:
+                                          - block: 'B19'
+                                            frontier: ['EXIT']
+                                          - block: 'B20'
+                                            children:
+                                              - block: 'B21'
+                                                frontier: ['EXIT']
+                                              - block: 'B22'
+                                                children:
+                                                  - block: 'B23'
+                                                    frontier: ['EXIT']
+                                                  - block: 'B24'
+                                                    children:
+                                                      - block: 'B25'
+                                                        frontier: ['EXIT']
+                                                      - block: 'B26'
+                                                        frontier: ['EXIT']
+                                                    frontier: ['EXIT']
+                                                frontier: ['EXIT']
+                                            frontier: ['EXIT']
+                                        frontier: ['EXIT']
+                                    frontier: ['EXIT']
+                                frontier: ['EXIT']
+                            frontier: ['EXIT']
+                        frontier: ['EXIT']
+                    frontier: ['EXIT']
+                frontier: ['EXIT']
+            frontier: ['EXIT']
+        frontier: ['EXIT']
+    frontier: []
+  main:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        frontier: ['EXIT']
+    frontier: []
+naturalLoops:
+  f:
+  main:

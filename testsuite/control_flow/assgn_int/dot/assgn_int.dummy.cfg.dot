@@ -1,0 +1,9 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>a$0 = mov $0<BR ALIGN="LEFT"/>%v11 = call writeA(a$0)<BR ALIGN="LEFT"/>b$0 = mov %v11<BR ALIGN="LEFT"/>a$0 = mov $2<BR ALIGN="LEFT"/>%v12 = call writeA(a$0)<BR ALIGN="LEFT"/>b$0 = mov %v12<BR ALIGN="LEFT"/>a$0 = mov $13<BR ALIGN="LEFT"/>%v13 = call writeA(a$0)<BR ALIGN="LEFT"/>b$0 = mov %v13<BR ALIGN="LEFT"/>%v14 = add a$0, $2<BR ALIGN="LEFT"/>a$0 = mov %v14<BR ALIGN="LEFT"/>%v15 = call writeA(a$0)<BR ALIGN="LEFT"/>b$0 = mov %v15<BR ALIGN="LEFT"/>%v16 = add $2, a$0<BR ALIGN="LEFT"/>a$0 = mov %v16<BR ALIGN="LEFT"/>%v17 = call writeA(a$0)<BR ALIGN="LEFT"/>b$0 = mov %v17<BR ALIGN="LEFT"/>%v18 = mul a$0, $2<BR ALIGN="LEFT"/>%v19 = add %v18, $5<BR ALIGN="LEFT"/>a$0 = mov %v19<BR ALIGN="LEFT"/>%v20 = call writeA(a$0)<BR ALIGN="LEFT"/>b$0 = mov %v20<BR ALIGN="LEFT"/>%v21 = call x()<BR ALIGN="LEFT"/>a$0 = mov %v21<BR ALIGN="LEFT"/>%v22 = call writeA(a$0)<BR ALIGN="LEFT"/>b$0 = mov %v22<BR ALIGN="LEFT"/>%v23 = call x()<BR ALIGN="LEFT"/>%v24 = mul %v23, $2<BR ALIGN="LEFT"/>a$0 = mov %v24<BR ALIGN="LEFT"/>%v25 = call writeA(a$0)<BR ALIGN="LEFT"/>b$0 = mov %v25<BR ALIGN="LEFT"/>%v26 = call y($1)<BR ALIGN="LEFT"/>%v27 = mul %v26, $2<BR ALIGN="LEFT"/>a$0 = mov %v27<BR ALIGN="LEFT"/>%v28 = call writeA(a$0)<BR ALIGN="LEFT"/>b$0 = mov %v28<BR ALIGN="LEFT"/>b$0 = mov $0<BR ALIGN="LEFT"/>ret $6<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b1;
+}

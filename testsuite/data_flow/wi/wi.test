@@ -1,0 +1,74 @@
+dataFlowResults:
+  main:
+    - instruction: 'i$0 = mov $2147483647'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0']
+    - instruction: '%v0 = call writeInt(i$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'i$0']
+    - instruction: 'dummy$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0']
+    - instruction: '%v1 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'i$0']
+    - instruction: 'dummy$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0']
+    - instruction: '%v2 = sub $0, i$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2']
+    - instruction: 'i$0 = mov %v2'
+      results:
+        availableBefore: ['$0 - i$0']
+        liveAfter: ['i$0']
+    - instruction: '%v3 = call writeInt(i$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', 'i$0']
+    - instruction: 'dummy$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0']
+    - instruction: '%v4 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', 'i$0']
+    - instruction: 'dummy$0 = mov %v4'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0']
+    - instruction: '%v5 = sub i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5']
+    - instruction: 'i$0 = mov %v5'
+      results:
+        availableBefore: ['i$0 - $1']
+        liveAfter: ['i$0']
+    - instruction: '%v6 = call writeInt(i$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6']
+    - instruction: 'dummy$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v7 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7']
+    - instruction: 'dummy$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

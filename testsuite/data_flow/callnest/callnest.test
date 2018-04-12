@@ -1,0 +1,135 @@
+dataFlowResults:
+  f11:
+    - instruction: 'ret x$0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  f12:
+    - instruction: 'ret y$0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  f13:
+    - instruction: 'ret z$0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  f2:
+    - instruction: '%v0 = mul $100, a$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'b$0', 'c$0']
+    - instruction: '%v1 = mul $10, b$0'
+      results:
+        availableBefore: ['$100 * a$0']
+        liveAfter: ['%v0', '%v1', 'c$0']
+    - instruction: '%v2 = add %v0, %v1'
+      results:
+        availableBefore: ['$10 * b$0', '$100 * a$0']
+        liveAfter: ['%v2', 'c$0']
+    - instruction: '%v3 = add %v2, c$0'
+      results:
+        availableBefore: ['$10 * b$0', '$100 * a$0', '%v0 + %v1']
+        liveAfter: ['%v3']
+    - instruction: 'ret %v3'
+      results:
+        availableBefore: ['$10 * b$0', '$100 * a$0', '%v0 + %v1', '%v2 + c$0']
+        liveAfter: []
+  f3:
+    - instruction: '%v4 = mul $1000000, a$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', 'b$0', 'c$0']
+    - instruction: '%v5 = mul $1000, b$0'
+      results:
+        availableBefore: ['$1000000 * a$0']
+        liveAfter: ['%v4', '%v5', 'c$0']
+    - instruction: '%v6 = add %v4, %v5'
+      results:
+        availableBefore: ['$1000 * b$0', '$1000000 * a$0']
+        liveAfter: ['%v6', 'c$0']
+    - instruction: '%v7 = add %v6, c$0'
+      results:
+        availableBefore: ['$1000 * b$0', '$1000000 * a$0', '%v4 + %v5']
+        liveAfter: ['%v7']
+    - instruction: 'ret %v7'
+      results:
+        availableBefore: ['$1000 * b$0', '$1000000 * a$0', '%v4 + %v5', '%v6 + c$0']
+        liveAfter: []
+  main:
+    - instruction: '%v10 = call f11($1, $0, $0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10']
+    - instruction: '%v11 = call f12($0, $2, $0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10', '%v11']
+    - instruction: '%v12 = call f13($0, $0, $3)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10', '%v11', '%v12']
+    - instruction: '%v9 = call f2(%v10, %v11, %v12)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9']
+    - instruction: '%v14 = call f11($4, $0, $0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14', '%v9']
+    - instruction: '%v15 = call f12($0, $5, $0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14', '%v15', '%v9']
+    - instruction: '%v16 = call f13($0, $0, $6)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14', '%v15', '%v16', '%v9']
+    - instruction: '%v13 = call f2(%v14, %v15, %v16)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', '%v9']
+    - instruction: '%v18 = call f11($7, $0, $0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', '%v18', '%v9']
+    - instruction: '%v19 = call f12($0, $8, $0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', '%v18', '%v19', '%v9']
+    - instruction: '%v20 = call f13($0, $0, $9)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', '%v18', '%v19', '%v20', '%v9']
+    - instruction: '%v17 = call f2(%v18, %v19, %v20)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', '%v17', '%v9']
+    - instruction: '%v8 = call f3(%v9, %v13, %v17)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8']
+    - instruction: 'dummy$0 = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: ['dummy$0']
+    - instruction: '%v21 = call writeInt(dummy$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v21']
+    - instruction: 'dummy$0 = mov %v21'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v22 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v22']
+    - instruction: 'dummy$0 = mov %v22'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $23'
+      results:
+        availableBefore: []
+        liveAfter: []

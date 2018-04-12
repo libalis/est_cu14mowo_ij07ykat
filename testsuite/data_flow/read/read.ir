@@ -1,0 +1,18 @@
+.func main : int
+  .local a$0 b$0 d$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 : int
+  .code
+      %v0 = call readInt()
+      a$0 = mov %v0
+      %v1 = call readInt()
+      b$0 = mov %v1
+      %v2 = call writeInt(a$0)
+      d$0 = mov %v2
+      %v3 = call writeChar($10)
+      d$0 = mov %v3
+      %v4 = call writeInt(b$0)
+      d$0 = mov %v4
+      %v5 = call writeChar($10)
+      d$0 = mov %v5
+      ret $0
+

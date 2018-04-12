@@ -1,0 +1,16 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [label=<<B>ENTRY</B>>];
+  b1 [label=<<B>EXIT</B>>];
+  b0 -> b1;
+  b2 [label=<<B>B2</B>>];
+  b3 [label=<<B>B3</B>>];
+  b4 [label=<<B>B4</B>>];
+  b5 [label=<<B>B5</B>>];
+  b4 -> b5;
+  b3 -> b4;
+  b2 -> b3;
+  b6 [label=<<B>B6</B>>];
+  b2 -> b6;
+  b0 -> b2;
+}

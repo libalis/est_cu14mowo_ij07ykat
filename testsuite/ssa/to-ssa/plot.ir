@@ -1,0 +1,67 @@
+.func funktion : int
+  .param x$0 : int
+  .virt %v0 : int
+  .code
+      %v0 = mul x$0, x$0
+      ret %v0
+
+.func zeile : int
+  .param start$0 : int
+  .param _end$0 : int
+  .param step$0 : int
+  .param schwelle$0 : int
+  .local dummy$0 x$0 : int
+  .virt %v1 %v2 %v3 %v4 %v5 : int
+  .code
+      x$0 = mov start$0
+      jgt x$0, _end$0, L1
+    L0:
+      %v1 = call funktion(x$0)
+      jlt %v1, schwelle$0, L3
+      %v2 = call writeChar($42)
+      dummy$0 = mov %v2
+      jmp L4
+    L3:
+      %v3 = call writeChar($32)
+      dummy$0 = mov %v3
+    L4:
+      %v4 = add x$0, step$0
+      x$0 = mov %v4
+      jle x$0, _end$0, L0
+    L1:
+      %v5 = call writeChar($10)
+      ret %v5
+
+.func zeichnen : int
+  .param x1$0 : int
+  .param x2$0 : int
+  .param spalten$0 : int
+  .param y1$0 : int
+  .param y2$0 : int
+  .param zeilen$0 : int
+  .local xstep$0 ystep$0 y$0 dummy$0 : int
+  .virt %v6 %v7 %v8 %v9 %v10 %v11 : int
+  .code
+      %v6 = sub x2$0, x1$0
+      %v7 = div %v6, spalten$0
+      xstep$0 = mov %v7
+      %v8 = sub y2$0, y1$0
+      %v9 = div %v8, zeilen$0
+      ystep$0 = mov %v9
+      y$0 = mov y2$0
+      jlt y$0, y1$0, L6
+    L5:
+      %v10 = call zeile(x1$0, x2$0, xstep$0, y$0)
+      dummy$0 = mov %v10
+      %v11 = sub y$0, ystep$0
+      y$0 = mov %v11
+      jge y$0, y1$0, L5
+    L6:
+      ret $0
+
+.func main : int
+  .virt %v12 : int
+  .code
+      %v12 = call zeichnen($-2000, $2000, $64, $0, $4000000, $20)
+      ret %v12
+

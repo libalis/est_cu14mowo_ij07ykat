@@ -1,0 +1,90 @@
+dataFlowResults:
+  main:
+    - instruction: 'a$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'b$0 = mov $2'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'c$0 = mov $3'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0']
+    - instruction: 'd$0 = mov $5'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0']
+    - instruction: 'jne a$0, $1, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0']
+    - instruction: 'jne b$0, $3, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0']
+    - instruction: 'jne c$0, $4, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0']
+    - instruction: 'jne d$0, $3, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0']
+    - instruction: 'jne a$0, $2, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['b$0', 'c$0', 'd$0']
+    - instruction: 'jne b$0, $4, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['c$0', 'd$0']
+    - instruction: 'jne c$0, $5, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['d$0']
+    - instruction: 'jne d$0, $1, L1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v0 = call writeChar($65)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0']
+    - instruction: 'dummy$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'jmp L2'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v1 = call writeChar($67)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1']
+    - instruction: 'dummy$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v2 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2']
+    - instruction: 'dummy$0 = mov %v2'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

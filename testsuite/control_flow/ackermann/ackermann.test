@@ -1,0 +1,45 @@
+expectedCFGs:
+  ackermann:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['B3', 'B4']
+      'B3': ['EXIT']
+      'B4': ['B5', 'B6']
+      'B5': ['EXIT']
+      'B6': ['EXIT']
+  main:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['EXIT']
+expectedDomTrees:
+  ackermann:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        children:
+          - block: 'B3'
+            frontier: ['EXIT']
+          - block: 'B4'
+            children:
+              - block: 'B5'
+                frontier: ['EXIT']
+              - block: 'B6'
+                frontier: ['EXIT']
+            frontier: ['EXIT']
+        frontier: ['EXIT']
+    frontier: []
+  main:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        frontier: ['EXIT']
+    frontier: []
+naturalLoops:
+  ackermann:
+  main:

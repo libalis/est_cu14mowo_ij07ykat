@@ -1,5 +1,3 @@
-# source program: /home/kreutzer/teaching/e2/examples/complex_cond.e2
-
 .global _a _b _c _d _e _f _g _h : int
 
 .func mod2 : int
@@ -194,13 +192,13 @@
   .virt %v51 %v52 : int
   .code
       n$0 = mov $0
-      jmp L43
+      jgt n$0, $255, L43
     L42:
       %v51 = call check(n$0)
       dummy$0 = mov %v51
       %v52 = add n$0, $1
       n$0 = mov %v52
-    L43:
       jle n$0, $255, L42
+    L43:
       ret $0
 

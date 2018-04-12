@@ -1,0 +1,32 @@
+dataFlowResults:
+  x:
+    - instruction: 'ret $5'
+      results:
+        availableBefore: []
+        liveAfter: []
+  y:
+    - instruction: '%v0 = mul a$0, $2'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0']
+    - instruction: 'ret %v0'
+      results:
+        availableBefore: ['$2 * a$0']
+        liveAfter: []
+  main:
+    - instruction: 'a$0 = mov $17'
+      results:
+        availableBefore: []
+        liveAfter: ['arr$0']
+    - instruction: '%v1 = call x()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'arr$0']
+    - instruction: 'arr$0[$5] = store %v1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

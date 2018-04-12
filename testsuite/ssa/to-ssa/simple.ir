@@ -1,0 +1,80 @@
+.func tester : int
+  .param arg0$0 : int
+  .param arg1$0 : int
+  .code
+      jlt arg0$0, arg1$0, L1
+      ret $1
+    L1:
+      ret $0
+
+.func wt : int
+  .param arg0$0 : int
+  .local b$0 : int
+  .virt %v0 %v1 %v2 : int
+  .code
+      jlt arg0$0, $0, L4
+    L3:
+      %v0 = call writeInt(arg0$0)
+      b$0 = mov %v0
+      %v1 = call writeChar($10)
+      b$0 = mov %v1
+      %v2 = sub arg0$0, $1
+      arg0$0 = mov %v2
+      jge arg0$0, $0, L3
+    L4:
+      ret $0
+
+.func main : int
+  .local a$0 : int
+  .virt %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 %v20 %v21 %v22 %v23 %v24 %v25 : int
+  .code
+      %v3 = call writeInt($123456)
+      a$0 = mov %v3
+      %v4 = call writeChar($10)
+      a$0 = mov %v4
+      a$0 = mov $8
+      %v5 = call writeInt(a$0)
+      a$0 = mov %v5
+      %v6 = call writeChar($10)
+      a$0 = mov %v6
+      a$0 = mov $16
+      %v7 = call writeInt(a$0)
+      a$0 = mov %v7
+      %v8 = call writeChar($10)
+      a$0 = mov %v8
+      a$0 = mov $2
+      %v9 = call writeInt(a$0)
+      a$0 = mov %v9
+      %v10 = call writeChar($10)
+      a$0 = mov %v10
+      a$0 = mov $2
+      %v11 = call writeInt(a$0)
+      a$0 = mov %v11
+      %v12 = call writeChar($10)
+      a$0 = mov %v12
+      %v13 = call writeChar($45)
+      a$0 = mov %v13
+      %v14 = call writeChar($10)
+      a$0 = mov %v14
+      %v16 = call tester($5, $4)
+      %v15 = call writeInt(%v16)
+      a$0 = mov %v15
+      %v17 = call writeChar($10)
+      a$0 = mov %v17
+      %v19 = call tester($4, $5)
+      %v18 = call writeInt(%v19)
+      a$0 = mov %v18
+      %v20 = call writeChar($10)
+      a$0 = mov %v20
+      %v21 = call writeChar($45)
+      a$0 = mov %v21
+      %v22 = call writeChar($45)
+      a$0 = mov %v22
+      %v23 = call writeChar($45)
+      a$0 = mov %v23
+      %v24 = call writeChar($10)
+      a$0 = mov %v24
+      %v25 = call wt($5)
+      a$0 = mov %v25
+      ret a$0
+

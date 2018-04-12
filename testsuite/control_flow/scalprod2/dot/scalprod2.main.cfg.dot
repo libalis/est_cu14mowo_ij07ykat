@@ -1,0 +1,21 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>%v5 = call readInt()<BR ALIGN="LEFT"/>_dim = mov %v5<BR ALIGN="LEFT"/>dummy$0 = mov $0<BR ALIGN="LEFT"/>jge dummy$0, _dim, L3<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>L2:<BR ALIGN="LEFT"/>%v6 = call readInt()<BR ALIGN="LEFT"/>_a[dummy$0] = store %v6<BR ALIGN="LEFT"/>%v7 = add dummy$0, $1<BR ALIGN="LEFT"/>dummy$0 = mov %v7<BR ALIGN="LEFT"/>jlt dummy$0, _dim, L2<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>L3:<BR ALIGN="LEFT"/>dummy$0 = mov $0<BR ALIGN="LEFT"/>jge dummy$0, _dim, L5<BR ALIGN="LEFT"/>>];
+  b5 [shape=box, label=<<B>B5</B><BR/>L4:<BR ALIGN="LEFT"/>%v8 = call readInt()<BR ALIGN="LEFT"/>_b[dummy$0] = store %v8<BR ALIGN="LEFT"/>%v9 = add dummy$0, $1<BR ALIGN="LEFT"/>dummy$0 = mov %v9<BR ALIGN="LEFT"/>jlt dummy$0, _dim, L4<BR ALIGN="LEFT"/>>];
+  b6 [shape=box, label=<<B>B6</B><BR/>L5:<BR ALIGN="LEFT"/>%v11 = call skalarprod()<BR ALIGN="LEFT"/>%v10 = call writeInt(%v11)<BR ALIGN="LEFT"/>dummy$0 = mov %v10<BR ALIGN="LEFT"/>%v12 = call writeChar($10)<BR ALIGN="LEFT"/>dummy$0 = mov %v12<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b3;
+  b2 -> b4;
+  b3 -> b3;
+  b3 -> b4;
+  b4 -> b5;
+  b4 -> b6;
+  b5 -> b5;
+  b5 -> b6;
+  b6 -> b1;
+}

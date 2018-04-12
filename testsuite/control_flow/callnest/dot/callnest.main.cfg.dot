@@ -1,0 +1,9 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>%v10 = call f11($1, $0, $0)<BR ALIGN="LEFT"/>%v11 = call f12($0, $2, $0)<BR ALIGN="LEFT"/>%v12 = call f13($0, $0, $3)<BR ALIGN="LEFT"/>%v9 = call f2(%v10, %v11, %v12)<BR ALIGN="LEFT"/>%v14 = call f11($4, $0, $0)<BR ALIGN="LEFT"/>%v15 = call f12($0, $5, $0)<BR ALIGN="LEFT"/>%v16 = call f13($0, $0, $6)<BR ALIGN="LEFT"/>%v13 = call f2(%v14, %v15, %v16)<BR ALIGN="LEFT"/>%v18 = call f11($7, $0, $0)<BR ALIGN="LEFT"/>%v19 = call f12($0, $8, $0)<BR ALIGN="LEFT"/>%v20 = call f13($0, $0, $9)<BR ALIGN="LEFT"/>%v17 = call f2(%v18, %v19, %v20)<BR ALIGN="LEFT"/>%v8 = call f3(%v9, %v13, %v17)<BR ALIGN="LEFT"/>dummy$0 = mov %v8<BR ALIGN="LEFT"/>%v21 = call writeInt(dummy$0)<BR ALIGN="LEFT"/>dummy$0 = mov %v21<BR ALIGN="LEFT"/>%v22 = call writeChar($10)<BR ALIGN="LEFT"/>dummy$0 = mov %v22<BR ALIGN="LEFT"/>ret $23<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b1;
+}

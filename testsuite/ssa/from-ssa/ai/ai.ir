@@ -1,0 +1,32 @@
+.global _a : int[10]
+
+.func f : int
+  .param x$0 : int
+  .param y$0 : int
+  .param z$0 : int
+  .virt %v0 %v1 %v2 %v3 %v0_0 %v1_0 %v2_0 %v3_0 : int
+  .code
+      %v0_0 = load _a[$2]
+      %v1_0 = mul %v0_0, x$0
+      %v2_0 = mul y$0, z$0
+      %v3_0 = add %v1_0, %v2_0
+      ret %v3_0
+
+.func g : int
+  .virt %v4 %v4_0 : int
+  .code
+      %v4_0 = call f($1, $2, $3)
+      ret %v4_0
+
+.func main : int
+  .local dummy$0 dummy$0_0 dummy$0_1 : int
+  .virt %v5 %v6 %v7 %v6_0 %v5_0 %v7_0 : int
+  .code
+      _a[$2] = store $3
+      %v6_0 = call g()
+      %v5_0 = call writeInt(%v6_0)
+      dummy$0_0 = mov %v5_0
+      %v7_0 = call writeChar($10)
+      dummy$0_1 = mov %v7_0
+      ret $0
+

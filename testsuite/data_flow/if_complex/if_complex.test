@@ -1,0 +1,142 @@
+dataFlowResults:
+  main:
+    - instruction: 'a$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'b$0 = mov $2'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'c$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0']
+    - instruction: 'd$0 = mov $4'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0']
+    - instruction: 'e$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0']
+    - instruction: 'f$0 = mov $6'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0']
+    - instruction: 'g$0 = mov $7'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0']
+    - instruction: 'h$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jge a$0, $7, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jeq b$0, $2, L2'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jne c$0, $3, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jne d$0, $4, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jeq e$0, $5, L6'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jne f$0, $6, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'L6:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jeq g$0, $7, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jne h$0, $8, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: '%v0 = add $1, a$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'a$0 = mov %v0'
+      results:
+        availableBefore: ['$1 + a$0']
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jge a$0, $7, L10'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jeq b$0, $2, L9'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'L10:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jne c$0, $3, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jne d$0, $4, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'L9:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jeq e$0, $5, L13'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jne f$0, $6, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'L13:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jeq g$0, $7, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'jeq h$0, $8, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0', 'e$0', 'f$0', 'g$0', 'h$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'ret a$0'
+      results:
+        availableBefore: []
+        liveAfter: []

@@ -1,0 +1,181 @@
+.global _srclen : int
+.global _src _jmp _data : int[10000]
+
+.func searchEnd : int
+  .param x$0 : int
+  .local cnt$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 : int
+  .code
+      cnt$0 = mov $0
+      jge x$0, _srclen, L1
+    L0:
+      %v0 = load _src[x$0]
+      jne %v0, $91, L3
+      %v1 = add cnt$0, $1
+      cnt$0 = mov %v1
+    L3:
+      %v2 = load _src[x$0]
+      jne %v2, $93, L6
+      jne cnt$0, $0, L9
+      ret x$0
+    L9:
+      %v3 = sub cnt$0, $1
+      cnt$0 = mov %v3
+    L6:
+      %v4 = add x$0, $1
+      x$0 = mov %v4
+      jlt x$0, _srclen, L0
+    L1:
+      %v5 = call exit($12)
+      cnt$0 = mov %v5
+      ret $0
+
+.func readInput : int
+  .local inch$0 other$0 : int
+  .virt %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 : int
+  .code
+      _srclen = mov $0
+      %v6 = call readChar()
+      inch$0 = mov %v6
+      jeq inch$0, $11, L12
+      jeq inch$0, $0, L12
+      jeq inch$0, $-1, L12
+    L11:
+      jlt _srclen, $10000, L16
+      %v7 = call exit($11)
+      inch$0 = mov %v7
+    L16:
+      _src[_srclen] = store inch$0
+      %v8 = add _srclen, $1
+      _srclen = mov %v8
+      %v9 = call readChar()
+      inch$0 = mov %v9
+      jeq inch$0, $11, L12
+      jeq inch$0, $0, L12
+      jne inch$0, $-1, L11
+    L12:
+      inch$0 = mov $0
+      jeq inch$0, _srclen, L21
+    L20:
+      %v10 = load _src[inch$0]
+      jne %v10, $91, L23
+      %v12 = add inch$0, $1
+      %v11 = call searchEnd(%v12)
+      other$0 = mov %v11
+      _jmp[other$0] = store inch$0
+      _jmp[inch$0] = store other$0
+    L23:
+      %v13 = add inch$0, $1
+      inch$0 = mov %v13
+      jne inch$0, _srclen, L20
+    L21:
+      ret $0
+
+.func run : int
+  .local ip$0 dp$0 ins$0 dummy$0 tmp$0 tmp$1 : int
+  .virt %v14 %v15 %v16 %v17 %v18 %v19 %v20 %v21 %v22 %v23 %v24 %v25 %v26 %v27 %v28 %v29 %v30 %v31 %v32 %v33 %v34 %v35 : int
+  .code
+      ip$0 = mov $0
+      dp$0 = mov $0
+      jge ip$0, _srclen, L26
+    L25:
+      %v14 = load _src[ip$0]
+      ins$0 = mov %v14
+      jne ins$0, $46, L28
+      %v16 = load _data[dp$0]
+      %v15 = call writeChar(%v16)
+      dummy$0 = mov %v15
+      %v17 = add ip$0, $1
+      ip$0 = mov %v17
+      jmp L65
+    L28:
+      jne ins$0, $44, L31
+      %v18 = call readChar()
+      _data[dp$0] = store %v18
+      %v19 = add ip$0, $1
+      ip$0 = mov %v19
+      jmp L65
+    L31:
+      jne ins$0, $60, L34
+      %v20 = sub dp$0, $1
+      dp$0 = mov %v20
+      jge dp$0, $0, L37
+      dp$0 = mov $9999
+    L37:
+      %v21 = add ip$0, $1
+      ip$0 = mov %v21
+      jmp L65
+    L34:
+      jne ins$0, $62, L40
+      %v22 = add dp$0, $1
+      dp$0 = mov %v22
+      jne dp$0, $10000, L43
+      dp$0 = mov $0
+    L43:
+      %v23 = add ip$0, $1
+      ip$0 = mov %v23
+      jmp L65
+    L40:
+      jne ins$0, $43, L46
+      %v24 = load _data[dp$0]
+      %v25 = add %v24, $1
+      tmp$0 = mov %v25
+      jne tmp$0, $256, L49
+      _data[dp$0] = store $0
+      jmp L50
+    L49:
+      _data[dp$0] = store tmp$0
+    L50:
+      %v26 = add ip$0, $1
+      ip$0 = mov %v26
+      jmp L65
+    L46:
+      jne ins$0, $45, L52
+      %v27 = load _data[dp$0]
+      %v28 = sub %v27, $1
+      tmp$1 = mov %v28
+      jne tmp$1, $-1, L55
+      _data[dp$0] = store $255
+      jmp L56
+    L55:
+      _data[dp$0] = store tmp$1
+    L56:
+      %v29 = add ip$0, $1
+      ip$0 = mov %v29
+      jmp L65
+    L52:
+      jne ins$0, $91, L58
+      %v30 = load _data[dp$0]
+      jne %v30, $0, L61
+      %v31 = load _jmp[ip$0]
+      %v32 = add %v31, $1
+      ip$0 = mov %v32
+      jmp L62
+    L61:
+      %v33 = add ip$0, $1
+      ip$0 = mov %v33
+    L62:
+      jmp L65
+    L58:
+      jne ins$0, $93, L64
+      %v34 = load _jmp[ip$0]
+      ip$0 = mov %v34
+      jmp L65
+    L64:
+      %v35 = add ip$0, $1
+      ip$0 = mov %v35
+    L65:
+      jlt ip$0, _srclen, L25
+    L26:
+      ret $0
+
+.func main : int
+  .local dummy$0 : int
+  .virt %v36 %v37 : int
+  .code
+      %v36 = call readInput()
+      dummy$0 = mov %v36
+      %v37 = call run()
+      dummy$0 = mov %v37
+      ret $0
+

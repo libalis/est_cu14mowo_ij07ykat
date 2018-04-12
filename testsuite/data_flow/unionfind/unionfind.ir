@@ -1,5 +1,3 @@
-# source program: /home/kreutzer/teaching/e2/examples/unionfind.e2
-
 .global _parent : int[10]
 
 .func reset : int
@@ -7,13 +5,13 @@
   .virt %v0 : int
   .code
       i$0 = mov $0
-      jmp L1
+      jge i$0, $10, L1
     L0:
       _parent[i$0] = store i$0
       %v0 = add i$0, $1
       i$0 = mov %v0
-    L1:
       jlt i$0, $10, L0
+    L1:
       ret $0
 
 .func printParent : int
@@ -23,8 +21,8 @@
       %v1 = call writeChar($91)
       dummy$0 = mov %v1
       i$0 = mov $0
-      jmp L4
-    L3:
+      jge i$0, $10, L3
+    L2:
       %v3 = load _parent[i$0]
       %v2 = call writeInt(%v3)
       dummy$0 = mov %v2
@@ -32,8 +30,8 @@
       dummy$0 = mov %v4
       %v5 = add i$0, $1
       i$0 = mov %v5
-    L4:
-      jlt i$0, $10, L3
+      jlt i$0, $10, L2
+    L3:
       %v6 = call writeChar($93)
       dummy$0 = mov %v6
       %v7 = call writeChar($10)
@@ -47,11 +45,11 @@
       %v8 = load _parent[i$0]
       %v9 = load _parent[%v8]
       %v10 = load _parent[i$0]
-      jeq %v9, %v10, L7
+      jeq %v9, %v10, L5
       %v12 = load _parent[i$0]
       %v11 = call find(%v12)
       _parent[i$0] = store %v11
-    L7:
+    L5:
       %v13 = load _parent[i$0]
       ret %v13
 
@@ -72,26 +70,26 @@
   .code
       %v17 = call reset()
       dummy$0 = mov %v17
-      jmp L26
-    L9:
+      jne $1, $1, L8
+    L7:
       %v18 = call readChar()
       inChar$0 = mov %v18
-      jeq inChar$0, $32, L13
-      jeq inChar$0, $10, L13
+      jeq inChar$0, $32, L10
+      jeq inChar$0, $10, L10
       %v19 = call printParent()
       dummy$0 = mov %v19
-    L13:
-      jne inChar$0, $113, L17
+    L10:
+      jne inChar$0, $113, L14
       ret $0
-    L17:
-      jne inChar$0, $114, L20
+    L14:
+      jne inChar$0, $114, L17
       %v20 = call reset()
       dummy$0 = mov %v20
       %v21 = call readChar()
       dummy$0 = mov %v21
-      jmp L26
-    L20:
-      jne inChar$0, $117, L23
+      jmp L23
+    L17:
+      jne inChar$0, $117, L20
       %v22 = call readChar()
       dummy$0 = mov %v22
       %v23 = call readInt()
@@ -104,9 +102,9 @@
       dummy$0 = mov %v26
       %v27 = call writeChar($10)
       dummy$0 = mov %v27
-      jmp L26
-    L23:
-      jne inChar$0, $102, L26
+      jmp L23
+    L20:
+      jne inChar$0, $102, L23
       %v28 = call readInt()
       i$1 = mov %v28
       %v29 = call find(i$1)
@@ -115,7 +113,8 @@
       dummy$0 = mov %v30
       %v31 = call writeChar($10)
       dummy$0 = mov %v31
-    L26:
-      jeq $1, $1, L9
+    L23:
+      jeq $1, $1, L7
+    L8:
       ret $0
 

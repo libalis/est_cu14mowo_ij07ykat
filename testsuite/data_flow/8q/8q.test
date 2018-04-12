@@ -4,7 +4,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
-    - instruction: 'jmp L1'
+    - instruction: 'jge k$0, $8, L1'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
@@ -44,14 +44,14 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + %v1', '$1 + k$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
+    - instruction: 'jlt k$0, $8, L0'
+      results:
+        availableBefore: ['$1 + %v1']
+        liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
     - instruction: 'L1:'
       results:
         availableBefore: []
-        liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
-    - instruction: 'jlt k$0, $8, L0'
-      results:
-        availableBefore: []
-        liveAfter: ['_down', '_rows', '_up', '_x', 'k$0']
+        liveAfter: ['_down', '_rows', '_up', '_x']
     - instruction: '%v5 = call writeChar($10)'
       results:
         availableBefore: []
@@ -69,11 +69,11 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
-    - instruction: 'jmp L4'
+    - instruction: 'jge r$0, $8, L3'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
-    - instruction: 'L3:'
+    - instruction: 'L2:'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
@@ -81,7 +81,7 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['%v6', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
-    - instruction: 'jeq %v6, $0, L7'
+    - instruction: 'jeq %v6, $0, L5'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
@@ -97,7 +97,7 @@ dataFlowResults:
       results:
         availableBefore: ['$7 + %v7', 'r$0 - c$0']
         liveAfter: ['%v9', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
-    - instruction: 'jeq %v9, $0, L7'
+    - instruction: 'jeq %v9, $0, L5'
       results:
         availableBefore: ['$7 + %v7', 'r$0 - c$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
@@ -109,7 +109,7 @@ dataFlowResults:
       results:
         availableBefore: ['$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
         liveAfter: ['%v11', '_down', '_rows', '_up', '_x', 'c$0', 'r$0']
-    - instruction: 'jeq %v11, $0, L7'
+    - instruction: 'jeq %v11, $0, L5'
       results:
         availableBefore: ['$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
@@ -141,7 +141,7 @@ dataFlowResults:
       results:
         availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
-    - instruction: 'jne c$0, $7, L12'
+    - instruction: 'jne c$0, $7, L10'
       results:
         availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
@@ -153,11 +153,11 @@ dataFlowResults:
       results:
         availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
-    - instruction: 'jmp L13'
+    - instruction: 'jmp L11'
       results:
         availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
-    - instruction: 'L12:'
+    - instruction: 'L10:'
       results:
         availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
@@ -173,7 +173,7 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + c$0', '$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
-    - instruction: 'L13:'
+    - instruction: 'L11:'
       results:
         availableBefore: ['$7 + %v12', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
@@ -201,7 +201,7 @@ dataFlowResults:
       results:
         availableBefore: ['$7 + %v12', '$7 + %v18', '$7 + %v7', 'c$0 + r$0', 'r$0 - c$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
-    - instruction: 'L7:'
+    - instruction: 'L5:'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
@@ -213,14 +213,14 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + r$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
-    - instruction: 'L4:'
+    - instruction: 'jlt r$0, $8, L2'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
-    - instruction: 'jlt r$0, $8, L3'
+    - instruction: 'L3:'
       results:
         availableBefore: []
-        liveAfter: ['_down', '_rows', '_up', '_x', 'c$0', 'r$0']
+        liveAfter: ['_down', '_rows', '_up', '_x']
     - instruction: 'ret $0'
       results:
         availableBefore: []
@@ -230,11 +230,11 @@ dataFlowResults:
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
-    - instruction: 'jmp L15'
+    - instruction: 'jge i$0, $15, L13'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
-    - instruction: 'L14:'
+    - instruction: 'L12:'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
@@ -254,23 +254,23 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + i$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
-    - instruction: 'L15:'
+    - instruction: 'jlt i$0, $15, L12'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
-    - instruction: 'jlt i$0, $15, L14'
+    - instruction: 'L13:'
       results:
         availableBefore: []
-        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+        liveAfter: ['_down', '_rows', '_up', '_x']
     - instruction: 'i$0 = mov $0'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
-    - instruction: 'jmp L18'
+    - instruction: 'jge i$0, $8, L15'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
-    - instruction: 'L17:'
+    - instruction: 'L14:'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
@@ -286,14 +286,14 @@ dataFlowResults:
       results:
         availableBefore: ['$1 + i$0']
         liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
-    - instruction: 'L18:'
+    - instruction: 'jlt i$0, $8, L14'
       results:
         availableBefore: []
         liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
-    - instruction: 'jlt i$0, $8, L17'
+    - instruction: 'L15:'
       results:
         availableBefore: []
-        liveAfter: ['_down', '_rows', '_up', '_x', 'i$0']
+        liveAfter: ['_down', '_rows', '_up', '_x']
     - instruction: '%v24 = call queens($0)'
       results:
         availableBefore: []

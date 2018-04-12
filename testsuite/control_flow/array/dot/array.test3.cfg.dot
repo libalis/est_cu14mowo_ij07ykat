@@ -1,0 +1,9 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>arr$0[$0] = store $1<BR ALIGN="LEFT"/>%v17 = load arr$0[$0]<BR ALIGN="LEFT"/>%v16 = call writeInt(%v17)<BR ALIGN="LEFT"/>b$0 = mov %v16<BR ALIGN="LEFT"/>%v18 = call writeChar($10)<BR ALIGN="LEFT"/>b$0 = mov %v18<BR ALIGN="LEFT"/>arr$0[$1] = store $2<BR ALIGN="LEFT"/>%v20 = load arr$0[$1]<BR ALIGN="LEFT"/>%v19 = call writeInt(%v20)<BR ALIGN="LEFT"/>b$0 = mov %v19<BR ALIGN="LEFT"/>%v21 = call writeChar($10)<BR ALIGN="LEFT"/>b$0 = mov %v21<BR ALIGN="LEFT"/>arr$0[$2] = store $3<BR ALIGN="LEFT"/>%v22 = call writeInt($3)<BR ALIGN="LEFT"/>b$0 = mov %v22<BR ALIGN="LEFT"/>%v23 = call writeChar($10)<BR ALIGN="LEFT"/>b$0 = mov %v23<BR ALIGN="LEFT"/>arr$0[$3] = store $4<BR ALIGN="LEFT"/>%v24 = call writeInt($4)<BR ALIGN="LEFT"/>b$0 = mov %v24<BR ALIGN="LEFT"/>%v25 = call writeChar($10)<BR ALIGN="LEFT"/>b$0 = mov %v25<BR ALIGN="LEFT"/>arr$0[$4] = store $5<BR ALIGN="LEFT"/>%v26 = call writeInt($5)<BR ALIGN="LEFT"/>b$0 = mov %v26<BR ALIGN="LEFT"/>%v27 = call writeChar($10)<BR ALIGN="LEFT"/>b$0 = mov %v27<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b1;
+}

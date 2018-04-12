@@ -1,0 +1,86 @@
+dataFlowResults:
+  main:
+    - instruction: '%v0 = call readChar()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0']
+    - instruction: 'd$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['d$0']
+    - instruction: '%v1 = call writeChar(d$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'd$0']
+    - instruction: 'd2$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: ['d$0']
+    - instruction: 'jne d$0, $65, L1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v2 = call writeChar($61)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2']
+    - instruction: 'd2$0 = mov %v2'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'r$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['r$0']
+    - instruction: 'jmp L2'
+      results:
+        availableBefore: []
+        liveAfter: ['r$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v3 = call writeChar($33)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3']
+    - instruction: 'd2$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'r$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['r$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: ['r$0']
+    - instruction: '%v4 = call writeChar($61)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', 'r$0']
+    - instruction: 'd2$0 = mov %v4'
+      results:
+        availableBefore: []
+        liveAfter: ['r$0']
+    - instruction: '%v5 = call writeChar($65)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', 'r$0']
+    - instruction: 'd2$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: ['r$0']
+    - instruction: '%v6 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', 'r$0']
+    - instruction: 'd2$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: ['r$0']
+    - instruction: 'ret r$0'
+      results:
+        availableBefore: []
+        liveAfter: []

@@ -1,0 +1,1297 @@
+dataFlowResults:
+  test1:
+    - instruction: '_x = mov $1717986918'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2']
+    - instruction: '_z = mov $1061109567'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z']
+    - instruction: '_z2 = mov $1717986918'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '_y[$0] = store $-1'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '_y[$9] = store $-1'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '_y2[$0] = store $-1'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '_y2[$9] = store $-1'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v0 = call writeInt(_x)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v1 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v3 = load _y[$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v2 = call writeInt(%v3)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v2'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v4 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v4'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v6 = load _y[$9]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v5 = call writeInt(%v6)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v7 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v8 = call writeInt(_z)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v9 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v9'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v11 = load _y2[$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v11', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v10 = call writeInt(%v11)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v10'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v12 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v12'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v14 = load _y2[$9]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v13 = call writeInt(%v14)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v13'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v15 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v15', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v15'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v16 = call writeInt(_z2)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v16', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v16'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v17 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v17', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v17'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+  test2child:
+    - instruction: 'par1$0 = mov $1195853639'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0']
+    - instruction: 'par2$0 = mov $421075225'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0']
+    - instruction: 'pre$0 = mov $1701143909'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'pre$0']
+    - instruction: 'inter$0 = mov $1448498774'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'pre$0']
+    - instruction: 'post$0 = mov $1701143909'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'jge i$0, $131, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v18 = add $656877351, i$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v18', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'a1$0[i$0] = store %v18'
+      results:
+        availableBefore: ['$656877351 + i$0']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v19 = add i$0, $1'
+      results:
+        availableBefore: ['$656877351 + i$0']
+        liveAfter: ['%v19', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v19'
+      results:
+        availableBefore: ['$1 + i$0', '$656877351 + i$0']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'jlt i$0, $131, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v20 = call writeInt(pre$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v20', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v20'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v21 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v21', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v21'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v23 = load a1$0[$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v23', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v22 = call writeInt(%v23)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v22', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v22'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v24 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v24', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v24'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v26 = load a1$0[$130]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v26', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v25 = call writeInt(%v26)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v25', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v25'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v27 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v27', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v27'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v28 = call writeInt(inter$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v28', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v28'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v29 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v29', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v29'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'jge i$0, $7, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'j$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: 'jge j$0, $13, L5'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: '%v30 = mul i$0, $13'
+      results:
+        availableBefore: []
+        liveAfter: ['%v30', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: '%v31 = add $33686018, %v30'
+      results:
+        availableBefore: ['$13 * i$0']
+        liveAfter: ['%v31', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: '%v32 = add %v31, j$0'
+      results:
+        availableBefore: ['$13 * i$0', '$33686018 + %v30']
+        liveAfter: ['%v32', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: '%v33 = mul i$0, $13'
+      results:
+        availableBefore: ['$13 * i$0', '$33686018 + %v30', '%v31 + j$0']
+        liveAfter: ['%v32', '%v33', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: '%v34 = mul j$0, $1'
+      results:
+        availableBefore: ['$13 * i$0', '$33686018 + %v30', '%v31 + j$0']
+        liveAfter: ['%v32', '%v33', '%v34', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: '%v35 = add %v34, %v33'
+      results:
+        availableBefore: ['$1 * j$0', '$13 * i$0', '$33686018 + %v30', '%v31 + j$0']
+        liveAfter: ['%v32', '%v35', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: 'a2$0[%v35] = store %v32'
+      results:
+        availableBefore: ['$1 * j$0', '$13 * i$0', '$33686018 + %v30', '%v31 + j$0', '%v33 + %v34']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: '%v36 = add j$0, $1'
+      results:
+        availableBefore: ['$1 * j$0', '$13 * i$0', '$33686018 + %v30', '%v31 + j$0', '%v33 + %v34']
+        liveAfter: ['%v36', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'j$0 = mov %v36'
+      results:
+        availableBefore: ['$1 * j$0', '$1 + j$0', '$13 * i$0', '$33686018 + %v30', '%v31 + j$0', '%v33 + %v34']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: 'jlt j$0, $13, L4'
+      results:
+        availableBefore: ['$13 * i$0', '$33686018 + %v30', '%v33 + %v34']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: 'L5:'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v37 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v37', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v37'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'jlt i$0, $7, L2'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v38 = call writeInt(pre$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v38', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v38'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v39 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v39', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v39'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v41 = load a1$0[$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v41', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v40 = call writeInt(%v41)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v40', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v40'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v42 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v42', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v42'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v44 = load a1$0[$130]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v44', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v43 = call writeInt(%v44)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v43', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v43'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v45 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v45', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v45'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v46 = call writeInt(inter$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v46', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v46'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v47 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v47', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v47'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v48 = call writeInt(inter$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v48', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v48'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v49 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v49', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v49'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v51 = mul $0, $13'
+      results:
+        availableBefore: []
+        liveAfter: ['%v51', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v52 = mul $0, $1'
+      results:
+        availableBefore: ['$0 * $13']
+        liveAfter: ['%v51', '%v52', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v53 = add %v52, %v51'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13']
+        liveAfter: ['%v53', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v54 = load a2$0[%v53]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '%v51 + %v52']
+        liveAfter: ['%v54', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v50 = call writeInt(%v54)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '%v51 + %v52']
+        liveAfter: ['%v50', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v50'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '%v51 + %v52']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v55 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '%v51 + %v52']
+        liveAfter: ['%v55', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v55'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '%v51 + %v52']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v57 = mul $6, $13'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '%v51 + %v52']
+        liveAfter: ['%v57', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v58 = mul $0, $1'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v51 + %v52']
+        liveAfter: ['%v57', '%v58', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v59 = add %v58, %v57'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v51 + %v52']
+        liveAfter: ['%v59', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v60 = load a2$0[%v59]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v51 + %v52', '%v57 + %v58']
+        liveAfter: ['%v60', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v56 = call writeInt(%v60)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v51 + %v52', '%v57 + %v58']
+        liveAfter: ['%v56', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v56'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v51 + %v52', '%v57 + %v58']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v61 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v51 + %v52', '%v57 + %v58']
+        liveAfter: ['%v61', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v61'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v51 + %v52', '%v57 + %v58']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v63 = mul $0, $13'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v51 + %v52', '%v57 + %v58']
+        liveAfter: ['%v63', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v64 = mul $12, $1'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v51 + %v52', '%v57 + %v58']
+        liveAfter: ['%v63', '%v64', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v65 = add %v64, %v63'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58']
+        liveAfter: ['%v65', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v66 = load a2$0[%v65]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64']
+        liveAfter: ['%v66', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v62 = call writeInt(%v66)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64']
+        liveAfter: ['%v62', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v62'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v67 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64']
+        liveAfter: ['%v67', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v67'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v69 = mul $6, $13'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64']
+        liveAfter: ['%v69', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v70 = mul $12, $1'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64']
+        liveAfter: ['%v69', '%v70', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v71 = add %v70, %v69'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64']
+        liveAfter: ['%v71', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v72 = load a2$0[%v71]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64', '%v69 + %v70']
+        liveAfter: ['%v72', '_x', '_y', '_y2', '_z', '_z2', 'post$0']
+    - instruction: '%v68 = call writeInt(%v72)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64', '%v69 + %v70']
+        liveAfter: ['%v68', '_x', '_y', '_y2', '_z', '_z2', 'post$0']
+    - instruction: 'i$0 = mov %v68'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64', '%v69 + %v70']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'post$0']
+    - instruction: '%v73 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64', '%v69 + %v70']
+        liveAfter: ['%v73', '_x', '_y', '_y2', '_z', '_z2', 'post$0']
+    - instruction: 'i$0 = mov %v73'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64', '%v69 + %v70']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'post$0']
+    - instruction: '%v74 = call writeInt(post$0)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64', '%v69 + %v70']
+        liveAfter: ['%v74', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'i$0 = mov %v74'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64', '%v69 + %v70']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v75 = call writeChar($10)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64', '%v69 + %v70']
+        liveAfter: ['%v75', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'i$0 = mov %v75'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64', '%v69 + %v70']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'ret $875836468'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v51 + %v52', '%v57 + %v58', '%v63 + %v64', '%v69 + %v70']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+  test2:
+    - instruction: 'pre$0 = mov $1717986918'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'pre$0']
+    - instruction: 'inter$0 = mov $1061109567'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'pre$0']
+    - instruction: 'post$0 = mov $1717986918'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'jge i$0, $131, L7'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'L6:'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'a1$0[i$0] = store $808464432'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v76 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v76', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v76'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'jlt i$0, $131, L6'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'L7:'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v77 = call writeInt(pre$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v77', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v77'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v78 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v78', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v78'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v80 = load a1$0[$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v80', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v79 = call writeInt(%v80)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v79', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v79'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v81 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v81', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v81'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v83 = load a1$0[$130]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v83', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v82 = call writeInt(%v83)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v82', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v82'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v84 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v84', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v84'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v85 = call writeInt(inter$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v85', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v85'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v86 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v86', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v86'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'jge i$0, $7, L9'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'L8:'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'j$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: 'jge j$0, $13, L11'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: 'L10:'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: '%v87 = mul i$0, $13'
+      results:
+        availableBefore: []
+        liveAfter: ['%v87', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: '%v88 = mul j$0, $1'
+      results:
+        availableBefore: ['$13 * i$0']
+        liveAfter: ['%v87', '%v88', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: '%v89 = add %v88, %v87'
+      results:
+        availableBefore: ['$1 * j$0', '$13 * i$0']
+        liveAfter: ['%v89', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: 'a2$0[%v89] = store $1347440720'
+      results:
+        availableBefore: ['$1 * j$0', '$13 * i$0', '%v87 + %v88']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: '%v90 = add j$0, $1'
+      results:
+        availableBefore: ['$1 * j$0', '$13 * i$0', '%v87 + %v88']
+        liveAfter: ['%v90', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'j$0 = mov %v90'
+      results:
+        availableBefore: ['$1 * j$0', '$1 + j$0', '$13 * i$0', '%v87 + %v88']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: 'jlt j$0, $13, L10'
+      results:
+        availableBefore: ['$13 * i$0', '%v87 + %v88']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'j$0', 'post$0', 'pre$0']
+    - instruction: 'L11:'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v91 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v91', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v91'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'jlt i$0, $7, L8'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'i$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'L9:'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v92 = call writeInt(pre$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v92', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v92'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v93 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v93', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v93'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v95 = load a1$0[$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v95', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v94 = call writeInt(%v95)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v94', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v94'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v96 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v96', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v96'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v98 = load a1$0[$130]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v98', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v97 = call writeInt(%v98)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v97', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v97'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v99 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v99', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v99'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v100 = call writeInt(inter$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v100', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v100'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v101 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v101', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v101'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v102 = call writeInt(inter$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v102', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v102'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v103 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v103', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v103'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v105 = mul $0, $13'
+      results:
+        availableBefore: []
+        liveAfter: ['%v105', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v106 = mul $0, $1'
+      results:
+        availableBefore: ['$0 * $13']
+        liveAfter: ['%v105', '%v106', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v107 = add %v106, %v105'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13']
+        liveAfter: ['%v107', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v108 = load a2$0[%v107]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '%v105 + %v106']
+        liveAfter: ['%v108', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v104 = call writeInt(%v108)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '%v105 + %v106']
+        liveAfter: ['%v104', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v104'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '%v105 + %v106']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v109 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '%v105 + %v106']
+        liveAfter: ['%v109', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v109'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '%v105 + %v106']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v111 = mul $6, $13'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '%v105 + %v106']
+        liveAfter: ['%v111', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v112 = mul $0, $1'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v105 + %v106']
+        liveAfter: ['%v111', '%v112', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v113 = add %v112, %v111'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v105 + %v106']
+        liveAfter: ['%v113', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v114 = load a2$0[%v113]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v105 + %v106', '%v111 + %v112']
+        liveAfter: ['%v114', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v110 = call writeInt(%v114)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v105 + %v106', '%v111 + %v112']
+        liveAfter: ['%v110', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v110'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v105 + %v106', '%v111 + %v112']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v115 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v105 + %v106', '%v111 + %v112']
+        liveAfter: ['%v115', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v115'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v105 + %v106', '%v111 + %v112']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v117 = mul $0, $13'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v105 + %v106', '%v111 + %v112']
+        liveAfter: ['%v117', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v118 = mul $12, $1'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$13 * $6', '%v105 + %v106', '%v111 + %v112']
+        liveAfter: ['%v117', '%v118', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v119 = add %v118, %v117'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112']
+        liveAfter: ['%v119', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v120 = load a2$0[%v119]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118']
+        liveAfter: ['%v120', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v116 = call writeInt(%v120)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118']
+        liveAfter: ['%v116', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v116'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v121 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118']
+        liveAfter: ['%v121', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v121'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v123 = mul $6, $13'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118']
+        liveAfter: ['%v123', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v124 = mul $12, $1'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118']
+        liveAfter: ['%v123', '%v124', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v125 = add %v124, %v123'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118']
+        liveAfter: ['%v125', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v126 = load a2$0[%v125]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v126', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v122 = call writeInt(%v126)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v122', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v122'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v127 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v127', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v127'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v128 = call writeInt(post$0)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v128', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v128'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v129 = call writeChar($10)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v129', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v129'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v130 = call test2child($555819297, $303174162)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v130', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: 'i$0 = mov %v130'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0', 'pre$0']
+    - instruction: '%v131 = call writeInt(pre$0)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v131', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v131'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v132 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v132', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v132'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v134 = load a1$0[$0]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v134', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v133 = call writeInt(%v134)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v133', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v133'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v135 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v135', '_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v135'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a1$0', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v137 = load a1$0[$130]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v137', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v136 = call writeInt(%v137)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v136', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v136'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v138 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v138', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v138'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v139 = call writeInt(inter$0)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v139', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v139'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v140 = call writeChar($10)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v140', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: 'i$0 = mov %v140'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'inter$0', 'post$0']
+    - instruction: '%v141 = call writeInt(inter$0)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v141', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v141'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v142 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v142', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v142'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v144 = mul $0, $13'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v144', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v145 = mul $0, $1'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v144', '%v145', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v146 = add %v145, %v144'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124']
+        liveAfter: ['%v146', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v147 = load a2$0[%v146]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145']
+        liveAfter: ['%v147', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v143 = call writeInt(%v147)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145']
+        liveAfter: ['%v143', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v143'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v148 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145']
+        liveAfter: ['%v148', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v148'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v150 = mul $6, $13'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145']
+        liveAfter: ['%v150', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v151 = mul $0, $1'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145']
+        liveAfter: ['%v150', '%v151', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v152 = add %v151, %v150'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145']
+        liveAfter: ['%v152', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v153 = load a2$0[%v152]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151']
+        liveAfter: ['%v153', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v149 = call writeInt(%v153)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151']
+        liveAfter: ['%v149', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v149'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v154 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151']
+        liveAfter: ['%v154', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v154'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v156 = mul $0, $13'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151']
+        liveAfter: ['%v156', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v157 = mul $12, $1'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151']
+        liveAfter: ['%v156', '%v157', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v158 = add %v157, %v156'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151']
+        liveAfter: ['%v158', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v159 = load a2$0[%v158]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157']
+        liveAfter: ['%v159', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v155 = call writeInt(%v159)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157']
+        liveAfter: ['%v155', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v155'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v160 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157']
+        liveAfter: ['%v160', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: 'i$0 = mov %v160'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v162 = mul $6, $13'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157']
+        liveAfter: ['%v162', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v163 = mul $12, $1'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157']
+        liveAfter: ['%v162', '%v163', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v164 = add %v163, %v162'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157']
+        liveAfter: ['%v164', '_x', '_y', '_y2', '_z', '_z2', 'a2$0', 'post$0']
+    - instruction: '%v165 = load a2$0[%v164]'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157', '%v162 + %v163']
+        liveAfter: ['%v165', '_x', '_y', '_y2', '_z', '_z2', 'post$0']
+    - instruction: '%v161 = call writeInt(%v165)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157', '%v162 + %v163']
+        liveAfter: ['%v161', '_x', '_y', '_y2', '_z', '_z2', 'post$0']
+    - instruction: 'i$0 = mov %v161'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157', '%v162 + %v163']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'post$0']
+    - instruction: '%v166 = call writeChar($32)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157', '%v162 + %v163']
+        liveAfter: ['%v166', '_x', '_y', '_y2', '_z', '_z2', 'post$0']
+    - instruction: 'i$0 = mov %v166'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157', '%v162 + %v163']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2', 'post$0']
+    - instruction: '%v167 = call writeInt(post$0)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157', '%v162 + %v163']
+        liveAfter: ['%v167', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'i$0 = mov %v167'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157', '%v162 + %v163']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v168 = call writeChar($10)'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157', '%v162 + %v163']
+        liveAfter: ['%v168', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'i$0 = mov %v168'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157', '%v162 + %v163']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: ['$0 * $1', '$0 * $13', '$1 * $12', '$13 * $6', '%v105 + %v106', '%v111 + %v112', '%v117 + %v118', '%v123 + %v124', '%v144 + %v145', '%v150 + %v151', '%v156 + %v157', '%v162 + %v163']
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+  main:
+    - instruction: '%v169 = call test1()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v169', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v169'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: '%v170 = call test2()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v170', '_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'dummy$0 = mov %v170'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_x', '_y', '_y2', '_z', '_z2']

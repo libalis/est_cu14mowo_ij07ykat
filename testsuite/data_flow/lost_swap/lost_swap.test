@@ -1,0 +1,58 @@
+dataFlowResults:
+  main:
+    - instruction: 'x$0 = mov $2'
+      results:
+        availableBefore: []
+        liveAfter: ['x$0']
+    - instruction: 'y$0 = mov $5'
+      results:
+        availableBefore: []
+        liveAfter: ['x$0', 'y$0']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0', 'x$0', 'y$0']
+    - instruction: 'jge i$0, $3, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0', 'x$0', 'y$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0', 'x$0', 'y$0']
+    - instruction: 't$0 = mov x$0'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0', 't$0', 'y$0']
+    - instruction: 'x$0 = mov y$0'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0', 't$0', 'x$0']
+    - instruction: 'y$0 = mov t$0'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0', 'x$0', 'y$0']
+    - instruction: '%v0 = add i$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'x$0', 'y$0']
+    - instruction: 'i$0 = mov %v0'
+      results:
+        availableBefore: ['$1 + i$0']
+        liveAfter: ['i$0', 'x$0', 'y$0']
+    - instruction: 'jlt i$0, $3, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['i$0', 'x$0', 'y$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['x$0']
+    - instruction: 'z$0 = mov x$0'
+      results:
+        availableBefore: []
+        liveAfter: ['z$0']
+    - instruction: 'ret z$0'
+      results:
+        availableBefore: []
+        liveAfter: []

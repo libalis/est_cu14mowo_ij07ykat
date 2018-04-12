@@ -1,0 +1,157 @@
+dataFlowResults:
+  funktion:
+    - instruction: '%v0 = mul x$0, x$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0']
+    - instruction: 'ret %v0'
+      results:
+        availableBefore: ['x$0 * x$0']
+        liveAfter: []
+  zeile:
+    - instruction: 'x$0 = mov start$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: 'jgt x$0, _end$0, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: '%v1 = call funktion(x$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', '_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: 'jlt %v1, schwelle$0, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: '%v2 = call writeChar($42)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', '_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: 'dummy$0 = mov %v2'
+      results:
+        availableBefore: []
+        liveAfter: ['_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: 'jmp L4'
+      results:
+        availableBefore: []
+        liveAfter: ['_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: '%v3 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', '_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: 'dummy$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: ['_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: ['_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: '%v4 = add x$0, step$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4', '_end$0', 'schwelle$0', 'step$0']
+    - instruction: 'x$0 = mov %v4'
+      results:
+        availableBefore: ['step$0 + x$0']
+        liveAfter: ['_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: 'jle x$0, _end$0, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['_end$0', 'schwelle$0', 'step$0', 'x$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v5 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5']
+    - instruction: 'ret %v5'
+      results:
+        availableBefore: []
+        liveAfter: []
+  zeichnen:
+    - instruction: '%v6 = sub x2$0, x1$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', 'spalten$0', 'x1$0', 'x2$0', 'y1$0', 'y2$0', 'zeilen$0']
+    - instruction: '%v7 = div %v6, spalten$0'
+      results:
+        availableBefore: ['x2$0 - x1$0']
+        liveAfter: ['%v7', 'x1$0', 'x2$0', 'y1$0', 'y2$0', 'zeilen$0']
+    - instruction: 'xstep$0 = mov %v7'
+      results:
+        availableBefore: ['%v6 / spalten$0', 'x2$0 - x1$0']
+        liveAfter: ['x1$0', 'x2$0', 'xstep$0', 'y1$0', 'y2$0', 'zeilen$0']
+    - instruction: '%v8 = sub y2$0, y1$0'
+      results:
+        availableBefore: ['%v6 / spalten$0', 'x2$0 - x1$0']
+        liveAfter: ['%v8', 'x1$0', 'x2$0', 'xstep$0', 'y1$0', 'y2$0', 'zeilen$0']
+    - instruction: '%v9 = div %v8, zeilen$0'
+      results:
+        availableBefore: ['%v6 / spalten$0', 'x2$0 - x1$0', 'y2$0 - y1$0']
+        liveAfter: ['%v9', 'x1$0', 'x2$0', 'xstep$0', 'y1$0', 'y2$0']
+    - instruction: 'ystep$0 = mov %v9'
+      results:
+        availableBefore: ['%v6 / spalten$0', '%v8 / zeilen$0', 'x2$0 - x1$0', 'y2$0 - y1$0']
+        liveAfter: ['x1$0', 'x2$0', 'xstep$0', 'y1$0', 'y2$0', 'ystep$0']
+    - instruction: 'y$0 = mov y2$0'
+      results:
+        availableBefore: ['%v6 / spalten$0', '%v8 / zeilen$0', 'x2$0 - x1$0', 'y2$0 - y1$0']
+        liveAfter: ['x1$0', 'x2$0', 'xstep$0', 'y$0', 'y1$0', 'ystep$0']
+    - instruction: 'jlt y$0, y1$0, L6'
+      results:
+        availableBefore: ['%v6 / spalten$0', '%v8 / zeilen$0', 'x2$0 - x1$0', 'y2$0 - y1$0']
+        liveAfter: ['x1$0', 'x2$0', 'xstep$0', 'y$0', 'y1$0', 'ystep$0']
+    - instruction: 'L5:'
+      results:
+        availableBefore: ['%v6 / spalten$0', '%v8 / zeilen$0', 'x2$0 - x1$0', 'y2$0 - y1$0']
+        liveAfter: ['x1$0', 'x2$0', 'xstep$0', 'y$0', 'y1$0', 'ystep$0']
+    - instruction: '%v10 = call zeile(x1$0, x2$0, xstep$0, y$0)'
+      results:
+        availableBefore: ['%v6 / spalten$0', '%v8 / zeilen$0', 'x2$0 - x1$0', 'y2$0 - y1$0']
+        liveAfter: ['%v10', 'x1$0', 'x2$0', 'xstep$0', 'y$0', 'y1$0', 'ystep$0']
+    - instruction: 'dummy$0 = mov %v10'
+      results:
+        availableBefore: ['%v6 / spalten$0', '%v8 / zeilen$0', 'x2$0 - x1$0', 'y2$0 - y1$0']
+        liveAfter: ['x1$0', 'x2$0', 'xstep$0', 'y$0', 'y1$0', 'ystep$0']
+    - instruction: '%v11 = sub y$0, ystep$0'
+      results:
+        availableBefore: ['%v6 / spalten$0', '%v8 / zeilen$0', 'x2$0 - x1$0', 'y2$0 - y1$0']
+        liveAfter: ['%v11', 'x1$0', 'x2$0', 'xstep$0', 'y1$0', 'ystep$0']
+    - instruction: 'y$0 = mov %v11'
+      results:
+        availableBefore: ['%v6 / spalten$0', '%v8 / zeilen$0', 'x2$0 - x1$0', 'y$0 - ystep$0', 'y2$0 - y1$0']
+        liveAfter: ['x1$0', 'x2$0', 'xstep$0', 'y$0', 'y1$0', 'ystep$0']
+    - instruction: 'jge y$0, y1$0, L5'
+      results:
+        availableBefore: ['%v6 / spalten$0', '%v8 / zeilen$0', 'x2$0 - x1$0', 'y2$0 - y1$0']
+        liveAfter: ['x1$0', 'x2$0', 'xstep$0', 'y$0', 'y1$0', 'ystep$0']
+    - instruction: 'L6:'
+      results:
+        availableBefore: ['%v6 / spalten$0', '%v8 / zeilen$0', 'x2$0 - x1$0', 'y2$0 - y1$0']
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: ['%v6 / spalten$0', '%v8 / zeilen$0', 'x2$0 - x1$0', 'y2$0 - y1$0']
+        liveAfter: []
+  main:
+    - instruction: '%v12 = call zeichnen($-2000, $2000, $64, $0, $4000000, $20)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12']
+    - instruction: 'ret %v12'
+      results:
+        availableBefore: []
+        liveAfter: []

@@ -1,0 +1,27 @@
+.func main : int
+  .local a$0 b$0 c$0 d$0 dummy$0 : int
+  .virt %v0 %v1 %v2 : int
+  .code
+      a$0 = mov $1
+      b$0 = mov $2
+      c$0 = mov $3
+      d$0 = mov $5
+      jne a$0, $1, L1
+      jne b$0, $3, L1
+      jne c$0, $4, L1
+      jne d$0, $3, L1
+      jne a$0, $2, L1
+      jne b$0, $4, L1
+      jne c$0, $5, L1
+      jne d$0, $1, L1
+      %v0 = call writeChar($65)
+      dummy$0 = mov %v0
+      jmp L2
+    L1:
+      %v1 = call writeChar($67)
+      dummy$0 = mov %v1
+    L2:
+      %v2 = call writeChar($10)
+      dummy$0 = mov %v2
+      ret $0
+

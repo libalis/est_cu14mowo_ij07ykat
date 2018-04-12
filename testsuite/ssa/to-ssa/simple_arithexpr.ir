@@ -1,0 +1,45 @@
+.func fak : int
+  .param n$0 : int
+  .virt %v0 %v1 %v2 : int
+  .code
+      jgt n$0, $1, L1
+      ret $1
+    L1:
+      %v1 = sub n$0, $1
+      %v0 = call fak(%v1)
+      %v2 = mul n$0, %v0
+      ret %v2
+
+.func dumm : int
+  .code
+      ret $123
+
+.func main : int
+  .local a$0 b$0 x$0 : int
+  .virt %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 %v20 : int
+  .code
+      a$0 = mov $1
+      b$0 = mov $3
+      %v3 = add a$0, b$0
+      %v4 = call fak($6)
+      %v5 = add %v4, $2
+      %v6 = mul %v5, $4
+      %v7 = add %v6, $5
+      %v8 = sub %v3, %v7
+      %v9 = call dumm()
+      %v10 = add %v8, %v9
+      x$0 = mov %v10
+      %v11 = call writeInt(x$0)
+      x$0 = mov %v11
+      %v12 = call writeChar($10)
+      x$0 = mov %v12
+      %v13 = add a$0, b$0
+      %v14 = call fak($14)
+      %v15 = add %v14, $2
+      %v16 = mul %v15, $4
+      %v17 = add %v16, $5
+      %v18 = sub %v13, %v17
+      %v19 = call dumm()
+      %v20 = add %v18, %v19
+      ret %v20
+

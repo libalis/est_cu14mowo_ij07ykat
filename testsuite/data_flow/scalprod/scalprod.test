@@ -1,0 +1,155 @@
+dataFlowResults:
+  skalarprod:
+    - instruction: 'sum$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim', 'sum$0']
+    - instruction: 'i$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim', 'i$0', 'sum$0']
+    - instruction: 'jge i$0, _dim, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim', 'i$0', 'sum$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim', 'i$0', 'sum$0']
+    - instruction: '%v0 = load _a[i$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '_a', '_b', '_dim', 'i$0', 'sum$0']
+    - instruction: '%v1 = load _b[i$0]'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', '%v1', '_a', '_b', '_dim', 'i$0', 'sum$0']
+    - instruction: '%v2 = mul %v0, %v1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', '_a', '_b', '_dim', 'i$0', 'sum$0']
+    - instruction: '%v3 = add sum$0, %v2'
+      results:
+        availableBefore: ['%v0 * %v1']
+        liveAfter: ['%v3', '_a', '_b', '_dim', 'i$0']
+    - instruction: 'sum$0 = mov %v3'
+      results:
+        availableBefore: ['%v0 * %v1', '%v2 + sum$0']
+        liveAfter: ['_a', '_b', '_dim', 'i$0', 'sum$0']
+    - instruction: '%v4 = add i$0, $1'
+      results:
+        availableBefore: ['%v0 * %v1']
+        liveAfter: ['%v4', '_a', '_b', '_dim', 'sum$0']
+    - instruction: 'i$0 = mov %v4'
+      results:
+        availableBefore: ['$1 + i$0', '%v0 * %v1']
+        liveAfter: ['_a', '_b', '_dim', 'i$0', 'sum$0']
+    - instruction: 'jlt i$0, _dim, L0'
+      results:
+        availableBefore: ['%v0 * %v1']
+        liveAfter: ['_a', '_b', '_dim', 'i$0', 'sum$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim', 'sum$0']
+    - instruction: 'ret sum$0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']
+  main:
+    - instruction: '_a[$0] = store $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: '_a[$1] = store $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: '_a[$2] = store $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: '_b[$0] = store $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: '_b[$1] = store $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: '_b[$2] = store $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b']
+    - instruction: '_dim = mov $7'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']
+    - instruction: '%v6 = call skalarprod()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6', '_a', '_b', '_dim']
+    - instruction: '%v5 = call writeInt(%v6)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5', '_a', '_b', '_dim']
+    - instruction: 'dummy$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']
+    - instruction: '%v7 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7', '_a', '_b', '_dim']
+    - instruction: 'dummy$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']
+    - instruction: '_b[$0] = store $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']
+    - instruction: '_b[$1] = store $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']
+    - instruction: '_b[$2] = store $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']
+    - instruction: '_b[$3] = store $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']
+    - instruction: '_b[$4] = store $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']
+    - instruction: '_b[$5] = store $3'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']
+    - instruction: '%v9 = call skalarprod()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9', '_a', '_b', '_dim']
+    - instruction: '%v8 = call writeInt(%v9)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8', '_a', '_b', '_dim']
+    - instruction: 'dummy$0 = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']
+    - instruction: '%v10 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10', '_a', '_b', '_dim']
+    - instruction: 'dummy$0 = mov %v10'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: ['_a', '_b', '_dim']

@@ -1,0 +1,107 @@
+expectedCFGs:
+  test1:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['EXIT']
+  test2child:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['B3', 'B4']
+      'B3': ['B3', 'B4']
+      'B4': ['B5', 'B8']
+      'B5': ['B6', 'B7']
+      'B6': ['B6', 'B7']
+      'B7': ['B5', 'B8']
+      'B8': ['EXIT']
+  test2:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['B3', 'B4']
+      'B3': ['B3', 'B4']
+      'B4': ['B5', 'B8']
+      'B5': ['B6', 'B7']
+      'B6': ['B6', 'B7']
+      'B7': ['B5', 'B8']
+      'B8': ['EXIT']
+  main:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['EXIT']
+expectedDomTrees:
+  test1:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        frontier: ['EXIT']
+    frontier: []
+  test2child:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        children:
+          - block: 'B3'
+            frontier: ['B3', 'B4']
+          - block: 'B4'
+            children:
+              - block: 'B5'
+                children:
+                  - block: 'B6'
+                    frontier: ['B6', 'B7']
+                  - block: 'B7'
+                    frontier: ['B5', 'B8']
+                frontier: ['B5', 'B8']
+              - block: 'B8'
+                frontier: ['EXIT']
+            frontier: ['EXIT']
+        frontier: ['EXIT']
+    frontier: []
+  test2:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        children:
+          - block: 'B3'
+            frontier: ['B3', 'B4']
+          - block: 'B4'
+            children:
+              - block: 'B5'
+                children:
+                  - block: 'B6'
+                    frontier: ['B6', 'B7']
+                  - block: 'B7'
+                    frontier: ['B5', 'B8']
+                frontier: ['B5', 'B8']
+              - block: 'B8'
+                frontier: ['EXIT']
+            frontier: ['EXIT']
+        frontier: ['EXIT']
+    frontier: []
+  main:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        frontier: ['EXIT']
+    frontier: []
+naturalLoops:
+  test1:
+  test2child:
+    - ['B3']
+    - ['B6']
+    - ['B5', 'B6', 'B7']
+  test2:
+    - ['B3']
+    - ['B6']
+    - ['B5', 'B6', 'B7']
+  main:

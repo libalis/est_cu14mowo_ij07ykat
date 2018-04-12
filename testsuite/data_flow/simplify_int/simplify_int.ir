@@ -1,0 +1,380 @@
+.global _max _min : int
+
+.func simplify0 : int
+  .code
+      ret $0
+
+.func simplify1 : int
+  .code
+      ret $17
+
+.func simplify2 : int
+  .code
+      ret $11
+
+.func simplify3 : int
+  .code
+      ret $6
+
+.func simplify4 : int
+  .code
+      ret $1
+
+.func simplify5 : int
+  .code
+      ret $6
+
+.func simplify5b : int
+  .code
+      ret $0
+
+.func simplify6 : int
+  .code
+      ret $4
+
+.func simplify7 : int
+  .code
+      ret $2
+
+.func simplify8 : int
+  .code
+      ret $2
+
+.func simplify9 : int
+  .code
+      ret $2
+
+.func simplify10 : int
+  .code
+      ret $4
+
+.func simplify11 : int
+  .code
+      ret $5
+
+.func simplify12 : int
+  .code
+      ret $2
+
+.func s01 : int
+  .code
+      ret $9223372036854775807
+
+.func s02 : int
+  .code
+      ret $-9223372036854775808
+
+.func s03 : int
+  .code
+      ret $-9223372036854775808
+
+.func s04 : int
+  .code
+      ret $9223372036854775807
+
+.func s05 : int
+  .code
+      ret $-1
+
+.func s06 : int
+  .code
+      ret $9223372036854775807
+
+.func s07 : int
+  .code
+      ret $9223372036854775807
+
+.func s08 : int
+  .code
+      ret $9223372036854775806
+
+.func s09 : int
+  .code
+      ret $0
+
+.func s10 : int
+  .code
+      ret $-9223372036854775808
+
+.func s11 : int
+  .code
+      ret $-9223372036854775808
+
+.func s12 : int
+  .code
+      ret $-9223372036854775808
+
+.func k01 : int
+  .code
+      ret _max
+
+.func k02 : int
+  .code
+      ret _min
+
+.func k03 : int
+  .virt %v0 : int
+  .code
+      %v0 = add _max, $1
+      ret %v0
+
+.func k04 : int
+  .virt %v1 : int
+  .code
+      %v1 = sub _min, $1
+      ret %v1
+
+.func k05 : int
+  .virt %v2 %v3 : int
+  .code
+      %v2 = mul _max, $2
+      %v3 = div %v2, $2
+      ret %v3
+
+.func k06 : int
+  .virt %v4 %v5 : int
+  .code
+      %v4 = add _max, $2
+      %v5 = sub %v4, $2
+      ret %v5
+
+.func k07 : int
+  .virt %v6 %v7 : int
+  .code
+      %v6 = sub _max, $2
+      %v7 = add %v6, $2
+      ret %v7
+
+.func k08 : int
+  .virt %v8 %v9 : int
+  .code
+      %v8 = div _max, $2
+      %v9 = mul %v8, $2
+      ret %v9
+
+.func k09 : int
+  .virt %v10 %v11 : int
+  .code
+      %v10 = mul _min, $2
+      %v11 = div %v10, $2
+      ret %v11
+
+.func k10 : int
+  .virt %v12 %v13 : int
+  .code
+      %v12 = add _min, $2
+      %v13 = sub %v12, $2
+      ret %v13
+
+.func k11 : int
+  .virt %v14 %v15 : int
+  .code
+      %v14 = sub _min, $2
+      %v15 = add %v14, $2
+      ret %v15
+
+.func k12 : int
+  .virt %v16 %v17 : int
+  .code
+      %v16 = div _min, $2
+      %v17 = mul %v16, $2
+      ret %v17
+
+.func main : int
+  .local d$0 : int
+  .virt %v18 %v19 %v20 %v21 %v22 %v23 %v24 %v25 %v26 %v27 %v28 %v29 %v30 %v31 %v32 %v33 %v34 %v35 %v36 %v37 %v38 %v39 %v40 %v41 %v42 %v43 %v44 %v45 %v46 %v47 %v48 %v49 %v50 %v51 %v52 %v53 %v54 %v55 %v56 %v57 %v58 %v59 %v60 %v61 %v62 %v63 %v64 %v65 %v66 %v67 %v68 %v69 %v70 %v71 %v72 %v73 %v74 %v75 %v76 %v77 %v78 %v79 %v80 %v81 %v82 %v83 %v84 %v85 %v86 %v87 %v88 %v89 %v90 %v91 %v92 %v93 %v94 %v95 %v96 %v97 %v98 %v99 %v100 %v101 %v102 %v103 %v104 %v105 %v106 %v107 %v108 %v109 %v110 %v111 %v112 %v113 %v114 %v115 %v116 %v117 %v118 %v119 %v120 %v121 %v122 %v123 %v124 %v125 %v126 %v127 %v128 %v129 %v130 %v131 : int
+  .code
+      _max = mov $9223372036854775807
+      _min = mov $-9223372036854775808
+      %v19 = call simplify0()
+      %v18 = call writeInt(%v19)
+      d$0 = mov %v18
+      %v20 = call writeChar($10)
+      d$0 = mov %v20
+      %v22 = call simplify1()
+      %v21 = call writeInt(%v22)
+      d$0 = mov %v21
+      %v23 = call writeChar($10)
+      d$0 = mov %v23
+      %v25 = call simplify2()
+      %v24 = call writeInt(%v25)
+      d$0 = mov %v24
+      %v26 = call writeChar($10)
+      d$0 = mov %v26
+      %v28 = call simplify3()
+      %v27 = call writeInt(%v28)
+      d$0 = mov %v27
+      %v29 = call writeChar($10)
+      d$0 = mov %v29
+      %v31 = call simplify4()
+      %v30 = call writeInt(%v31)
+      d$0 = mov %v30
+      %v32 = call writeChar($10)
+      d$0 = mov %v32
+      %v34 = call simplify5()
+      %v33 = call writeInt(%v34)
+      d$0 = mov %v33
+      %v35 = call writeChar($10)
+      d$0 = mov %v35
+      %v37 = call simplify5b()
+      %v36 = call writeInt(%v37)
+      d$0 = mov %v36
+      %v38 = call writeChar($10)
+      d$0 = mov %v38
+      %v40 = call simplify6()
+      %v39 = call writeInt(%v40)
+      d$0 = mov %v39
+      %v41 = call writeChar($10)
+      d$0 = mov %v41
+      %v43 = call simplify7()
+      %v42 = call writeInt(%v43)
+      d$0 = mov %v42
+      %v44 = call writeChar($10)
+      d$0 = mov %v44
+      %v46 = call simplify8()
+      %v45 = call writeInt(%v46)
+      d$0 = mov %v45
+      %v47 = call writeChar($10)
+      d$0 = mov %v47
+      %v49 = call simplify9()
+      %v48 = call writeInt(%v49)
+      d$0 = mov %v48
+      %v50 = call writeChar($10)
+      d$0 = mov %v50
+      %v52 = call simplify10()
+      %v51 = call writeInt(%v52)
+      d$0 = mov %v51
+      %v53 = call writeChar($10)
+      d$0 = mov %v53
+      %v55 = call simplify11()
+      %v54 = call writeInt(%v55)
+      d$0 = mov %v54
+      %v56 = call writeChar($10)
+      d$0 = mov %v56
+      %v58 = call simplify12()
+      %v57 = call writeInt(%v58)
+      d$0 = mov %v57
+      %v59 = call writeChar($10)
+      d$0 = mov %v59
+      %v61 = call s01()
+      %v60 = call writeInt(%v61)
+      d$0 = mov %v60
+      %v62 = call writeChar($32)
+      d$0 = mov %v62
+      %v64 = call k01()
+      %v63 = call writeInt(%v64)
+      d$0 = mov %v63
+      %v65 = call writeChar($10)
+      d$0 = mov %v65
+      %v67 = call s02()
+      %v66 = call writeInt(%v67)
+      d$0 = mov %v66
+      %v68 = call writeChar($32)
+      d$0 = mov %v68
+      %v70 = call k02()
+      %v69 = call writeInt(%v70)
+      d$0 = mov %v69
+      %v71 = call writeChar($10)
+      d$0 = mov %v71
+      %v73 = call s03()
+      %v72 = call writeInt(%v73)
+      d$0 = mov %v72
+      %v74 = call writeChar($32)
+      d$0 = mov %v74
+      %v76 = call k03()
+      %v75 = call writeInt(%v76)
+      d$0 = mov %v75
+      %v77 = call writeChar($10)
+      d$0 = mov %v77
+      %v79 = call s04()
+      %v78 = call writeInt(%v79)
+      d$0 = mov %v78
+      %v80 = call writeChar($32)
+      d$0 = mov %v80
+      %v82 = call k04()
+      %v81 = call writeInt(%v82)
+      d$0 = mov %v81
+      %v83 = call writeChar($10)
+      d$0 = mov %v83
+      %v85 = call s05()
+      %v84 = call writeInt(%v85)
+      d$0 = mov %v84
+      %v86 = call writeChar($32)
+      d$0 = mov %v86
+      %v88 = call k05()
+      %v87 = call writeInt(%v88)
+      d$0 = mov %v87
+      %v89 = call writeChar($10)
+      d$0 = mov %v89
+      %v91 = call s06()
+      %v90 = call writeInt(%v91)
+      d$0 = mov %v90
+      %v92 = call writeChar($32)
+      d$0 = mov %v92
+      %v94 = call k06()
+      %v93 = call writeInt(%v94)
+      d$0 = mov %v93
+      %v95 = call writeChar($10)
+      d$0 = mov %v95
+      %v97 = call s07()
+      %v96 = call writeInt(%v97)
+      d$0 = mov %v96
+      %v98 = call writeChar($32)
+      d$0 = mov %v98
+      %v100 = call k07()
+      %v99 = call writeInt(%v100)
+      d$0 = mov %v99
+      %v101 = call writeChar($10)
+      d$0 = mov %v101
+      %v103 = call s08()
+      %v102 = call writeInt(%v103)
+      d$0 = mov %v102
+      %v104 = call writeChar($32)
+      d$0 = mov %v104
+      %v106 = call k08()
+      %v105 = call writeInt(%v106)
+      d$0 = mov %v105
+      %v107 = call writeChar($10)
+      d$0 = mov %v107
+      %v109 = call s09()
+      %v108 = call writeInt(%v109)
+      d$0 = mov %v108
+      %v110 = call writeChar($32)
+      d$0 = mov %v110
+      %v112 = call k09()
+      %v111 = call writeInt(%v112)
+      d$0 = mov %v111
+      %v113 = call writeChar($10)
+      d$0 = mov %v113
+      %v115 = call s10()
+      %v114 = call writeInt(%v115)
+      d$0 = mov %v114
+      %v116 = call writeChar($32)
+      d$0 = mov %v116
+      %v118 = call k10()
+      %v117 = call writeInt(%v118)
+      d$0 = mov %v117
+      %v119 = call writeChar($10)
+      d$0 = mov %v119
+      %v121 = call s11()
+      %v120 = call writeInt(%v121)
+      d$0 = mov %v120
+      %v122 = call writeChar($32)
+      d$0 = mov %v122
+      %v124 = call k11()
+      %v123 = call writeInt(%v124)
+      d$0 = mov %v123
+      %v125 = call writeChar($10)
+      d$0 = mov %v125
+      %v127 = call s12()
+      %v126 = call writeInt(%v127)
+      d$0 = mov %v126
+      %v128 = call writeChar($32)
+      d$0 = mov %v128
+      %v130 = call k12()
+      %v129 = call writeInt(%v130)
+      d$0 = mov %v129
+      %v131 = call writeChar($10)
+      d$0 = mov %v131
+      ret $0
+

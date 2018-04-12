@@ -1,0 +1,175 @@
+dataFlowResults:
+  reader:
+    - instruction: 'number$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['number$0']
+    - instruction: 'r$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['number$0', 'r$0']
+    - instruction: 'jeq r$0, $10, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['number$0']
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: ['number$0']
+    - instruction: 'r$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['number$0']
+    - instruction: '%v0 = call readChar()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'number$0']
+    - instruction: 'r$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['number$0', 'r$0']
+    - instruction: 'jlt r$0, $48, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['number$0', 'r$0']
+    - instruction: 'jgt r$0, $57, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['number$0', 'r$0']
+    - instruction: '%v1 = mul number$0, $10'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'r$0']
+    - instruction: 'number$0 = mov %v1'
+      results:
+        availableBefore: ['$10 * number$0']
+        liveAfter: ['number$0', 'r$0']
+    - instruction: '%v2 = add number$0, r$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', 'r$0']
+    - instruction: '%v3 = sub %v2, $48'
+      results:
+        availableBefore: ['number$0 + r$0']
+        liveAfter: ['%v3', 'r$0']
+    - instruction: 'number$0 = mov %v3'
+      results:
+        availableBefore: ['%v2 - $48', 'number$0 + r$0']
+        liveAfter: ['number$0', 'r$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['number$0', 'r$0']
+    - instruction: 'jne r$0, $10, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['number$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['number$0']
+    - instruction: 'ret number$0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  main:
+    - instruction: '%v4 = call reader()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4']
+    - instruction: 'd$0 = mov %v4'
+      results:
+        availableBefore: []
+        liveAfter: ['d$0']
+    - instruction: '%v5 = call writeInt(d$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5']
+    - instruction: 'd$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v6 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6']
+    - instruction: 'd$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v7 = call reader()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7']
+    - instruction: 'd$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: ['d$0']
+    - instruction: '%v8 = call writeInt(d$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8']
+    - instruction: 'd$0 = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v9 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9']
+    - instruction: 'd$0 = mov %v9'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v10 = call reader()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10']
+    - instruction: 'd$0 = mov %v10'
+      results:
+        availableBefore: []
+        liveAfter: ['d$0']
+    - instruction: '%v11 = call writeInt(d$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v11']
+    - instruction: 'd$0 = mov %v11'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v12 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12']
+    - instruction: 'd$0 = mov %v12'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v13 = call reader()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13']
+    - instruction: 'd$0 = mov %v13'
+      results:
+        availableBefore: []
+        liveAfter: ['d$0']
+    - instruction: '%v14 = call writeInt(d$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14']
+    - instruction: 'd$0 = mov %v14'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v15 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v15']
+    - instruction: 'd$0 = mov %v15'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

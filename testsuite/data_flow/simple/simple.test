@@ -1,0 +1,260 @@
+dataFlowResults:
+  tester:
+    - instruction: 'jlt arg0$0, arg1$0, L1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  wt:
+    - instruction: 'jlt arg0$0, $0, L4'
+      results:
+        availableBefore: []
+        liveAfter: ['arg0$0']
+    - instruction: 'L3:'
+      results:
+        availableBefore: []
+        liveAfter: ['arg0$0']
+    - instruction: '%v0 = call writeInt(arg0$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'arg0$0']
+    - instruction: 'b$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['arg0$0']
+    - instruction: '%v1 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'arg0$0']
+    - instruction: 'b$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: ['arg0$0']
+    - instruction: '%v2 = sub arg0$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2']
+    - instruction: 'arg0$0 = mov %v2'
+      results:
+        availableBefore: ['arg0$0 - $1']
+        liveAfter: ['arg0$0']
+    - instruction: 'jge arg0$0, $0, L3'
+      results:
+        availableBefore: []
+        liveAfter: ['arg0$0']
+    - instruction: 'L4:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  main:
+    - instruction: '%v3 = call writeInt($123456)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3']
+    - instruction: 'a$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v4 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4']
+    - instruction: 'a$0 = mov %v4'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'a$0 = mov $8'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v5 = call writeInt(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5']
+    - instruction: 'a$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v6 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6']
+    - instruction: 'a$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'a$0 = mov $16'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v7 = call writeInt(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7']
+    - instruction: 'a$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v8 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8']
+    - instruction: 'a$0 = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'a$0 = mov $2'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v9 = call writeInt(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9']
+    - instruction: 'a$0 = mov %v9'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v10 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10']
+    - instruction: 'a$0 = mov %v10'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'a$0 = mov $2'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v11 = call writeInt(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v11']
+    - instruction: 'a$0 = mov %v11'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v12 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v12']
+    - instruction: 'a$0 = mov %v12'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v13 = call writeChar($45)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v13']
+    - instruction: 'a$0 = mov %v13'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v14 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14']
+    - instruction: 'a$0 = mov %v14'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v16 = call tester($5, $4)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v16']
+    - instruction: '%v15 = call writeInt(%v16)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v15']
+    - instruction: 'a$0 = mov %v15'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v17 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v17']
+    - instruction: 'a$0 = mov %v17'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v19 = call tester($4, $5)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v19']
+    - instruction: '%v18 = call writeInt(%v19)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v18']
+    - instruction: 'a$0 = mov %v18'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v20 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v20']
+    - instruction: 'a$0 = mov %v20'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v21 = call writeChar($45)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v21']
+    - instruction: 'a$0 = mov %v21'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v22 = call writeChar($45)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v22']
+    - instruction: 'a$0 = mov %v22'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v23 = call writeChar($45)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v23']
+    - instruction: 'a$0 = mov %v23'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v24 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v24']
+    - instruction: 'a$0 = mov %v24'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v25 = call wt($5)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v25']
+    - instruction: 'a$0 = mov %v25'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'ret a$0'
+      results:
+        availableBefore: []
+        liveAfter: []

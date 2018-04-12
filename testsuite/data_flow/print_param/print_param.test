@@ -1,0 +1,95 @@
+dataFlowResults:
+  fak:
+    - instruction: 'jgt n$0, $1, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['n$0']
+    - instruction: 'ret $1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['n$0']
+    - instruction: '%v1 = sub n$0, $1'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'n$0']
+    - instruction: '%v0 = call fak(%v1)'
+      results:
+        availableBefore: ['n$0 - $1']
+        liveAfter: ['%v0', 'n$0']
+    - instruction: '%v2 = mul n$0, %v0'
+      results:
+        availableBefore: ['n$0 - $1']
+        liveAfter: ['%v2']
+    - instruction: 'ret %v2'
+      results:
+        availableBefore: ['%v0 * n$0', 'n$0 - $1']
+        liveAfter: []
+  main:
+    - instruction: '%v3 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3']
+    - instruction: 'a$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v4 = call writeInt(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4']
+    - instruction: 'd$0 = mov %v4'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v5 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5']
+    - instruction: 'd$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v7 = call fak($6)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7']
+    - instruction: '%v6 = call writeInt(%v7)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6']
+    - instruction: 'd$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v8 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8']
+    - instruction: 'd$0 = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v9 = call writeInt($101)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9']
+    - instruction: 'd$0 = mov %v9'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v10 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10']
+    - instruction: 'd$0 = mov %v10'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

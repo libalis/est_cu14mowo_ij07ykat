@@ -1,0 +1,66 @@
+.global _rrr : int
+.global _arr2 : int[100]
+
+.func x : int
+  .code
+      ret $5
+
+.func y : int
+  .param a$0 : int
+  .virt %v0 : int
+  .code
+      %v0 = mul a$0, $2
+      ret %v0
+
+.func main : int
+  .local c$0 a$0 b$0 : int
+  .virt %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 : int
+  .code
+      a$0 = mov $0
+      jge a$0, $100, L1
+    L0:
+      _arr2[a$0] = store a$0
+      %v1 = call writeInt(a$0)
+      c$0 = mov %v1
+      %v2 = call writeChar($45)
+      c$0 = mov %v2
+      %v4 = load _arr2[a$0]
+      %v3 = call writeInt(%v4)
+      c$0 = mov %v3
+      %v5 = call writeChar($10)
+      c$0 = mov %v5
+      %v6 = add a$0, $1
+      a$0 = mov %v6
+      jlt a$0, $100, L0
+    L1:
+      %v7 = call writeChar($45)
+      c$0 = mov %v7
+      %v8 = call writeChar($45)
+      c$0 = mov %v8
+      %v9 = call writeChar($45)
+      c$0 = mov %v9
+      %v10 = call writeChar($45)
+      c$0 = mov %v10
+      %v11 = call writeChar($45)
+      c$0 = mov %v11
+      %v12 = call writeChar($10)
+      c$0 = mov %v12
+      a$0 = mov $0
+      jge a$0, $100, L3
+    L2:
+      %v14 = load _arr2[a$0]
+      %v13 = call writeInt(%v14)
+      c$0 = mov %v13
+      %v15 = call writeChar($10)
+      c$0 = mov %v15
+      %v16 = add a$0, $1
+      a$0 = mov %v16
+      jlt a$0, $100, L2
+    L3:
+      _rrr = mov $25
+      %v17 = call writeInt(_rrr)
+      c$0 = mov %v17
+      %v18 = call writeChar($10)
+      c$0 = mov %v18
+      ret $0
+

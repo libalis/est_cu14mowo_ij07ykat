@@ -1,0 +1,9 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>a$0 = mov $1<BR ALIGN="LEFT"/>b$0 = mov $2<BR ALIGN="LEFT"/>%v0 = add a$0, b$0<BR ALIGN="LEFT"/>%v1 = mul a$0, b$0<BR ALIGN="LEFT"/>%v2 = add %v0, %v1<BR ALIGN="LEFT"/>%v3 = div a$0, b$0<BR ALIGN="LEFT"/>%v4 = add %v2, %v3<BR ALIGN="LEFT"/>%v5 = div b$0, a$0<BR ALIGN="LEFT"/>%v6 = add %v4, %v5<BR ALIGN="LEFT"/>%v7 = mul a$0, b$0<BR ALIGN="LEFT"/>%v8 = div $1, %v7<BR ALIGN="LEFT"/>%v9 = add %v6, %v8<BR ALIGN="LEFT"/>f$0 = mov %v9<BR ALIGN="LEFT"/>ret f$0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b1;
+}

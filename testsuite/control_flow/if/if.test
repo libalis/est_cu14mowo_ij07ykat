@@ -1,0 +1,53 @@
+expectedCFGs:
+  main:
+    edges:
+      'ENTRY': ['EXIT', 'B2']
+      'EXIT': []
+      'B2': ['B3', 'B4']
+      'B3': ['B4', 'B5']
+      'B4': ['B5', 'B8']
+      'B5': ['B6', 'B7']
+      'B6': ['B5', 'B7']
+      'B7': ['B5', 'B8']
+      'B8': ['B9', 'B10']
+      'B9': ['EXIT']
+      'B10': ['B11', 'B12']
+      'B11': ['EXIT']
+      'B12': ['EXIT']
+expectedDomTrees:
+  main:
+    block: 'ENTRY'
+    children:
+      - block: 'EXIT'
+        frontier: []
+      - block: 'B2'
+        children:
+          - block: 'B3'
+            frontier: ['B4', 'B5']
+          - block: 'B4'
+            frontier: ['B5', 'B8']
+          - block: 'B5'
+            children:
+              - block: 'B6'
+                frontier: ['B5', 'B7']
+              - block: 'B7'
+                frontier: ['B5', 'B8']
+            frontier: ['B5', 'B8']
+          - block: 'B8'
+            children:
+              - block: 'B9'
+                frontier: ['EXIT']
+              - block: 'B10'
+                children:
+                  - block: 'B11'
+                    frontier: ['EXIT']
+                  - block: 'B12'
+                    frontier: ['EXIT']
+                frontier: ['EXIT']
+            frontier: ['EXIT']
+        frontier: ['EXIT']
+    frontier: []
+naturalLoops:
+  main:
+    - ['B5', 'B6']
+    - ['B5', 'B6', 'B7']

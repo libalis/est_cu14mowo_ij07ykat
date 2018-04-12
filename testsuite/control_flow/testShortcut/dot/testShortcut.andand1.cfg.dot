@@ -1,0 +1,20 @@
+digraph G {
+  node [fontname="Droid Sans Mono"];
+  b0 [shape=box, label=<<B>ENTRY</B><BR/>>];
+  b1 [shape=box, label=<<B>EXIT</B><BR/>>];
+  b2 [shape=box, label=<<B>B2</B><BR/>%v21 = call f(a$0)<BR ALIGN="LEFT"/>jne %v21, $1, L9<BR ALIGN="LEFT"/>>];
+  b3 [shape=box, label=<<B>B3</B><BR/>%v22 = call f(b$0)<BR ALIGN="LEFT"/>jne %v22, $1, L9<BR ALIGN="LEFT"/>>];
+  b4 [shape=box, label=<<B>B4</B><BR/>%v23 = call f(c$0)<BR ALIGN="LEFT"/>jne %v23, $1, L9<BR ALIGN="LEFT"/>>];
+  b5 [shape=box, label=<<B>B5</B><BR/>ret $1<BR ALIGN="LEFT"/>>];
+  b6 [shape=box, label=<<B>B6</B><BR/>L9:<BR ALIGN="LEFT"/>ret $0<BR ALIGN="LEFT"/>>];
+  b0 -> b1;
+  b0 -> b2;
+  b2 -> b3;
+  b2 -> b6;
+  b3 -> b4;
+  b3 -> b6;
+  b4 -> b5;
+  b4 -> b6;
+  b5 -> b1;
+  b6 -> b1;
+}

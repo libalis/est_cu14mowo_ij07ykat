@@ -1,0 +1,81 @@
+.func mywriteInt : int
+  .param number$0 : int
+  .local div$0 dummy$0 started$0 div$0_0 started$0_0 dummy$0_0 number$0_0 started$0_1 div$0_1 dummy$0_1 number$0_1 number$0_2 number$0_3 started$0_2 dummy$0_2 started$0_3 number$0_4 div$0_2 dummy$0_3 number$0_5 started$0_4 div$0_3 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v1_0 %v2_0 %v0_0 %v3_0 %v4_0 %v1_1 %v2_1 %v0_1 %v3_1 %v3_2 %v3_3 %v0_2 %v2_2 %v1_2 %v3_4 %v4_1 %v1_3 %v2_3 %v0_3 %v3_5 %v4_2 : int
+  .code
+      div$0_0 = mov $10000000
+      started$0_0 = mov $0
+      jle $10000000, $0, L1
+    L0:
+      %v1_0 = phi(%v1, %v1_2)
+      %v2_0 = phi(%v2, %v2_2)
+      %v0_0 = phi(%v0, %v0_2)
+      dummy$0_0 = phi(dummy$0, dummy$0_2)
+      number$0_0 = phi(number$0, number$0_4)
+      %v3_0 = phi(%v3, %v3_4)
+      started$0_1 = phi($0, started$0_3)
+      div$0_1 = phi($10000000, %v4_1)
+      %v4_0 = phi(%v4, %v4_1)
+      jle div$0_1, number$0_0, L2
+      jne started$0_1, $1, L3
+    L2:
+      %v1_1 = div number$0_0, div$0_1
+      %v2_1 = add %v1_1, $48
+      %v0_1 = call writeChar(%v2_1)
+      dummy$0_1 = mov %v0_1
+      jle number$0_0, div$0_1, L7
+    L6:
+      number$0_1 = phi(number$0_0, %v3_2)
+      %v3_1 = phi(%v3_0, %v3_2)
+      %v3_2 = sub number$0_1, div$0_1
+      number$0_2 = mov %v3_2
+      jgt %v3_2, div$0_1, L6
+    L7:
+      number$0_3 = phi(number$0_0, %v3_2)
+      %v3_3 = phi(%v3_0, %v3_2)
+      started$0_2 = mov $1
+    L3:
+      dummy$0_2 = phi(dummy$0_0, %v0_1)
+      %v0_2 = phi(%v0_0, %v0_1)
+      %v2_2 = phi(%v2_0, %v2_1)
+      %v1_2 = phi(%v1_0, %v1_1)
+      started$0_3 = phi(started$0_1, $1)
+      %v3_4 = phi(%v3_0, %v3_3)
+      number$0_4 = phi(number$0_0, number$0_3)
+      %v4_1 = div div$0_1, $10
+      div$0_2 = mov %v4_1
+      jgt %v4_1, $0, L0
+    L1:
+      %v1_3 = phi(%v1, %v1_2)
+      %v2_3 = phi(%v2, %v2_2)
+      %v0_3 = phi(%v0, %v0_2)
+      dummy$0_3 = phi(dummy$0, dummy$0_2)
+      number$0_5 = phi(number$0, number$0_4)
+      %v3_5 = phi(%v3, %v3_4)
+      started$0_4 = phi($0, started$0_3)
+      div$0_3 = phi($10000000, %v4_1)
+      %v4_2 = phi(%v4, %v4_1)
+      ret $0
+
+.func tester : int
+  .param axxx$0 : int
+  .local axxx$0_0 axxx$0_1 : int
+  .virt %v5 %v6 %v7 %v6_0 %v7_0 %v5_0 : int
+  .code
+      axxx$0_0 = mov $4
+      %v6_0 = add $4, $1
+      %v7_0 = add %v6_0, $48
+      %v5_0 = call writeChar(%v7_0)
+      axxx$0_1 = mov %v5_0
+      ret $0
+
+.func main : int
+  .local d$0 d$0_0 d$0_1 : int
+  .virt %v8 %v9 %v8_0 %v9_0 : int
+  .code
+      %v8_0 = call mywriteInt($86419754)
+      d$0_0 = mov %v8_0
+      %v9_0 = call writeChar($10)
+      d$0_1 = mov %v9_0
+      ret $0
+

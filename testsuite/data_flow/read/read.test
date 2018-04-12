@@ -1,0 +1,54 @@
+dataFlowResults:
+  main:
+    - instruction: '%v0 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0']
+    - instruction: 'a$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: '%v1 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1', 'a$0']
+    - instruction: 'b$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: '%v2 = call writeInt(a$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', 'b$0']
+    - instruction: 'd$0 = mov %v2'
+      results:
+        availableBefore: []
+        liveAfter: ['b$0']
+    - instruction: '%v3 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3', 'b$0']
+    - instruction: 'd$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: ['b$0']
+    - instruction: '%v4 = call writeInt(b$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4']
+    - instruction: 'd$0 = mov %v4'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v5 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5']
+    - instruction: 'd$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

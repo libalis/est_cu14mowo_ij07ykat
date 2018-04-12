@@ -1,0 +1,82 @@
+dataFlowResults:
+  main:
+    - instruction: 'a$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0']
+    - instruction: 'b$0 = mov $2'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0']
+    - instruction: 'c$0 = mov $3'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0']
+    - instruction: '%v0 = call readInt()'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'a$0', 'b$0', 'c$0']
+    - instruction: 'd$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: ['a$0', 'b$0', 'c$0', 'd$0']
+    - instruction: 'jeq a$0, $2, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['b$0', 'c$0', 'd$0']
+    - instruction: 'jeq b$0, $1, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['c$0', 'd$0']
+    - instruction: 'jeq c$0, $4, L0'
+      results:
+        availableBefore: []
+        liveAfter: ['d$0']
+    - instruction: 'jne d$0, $3, L1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v1 = call writeInt($1)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1']
+    - instruction: 'd$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'jmp L2'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v2 = call writeInt($2)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2']
+    - instruction: 'd$0 = mov %v2'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L2:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v3 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3']
+    - instruction: 'd$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

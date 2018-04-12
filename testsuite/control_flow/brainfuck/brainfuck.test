@@ -3,38 +3,37 @@ expectedCFGs:
     edges:
       'ENTRY': ['EXIT', 'B2']
       'EXIT': []
-      'B2': ['B10']
+      'B2': ['B3', 'B10']
       'B3': ['B4', 'B5']
       'B4': ['B5']
       'B5': ['B6', 'B9']
       'B6': ['B7', 'B8']
       'B7': ['EXIT']
       'B8': ['B9']
-      'B9': ['B10']
-      'B10': ['B3', 'B11']
-      'B11': ['EXIT']
+      'B9': ['B3', 'B10']
+      'B10': ['EXIT']
   readInput:
     edges:
       'ENTRY': ['EXIT', 'B2']
       'EXIT': []
-      'B2': ['B6']
-      'B3': ['B4', 'B5']
-      'B4': ['B5']
-      'B5': ['B6']
-      'B6': ['B7', 'B9']
-      'B7': ['B8', 'B9']
-      'B8': ['B3', 'B9']
-      'B9': ['B13']
-      'B10': ['B11', 'B12']
-      'B11': ['B12']
+      'B2': ['B3', 'B10']
+      'B3': ['B4', 'B10']
+      'B4': ['B5', 'B10']
+      'B5': ['B6', 'B7']
+      'B6': ['B7']
+      'B7': ['B8', 'B10']
+      'B8': ['B9', 'B10']
+      'B9': ['B5', 'B10']
+      'B10': ['B11', 'B14']
+      'B11': ['B12', 'B13']
       'B12': ['B13']
-      'B13': ['B10', 'B14']
+      'B13': ['B11', 'B14']
       'B14': ['EXIT']
   run:
     edges:
       'ENTRY': ['EXIT', 'B2']
       'EXIT': []
-      'B2': ['B33']
+      'B2': ['B3', 'B34']
       'B3': ['B4', 'B5']
       'B4': ['B33']
       'B5': ['B6', 'B7']
@@ -80,28 +79,25 @@ expectedDomTrees:
         frontier: []
       - block: 'B2'
         children:
-          - block: 'B10'
+          - block: 'B3'
             children:
-              - block: 'B3'
+              - block: 'B4'
+                frontier: ['B5']
+              - block: 'B5'
                 children:
-                  - block: 'B4'
-                    frontier: ['B5']
-                  - block: 'B5'
+                  - block: 'B6'
                     children:
-                      - block: 'B6'
-                        children:
-                          - block: 'B7'
-                            frontier: ['EXIT']
-                          - block: 'B8'
-                            frontier: ['B9']
-                        frontier: ['EXIT', 'B9']
-                      - block: 'B9'
-                        frontier: ['B10']
-                    frontier: ['EXIT', 'B10']
-                frontier: ['EXIT', 'B10']
-              - block: 'B11'
-                frontier: ['EXIT']
-            frontier: ['EXIT', 'B10']
+                      - block: 'B7'
+                        frontier: ['EXIT']
+                      - block: 'B8'
+                        frontier: ['B9']
+                    frontier: ['EXIT', 'B9']
+                  - block: 'B9'
+                    frontier: ['B3', 'B10']
+                frontier: ['EXIT', 'B3', 'B10']
+            frontier: ['EXIT', 'B3', 'B10']
+          - block: 'B10'
+            frontier: ['EXIT']
         frontier: ['EXIT']
     frontier: []
   readInput:
@@ -111,37 +107,37 @@ expectedDomTrees:
         frontier: []
       - block: 'B2'
         children:
-          - block: 'B6'
+          - block: 'B3'
             children:
-              - block: 'B7'
+              - block: 'B4'
                 children:
-                  - block: 'B8'
+                  - block: 'B5'
                     children:
-                      - block: 'B3'
+                      - block: 'B6'
+                        frontier: ['B7']
+                      - block: 'B7'
                         children:
-                          - block: 'B4'
-                            frontier: ['B5']
-                          - block: 'B5'
-                            frontier: ['B6']
-                        frontier: ['B6']
-                    frontier: ['B6', 'B9']
-                frontier: ['B6', 'B9']
-              - block: 'B9'
+                          - block: 'B8'
+                            children:
+                              - block: 'B9'
+                                frontier: ['B5', 'B10']
+                            frontier: ['B5', 'B10']
+                        frontier: ['B5', 'B10']
+                    frontier: ['B5', 'B10']
+                frontier: ['B10']
+            frontier: ['B10']
+          - block: 'B10'
+            children:
+              - block: 'B11'
                 children:
+                  - block: 'B12'
+                    frontier: ['B13']
                   - block: 'B13'
-                    children:
-                      - block: 'B10'
-                        children:
-                          - block: 'B11'
-                            frontier: ['B12']
-                          - block: 'B12'
-                            frontier: ['B13']
-                        frontier: ['B13']
-                      - block: 'B14'
-                        frontier: ['EXIT']
-                    frontier: ['EXIT', 'B13']
+                    frontier: ['B11', 'B14']
+                frontier: ['B11', 'B14']
+              - block: 'B14'
                 frontier: ['EXIT']
-            frontier: ['EXIT', 'B6']
+            frontier: ['EXIT']
         frontier: ['EXIT']
     frontier: []
   run:
@@ -151,73 +147,70 @@ expectedDomTrees:
         frontier: []
       - block: 'B2'
         children:
-          - block: 'B33'
+          - block: 'B3'
             children:
-              - block: 'B3'
+              - block: 'B4'
+                frontier: ['B33']
+              - block: 'B5'
                 children:
-                  - block: 'B4'
+                  - block: 'B6'
                     frontier: ['B33']
-                  - block: 'B5'
+                  - block: 'B7'
                     children:
-                      - block: 'B6'
-                        frontier: ['B33']
-                      - block: 'B7'
+                      - block: 'B8'
                         children:
-                          - block: 'B8'
+                          - block: 'B9'
+                            frontier: ['B10']
+                          - block: 'B10'
+                            frontier: ['B33']
+                        frontier: ['B33']
+                      - block: 'B11'
+                        children:
+                          - block: 'B12'
                             children:
-                              - block: 'B9'
-                                frontier: ['B10']
-                              - block: 'B10'
+                              - block: 'B13'
+                                frontier: ['B14']
+                              - block: 'B14'
                                 frontier: ['B33']
                             frontier: ['B33']
-                          - block: 'B11'
+                          - block: 'B15'
                             children:
-                              - block: 'B12'
+                              - block: 'B16'
                                 children:
-                                  - block: 'B13'
-                                    frontier: ['B14']
-                                  - block: 'B14'
+                                  - block: 'B17'
+                                    frontier: ['B19']
+                                  - block: 'B18'
+                                    frontier: ['B19']
+                                  - block: 'B19'
                                     frontier: ['B33']
                                 frontier: ['B33']
-                              - block: 'B15'
+                              - block: 'B20'
                                 children:
-                                  - block: 'B16'
+                                  - block: 'B21'
                                     children:
-                                      - block: 'B17'
-                                        frontier: ['B19']
-                                      - block: 'B18'
-                                        frontier: ['B19']
-                                      - block: 'B19'
+                                      - block: 'B22'
+                                        frontier: ['B24']
+                                      - block: 'B23'
+                                        frontier: ['B24']
+                                      - block: 'B24'
                                         frontier: ['B33']
                                     frontier: ['B33']
-                                  - block: 'B20'
+                                  - block: 'B25'
                                     children:
-                                      - block: 'B21'
+                                      - block: 'B26'
                                         children:
-                                          - block: 'B22'
-                                            frontier: ['B24']
-                                          - block: 'B23'
-                                            frontier: ['B24']
-                                          - block: 'B24'
+                                          - block: 'B27'
+                                            frontier: ['B29']
+                                          - block: 'B28'
+                                            frontier: ['B29']
+                                          - block: 'B29'
                                             frontier: ['B33']
                                         frontier: ['B33']
-                                      - block: 'B25'
+                                      - block: 'B30'
                                         children:
-                                          - block: 'B26'
-                                            children:
-                                              - block: 'B27'
-                                                frontier: ['B29']
-                                              - block: 'B28'
-                                                frontier: ['B29']
-                                              - block: 'B29'
-                                                frontier: ['B33']
+                                          - block: 'B31'
                                             frontier: ['B33']
-                                          - block: 'B30'
-                                            children:
-                                              - block: 'B31'
-                                                frontier: ['B33']
-                                              - block: 'B32'
-                                                frontier: ['B33']
+                                          - block: 'B32'
                                             frontier: ['B33']
                                         frontier: ['B33']
                                     frontier: ['B33']
@@ -226,9 +219,11 @@ expectedDomTrees:
                         frontier: ['B33']
                     frontier: ['B33']
                 frontier: ['B33']
-              - block: 'B34'
-                frontier: ['EXIT']
-            frontier: ['EXIT', 'B33']
+              - block: 'B33'
+                frontier: ['B3', 'B34']
+            frontier: ['B3', 'B34']
+          - block: 'B34'
+            frontier: ['EXIT']
         frontier: ['EXIT']
     frontier: []
   main:
@@ -241,18 +236,10 @@ expectedDomTrees:
     frontier: []
 naturalLoops:
   searchEnd:
-    - ['B3', 'B4', 'B5', 'B6', 'B8', 'B9', 'B10']
+    - ['B3', 'B4', 'B5', 'B6', 'B8', 'B9']
   readInput:
-    - ['B3', 'B4', 'B5', 'B6', 'B7', 'B8']
-    - ['B10', 'B11', 'B12', 'B13']
+    - ['B5', 'B6', 'B7', 'B8', 'B9']
+    - ['B11', 'B12', 'B13']
   run:
-    - ['B3', 'B4', 'B33']
-    - ['B3', 'B5', 'B6', 'B33']
-    - ['B3', 'B5', 'B7', 'B8', 'B9', 'B10', 'B33']
-    - ['B3', 'B5', 'B7', 'B11', 'B12', 'B13', 'B14', 'B33']
-    - ['B3', 'B5', 'B7', 'B11', 'B15', 'B16', 'B17', 'B18', 'B19', 'B33']
-    - ['B3', 'B5', 'B7', 'B11', 'B15', 'B20', 'B21', 'B22', 'B23', 'B24', 'B33']
-    - ['B3', 'B5', 'B7', 'B11', 'B15', 'B20', 'B25', 'B26', 'B27', 'B28', 'B29', 'B33']
-    - ['B3', 'B5', 'B7', 'B11', 'B15', 'B20', 'B25', 'B30', 'B31', 'B33']
-    - ['B3', 'B5', 'B7', 'B11', 'B15', 'B20', 'B25', 'B30', 'B32', 'B33']
+    - ['B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'B12', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'B20', 'B21', 'B22', 'B23', 'B24', 'B25', 'B26', 'B27', 'B28', 'B29', 'B30', 'B31', 'B32', 'B33']
   main:

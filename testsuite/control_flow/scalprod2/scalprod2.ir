@@ -1,0 +1,53 @@
+.global _dim : int
+.global _a _b : int[10]
+
+.func skalarprod : int
+  .local sum$0 i$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 : int
+  .code
+      sum$0 = mov $0
+      i$0 = mov $0
+      jge i$0, _dim, L1
+    L0:
+      %v0 = load _a[i$0]
+      %v1 = load _b[i$0]
+      %v2 = mul %v0, %v1
+      %v3 = add sum$0, %v2
+      sum$0 = mov %v3
+      %v4 = add i$0, $1
+      i$0 = mov %v4
+      jlt i$0, _dim, L0
+    L1:
+      ret sum$0
+
+.func main : int
+  .local dummy$0 : int
+  .virt %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 : int
+  .code
+      %v5 = call readInt()
+      _dim = mov %v5
+      dummy$0 = mov $0
+      jge dummy$0, _dim, L3
+    L2:
+      %v6 = call readInt()
+      _a[dummy$0] = store %v6
+      %v7 = add dummy$0, $1
+      dummy$0 = mov %v7
+      jlt dummy$0, _dim, L2
+    L3:
+      dummy$0 = mov $0
+      jge dummy$0, _dim, L5
+    L4:
+      %v8 = call readInt()
+      _b[dummy$0] = store %v8
+      %v9 = add dummy$0, $1
+      dummy$0 = mov %v9
+      jlt dummy$0, _dim, L4
+    L5:
+      %v11 = call skalarprod()
+      %v10 = call writeInt(%v11)
+      dummy$0 = mov %v10
+      %v12 = call writeChar($10)
+      dummy$0 = mov %v12
+      ret $0
+

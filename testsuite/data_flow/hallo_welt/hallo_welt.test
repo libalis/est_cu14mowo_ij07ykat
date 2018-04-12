@@ -1,0 +1,102 @@
+dataFlowResults:
+  main:
+    - instruction: '%v0 = call writeChar($72)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0']
+    - instruction: 'd$0 = mov %v0'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v1 = call writeChar($97)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v1']
+    - instruction: 'd$0 = mov %v1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v2 = call writeChar($108)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2']
+    - instruction: 'd$0 = mov %v2'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v3 = call writeChar($108)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3']
+    - instruction: 'd$0 = mov %v3'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v4 = call writeChar($111)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v4']
+    - instruction: 'd$0 = mov %v4'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v5 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v5']
+    - instruction: 'd$0 = mov %v5'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v6 = call writeChar($87)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v6']
+    - instruction: 'd$0 = mov %v6'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v7 = call writeChar($101)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v7']
+    - instruction: 'd$0 = mov %v7'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v8 = call writeChar($108)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v8']
+    - instruction: 'd$0 = mov %v8'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v9 = call writeChar($116)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v9']
+    - instruction: 'd$0 = mov %v9'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v10 = call writeChar($33)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10']
+    - instruction: 'd$0 = mov %v10'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v11 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v11']
+    - instruction: 'd$0 = mov %v11'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

@@ -1,0 +1,53 @@
+.func reader : int
+  .local d$0 r$0 number$0 : int
+  .virt %v0 %v1 %v2 %v3 : int
+  .code
+      number$0 = mov $0
+      r$0 = mov $0
+      jeq r$0, $10, L1
+    L0:
+      r$0 = mov $0
+      %v0 = call readChar()
+      r$0 = mov %v0
+      jlt r$0, $48, L3
+      jgt r$0, $57, L3
+      %v1 = mul number$0, $10
+      number$0 = mov %v1
+      %v2 = add number$0, r$0
+      %v3 = sub %v2, $48
+      number$0 = mov %v3
+    L3:
+      jne r$0, $10, L0
+    L1:
+      ret number$0
+
+.func main : int
+  .local d$0 e$0 : int
+  .virt %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 : int
+  .code
+      %v4 = call reader()
+      d$0 = mov %v4
+      %v5 = call writeInt(d$0)
+      d$0 = mov %v5
+      %v6 = call writeChar($10)
+      d$0 = mov %v6
+      %v7 = call reader()
+      d$0 = mov %v7
+      %v8 = call writeInt(d$0)
+      d$0 = mov %v8
+      %v9 = call writeChar($10)
+      d$0 = mov %v9
+      %v10 = call reader()
+      d$0 = mov %v10
+      %v11 = call writeInt(d$0)
+      d$0 = mov %v11
+      %v12 = call writeChar($10)
+      d$0 = mov %v12
+      %v13 = call reader()
+      d$0 = mov %v13
+      %v14 = call writeInt(d$0)
+      d$0 = mov %v14
+      %v15 = call writeChar($10)
+      d$0 = mov %v15
+      ret $0
+

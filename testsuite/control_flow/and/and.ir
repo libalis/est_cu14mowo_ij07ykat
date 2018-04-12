@@ -1,0 +1,25 @@
+.func main : int
+  .local a$0 b$0 c$0 d$0 : int
+  .virt %v0 %v1 %v2 %v3 : int
+  .code
+      a$0 = mov $1
+      b$0 = mov $2
+      c$0 = mov $3
+      %v0 = call readInt()
+      d$0 = mov %v0
+      jeq a$0, $2, L0
+      jeq b$0, $1, L0
+      jeq c$0, $4, L0
+      jne d$0, $3, L1
+    L0:
+      %v1 = call writeInt($1)
+      d$0 = mov %v1
+      jmp L2
+    L1:
+      %v2 = call writeInt($2)
+      d$0 = mov %v2
+    L2:
+      %v3 = call writeChar($10)
+      d$0 = mov %v3
+      ret $0
+

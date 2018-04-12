@@ -1,0 +1,40 @@
+.func f : int
+  .param a$0 : int
+  .param b$0 : int
+  .local x$0 : int
+  .virt %v0 %v1 %v2 %v3 : int
+  .code
+      %v0 = call writeInt(a$0)
+      x$0 = mov %v0
+      %v1 = call writeChar($32)
+      x$0 = mov %v1
+      %v2 = call writeInt(b$0)
+      x$0 = mov %v2
+      %v3 = call writeChar($10)
+      x$0 = mov %v3
+      ret $0
+
+.func f2 : int
+  .local x$0 : int
+  .virt %v4 %v5 %v6 : int
+  .code
+      %v4 = call writeChar($102)
+      x$0 = mov %v4
+      %v5 = call writeChar($50)
+      x$0 = mov %v5
+      %v6 = call writeChar($10)
+      x$0 = mov %v6
+      ret $1
+
+.func main : int
+  .local a$0 : int
+  .virt %v7 %v8 %v9 : int
+  .code
+      %v7 = call f2()
+      a$0 = mov %v7
+      %v8 = call f($2, $4)
+      a$0 = mov %v8
+      %v9 = call f($1, $2)
+      a$0 = mov %v9
+      ret a$0
+

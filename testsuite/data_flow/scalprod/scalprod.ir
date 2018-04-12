@@ -1,0 +1,51 @@
+.global _dim : int
+.global _a _b : int[10]
+
+.func skalarprod : int
+  .local sum$0 i$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 : int
+  .code
+      sum$0 = mov $0
+      i$0 = mov $0
+      jge i$0, _dim, L1
+    L0:
+      %v0 = load _a[i$0]
+      %v1 = load _b[i$0]
+      %v2 = mul %v0, %v1
+      %v3 = add sum$0, %v2
+      sum$0 = mov %v3
+      %v4 = add i$0, $1
+      i$0 = mov %v4
+      jlt i$0, _dim, L0
+    L1:
+      ret sum$0
+
+.func main : int
+  .local dummy$0 : int
+  .virt %v5 %v6 %v7 %v8 %v9 %v10 : int
+  .code
+      _a[$0] = store $3
+      _a[$1] = store $3
+      _a[$2] = store $3
+      _b[$0] = store $3
+      _b[$1] = store $3
+      _b[$2] = store $3
+      _dim = mov $7
+      %v6 = call skalarprod()
+      %v5 = call writeInt(%v6)
+      dummy$0 = mov %v5
+      %v7 = call writeChar($10)
+      dummy$0 = mov %v7
+      _b[$0] = store $0
+      _b[$1] = store $0
+      _b[$2] = store $0
+      _b[$3] = store $3
+      _b[$4] = store $3
+      _b[$5] = store $3
+      %v9 = call skalarprod()
+      %v8 = call writeInt(%v9)
+      dummy$0 = mov %v8
+      %v10 = call writeChar($10)
+      dummy$0 = mov %v10
+      ret $0
+

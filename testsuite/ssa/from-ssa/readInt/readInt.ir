@@ -1,0 +1,69 @@
+.func reader : int
+  .local d$0 r$0 number$0 number$0_0 r$0_0 r$0_1 number$0_1 r$0_2 r$0_3 number$0_2 number$0_3 number$0_4 r$0_4 number$0_5 : int
+  .virt %v0 %v1 %v2 %v3 %v0_0 %v1_0 %v2_0 %v3_0 %v0_1 %v1_1 %v2_1 %v3_1 %v3_2 %v2_2 %v1_2 %v0_2 %v1_3 %v2_3 %v3_3 : int
+  .code
+      number$0_0 = mov $0
+      r$0_0 = mov $0
+      jeq $0, $10, L1
+    L0:
+      %v0_0 = phi(%v0, %v0_1)
+      r$0_1 = phi($0, %v0_1)
+      %v1_0 = phi(%v1, %v1_2)
+      number$0_1 = phi($0, number$0_4)
+      %v2_0 = phi(%v2, %v2_2)
+      %v3_0 = phi(%v3, %v3_2)
+      r$0_2 = mov $0
+      %v0_1 = call readChar()
+      r$0_3 = mov %v0_1
+      jlt %v0_1, $48, L3
+      jgt %v0_1, $57, L3
+      %v1_1 = mul number$0_1, $10
+      number$0_2 = mov %v1_1
+      %v2_1 = add %v1_1, %v0_1
+      %v3_1 = sub %v2_1, $48
+      number$0_3 = mov %v3_1
+    L3:
+      %v3_2 = phi(%v3_0, %v3_0, %v3_1)
+      %v2_2 = phi(%v2_0, %v2_0, %v2_1)
+      number$0_4 = phi(number$0_1, number$0_1, %v3_1)
+      %v1_2 = phi(%v1_0, %v1_0, %v1_1)
+      jne %v0_1, $10, L0
+    L1:
+      %v0_2 = phi(%v0, %v0_1)
+      r$0_4 = phi($0, %v0_1)
+      %v1_3 = phi(%v1, %v1_2)
+      number$0_5 = phi($0, number$0_4)
+      %v2_3 = phi(%v2, %v2_2)
+      %v3_3 = phi(%v3, %v3_2)
+      ret number$0_5
+
+.func main : int
+  .local d$0 e$0 d$0_0 d$0_1 d$0_2 d$0_3 d$0_4 d$0_5 d$0_6 d$0_7 d$0_8 d$0_9 d$0_10 d$0_11 : int
+  .virt %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v4_0 %v5_0 %v6_0 %v7_0 %v8_0 %v9_0 %v10_0 %v11_0 %v12_0 %v13_0 %v14_0 %v15_0 : int
+  .code
+      %v4_0 = call reader()
+      d$0_0 = mov %v4_0
+      %v5_0 = call writeInt(%v4_0)
+      d$0_1 = mov %v5_0
+      %v6_0 = call writeChar($10)
+      d$0_2 = mov %v6_0
+      %v7_0 = call reader()
+      d$0_3 = mov %v7_0
+      %v8_0 = call writeInt(%v7_0)
+      d$0_4 = mov %v8_0
+      %v9_0 = call writeChar($10)
+      d$0_5 = mov %v9_0
+      %v10_0 = call reader()
+      d$0_6 = mov %v10_0
+      %v11_0 = call writeInt(%v10_0)
+      d$0_7 = mov %v11_0
+      %v12_0 = call writeChar($10)
+      d$0_8 = mov %v12_0
+      %v13_0 = call reader()
+      d$0_9 = mov %v13_0
+      %v14_0 = call writeInt(%v13_0)
+      d$0_10 = mov %v14_0
+      %v15_0 = call writeChar($10)
+      d$0_11 = mov %v15_0
+      ret $0
+

@@ -1,0 +1,23 @@
+.func foo
+  .param p1$0 : int
+  .param p2$0 : int
+  .virt %v0 %v1 %v2 %v3 : int
+  .code
+      %v0 = call writeInt(p1$0)
+      %v1 = call writeChar($10)
+      %v2 = call writeInt(p2$0)
+      %v3 = call writeChar($10)
+      ret
+
+.func bar
+  .param p1$0 : int
+  .param p2$0 : int
+  .code
+      call foo(p2$0, p1$0)
+      ret
+
+.func main : int
+  .code
+      call bar($3, $13)
+      ret $0
+
