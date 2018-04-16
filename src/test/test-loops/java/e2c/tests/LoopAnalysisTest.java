@@ -85,7 +85,7 @@ public final class LoopAnalysisTest {
    */
   @Test
   public final void testDominanceAnalysis() throws Throwable {
-    assertTrue("dominance analysis not implemented (or registered) yet",
+    assertTrue("loop analysis not implemented (or registered) yet",
         Optimizer.hasOptimizationPass(PASS_NAME_LOOP_ANALYSIS));
 
     final File fileCode = TestUtil.getResourceFile(this.resourceNameInputFile);
