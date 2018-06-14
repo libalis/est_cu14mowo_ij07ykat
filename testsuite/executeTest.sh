@@ -41,8 +41,18 @@ if [ ! -d "$testDir" ] ; then
   exit 1
 fi
 
+# check if we should use e2c to compile .e2 files or e2as to compile ir files.
+if [[ "$sourceProgram" == *.e2 ]] ; then
+  compileScript="e2c"
+elif [[ "$sourceProgram" == *.ir ]] ; then
+  compileScript="e2as"
+else
+  print_error "$sourceProgram: unknown fileending, only .e2 and .ir are supported"
+  exit 1
+fi
+
 # compile the program
-$rootDirectory/../../e2c "$sourceProgram" -o "$targetFile" $options $COMPILER_OPTIONS 2>&1 || \
+$rootDirectory/../$compileScript "$sourceProgram" -o "$targetFile" $options $COMPILER_OPTIONS 2>&1 || \
 {
   print_error "compilation failed"
   exit 1
