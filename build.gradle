@@ -186,64 +186,63 @@ task milestone4(type : Test) {
   classpath = sourceSets.milestone4.runtimeClasspath
 }
 
-// helperfunction to create dynamic tasks for executable and ir test program
-// find all test programs with fileEnding in directory pathToProgram first
-// and creates test_(testPrefix_)_basename[testnum]
-// finds all test programs first
+// helper function to create dynamic tasks for '.e2' and '.ir' test programs;
+// finds all test programs with 'fileEnding' in directory 'pathToProgram' first
+// and then creates 'test_(testPrefix_)_basename[<input number>]' for each test case
 ext.createTasksForProgram = { pathToProgram, fileEnding, testPrefix ->
 
-	(new FileNameFinder().getFileNames(pathToProgram, "**/*.${fileEnding}")).each {
-	  def sourceFile = new File(it)
-	  def targetFile = new File(it.replaceFirst(".${fileEnding}\$", '.exe'))
-	  def baseName = sourceFile.getName().replaceFirst(".${fileEnding}\$", '')
+  (new FileNameFinder().getFileNames(pathToProgram, "**/*.${fileEnding}")).each {
+    def sourceFile = new File(it)
+    def targetFile = new File(it.replaceFirst(".${fileEnding}\$", '.exe'))
+    def baseName = sourceFile.getName().replaceFirst(".${fileEnding}\$", '')
 
-	  // find all tests for the test program
-	  (new FileNameFinder().getFileNames(sourceFile.getParent(), '**/input')).each {
-		def testName = (new File(new File(it).getParent())).getName()
+    // find all tests for the test program
+    (new FileNameFinder().getFileNames(sourceFile.getParent(), '**/input')).each {
+      def testName = (new File(new File(it).getParent())).getName()
 
-		if(!testPrefix.isEmpty() && !testPrefix.endsWith("_")){
-			testPrefix += "_"
-		}
+      if(!testPrefix.isEmpty() && !testPrefix.endsWith("_")){
+        testPrefix += "_"
+      }
 
-		// create two tasks per test case: one with optimizations switched off (but with a possibility
-		// to select specific optimization passes) and one with optimizations switched on
+      // create two tasks per test case: one with optimizations switched off (but with a possibility
+      // to select specific optimization passes) and one with optimizations switched on
 
-		// optimizations switched OFF
-		task "test_${testPrefix}${baseName}[${testName}]"(type : Exec) {
-		  // specify input/output of the task to only execute the task if something changed
-		  inputs.files(jar.getOutputs(), new File('runtime_library/'))
-		  // this ensures that tests are executed again if properties change...
-		  outputs.upToDateWhen { false }
+      // optimizations switched OFF
+      task "test_${testPrefix}${baseName}[${testName}]"(type : Exec) {
+        // specify input/output of the task to only execute the task if something changed
+        inputs.files(jar.getOutputs(), new File('runtime_library/'))
+        // this ensures that tests are executed again if properties change...
+        outputs.upToDateWhen { false }
 
-		  // 'asses' is not some vulgar slang but Gradle uses '-P' to specify additional properties via
-		  // command line, i.e., you can now write './gradlew -Passes=...'... :D
-		  def optimizationPassesFlag=""
-		  if (project.hasProperty("asses")) {
-			optimizationPassesFlag="--passes=$asses"
-		  }
+        // 'asses' is not some vulgar slang but Gradle uses '-P' to specify additional properties
+        // via command line, i.e., you can now write './gradlew -Passes=...'... :D
+        def optimizationPassesFlag=""
+        if (project.hasProperty("asses")) {
+        optimizationPassesFlag="--passes=$asses"
+        }
 
-		  // executes the test script
-		  // if the test script exits with exit code 0, everything is okay; otherwise, the test failed
-		  commandLine './testsuite/executeTest.sh',
-			sourceFile.getAbsolutePath(),
-			targetFile.getAbsolutePath(),
-			testName,
-			optimizationPassesFlag
-		}
+        // executes the test script
+        // if the test script exits with exit code 0, everything is okay; otherwise, the test failed
+        commandLine './testsuite/executeTest.sh',
+        sourceFile.getAbsolutePath(),
+        targetFile.getAbsolutePath(),
+        testName,
+        optimizationPassesFlag
+      }
 
-		// optimizations switched ON
-		task "opt_test_${testPrefix}${baseName}[${testName}]"(type : Exec) {
-		  inputs.files(jar.getOutputs(), new File('runtime_library/'))
-		  outputs.file(targetFile)
+      // optimizations switched ON
+      task "opt_test_${testPrefix}${baseName}[${testName}]"(type : Exec) {
+        inputs.files(jar.getOutputs(), new File('runtime_library/'))
+        outputs.file(targetFile)
 
-		  commandLine './testsuite/executeTest.sh',
-			sourceFile.getAbsolutePath(),
-			targetFile.getAbsolutePath(),
-			testName,
-			"-O"
-		}
-	  }
-	}
+        commandLine './testsuite/executeTest.sh',
+        sourceFile.getAbsolutePath(),
+        targetFile.getAbsolutePath(),
+        testName,
+        "-O"
+      }
+    }
+  }
 }
 
 // creates a dynamic task for each executable test program
