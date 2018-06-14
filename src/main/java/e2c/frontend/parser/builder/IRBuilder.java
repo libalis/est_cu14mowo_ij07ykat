@@ -369,7 +369,7 @@ public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
     for (final IdentifierContext identifierContext : context.identifier()) {
       final String name = identifierContext.getText();
 
-      final IRVariable virtualRegister = new IRVariable(name, type, false);
+      final IRVariable virtualRegister = new IRVariable(name, type, false, true);
       this.currentFunction.addVirtualRegister(virtualRegister);
       defineVariable(this.localVariables, virtualRegister);
     }
