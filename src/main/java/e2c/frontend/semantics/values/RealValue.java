@@ -1,5 +1,7 @@
 package e2c.frontend.semantics.values;
 
+import java.util.Locale;
+
 /**
  * Represents an IEEE 754 floating point value with double precision.
  */
@@ -91,7 +93,7 @@ public final class RealValue implements NumericValue<RealValue> {
 
   @Override
   public final String toString() {
-    return String.format("%f", this.value);
+    return String.format(Locale.ENGLISH, "%f", this.value);
   }
 
   @Override
