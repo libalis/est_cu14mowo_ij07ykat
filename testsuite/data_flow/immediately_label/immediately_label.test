@@ -1,0 +1,30 @@
+dataFlowResults:
+  main:
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v0 = call writeChar($46)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v1 = call writeChar($46)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v2 = call writeChar($46)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v3 = call writeChar($10)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'jeq $1, $2, L0'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

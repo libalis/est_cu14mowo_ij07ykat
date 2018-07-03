@@ -1,0 +1,19 @@
+.func none
+  .code
+      ret
+
+.func main : int
+  .local j$0 j$0_0 j$0_1 j$0_2 j$0_3 j$0_4 : int
+  .code
+      j$0_0 = mov $1
+      jeq $1, $0, L1
+    L0:
+      j$0_1 = phi($1, $0)
+      j$0_2 = mov $2
+      call none()
+      j$0_3 = mov $0
+      jne $0, $0, L0
+    L1:
+      j$0_4 = phi($1, $0)
+      ret $0
+

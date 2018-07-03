@@ -1,0 +1,17 @@
+.func main : int
+  .local i$0 i$0_0 i$0_1 i$0_2 i$0_3 : int
+  .virt %v0 %v0_0 %v0_1 %v0_2 : int
+  .code
+      i$0_0 = mov $0
+      jge $0, $15, L1
+    L0:
+      i$0_1 = phi($0, %v0_1)
+      %v0_0 = phi(%v0, %v0_1)
+      %v0_1 = add i$0_1, $1
+      i$0_2 = mov %v0_1
+      jlt %v0_1, $15, L0
+    L1:
+      i$0_3 = phi($0, %v0_1)
+      %v0_2 = phi(%v0, %v0_1)
+      ret i$0_3
+

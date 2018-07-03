@@ -1,0 +1,13 @@
+.func main : int
+  .local i$0 : int
+  .virt %v0 : int
+  .code
+      i$0 = mov $0
+      jge i$0, $15, L1
+    L0:
+      %v0 = add i$0, $1
+      i$0 = mov %v0
+      jlt i$0, $15, L0
+    L1:
+      ret i$0
+

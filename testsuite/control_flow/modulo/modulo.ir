@@ -1,0 +1,23 @@
+.func modulo : int
+  .param x$0 : int
+  .param mod$0 : int
+  .local div$0 prod$0 newX$0 : int
+  .virt %v0 %v1 %v2 : int
+  .code
+      newX$0 = mov x$0
+      jle mod$0, $0, L1
+      %v0 = div newX$0, mod$0
+      div$0 = mov %v0
+      %v1 = mul div$0, mod$0
+      prod$0 = mov %v1
+    L1:
+      %v2 = sub newX$0, prod$0
+      newX$0 = mov %v2
+      ret newX$0
+
+.func main : int
+  .virt %v3 : int
+  .code
+      %v3 = call modulo($323589, $17)
+      ret %v3
+

@@ -1,0 +1,35 @@
+.func modulo : int
+  .param x$0 : int
+  .param mod$0 : int
+  .local div$0 prod$0 newX$0 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 : int
+  .code
+      newX$0 = mov x$0
+      %v0 = call writeInt(newX$0)
+      %v1 = call writeChar($32)
+      jle mod$0, $0, L1
+      %v2 = div newX$0, mod$0
+      div$0 = mov %v2
+      %v3 = call writeInt(div$0)
+      %v4 = call writeChar($32)
+      %v5 = mul div$0, mod$0
+      prod$0 = mov %v5
+      %v6 = call writeInt(prod$0)
+      %v7 = call writeChar($32)
+    L1:
+      %v8 = call writeInt(prod$0)
+      %v9 = call writeChar($32)
+      %v10 = sub newX$0, prod$0
+      newX$0 = mov %v10
+      %v11 = call writeInt(newX$0)
+      %v12 = call writeChar($32)
+      ret newX$0
+
+.func main : int
+  .virt %v13 %v14 %v15 : int
+  .code
+      %v14 = call modulo($323589, $17)
+      %v13 = call writeInt(%v14)
+      %v15 = call writeChar($32)
+      ret $0
+

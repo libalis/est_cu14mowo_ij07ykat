@@ -1,0 +1,51 @@
+dataFlowResults:
+  modulo:
+    - instruction: 'newX$0 = mov x$0'
+      results:
+        availableBefore: []
+        liveAfter: ['mod$0', 'newX$0', 'prod$0']
+    - instruction: 'jle mod$0, $0, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['mod$0', 'newX$0', 'prod$0']
+    - instruction: '%v0 = div newX$0, mod$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v0', 'mod$0', 'newX$0']
+    - instruction: 'div$0 = mov %v0'
+      results:
+        availableBefore: ['newX$0 / mod$0']
+        liveAfter: ['div$0', 'mod$0', 'newX$0']
+    - instruction: '%v1 = mul div$0, mod$0'
+      results:
+        availableBefore: ['newX$0 / mod$0']
+        liveAfter: ['%v1', 'newX$0']
+    - instruction: 'prod$0 = mov %v1'
+      results:
+        availableBefore: ['div$0 * mod$0', 'newX$0 / mod$0']
+        liveAfter: ['newX$0', 'prod$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['newX$0', 'prod$0']
+    - instruction: '%v2 = sub newX$0, prod$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2']
+    - instruction: 'newX$0 = mov %v2'
+      results:
+        availableBefore: ['newX$0 - prod$0']
+        liveAfter: ['newX$0']
+    - instruction: 'ret newX$0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  main:
+    - instruction: '%v3 = call modulo($323589, $17)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v3']
+    - instruction: 'ret %v3'
+      results:
+        availableBefore: []
+        liveAfter: []

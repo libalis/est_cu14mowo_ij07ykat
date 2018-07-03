@@ -1,0 +1,99 @@
+dataFlowResults:
+  modulo:
+    - instruction: 'newX$0 = mov x$0'
+      results:
+        availableBefore: []
+        liveAfter: ['mod$0', 'newX$0', 'prod$0']
+    - instruction: '%v0 = call writeInt(newX$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['mod$0', 'newX$0', 'prod$0']
+    - instruction: '%v1 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['mod$0', 'newX$0', 'prod$0']
+    - instruction: 'jle mod$0, $0, L1'
+      results:
+        availableBefore: []
+        liveAfter: ['mod$0', 'newX$0', 'prod$0']
+    - instruction: '%v2 = div newX$0, mod$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v2', 'mod$0', 'newX$0']
+    - instruction: 'div$0 = mov %v2'
+      results:
+        availableBefore: ['newX$0 / mod$0']
+        liveAfter: ['div$0', 'mod$0', 'newX$0']
+    - instruction: '%v3 = call writeInt(div$0)'
+      results:
+        availableBefore: ['newX$0 / mod$0']
+        liveAfter: ['div$0', 'mod$0', 'newX$0']
+    - instruction: '%v4 = call writeChar($32)'
+      results:
+        availableBefore: ['newX$0 / mod$0']
+        liveAfter: ['div$0', 'mod$0', 'newX$0']
+    - instruction: '%v5 = mul div$0, mod$0'
+      results:
+        availableBefore: ['newX$0 / mod$0']
+        liveAfter: ['%v5', 'newX$0']
+    - instruction: 'prod$0 = mov %v5'
+      results:
+        availableBefore: ['div$0 * mod$0', 'newX$0 / mod$0']
+        liveAfter: ['newX$0', 'prod$0']
+    - instruction: '%v6 = call writeInt(prod$0)'
+      results:
+        availableBefore: ['div$0 * mod$0', 'newX$0 / mod$0']
+        liveAfter: ['newX$0', 'prod$0']
+    - instruction: '%v7 = call writeChar($32)'
+      results:
+        availableBefore: ['div$0 * mod$0', 'newX$0 / mod$0']
+        liveAfter: ['newX$0', 'prod$0']
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: ['newX$0', 'prod$0']
+    - instruction: '%v8 = call writeInt(prod$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['newX$0', 'prod$0']
+    - instruction: '%v9 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['newX$0', 'prod$0']
+    - instruction: '%v10 = sub newX$0, prod$0'
+      results:
+        availableBefore: []
+        liveAfter: ['%v10']
+    - instruction: 'newX$0 = mov %v10'
+      results:
+        availableBefore: ['newX$0 - prod$0']
+        liveAfter: ['newX$0']
+    - instruction: '%v11 = call writeInt(newX$0)'
+      results:
+        availableBefore: []
+        liveAfter: ['newX$0']
+    - instruction: '%v12 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: ['newX$0']
+    - instruction: 'ret newX$0'
+      results:
+        availableBefore: []
+        liveAfter: []
+  main:
+    - instruction: '%v14 = call modulo($323589, $17)'
+      results:
+        availableBefore: []
+        liveAfter: ['%v14']
+    - instruction: '%v13 = call writeInt(%v14)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: '%v15 = call writeChar($32)'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

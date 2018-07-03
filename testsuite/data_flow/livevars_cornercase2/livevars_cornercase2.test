@@ -1,0 +1,43 @@
+dataFlowResults:
+  none:
+    - instruction: 'ret'
+      results:
+        availableBefore: []
+        liveAfter: []
+  main:
+    - instruction: 'j$0 = mov $1'
+      results:
+        availableBefore: []
+        liveAfter: ['j$0']
+    - instruction: 'jeq j$0, $0, L1'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L0:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'j$0 = mov $2'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'call none()'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'j$0 = mov $0'
+      results:
+        availableBefore: []
+        liveAfter: ['j$0']
+    - instruction: 'jne j$0, $0, L0'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'L1:'
+      results:
+        availableBefore: []
+        liveAfter: []
+    - instruction: 'ret $0'
+      results:
+        availableBefore: []
+        liveAfter: []

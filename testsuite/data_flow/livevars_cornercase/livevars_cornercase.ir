@@ -1,0 +1,16 @@
+.func none
+  .code
+      ret
+
+.func main : int
+  .local j$0 : int
+  .code
+      j$0 = mov $1
+      jeq j$0, $0, L1
+    L0:
+      call none()
+      j$0 = mov $0
+      jne j$0, $0, L0
+    L1:
+      ret $0
+

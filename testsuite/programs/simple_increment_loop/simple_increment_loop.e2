@@ -1,0 +1,11 @@
+func main(): int
+  var i : int;
+
+  i := 0;
+  while i < 15 do
+    i := i + 1;
+  end
+
+  return i;
+end
+
