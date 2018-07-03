@@ -1,5 +1,5 @@
 .func main : int
-  .virt %v0 %v1 %v2 %v3: int
+  .virt %v0 %v1 %v2 %v3 : int
   .code
     L0:
       %v0 = call writeChar($46)
@@ -7,8 +7,5 @@
       %v2 = call writeChar($46)
       %v3 = call writeChar($10)
       jeq $1, $2, L0
-      jmp L1
-    L1:
       ret $0
-
 
