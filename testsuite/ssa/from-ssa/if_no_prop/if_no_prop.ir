@@ -1,0 +1,32 @@
+.func main : int
+  .local a$0 b$0 a$0_0 b$0_0 a$0_1 a$0_2 a$0_3 a$0_4 b$0_1 : int
+  .virt %v0 %v1 %v2 %v0_0 %v1_0 %v2_0 : int
+  .code
+      a$0_0 = mov $2
+      b$0_0 = mov $3
+      jne a$0_0, $1, L2
+      jeq b$0_0, $2, L0
+    L2:
+      jne b$0_0, $2, L1
+    L0:
+      a$0_1 = phi(a$0_0, a$0_0, a$0_2, a$0_2)
+      a$0_2 = mov $1
+      jne a$0_2, $1, L4
+      jeq b$0_0, $2, L0
+    L4:
+      jeq b$0_0, $2, L0
+    L1:
+      a$0_3 = phi(a$0_0, a$0_2)
+      jne a$0_3, b$0_0, L7
+      %v0_0 = add a$0_3, b$0_0
+      ret %v0_0
+    L7:
+      jge a$0_3, b$0_0, L10
+      %v1_0 = mul a$0_3, $2
+      a$0_4 = mov %v1_0
+      ret a$0_4
+    L10:
+      %v2_0 = mul b$0_0, $2
+      b$0_1 = mov %v2_0
+      ret b$0_1
+

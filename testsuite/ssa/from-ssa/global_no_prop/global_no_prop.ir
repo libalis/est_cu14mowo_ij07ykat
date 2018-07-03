@@ -1,0 +1,17 @@
+.global _glob _x : int
+
+.func test2 : int
+  .code
+      _glob = mov $24
+      ret $0
+
+.func main : int
+  .virt %v0 %v1 %v0_0 %v1_0 : int
+  .code
+      _glob = mov $12345
+      %v0_0 = call test2()
+      _x = mov %v0_0
+      %v1_0 = call writeInt(_glob)
+      _glob = mov %v1_0
+      ret _glob
+

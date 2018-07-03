@@ -1,0 +1,321 @@
+.global _tc _nev : int
+
+.func f : int
+  .param x$0 : int
+  .virt %v0 %v0_0 : int
+  .code
+      %v0_0 = add _nev, $1
+      _nev = mov %v0_0
+      ret x$0
+
+.func printnev : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .param ret$0 : int
+  .local dummy$0 dummy$0_0 dummy$0_1 dummy$0_2 dummy$0_3 dummy$0_4 dummy$0_5 dummy$0_6 dummy$0_7 dummy$0_8 dummy$0_9 dummy$0_10 dummy$0_11 dummy$0_12 dummy$0_13 dummy$0_14 : int
+  .virt %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v1_0 %v2_0 %v3_0 %v4_0 %v5_0 %v6_0 %v7_0 %v8_0 %v9_0 %v10_0 %v11_0 %v12_0 %v13_0 %v14_0 %v15_0 %v16_0 : int
+  .code
+      %v1_0 = call writeInt(_tc)
+      dummy$0_0 = mov %v1_0
+      %v2_0 = call writeChar($58)
+      dummy$0_1 = mov %v2_0
+      %v3_0 = call writeChar($32)
+      dummy$0_2 = mov %v3_0
+      %v4_0 = call writeInt(a$0)
+      dummy$0_3 = mov %v4_0
+      %v5_0 = call writeChar($32)
+      dummy$0_4 = mov %v5_0
+      %v6_0 = call writeInt(b$0)
+      dummy$0_5 = mov %v6_0
+      %v7_0 = call writeChar($32)
+      dummy$0_6 = mov %v7_0
+      %v8_0 = call writeInt(c$0)
+      dummy$0_7 = mov %v8_0
+      %v9_0 = call writeChar($58)
+      dummy$0_8 = mov %v9_0
+      %v10_0 = call writeChar($32)
+      dummy$0_9 = mov %v10_0
+      %v11_0 = call writeInt(_nev)
+      dummy$0_10 = mov %v11_0
+      %v12_0 = call writeChar($58)
+      dummy$0_11 = mov %v12_0
+      %v13_0 = call writeChar($32)
+      dummy$0_12 = mov %v13_0
+      %v14_0 = call writeInt(ret$0)
+      dummy$0_13 = mov %v14_0
+      %v15_0 = call writeChar($10)
+      dummy$0_14 = mov %v15_0
+      _nev = mov $0
+      %v16_0 = add _tc, $1
+      _tc = mov %v16_0
+      ret $0
+
+.func and1 : int
+  .param a$0 : int
+  .param b$0 : int
+  .virt %v17 %v18 %v17_0 %v18_0 %v18_1 : int
+  .code
+      %v17_0 = call f(a$0)
+      jne %v17_0, $1, L1
+      %v18_0 = call f(b$0)
+      jne %v18_0, $1, L1
+      ret $1
+    L1:
+      %v18_1 = phi(%v18, %v18_0)
+      ret $0
+
+.func or1 : int
+  .param a$0 : int
+  .param b$0 : int
+  .virt %v19 %v20 %v19_0 %v20_0 %v20_1 : int
+  .code
+      %v19_0 = call f(a$0)
+      jeq %v19_0, $1, L4
+      %v20_0 = call f(b$0)
+      jne %v20_0, $1, L5
+    L4:
+      %v20_1 = phi(%v20, %v20_0)
+      ret $1
+    L5:
+      ret $0
+
+.func andand1 : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .virt %v21 %v22 %v23 %v21_0 %v22_0 %v23_0 %v22_1 %v23_1 : int
+  .code
+      %v21_0 = call f(a$0)
+      jne %v21_0, $1, L9
+      %v22_0 = call f(b$0)
+      jne %v22_0, $1, L9
+      %v23_0 = call f(c$0)
+      jne %v23_0, $1, L9
+      ret $1
+    L9:
+      %v22_1 = phi(%v22, %v22_0, %v22_0)
+      %v23_1 = phi(%v23, %v23, %v23_0)
+      ret $0
+
+.func andand2 : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .virt %v24 %v25 %v26 %v24_0 %v25_0 %v26_0 %v25_1 %v26_1 : int
+  .code
+      %v24_0 = call f(a$0)
+      jne %v24_0, $1, L14
+      %v25_0 = call f(b$0)
+      jne %v25_0, $1, L14
+      %v26_0 = call f(c$0)
+      jne %v26_0, $1, L14
+      ret $1
+    L14:
+      %v25_1 = phi(%v25, %v25_0, %v25_0)
+      %v26_1 = phi(%v26, %v26, %v26_0)
+      ret $0
+
+.func oror1 : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .virt %v27 %v28 %v29 %v27_0 %v28_0 %v29_0 %v28_1 %v29_1 : int
+  .code
+      %v27_0 = call f(a$0)
+      jeq %v27_0, $1, L18
+      %v28_0 = call f(b$0)
+      jeq %v28_0, $1, L18
+      %v29_0 = call f(c$0)
+      jne %v29_0, $1, L19
+    L18:
+      %v28_1 = phi(%v28, %v28_0, %v28_0)
+      %v29_1 = phi(%v29, %v29, %v29_0)
+      ret $1
+    L19:
+      ret $0
+
+.func oror2 : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .virt %v30 %v31 %v32 %v30_0 %v31_0 %v32_0 %v32_1 %v31_1 : int
+  .code
+      %v30_0 = call f(a$0)
+      jeq %v30_0, $1, L23
+      %v31_0 = call f(b$0)
+      jeq %v31_0, $1, L23
+      %v32_0 = call f(c$0)
+      jne %v32_0, $1, L24
+    L23:
+      %v32_1 = phi(%v32, %v32, %v32_0)
+      %v31_1 = phi(%v31, %v31_0, %v31_0)
+      ret $1
+    L24:
+      ret $0
+
+.func andor1 : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .virt %v33 %v34 %v35 %v33_0 %v34_0 %v34_1 %v35_0 %v34_2 %v35_1 : int
+  .code
+      %v33_0 = call f(a$0)
+      jne %v33_0, $1, L31
+      %v34_0 = call f(b$0)
+      jeq %v34_0, $1, L28
+    L31:
+      %v34_1 = phi(%v34, %v34_0)
+      %v35_0 = call f(c$0)
+      jne %v35_0, $1, L29
+    L28:
+      %v34_2 = phi(%v34_0, %v34_1)
+      %v35_1 = phi(%v35, %v35_0)
+      ret $1
+    L29:
+      ret $0
+
+.func andor2 : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .virt %v36 %v37 %v38 %v36_0 %v37_0 %v38_0 %v38_1 %v38_2 %v37_1 : int
+  .code
+      %v36_0 = call f(a$0)
+      jne %v36_0, $1, L34
+      %v37_0 = call f(b$0)
+      jeq %v37_0, $1, L33
+      %v38_0 = call f(c$0)
+      jne %v38_0, $1, L34
+    L33:
+      %v38_1 = phi(%v38, %v38_0)
+      ret $1
+    L34:
+      %v38_2 = phi(%v38, %v38_0)
+      %v37_1 = phi(%v37, %v37_0)
+      ret $0
+
+.func orand1 : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .virt %v39 %v40 %v41 %v39_0 %v40_0 %v40_1 %v41_0 %v41_1 %v40_2 : int
+  .code
+      %v39_0 = call f(a$0)
+      jeq %v39_0, $1, L41
+      %v40_0 = call f(b$0)
+      jne %v40_0, $1, L39
+    L41:
+      %v40_1 = phi(%v40, %v40_0)
+      %v41_0 = call f(c$0)
+      jne %v41_0, $1, L39
+      ret $1
+    L39:
+      %v41_1 = phi(%v41, %v41_0)
+      %v40_2 = phi(%v40_0, %v40_1)
+      ret $0
+
+.func orand2 : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .virt %v42 %v43 %v44 %v42_0 %v43_0 %v44_0 %v44_1 %v43_1 %v44_2 : int
+  .code
+      %v42_0 = call f(a$0)
+      jeq %v42_0, $1, L43
+      %v43_0 = call f(b$0)
+      jne %v43_0, $1, L44
+      %v44_0 = call f(c$0)
+      jne %v44_0, $1, L44
+    L43:
+      %v44_1 = phi(%v44, %v44_0)
+      %v43_1 = phi(%v43, %v43_0)
+      ret $1
+    L44:
+      %v44_2 = phi(%v44, %v44_0)
+      ret $0
+
+.func doTest : int
+  .param a$0 : int
+  .param b$0 : int
+  .param c$0 : int
+  .local dummy$0 dummy$0_0 dummy$0_1 dummy$0_2 dummy$0_3 dummy$0_4 dummy$0_5 dummy$0_6 dummy$0_7 dummy$0_8 dummy$0_9 : int
+  .virt %v45 %v46 %v47 %v48 %v49 %v50 %v51 %v52 %v53 %v54 %v55 %v56 %v57 %v58 %v59 %v60 %v61 %v62 %v63 %v64 %v46_0 %v45_0 %v48_0 %v47_0 %v50_0 %v49_0 %v52_0 %v51_0 %v54_0 %v53_0 %v56_0 %v55_0 %v58_0 %v57_0 %v60_0 %v59_0 %v62_0 %v61_0 %v64_0 %v63_0 : int
+  .code
+      %v46_0 = call and1(a$0, b$0)
+      %v45_0 = call printnev(a$0, b$0, c$0, %v46_0)
+      dummy$0_0 = mov %v45_0
+      %v48_0 = call or1(a$0, b$0)
+      %v47_0 = call printnev(a$0, b$0, c$0, %v48_0)
+      dummy$0_1 = mov %v47_0
+      %v50_0 = call andand1(a$0, b$0, c$0)
+      %v49_0 = call printnev(a$0, b$0, c$0, %v50_0)
+      dummy$0_2 = mov %v49_0
+      %v52_0 = call andand2(a$0, b$0, c$0)
+      %v51_0 = call printnev(a$0, b$0, c$0, %v52_0)
+      dummy$0_3 = mov %v51_0
+      %v54_0 = call oror1(a$0, b$0, c$0)
+      %v53_0 = call printnev(a$0, b$0, c$0, %v54_0)
+      dummy$0_4 = mov %v53_0
+      %v56_0 = call oror2(a$0, b$0, c$0)
+      %v55_0 = call printnev(a$0, b$0, c$0, %v56_0)
+      dummy$0_5 = mov %v55_0
+      %v58_0 = call andor1(a$0, b$0, c$0)
+      %v57_0 = call printnev(a$0, b$0, c$0, %v58_0)
+      dummy$0_6 = mov %v57_0
+      %v60_0 = call andor2(a$0, b$0, c$0)
+      %v59_0 = call printnev(a$0, b$0, c$0, %v60_0)
+      dummy$0_7 = mov %v59_0
+      %v62_0 = call orand1(a$0, b$0, c$0)
+      %v61_0 = call printnev(a$0, b$0, c$0, %v62_0)
+      dummy$0_8 = mov %v61_0
+      %v64_0 = call orand2(a$0, b$0, c$0)
+      %v63_0 = call printnev(a$0, b$0, c$0, %v64_0)
+      dummy$0_9 = mov %v63_0
+      ret $0
+
+.func main : int
+  .local ninp$0 i$0 a$0 b$0 c$0 dummy$0 i$0_0 ninp$0_0 i$0_1 dummy$0_0 c$0_0 b$0_0 a$0_0 a$0_1 b$0_1 c$0_1 dummy$0_1 i$0_2 i$0_3 dummy$0_2 c$0_2 b$0_2 a$0_2 : int
+  .virt %v65 %v66 %v67 %v68 %v69 %v70 %v65_0 %v70_0 %v69_0 %v68_0 %v67_0 %v66_0 %v66_1 %v67_1 %v68_1 %v69_1 %v70_1 %v70_2 %v69_2 %v68_2 %v67_2 %v66_2 : int
+  .code
+      _nev = mov $0
+      _tc = mov $0
+      i$0_0 = mov $0
+      %v65_0 = call readInt()
+      ninp$0_0 = mov %v65_0
+      jge i$0_0, ninp$0_0, L49
+    L48:
+      i$0_1 = phi(i$0_0, i$0_2)
+      %v70_0 = phi(%v70, %v70_1)
+      dummy$0_0 = phi(dummy$0, dummy$0_1)
+      %v69_0 = phi(%v69, %v69_1)
+      c$0_0 = phi(c$0, c$0_1)
+      %v68_0 = phi(%v68, %v68_1)
+      b$0_0 = phi(b$0, b$0_1)
+      %v67_0 = phi(%v67, %v67_1)
+      a$0_0 = phi(a$0, a$0_1)
+      %v66_0 = phi(%v66, %v66_1)
+      %v66_1 = call readInt()
+      a$0_1 = mov %v66_1
+      %v67_1 = call readInt()
+      b$0_1 = mov %v67_1
+      %v68_1 = call readInt()
+      c$0_1 = mov %v68_1
+      %v69_1 = call doTest(a$0_1, b$0_1, c$0_1)
+      dummy$0_1 = mov %v69_1
+      %v70_1 = add i$0_1, $1
+      i$0_2 = mov %v70_1
+      jlt i$0_2, ninp$0_0, L48
+    L49:
+      i$0_3 = phi(i$0_0, i$0_2)
+      %v70_2 = phi(%v70, %v70_1)
+      dummy$0_2 = phi(dummy$0, dummy$0_1)
+      %v69_2 = phi(%v69, %v69_1)
+      c$0_2 = phi(c$0, c$0_1)
+      %v68_2 = phi(%v68, %v68_1)
+      b$0_2 = phi(b$0, b$0_1)
+      %v67_2 = phi(%v67, %v67_1)
+      a$0_2 = phi(a$0, a$0_1)
+      %v66_2 = phi(%v66, %v66_1)
+      ret $0
+

@@ -1,0 +1,94 @@
+.global _rrr : int
+.global _arr2 : int[100]
+
+.func x : int
+  .code
+      ret $5
+
+.func y : int
+  .param a$0 : int
+  .virt %v0 %v0_0 : int
+  .code
+      %v0_0 = mul a$0, $2
+      ret %v0_0
+
+.func main : int
+  .local c$0 a$0 b$0 a$0_0 a$0_1 c$0_0 c$0_1 c$0_2 c$0_3 c$0_4 a$0_2 a$0_3 c$0_5 c$0_6 c$0_7 c$0_8 c$0_9 c$0_10 c$0_11 a$0_4 a$0_5 c$0_12 c$0_13 c$0_14 a$0_6 a$0_7 c$0_15 c$0_16 c$0_17 : int
+  .virt %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v6_0 %v5_0 %v3_0 %v4_0 %v2_0 %v1_0 %v1_1 %v2_1 %v4_1 %v3_1 %v5_1 %v6_1 %v6_2 %v5_2 %v3_2 %v4_2 %v2_2 %v1_2 %v7_0 %v8_0 %v9_0 %v10_0 %v11_0 %v12_0 %v16_0 %v15_0 %v13_0 %v14_0 %v14_1 %v13_1 %v15_1 %v16_1 %v16_2 %v15_2 %v13_2 %v14_2 %v17_0 %v18_0 : int
+  .code
+      a$0_0 = mov $0
+      jge a$0_0, $100, L1
+    L0:
+      a$0_1 = phi(a$0_0, a$0_2)
+      %v6_0 = phi(%v6, %v6_1)
+      %v5_0 = phi(%v5, %v5_1)
+      %v3_0 = phi(%v3, %v3_1)
+      %v4_0 = phi(%v4, %v4_1)
+      %v2_0 = phi(%v2, %v2_1)
+      c$0_0 = phi(c$0, c$0_4)
+      %v1_0 = phi(%v1, %v1_1)
+      _arr2[a$0_1] = store a$0_1
+      %v1_1 = call writeInt(a$0_1)
+      c$0_1 = mov %v1_1
+      %v2_1 = call writeChar($45)
+      c$0_2 = mov %v2_1
+      %v4_1 = load _arr2[a$0_1]
+      %v3_1 = call writeInt(%v4_1)
+      c$0_3 = mov %v3_1
+      %v5_1 = call writeChar($10)
+      c$0_4 = mov %v5_1
+      %v6_1 = add a$0_1, $1
+      a$0_2 = mov %v6_1
+      jlt a$0_2, $100, L0
+    L1:
+      a$0_3 = phi(a$0_0, a$0_2)
+      %v6_2 = phi(%v6, %v6_1)
+      %v5_2 = phi(%v5, %v5_1)
+      %v3_2 = phi(%v3, %v3_1)
+      %v4_2 = phi(%v4, %v4_1)
+      %v2_2 = phi(%v2, %v2_1)
+      c$0_5 = phi(c$0, c$0_4)
+      %v1_2 = phi(%v1, %v1_1)
+      %v7_0 = call writeChar($45)
+      c$0_6 = mov %v7_0
+      %v8_0 = call writeChar($45)
+      c$0_7 = mov %v8_0
+      %v9_0 = call writeChar($45)
+      c$0_8 = mov %v9_0
+      %v10_0 = call writeChar($45)
+      c$0_9 = mov %v10_0
+      %v11_0 = call writeChar($45)
+      c$0_10 = mov %v11_0
+      %v12_0 = call writeChar($10)
+      c$0_11 = mov %v12_0
+      a$0_4 = mov $0
+      jge a$0_4, $100, L3
+    L2:
+      a$0_5 = phi(a$0_4, a$0_6)
+      %v16_0 = phi(%v16, %v16_1)
+      %v15_0 = phi(%v15, %v15_1)
+      c$0_12 = phi(c$0_11, c$0_14)
+      %v13_0 = phi(%v13, %v13_1)
+      %v14_0 = phi(%v14, %v14_1)
+      %v14_1 = load _arr2[a$0_5]
+      %v13_1 = call writeInt(%v14_1)
+      c$0_13 = mov %v13_1
+      %v15_1 = call writeChar($10)
+      c$0_14 = mov %v15_1
+      %v16_1 = add a$0_5, $1
+      a$0_6 = mov %v16_1
+      jlt a$0_6, $100, L2
+    L3:
+      a$0_7 = phi(a$0_4, a$0_6)
+      %v16_2 = phi(%v16, %v16_1)
+      %v15_2 = phi(%v15, %v15_1)
+      c$0_15 = phi(c$0_11, c$0_14)
+      %v13_2 = phi(%v13, %v13_1)
+      %v14_2 = phi(%v14, %v14_1)
+      _rrr = mov $25
+      %v17_0 = call writeInt(_rrr)
+      c$0_16 = mov %v17_0
+      %v18_0 = call writeChar($10)
+      c$0_17 = mov %v18_0
+      ret $0
+

@@ -1,0 +1,10 @@
+.func main : int
+  .local a$0 b$0 c$0 a$0_0 b$0_0 c$0_0 : int
+  .virt %v0 %v0_0 : int
+  .code
+      a$0_0 = mov $25
+      b$0_0 = mov $5
+      %v0_0 = div a$0_0, b$0_0
+      c$0_0 = mov %v0_0
+      ret c$0_0
+

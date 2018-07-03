@@ -1,0 +1,165 @@
+.global _globctr : int
+
+.func x : int
+  .code
+      ret $5
+
+.func y : int
+  .param a$0 : int
+  .virt %v0 %v0_0 : int
+  .code
+      %v0_0 = mul a$0, $2
+      ret %v0_0
+
+.func writeA : int
+  .param a$0 : int
+  .local d$0 d$0_0 d$0_1 d$0_2 d$0_3 d$0_4 : int
+  .virt %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v1_0 %v2_0 %v3_0 %v4_0 %v5_0 %v6_0 %v7_0 %v8_0 %v9_0 %v10_0 : int
+  .code
+      %v1_0 = call writeChar($97)
+      d$0_0 = mov %v1_0
+      %v2_0 = call writeChar($58)
+      %v3_0 = add d$0_0, %v2_0
+      d$0_1 = mov %v3_0
+      %v4_0 = call writeChar($32)
+      %v5_0 = add d$0_1, %v4_0
+      d$0_2 = mov %v5_0
+      %v6_0 = call writeInt(a$0)
+      %v7_0 = add d$0_2, %v6_0
+      d$0_3 = mov %v7_0
+      %v8_0 = call writeChar($10)
+      %v9_0 = add d$0_3, %v8_0
+      d$0_4 = mov %v9_0
+      %v10_0 = add _globctr, $1
+      _globctr = mov %v10_0
+      ret d$0_4
+
+.func dummy : int
+  .local a$0 b$0 a$0_0 b$0_0 a$0_1 b$0_1 a$0_2 b$0_2 a$0_3 b$0_3 a$0_4 b$0_4 a$0_5 b$0_5 a$0_6 b$0_6 a$0_7 b$0_7 a$0_8 b$0_8 b$0_9 : int
+  .virt %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 %v20 %v21 %v22 %v23 %v24 %v25 %v26 %v27 %v28 %v11_0 %v12_0 %v13_0 %v14_0 %v15_0 %v16_0 %v17_0 %v18_0 %v19_0 %v20_0 %v21_0 %v22_0 %v23_0 %v24_0 %v25_0 %v26_0 %v27_0 %v28_0 : int
+  .code
+      a$0_0 = mov $0
+      %v11_0 = call writeA(a$0_0)
+      b$0_0 = mov %v11_0
+      a$0_1 = mov $2
+      %v12_0 = call writeA(a$0_1)
+      b$0_1 = mov %v12_0
+      a$0_2 = mov $13
+      %v13_0 = call writeA(a$0_2)
+      b$0_2 = mov %v13_0
+      %v14_0 = add a$0_2, $2
+      a$0_3 = mov %v14_0
+      %v15_0 = call writeA(a$0_3)
+      b$0_3 = mov %v15_0
+      %v16_0 = add $2, a$0_3
+      a$0_4 = mov %v16_0
+      %v17_0 = call writeA(a$0_4)
+      b$0_4 = mov %v17_0
+      %v18_0 = mul a$0_4, $2
+      %v19_0 = add %v18_0, $5
+      a$0_5 = mov %v19_0
+      %v20_0 = call writeA(a$0_5)
+      b$0_5 = mov %v20_0
+      %v21_0 = call x()
+      a$0_6 = mov %v21_0
+      %v22_0 = call writeA(a$0_6)
+      b$0_6 = mov %v22_0
+      %v23_0 = call x()
+      %v24_0 = mul %v23_0, $2
+      a$0_7 = mov %v24_0
+      %v25_0 = call writeA(a$0_7)
+      b$0_7 = mov %v25_0
+      %v26_0 = call y($1)
+      %v27_0 = mul %v26_0, $2
+      a$0_8 = mov %v27_0
+      %v28_0 = call writeA(a$0_8)
+      b$0_8 = mov %v28_0
+      b$0_9 = mov $0
+      ret $6
+
+.func dummt_2 : int
+  .local a$0 xx$0 yy$0 b$0 b$0_0 yy$0_0 xx$0_0 a$0_0 b$0_1 a$0_1 b$0_2 b$0_3 b$0_4 b$0_5 b$0_6 b$0_7 b$0_8 b$0_9 b$0_10 b$0_11 b$0_12 b$0_13 : int
+  .local arr$0 : int[102]
+  .virt %v29 %v30 %v31 %v32 %v33 %v34 %v35 %v36 %v37 %v38 %v39 %v40 %v41 %v42 %v43 %v44 %v45 %v46 %v47 %v48 %v49 %v50 %v51 %v52 %v53 %v54 %v55 %v56 %v57 %v58 %v59 %v60 %v61 %v62 %v63 %v29_0 %v30_0 %v31_0 %v32_0 %v34_0 %v33_0 %v35_0 %v37_0 %v36_0 %v38_0 %v40_0 %v39_0 %v41_0 %v43_0 %v42_0 %v44_0 %v46_0 %v45_0 %v47_0 %v49_0 %v48_0 %v50_0 %v52_0 %v51_0 %v53_0 %v54_0 %v55_0 %v56_0 %v57_0 %v59_0 %v58_0 %v60_0 %v62_0 %v61_0 %v63_0 : int
+  .code
+      b$0_0 = mov $0
+      yy$0_0 = mov $3773773
+      xx$0_0 = mov $3773773
+      arr$0[$0] = store $12
+      arr$0[$101] = store $12
+      a$0_0 = mov $3
+      %v29_0 = call writeA(a$0_0)
+      %v30_0 = add b$0_0, %v29_0
+      b$0_1 = mov %v30_0
+      a$0_1 = mov $3
+      %v31_0 = call writeA(a$0_1)
+      %v32_0 = add b$0_1, %v31_0
+      b$0_2 = mov %v32_0
+      arr$0[$24] = store $24
+      %v34_0 = load arr$0[$24]
+      %v33_0 = call writeA(%v34_0)
+      %v35_0 = add b$0_2, %v33_0
+      b$0_3 = mov %v35_0
+      arr$0[$25] = store $25
+      %v37_0 = load arr$0[$25]
+      %v36_0 = call writeA(%v37_0)
+      %v38_0 = add b$0_3, %v36_0
+      b$0_4 = mov %v38_0
+      arr$0[$25] = store $3
+      %v40_0 = load arr$0[$25]
+      %v39_0 = call writeA(%v40_0)
+      %v41_0 = add b$0_4, %v39_0
+      b$0_5 = mov %v41_0
+      arr$0[$26] = store $3
+      %v43_0 = load arr$0[$26]
+      %v42_0 = call writeA(%v43_0)
+      %v44_0 = add b$0_5, %v42_0
+      b$0_6 = mov %v44_0
+      %v46_0 = load arr$0[$24]
+      %v45_0 = call writeA(%v46_0)
+      %v47_0 = add b$0_6, %v45_0
+      b$0_7 = mov %v47_0
+      %v49_0 = load arr$0[$25]
+      %v48_0 = call writeA(%v49_0)
+      %v50_0 = add b$0_7, %v48_0
+      b$0_8 = mov %v50_0
+      %v52_0 = load arr$0[$26]
+      %v51_0 = call writeA(%v52_0)
+      %v53_0 = add b$0_8, %v51_0
+      b$0_9 = mov %v53_0
+      %v54_0 = call writeA(xx$0_0)
+      %v55_0 = add b$0_9, %v54_0
+      b$0_10 = mov %v55_0
+      %v56_0 = call writeA(yy$0_0)
+      %v57_0 = add b$0_10, %v56_0
+      b$0_11 = mov %v57_0
+      %v59_0 = load arr$0[$0]
+      %v58_0 = call writeA(%v59_0)
+      %v60_0 = add b$0_11, %v58_0
+      b$0_12 = mov %v60_0
+      %v62_0 = load arr$0[$101]
+      %v61_0 = call writeA(%v62_0)
+      %v63_0 = add b$0_12, %v61_0
+      b$0_13 = mov %v63_0
+      ret b$0_13
+
+.func main : int
+  .local a$0 b$0 a$0_0 b$0_0 a$0_1 b$0_1 b$0_2 a$0_2 b$0_3 : int
+  .local arr$0 : int[100]
+  .virt %v64 %v65 %v66 %v67 %v68 %v69 %v64_0 %v65_0 %v66_0 %v67_0 %v68_0 %v69_0 : int
+  .code
+      %v64_0 = call dummy()
+      a$0_0 = mov %v64_0
+      %v65_0 = call writeA(a$0_0)
+      b$0_0 = mov %v65_0
+      %v66_0 = call dummt_2()
+      a$0_1 = mov %v66_0
+      %v67_0 = call writeA(a$0_1)
+      b$0_1 = mov %v67_0
+      %v68_0 = call writeA(b$0_1)
+      b$0_2 = mov %v68_0
+      a$0_2 = mov $5
+      b$0_3 = mov $3
+      %v69_0 = add a$0_2, b$0_3
+      ret %v69_0
+

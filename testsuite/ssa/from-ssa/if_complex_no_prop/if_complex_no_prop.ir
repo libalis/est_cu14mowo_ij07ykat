@@ -1,0 +1,44 @@
+.func main : int
+  .local a$0 b$0 c$0 d$0 e$0 f$0 g$0 h$0 a$0_0 b$0_0 c$0_0 d$0_0 e$0_0 f$0_0 g$0_0 h$0_0 a$0_1 a$0_2 a$0_3 : int
+  .virt %v0 %v0_0 %v0_1 %v0_2 : int
+  .code
+      a$0_0 = mov $1
+      b$0_0 = mov $2
+      c$0_0 = mov $1
+      d$0_0 = mov $4
+      e$0_0 = mov $1
+      f$0_0 = mov $6
+      g$0_0 = mov $7
+      h$0_0 = mov $1
+      jge a$0_0, $7, L3
+      jeq b$0_0, $2, L2
+    L3:
+      jne c$0_0, $3, L1
+      jne d$0_0, $4, L1
+    L2:
+      jeq e$0_0, $5, L6
+      jne f$0_0, $6, L1
+    L6:
+      jeq g$0_0, $7, L0
+      jne h$0_0, $8, L1
+    L0:
+      a$0_1 = phi(a$0_0, a$0_0, a$0_2, a$0_2)
+      %v0_0 = phi(%v0, %v0, %v0_1, %v0_1)
+      %v0_1 = add $1, a$0_1
+      a$0_2 = mov %v0_1
+      jge a$0_2, $7, L10
+      jeq b$0_0, $2, L9
+    L10:
+      jne c$0_0, $3, L1
+      jne d$0_0, $4, L1
+    L9:
+      jeq e$0_0, $5, L13
+      jne f$0_0, $6, L1
+    L13:
+      jeq g$0_0, $7, L0
+      jeq h$0_0, $8, L0
+    L1:
+      a$0_3 = phi(a$0_0, a$0_0, a$0_0, a$0_0, a$0_2, a$0_2, a$0_2, a$0_2)
+      %v0_2 = phi(%v0, %v0, %v0, %v0, %v0_1, %v0_1, %v0_1, %v0_1)
+      ret a$0_3
+

@@ -1,0 +1,90 @@
+.func tester : int
+  .param arg0$0 : int
+  .param arg1$0 : int
+  .code
+      jlt arg0$0, arg1$0, L1
+      ret $1
+    L1:
+      ret $0
+
+.func wt : int
+  .param arg0$0 : int
+  .local b$0 arg0$0_0 b$0_0 b$0_1 b$0_2 arg0$0_1 arg0$0_2 b$0_3 : int
+  .virt %v0 %v1 %v2 %v2_0 %v1_0 %v0_0 %v0_1 %v1_1 %v2_1 %v2_2 %v1_2 %v0_2 : int
+  .code
+      jlt arg0$0, $0, L4
+    L3:
+      arg0$0_0 = phi(arg0$0, arg0$0_1)
+      %v2_0 = phi(%v2, %v2_1)
+      %v1_0 = phi(%v1, %v1_1)
+      b$0_0 = phi(b$0, b$0_2)
+      %v0_0 = phi(%v0, %v0_1)
+      %v0_1 = call writeInt(arg0$0_0)
+      b$0_1 = mov %v0_1
+      %v1_1 = call writeChar($10)
+      b$0_2 = mov %v1_1
+      %v2_1 = sub arg0$0_0, $1
+      arg0$0_1 = mov %v2_1
+      jge arg0$0_1, $0, L3
+    L4:
+      arg0$0_2 = phi(arg0$0, arg0$0_1)
+      %v2_2 = phi(%v2, %v2_1)
+      %v1_2 = phi(%v1, %v1_1)
+      b$0_3 = phi(b$0, b$0_2)
+      %v0_2 = phi(%v0, %v0_1)
+      ret $0
+
+.func main : int
+  .local a$0 a$0_0 a$0_1 a$0_2 a$0_3 a$0_4 a$0_5 a$0_6 a$0_7 a$0_8 a$0_9 a$0_10 a$0_11 a$0_12 a$0_13 a$0_14 a$0_15 a$0_16 a$0_17 a$0_18 a$0_19 a$0_20 a$0_21 a$0_22 a$0_23 a$0_24 : int
+  .virt %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 %v20 %v21 %v22 %v23 %v24 %v25 %v3_0 %v4_0 %v5_0 %v6_0 %v7_0 %v8_0 %v9_0 %v10_0 %v11_0 %v12_0 %v13_0 %v14_0 %v16_0 %v15_0 %v17_0 %v19_0 %v18_0 %v20_0 %v21_0 %v22_0 %v23_0 %v24_0 %v25_0 : int
+  .code
+      %v3_0 = call writeInt($123456)
+      a$0_0 = mov %v3_0
+      %v4_0 = call writeChar($10)
+      a$0_1 = mov %v4_0
+      a$0_2 = mov $8
+      %v5_0 = call writeInt(a$0_2)
+      a$0_3 = mov %v5_0
+      %v6_0 = call writeChar($10)
+      a$0_4 = mov %v6_0
+      a$0_5 = mov $16
+      %v7_0 = call writeInt(a$0_5)
+      a$0_6 = mov %v7_0
+      %v8_0 = call writeChar($10)
+      a$0_7 = mov %v8_0
+      a$0_8 = mov $2
+      %v9_0 = call writeInt(a$0_8)
+      a$0_9 = mov %v9_0
+      %v10_0 = call writeChar($10)
+      a$0_10 = mov %v10_0
+      a$0_11 = mov $2
+      %v11_0 = call writeInt(a$0_11)
+      a$0_12 = mov %v11_0
+      %v12_0 = call writeChar($10)
+      a$0_13 = mov %v12_0
+      %v13_0 = call writeChar($45)
+      a$0_14 = mov %v13_0
+      %v14_0 = call writeChar($10)
+      a$0_15 = mov %v14_0
+      %v16_0 = call tester($5, $4)
+      %v15_0 = call writeInt(%v16_0)
+      a$0_16 = mov %v15_0
+      %v17_0 = call writeChar($10)
+      a$0_17 = mov %v17_0
+      %v19_0 = call tester($4, $5)
+      %v18_0 = call writeInt(%v19_0)
+      a$0_18 = mov %v18_0
+      %v20_0 = call writeChar($10)
+      a$0_19 = mov %v20_0
+      %v21_0 = call writeChar($45)
+      a$0_20 = mov %v21_0
+      %v22_0 = call writeChar($45)
+      a$0_21 = mov %v22_0
+      %v23_0 = call writeChar($45)
+      a$0_22 = mov %v23_0
+      %v24_0 = call writeChar($10)
+      a$0_23 = mov %v24_0
+      %v25_0 = call wt($5)
+      a$0_24 = mov %v25_0
+      ret a$0_24
+

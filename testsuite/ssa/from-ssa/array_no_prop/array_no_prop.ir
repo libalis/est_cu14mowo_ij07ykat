@@ -1,0 +1,126 @@
+.func test1 : int
+  .local f$0 g$0 a$0 b$0 i$0 f$0_0 g$0_0 b$0_0 b$0_1 b$0_2 b$0_3 i$0_0 i$0_1 b$0_4 b$0_5 b$0_6 i$0_2 i$0_3 b$0_7 i$0_4 i$0_5 b$0_8 b$0_9 b$0_10 i$0_6 i$0_7 b$0_11 b$0_12 b$0_13 b$0_14 b$0_15 : int
+  .local arr$0 : int[10]
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v0_0 %v1_0 %v2_0 %v3_0 %v7_0 %v6_0 %v5_0 %v4_0 %v4_1 %v5_1 %v6_1 %v7_1 %v7_2 %v6_2 %v5_2 %v4_2 %v11_0 %v10_0 %v8_0 %v9_0 %v9_1 %v8_1 %v10_1 %v11_1 %v11_2 %v10_2 %v8_2 %v9_2 %v12_0 %v13_0 %v14_0 %v15_0 : int
+  .code
+      f$0_0 = mov $25
+      g$0_0 = mov $125
+      %v0_0 = call writeInt(f$0_0)
+      b$0_0 = mov %v0_0
+      %v1_0 = call writeChar($10)
+      b$0_1 = mov %v1_0
+      %v2_0 = call writeInt(g$0_0)
+      b$0_2 = mov %v2_0
+      %v3_0 = call writeChar($10)
+      b$0_3 = mov %v3_0
+      i$0_0 = mov $0
+      jge i$0_0, $10, L1
+    L0:
+      i$0_1 = phi(i$0_0, i$0_2)
+      %v7_0 = phi(%v7, %v7_1)
+      %v6_0 = phi(%v6, %v6_1)
+      %v5_0 = phi(%v5, %v5_1)
+      b$0_4 = phi(b$0_3, b$0_6)
+      %v4_0 = phi(%v4, %v4_1)
+      %v4_1 = call writeInt(i$0_1)
+      b$0_5 = mov %v4_1
+      %v5_1 = call writeChar($10)
+      b$0_6 = mov %v5_1
+      %v6_1 = sub $10, i$0_1
+      arr$0[i$0_1] = store %v6_1
+      %v7_1 = add i$0_1, $1
+      i$0_2 = mov %v7_1
+      jlt i$0_2, $10, L0
+    L1:
+      i$0_3 = phi(i$0_0, i$0_2)
+      %v7_2 = phi(%v7, %v7_1)
+      %v6_2 = phi(%v6, %v6_1)
+      %v5_2 = phi(%v5, %v5_1)
+      b$0_7 = phi(b$0_3, b$0_6)
+      %v4_2 = phi(%v4, %v4_1)
+      i$0_4 = mov $0
+      jge i$0_4, $10, L3
+    L2:
+      i$0_5 = phi(i$0_4, i$0_6)
+      %v11_0 = phi(%v11, %v11_1)
+      %v10_0 = phi(%v10, %v10_1)
+      b$0_8 = phi(b$0_7, b$0_10)
+      %v8_0 = phi(%v8, %v8_1)
+      %v9_0 = phi(%v9, %v9_1)
+      %v9_1 = load arr$0[i$0_5]
+      %v8_1 = call writeInt(%v9_1)
+      b$0_9 = mov %v8_1
+      %v10_1 = call writeChar($10)
+      b$0_10 = mov %v10_1
+      %v11_1 = add i$0_5, $1
+      i$0_6 = mov %v11_1
+      jlt i$0_6, $10, L2
+    L3:
+      i$0_7 = phi(i$0_4, i$0_6)
+      %v11_2 = phi(%v11, %v11_1)
+      %v10_2 = phi(%v10, %v10_1)
+      b$0_11 = phi(b$0_7, b$0_10)
+      %v8_2 = phi(%v8, %v8_1)
+      %v9_2 = phi(%v9, %v9_1)
+      %v12_0 = call writeInt(f$0_0)
+      b$0_12 = mov %v12_0
+      %v13_0 = call writeChar($10)
+      b$0_13 = mov %v13_0
+      %v14_0 = call writeInt(g$0_0)
+      b$0_14 = mov %v14_0
+      %v15_0 = call writeChar($10)
+      b$0_15 = mov %v15_0
+      ret $0
+
+.func test3 : int
+  .local a$0 b$0 b$0_0 b$0_1 b$0_2 b$0_3 b$0_4 b$0_5 b$0_6 b$0_7 b$0_8 b$0_9 : int
+  .local arr$0 : int[10]
+  .virt %v16 %v17 %v18 %v19 %v20 %v21 %v22 %v23 %v24 %v25 %v26 %v27 %v17_0 %v16_0 %v18_0 %v20_0 %v19_0 %v21_0 %v22_0 %v23_0 %v24_0 %v25_0 %v26_0 %v27_0 : int
+  .code
+      arr$0[$0] = store $1
+      %v17_0 = load arr$0[$0]
+      %v16_0 = call writeInt(%v17_0)
+      b$0_0 = mov %v16_0
+      %v18_0 = call writeChar($10)
+      b$0_1 = mov %v18_0
+      arr$0[$1] = store $2
+      %v20_0 = load arr$0[$1]
+      %v19_0 = call writeInt(%v20_0)
+      b$0_2 = mov %v19_0
+      %v21_0 = call writeChar($10)
+      b$0_3 = mov %v21_0
+      arr$0[$2] = store $3
+      %v22_0 = call writeInt($3)
+      b$0_4 = mov %v22_0
+      %v23_0 = call writeChar($10)
+      b$0_5 = mov %v23_0
+      arr$0[$3] = store $4
+      %v24_0 = call writeInt($4)
+      b$0_6 = mov %v24_0
+      %v25_0 = call writeChar($10)
+      b$0_7 = mov %v25_0
+      arr$0[$4] = store $5
+      %v26_0 = call writeInt($5)
+      b$0_8 = mov %v26_0
+      %v27_0 = call writeChar($10)
+      b$0_9 = mov %v27_0
+      ret $0
+
+.func test2 : int
+  .local a$0 b$0 a$0_0 : int
+  .code
+      a$0_0 = mov $1
+      ret $0
+
+.func main : int
+  .local d$0 d$0_0 d$0_1 d$0_2 : int
+  .virt %v28 %v29 %v30 %v28_0 %v29_0 %v30_0 : int
+  .code
+      %v28_0 = call test1()
+      d$0_0 = mov %v28_0
+      %v29_0 = call test2()
+      d$0_1 = mov %v29_0
+      %v30_0 = call test3()
+      d$0_2 = mov %v30_0
+      ret $1
+

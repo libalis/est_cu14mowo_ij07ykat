@@ -1,0 +1,105 @@
+.func main : int
+  .local dummy$0 c$0 dummy$0_0 c$0_0 c$0_1 dummy$0_1 dummy$0_2 dummy$0_3 dummy$0_4 dummy$0_5 dummy$0_6 dummy$0_7 dummy$0_8 dummy$0_9 dummy$0_10 dummy$0_11 dummy$0_12 dummy$0_13 dummy$0_14 dummy$0_15 dummy$0_16 dummy$0_17 dummy$0_18 dummy$0_19 dummy$0_20 dummy$0_21 dummy$0_22 c$0_2 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v13 %v14 %v15 %v16 %v17 %v18 %v19 %v20 %v21 %v21_0 %v20_0 %v19_0 %v18_0 %v17_0 %v16_0 %v15_0 %v14_0 %v13_0 %v12_0 %v11_0 %v10_0 %v9_0 %v8_0 %v7_0 %v6_0 %v5_0 %v4_0 %v3_0 %v2_0 %v1_0 %v0_0 %v0_1 %v1_1 %v2_1 %v3_1 %v4_1 %v5_1 %v6_1 %v7_1 %v8_1 %v9_1 %v10_1 %v11_1 %v12_1 %v13_1 %v14_1 %v15_1 %v16_1 %v17_1 %v18_1 %v19_1 %v20_1 %v21_1 %v21_2 %v20_2 %v19_2 %v18_2 %v17_2 %v16_2 %v15_2 %v14_2 %v13_2 %v12_2 %v11_2 %v10_2 %v9_2 %v8_2 %v7_2 %v6_2 %v5_2 %v4_2 %v3_2 %v2_2 %v1_2 %v0_2 : int
+  .code
+      jne $1, $1, L1
+    L0:
+      %v21_0 = phi(%v21, %v21_1)
+      %v20_0 = phi(%v20, %v20_1)
+      %v19_0 = phi(%v19, %v19_1)
+      %v18_0 = phi(%v18, %v18_1)
+      %v17_0 = phi(%v17, %v17_1)
+      %v16_0 = phi(%v16, %v16_1)
+      %v15_0 = phi(%v15, %v15_1)
+      %v14_0 = phi(%v14, %v14_1)
+      %v13_0 = phi(%v13, %v13_1)
+      %v12_0 = phi(%v12, %v12_1)
+      %v11_0 = phi(%v11, %v11_1)
+      %v10_0 = phi(%v10, %v10_1)
+      %v9_0 = phi(%v9, %v9_1)
+      %v8_0 = phi(%v8, %v8_1)
+      %v7_0 = phi(%v7, %v7_1)
+      %v6_0 = phi(%v6, %v6_1)
+      %v5_0 = phi(%v5, %v5_1)
+      %v4_0 = phi(%v4, %v4_1)
+      %v3_0 = phi(%v3, %v3_1)
+      %v2_0 = phi(%v2, %v2_1)
+      dummy$0_0 = phi(dummy$0, dummy$0_21)
+      %v1_0 = phi(%v1, %v1_1)
+      c$0_0 = phi(c$0, c$0_1)
+      %v0_0 = phi(%v0, %v0_1)
+      %v0_1 = call readChar()
+      c$0_1 = mov %v0_1
+      %v1_1 = call writeChar($100)
+      dummy$0_1 = mov %v1_1
+      %v2_1 = call writeChar($117)
+      dummy$0_2 = mov %v2_1
+      %v3_1 = call writeChar($109)
+      dummy$0_3 = mov %v3_1
+      %v4_1 = call writeChar($109)
+      dummy$0_4 = mov %v4_1
+      %v5_1 = call writeChar($121)
+      dummy$0_5 = mov %v5_1
+      %v6_1 = call writeChar($58)
+      dummy$0_6 = mov %v6_1
+      %v7_1 = call writeChar($61)
+      dummy$0_7 = mov %v7_1
+      %v8_1 = call writeChar($119)
+      dummy$0_8 = mov %v8_1
+      %v9_1 = call writeChar($114)
+      dummy$0_9 = mov %v9_1
+      %v10_1 = call writeChar($105)
+      dummy$0_10 = mov %v10_1
+      %v11_1 = call writeChar($116)
+      dummy$0_11 = mov %v11_1
+      %v12_1 = call writeChar($101)
+      dummy$0_12 = mov %v12_1
+      %v13_1 = call writeChar($67)
+      dummy$0_13 = mov %v13_1
+      %v14_1 = call writeChar($104)
+      dummy$0_14 = mov %v14_1
+      %v15_1 = call writeChar($97)
+      dummy$0_15 = mov %v15_1
+      %v16_1 = call writeChar($114)
+      dummy$0_16 = mov %v16_1
+      %v17_1 = call writeChar($40)
+      dummy$0_17 = mov %v17_1
+      %v18_1 = call writeInt(c$0_1)
+      dummy$0_18 = mov %v18_1
+      %v19_1 = call writeChar($41)
+      dummy$0_19 = mov %v19_1
+      %v20_1 = call writeChar($59)
+      dummy$0_20 = mov %v20_1
+      %v21_1 = call writeChar($10)
+      dummy$0_21 = mov %v21_1
+      jne c$0_1, $10, L3
+      ret $0
+    L3:
+      jeq $1, $1, L0
+    L1:
+      %v21_2 = phi(%v21, %v21_1)
+      %v20_2 = phi(%v20, %v20_1)
+      %v19_2 = phi(%v19, %v19_1)
+      %v18_2 = phi(%v18, %v18_1)
+      %v17_2 = phi(%v17, %v17_1)
+      %v16_2 = phi(%v16, %v16_1)
+      %v15_2 = phi(%v15, %v15_1)
+      %v14_2 = phi(%v14, %v14_1)
+      %v13_2 = phi(%v13, %v13_1)
+      %v12_2 = phi(%v12, %v12_1)
+      %v11_2 = phi(%v11, %v11_1)
+      %v10_2 = phi(%v10, %v10_1)
+      %v9_2 = phi(%v9, %v9_1)
+      %v8_2 = phi(%v8, %v8_1)
+      %v7_2 = phi(%v7, %v7_1)
+      %v6_2 = phi(%v6, %v6_1)
+      %v5_2 = phi(%v5, %v5_1)
+      %v4_2 = phi(%v4, %v4_1)
+      %v3_2 = phi(%v3, %v3_1)
+      %v2_2 = phi(%v2, %v2_1)
+      dummy$0_22 = phi(dummy$0, dummy$0_21)
+      %v1_2 = phi(%v1, %v1_1)
+      c$0_2 = phi(c$0, c$0_1)
+      %v0_2 = phi(%v0, %v0_1)
+      ret $0
+

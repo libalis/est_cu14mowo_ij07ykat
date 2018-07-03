@@ -1,0 +1,27 @@
+.func modulo : int
+  .param x$0 : int
+  .param mod$0 : int
+  .local div$0 prod$0 newX$0 newX$0_0 div$0_0 prod$0_0 prod$0_1 div$0_1 newX$0_1 : int
+  .virt %v0 %v1 %v2 %v0_0 %v1_0 %v1_1 %v0_1 %v2_0 : int
+  .code
+      newX$0_0 = mov x$0
+      jle mod$0, $0, L1
+      %v0_0 = div newX$0_0, mod$0
+      div$0_0 = mov %v0_0
+      %v1_0 = mul div$0_0, mod$0
+      prod$0_0 = mov %v1_0
+    L1:
+      prod$0_1 = phi(prod$0, prod$0_0)
+      %v1_1 = phi(%v1, %v1_0)
+      div$0_1 = phi(div$0, div$0_0)
+      %v0_1 = phi(%v0, %v0_0)
+      %v2_0 = sub newX$0_0, prod$0_1
+      newX$0_1 = mov %v2_0
+      ret newX$0_1
+
+.func main : int
+  .virt %v3 %v3_0 : int
+  .code
+      %v3_0 = call modulo($323589, $17)
+      ret %v3_0
+

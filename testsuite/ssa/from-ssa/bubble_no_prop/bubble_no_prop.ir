@@ -1,0 +1,129 @@
+.global _a : int[10]
+
+.func bubble : int
+  .param n$0 : int
+  .local i$0 j$0 temp$0 i$0_0 temp$0_0 j$0_0 i$0_1 j$0_1 j$0_2 temp$0_1 temp$0_2 temp$0_3 j$0_3 j$0_4 temp$0_4 i$0_2 temp$0_5 j$0_5 i$0_3 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v0_0 %v7_0 %v6_0 %v5_0 %v4_0 %v8_0 %v1_0 %v2_0 %v3_0 %v9_0 %v8_1 %v4_1 %v5_1 %v6_1 %v7_1 %v3_1 %v2_1 %v1_1 %v1_2 %v2_2 %v3_2 %v4_2 %v5_2 %v6_2 %v7_2 %v7_3 %v6_3 %v5_3 %v4_3 %v8_2 %v8_3 %v4_4 %v5_4 %v6_4 %v7_4 %v3_3 %v2_3 %v1_3 %v9_1 %v7_5 %v6_5 %v5_5 %v4_5 %v8_4 %v1_4 %v2_4 %v3_4 %v9_2 : int
+  .code
+      %v0_0 = sub n$0, $1
+      i$0_0 = mov %v0_0
+      jlt i$0_0, $1, L1
+    L0:
+      %v7_0 = phi(%v7, %v7_4)
+      %v6_0 = phi(%v6, %v6_4)
+      %v5_0 = phi(%v5, %v5_4)
+      temp$0_0 = phi(temp$0, temp$0_4)
+      %v4_0 = phi(%v4, %v4_4)
+      %v8_0 = phi(%v8, %v8_3)
+      j$0_0 = phi(j$0, j$0_4)
+      %v1_0 = phi(%v1, %v1_3)
+      %v2_0 = phi(%v2, %v2_3)
+      %v3_0 = phi(%v3, %v3_3)
+      i$0_1 = phi(i$0_0, i$0_2)
+      %v9_0 = phi(%v9, %v9_1)
+      j$0_1 = mov $0
+      jge j$0_1, i$0_1, L3
+    L2:
+      j$0_2 = phi(j$0_1, j$0_3)
+      %v8_1 = phi(%v8_0, %v8_2)
+      %v4_1 = phi(%v4_0, %v4_3)
+      temp$0_1 = phi(temp$0_0, temp$0_3)
+      %v5_1 = phi(%v5_0, %v5_3)
+      %v6_1 = phi(%v6_0, %v6_3)
+      %v7_1 = phi(%v7_0, %v7_3)
+      %v3_1 = phi(%v3_0, %v3_2)
+      %v2_1 = phi(%v2_0, %v2_2)
+      %v1_1 = phi(%v1_0, %v1_2)
+      %v1_2 = load _a[j$0_2]
+      %v2_2 = add j$0_2, $1
+      %v3_2 = load _a[%v2_2]
+      jle %v1_2, %v3_2, L5
+      %v4_2 = load _a[j$0_2]
+      temp$0_2 = mov %v4_2
+      %v5_2 = add j$0_2, $1
+      %v6_2 = load _a[%v5_2]
+      _a[j$0_2] = store %v6_2
+      %v7_2 = add j$0_2, $1
+      _a[%v7_2] = store temp$0_2
+    L5:
+      %v7_3 = phi(%v7_1, %v7_2)
+      %v6_3 = phi(%v6_1, %v6_2)
+      %v5_3 = phi(%v5_1, %v5_2)
+      temp$0_3 = phi(temp$0_1, temp$0_2)
+      %v4_3 = phi(%v4_1, %v4_2)
+      %v8_2 = add j$0_2, $1
+      j$0_3 = mov %v8_2
+      jlt j$0_3, i$0_1, L2
+    L3:
+      j$0_4 = phi(j$0_1, j$0_3)
+      %v8_3 = phi(%v8_0, %v8_2)
+      %v4_4 = phi(%v4_0, %v4_3)
+      temp$0_4 = phi(temp$0_0, temp$0_3)
+      %v5_4 = phi(%v5_0, %v5_3)
+      %v6_4 = phi(%v6_0, %v6_3)
+      %v7_4 = phi(%v7_0, %v7_3)
+      %v3_3 = phi(%v3_0, %v3_2)
+      %v2_3 = phi(%v2_0, %v2_2)
+      %v1_3 = phi(%v1_0, %v1_2)
+      %v9_1 = sub i$0_1, $1
+      i$0_2 = mov %v9_1
+      jge i$0_2, $1, L0
+    L1:
+      %v7_5 = phi(%v7, %v7_4)
+      %v6_5 = phi(%v6, %v6_4)
+      %v5_5 = phi(%v5, %v5_4)
+      temp$0_5 = phi(temp$0, temp$0_4)
+      %v4_5 = phi(%v4, %v4_4)
+      %v8_4 = phi(%v8, %v8_3)
+      j$0_5 = phi(j$0, j$0_4)
+      %v1_4 = phi(%v1, %v1_3)
+      %v2_4 = phi(%v2, %v2_3)
+      %v3_4 = phi(%v3, %v3_3)
+      i$0_3 = phi(i$0_0, i$0_2)
+      %v9_2 = phi(%v9, %v9_1)
+      ret $0
+
+.func main : int
+  .local i$0 dummy$0 dummy$0_0 i$0_0 i$0_1 dummy$0_1 dummy$0_2 dummy$0_3 i$0_2 i$0_3 dummy$0_4 dummy$0_5 : int
+  .virt %v10 %v11 %v12 %v13 %v14 %v15 %v10_0 %v14_0 %v13_0 %v11_0 %v12_0 %v12_1 %v11_1 %v13_1 %v14_1 %v14_2 %v13_2 %v11_2 %v12_2 %v15_0 : int
+  .code
+      _a[$0] = store $3
+      _a[$1] = store $5
+      _a[$2] = store $1
+      _a[$3] = store $9
+      _a[$4] = store $7
+      _a[$5] = store $6
+      _a[$6] = store $2
+      _a[$7] = store $8
+      _a[$8] = store $0
+      _a[$9] = store $4
+      %v10_0 = call bubble($10)
+      dummy$0_0 = mov %v10_0
+      i$0_0 = mov $0
+      jge i$0_0, $10, L8
+    L7:
+      i$0_1 = phi(i$0_0, i$0_2)
+      %v14_0 = phi(%v14, %v14_1)
+      %v13_0 = phi(%v13, %v13_1)
+      dummy$0_1 = phi(dummy$0_0, dummy$0_3)
+      %v11_0 = phi(%v11, %v11_1)
+      %v12_0 = phi(%v12, %v12_1)
+      %v12_1 = load _a[i$0_1]
+      %v11_1 = call writeInt(%v12_1)
+      dummy$0_2 = mov %v11_1
+      %v13_1 = call writeChar($32)
+      dummy$0_3 = mov %v13_1
+      %v14_1 = add i$0_1, $1
+      i$0_2 = mov %v14_1
+      jlt i$0_2, $10, L7
+    L8:
+      i$0_3 = phi(i$0_0, i$0_2)
+      %v14_2 = phi(%v14, %v14_1)
+      %v13_2 = phi(%v13, %v13_1)
+      dummy$0_4 = phi(dummy$0_0, dummy$0_3)
+      %v11_2 = phi(%v11, %v11_1)
+      %v12_2 = phi(%v12, %v12_1)
+      %v15_0 = call writeChar($10)
+      dummy$0_5 = mov %v15_0
+      ret $0
+

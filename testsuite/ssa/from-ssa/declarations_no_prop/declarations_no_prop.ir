@@ -1,0 +1,16 @@
+.global _b : int
+
+.func main : int
+  .local a$0 a$0_0 a$0_1 : int
+  .virt %v0 %v0_0 : int
+  .code
+      a$0_0 = mov _b
+      _b = mov a$0_0
+      %v0_0 = call d()
+      a$0_1 = mov %v0_0
+      ret a$0_1
+
+.func d : int
+  .code
+      ret $2
+

@@ -1,0 +1,14 @@
+.global _a : int
+
+.func main : int
+  .virt %v0 %v0_0 : int
+  .code
+      _a = mov $3
+      %v0_0 = call b(_a)
+      ret %v0_0
+
+.func b : int
+  .param c$0 : int
+  .code
+      ret c$0
+

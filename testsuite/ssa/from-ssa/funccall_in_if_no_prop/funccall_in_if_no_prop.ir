@@ -1,0 +1,22 @@
+.func d : int
+  .virt %v0 %v0_0 : int
+  .code
+      %v0_0 = call c()
+      jle %v0_0, $0, L1
+      ret $2
+    L1:
+      ret $0
+
+.func c : int
+  .code
+      jge $1, $2, L4
+      ret $1
+    L4:
+      ret $0
+
+.func main : int
+  .virt %v1 %v1_0 : int
+  .code
+      %v1_0 = call d()
+      ret %v1_0
+

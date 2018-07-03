@@ -1,0 +1,43 @@
+.func modulo : int
+  .param x$0 : int
+  .param mod$0 : int
+  .local div$0 prod$0 newX$0 newX$0_0 div$0_0 prod$0_0 prod$0_1 div$0_1 newX$0_1 : int
+  .virt %v0 %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v11 %v12 %v0_0 %v1_0 %v2_0 %v3_0 %v4_0 %v5_0 %v6_0 %v7_0 %v7_1 %v6_1 %v5_1 %v4_1 %v3_1 %v2_1 %v8_0 %v9_0 %v10_0 %v11_0 %v12_0 : int
+  .code
+      newX$0_0 = mov x$0
+      %v0_0 = call writeInt(newX$0_0)
+      %v1_0 = call writeChar($32)
+      jle mod$0, $0, L1
+      %v2_0 = div newX$0_0, mod$0
+      div$0_0 = mov %v2_0
+      %v3_0 = call writeInt(div$0_0)
+      %v4_0 = call writeChar($32)
+      %v5_0 = mul div$0_0, mod$0
+      prod$0_0 = mov %v5_0
+      %v6_0 = call writeInt(prod$0_0)
+      %v7_0 = call writeChar($32)
+    L1:
+      %v7_1 = phi(%v7, %v7_0)
+      %v6_1 = phi(%v6, %v6_0)
+      prod$0_1 = phi(prod$0, prod$0_0)
+      %v5_1 = phi(%v5, %v5_0)
+      %v4_1 = phi(%v4, %v4_0)
+      %v3_1 = phi(%v3, %v3_0)
+      div$0_1 = phi(div$0, div$0_0)
+      %v2_1 = phi(%v2, %v2_0)
+      %v8_0 = call writeInt(prod$0_1)
+      %v9_0 = call writeChar($32)
+      %v10_0 = sub newX$0_0, prod$0_1
+      newX$0_1 = mov %v10_0
+      %v11_0 = call writeInt(newX$0_1)
+      %v12_0 = call writeChar($32)
+      ret newX$0_1
+
+.func main : int
+  .virt %v13 %v14 %v15 %v14_0 %v13_0 %v15_0 : int
+  .code
+      %v14_0 = call modulo($323589, $17)
+      %v13_0 = call writeInt(%v14_0)
+      %v15_0 = call writeChar($32)
+      ret $0
+

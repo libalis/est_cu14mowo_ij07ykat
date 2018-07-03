@@ -1,0 +1,21 @@
+.func x : int
+  .code
+      ret $5
+
+.func y : int
+  .param a$0 : int
+  .virt %v0 %v0_0 : int
+  .code
+      %v0_0 = mul a$0, $2
+      ret %v0_0
+
+.func main : int
+  .local a$0 b$0 a$0_0 : int
+  .local arr$0 : int[100]
+  .virt %v1 %v2 %v3 %v4 %v5 %v6 %v7 %v8 %v9 %v10 %v1_0 : int
+  .code
+      a$0_0 = mov $17
+      %v1_0 = call x()
+      arr$0[$5] = store %v1_0
+      ret $0
+
