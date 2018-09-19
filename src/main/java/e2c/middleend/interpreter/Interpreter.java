@@ -511,7 +511,8 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
       // as the last one (RET -> RET); the next instruction pointer is already set correctly
       // when the RET instruction is executed; thus, we do not need to do here anything
       // in case of a RET instruction
-      if (instruction == programState.getCurrentInstruction() && !(instruction instanceof RET)) {
+      if (instruction == programState.getCurrentInstruction()
+          && !(instruction instanceof RET) && !(instruction instanceof CALL)) {
         programState.setCurrentInstruction(instruction.getNext());
       }
     }
@@ -740,12 +741,16 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
         final IntValue parameterValue = (IntValue) programState.getValue(arguments.get(0));
         resultValue = programState.libraryImplementation.writeChar(parameterValue);
 
+        programState.setCurrentInstruction(call.getNext());
+
         break;
       }
       case "readChar": {
         assert (arguments.size() == 0);
 
         resultValue = programState.libraryImplementation.readChar();
+
+        programState.setCurrentInstruction(call.getNext());
 
         break;
       }
@@ -755,12 +760,16 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
         final IntValue parameterValue = (IntValue) programState.getValue(arguments.get(0));
         resultValue = programState.libraryImplementation.writeInt(parameterValue);
 
+        programState.setCurrentInstruction(call.getNext());
+
         break;
       }
       case "readInt": {
         assert (arguments.size() == 0);
 
         resultValue = programState.libraryImplementation.readInt();
+
+        programState.setCurrentInstruction(call.getNext());
 
         break;
       }
@@ -770,12 +779,16 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
         final RealValue parameterValue = (RealValue) programState.getValue(arguments.get(0));
         resultValue = programState.libraryImplementation.writeReal(parameterValue);
 
+        programState.setCurrentInstruction(call.getNext());
+
         break;
       }
       case "readReal": {
         assert (arguments.size() == 0);
 
         resultValue = programState.libraryImplementation.readReal();
+
+        programState.setCurrentInstruction(call.getNext());
 
         break;
       }
@@ -794,6 +807,8 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
         assert (arguments.size() == 0);
 
         resultValue = programState.libraryImplementation.time();
+
+        programState.setCurrentInstruction(call.getNext());
 
         break;
       }
