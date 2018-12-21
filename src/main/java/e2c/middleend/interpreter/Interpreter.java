@@ -86,6 +86,12 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
         if (this.arrayValues.containsKey(index)) {
           return this.arrayValues.get(index);
         } else {
+          if (!this.arrayVariable.isGlobal()) {
+            System.out.format(
+                "WARNING: element at index '%d' of local array '%s' uninitialized"
+                + " (at instruction '%s')\n",
+                index.toLong(), this.arrayVariable, this.programState.currentInstruction);
+          }
           return this.DEFAULT_VALUE;
         }
       } else {
