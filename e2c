@@ -1,4 +1,8 @@
 #!/bin/bash
 
 set -e
-java -ea -jar $(dirname $0)/build/libs/E2Compiler.jar "$@"
+
+root_dir="$(dirname $(readlink -f "$0"))"
+
+java -ea \
+  -jar "$root_dir/build/libs/E2Compiler.jar" "$@"

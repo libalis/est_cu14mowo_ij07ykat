@@ -1,3 +1,8 @@
 #!/bin/bash
 
-java -ea -cp $(dirname $0)/build/libs/E2Compiler.jar e2c.E2Assembler "$@"
+set -e
+
+root_dir="$(dirname $(readlink -f "$0"))"
+
+java -ea \
+  -cp "$root_dir/build/libs/E2Compiler.jar" e2c.E2Assembler "$@"
