@@ -107,7 +107,7 @@ public final class E2Assembler {
 
     if (this.assemblerOptions.shouldInterpret()) {
       final IntValue exitCode = E2Compiler.interpret(irProgram);
-      System.out.format("[i] exit code: %d\n", exitCode.toLong());
+      System.exit(exitCode.toInt());
       return; // we do not want to generate code after interpretation
     }
 

@@ -118,7 +118,7 @@ public final class E2Compiler {
 
     if (this.compilerOptions.shouldInterpret()) {
       final IntValue exitCode = interpret(irProgram);
-      System.out.format("[i] exit code: %d\n", exitCode.toLong());
+      System.exit(exitCode.toInt());
       return; // we do not want to generate code after interpretation
     }
 
