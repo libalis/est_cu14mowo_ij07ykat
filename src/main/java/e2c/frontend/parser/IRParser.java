@@ -89,7 +89,7 @@ public final class IRParser {
   }
 
   /**
-   * Parses the input file or input string
+   * Parses the input file or input string.
    *
    * @return                         the IR representation for the input file/string
    * @throws ParsingFailedException  if the parser detects syntax errors

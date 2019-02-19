@@ -40,7 +40,7 @@ public final class TestData {
   }
 
   /**
-   * Sets the expected errors (used by the Jackson library)
+   * Sets the expected errors (used by the Jackson library).
    *
    * @param expectedErrors  the expected errors
    */

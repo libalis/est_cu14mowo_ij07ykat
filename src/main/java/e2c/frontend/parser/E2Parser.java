@@ -87,7 +87,7 @@ public final class E2Parser {
   }
 
   /**
-   * Parses the input file or input string
+   * Parses the input file or input string.
    *
    * @return                         the AST for the input file/string
    * @throws ParsingFailedException  if the parser detects syntax errors

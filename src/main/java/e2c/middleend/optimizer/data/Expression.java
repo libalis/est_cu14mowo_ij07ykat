@@ -184,7 +184,8 @@ public final class Expression {
   }
 
   /**
-   * Returns the right operand of this expression
+   * Returns the right operand of this expression.
+   *
    * @return  the right operand of this expression
    */
   public final IROperand getRightOperand() {
