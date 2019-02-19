@@ -3,7 +3,6 @@ package e2c.middleend.interpreter;
 import e2c.frontend.semantics.values.IntValue;
 import e2c.frontend.semantics.values.RealValue;
 
-import java.io.IOException;
 import java.util.Scanner;
 
 /**
