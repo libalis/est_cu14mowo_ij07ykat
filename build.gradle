@@ -158,31 +158,31 @@ dependencies {
 
 // executes all test cases that belong to milestone 1
 task milestone1(type : Test) {
-  testClassesDir = sourceSets.milestone1.output.classesDir
+  testClassesDirs = sourceSets.milestone1.output.classesDirs
   classpath = sourceSets.milestone1.runtimeClasspath
 }
 
 // executes all test cases that belong to the constant folding test suite
 task testFolding(type : Test) {
-  testClassesDir = sourceSets.testFolding.output.classesDir
+  testClassesDirs = sourceSets.testFolding.output.classesDirs
   classpath = sourceSets.testFolding.runtimeClasspath
 }
 
 // executes all test cases that belong to milestone 2
 task milestone2(type : Test) {
-  testClassesDir = sourceSets.milestone2.output.classesDir
+  testClassesDirs = sourceSets.milestone2.output.classesDirs
   classpath = sourceSets.milestone2.runtimeClasspath
 }
 
 // executes all test cases that belong to milestone 3
 task milestone3(type : Test) {
-  testClassesDir = sourceSets.milestone3.output.classesDir
+  testClassesDirs = sourceSets.milestone3.output.classesDirs
   classpath = sourceSets.milestone3.runtimeClasspath
 }
 
 // executes all test cases that belong to milestone 4
 task milestone4(type : Test) {
-  testClassesDir = sourceSets.milestone4.output.classesDir
+  testClassesDirs = sourceSets.milestone4.output.classesDirs
   classpath = sourceSets.milestone4.runtimeClasspath
 }
 
@@ -266,37 +266,37 @@ testOptimizations.dependsOn.add("build")
 
 // executes all CFG test cases
 task testControlFlowGraph(type : Test) {
-  testClassesDir = sourceSets.testControlFlowGraph.output.classesDir
+  testClassesDirs = sourceSets.testControlFlowGraph.output.classesDirs
   classpath = sourceSets.testControlFlowGraph.runtimeClasspath
 }
 
 // executes all dominance analysis test cases
 task testDominanceAnalysis(type : Test) {
-  testClassesDir = sourceSets.testDominanceAnalysis.output.classesDir
+  testClassesDirs = sourceSets.testDominanceAnalysis.output.classesDirs
   classpath = sourceSets.testDominanceAnalysis.runtimeClasspath
 }
 
 // executes all loop analysis test cases
 task testLoopAnalysis(type : Test) {
-  testClassesDir = sourceSets.testLoopAnalysis.output.classesDir
+  testClassesDirs = sourceSets.testLoopAnalysis.output.classesDirs
   classpath = sourceSets.testLoopAnalysis.runtimeClasspath
 }
 
 // executes all live variable analysis test cases
 task testLiveVariables(type : Test) {
-  testClassesDir = sourceSets.testLiveVariables.output.classesDir
+  testClassesDirs = sourceSets.testLiveVariables.output.classesDirs
   classpath = sourceSets.testLiveVariables.runtimeClasspath
 }
 
 // executes all available expression analysis test cases
 task testAvailableExpressions(type : Test) {
-  testClassesDir = sourceSets.testAvailableExpressions.output.classesDir
+  testClassesDirs = sourceSets.testAvailableExpressions.output.classesDirs
   classpath = sourceSets.testAvailableExpressions.runtimeClasspath
 }
 
 // executes all SSA test cases
 task testSSA(type : Test) {
-  testClassesDir = sourceSets.testSSA.output.classesDir
+  testClassesDirs = sourceSets.testSSA.output.classesDirs
   classpath = sourceSets.testSSA.runtimeClasspath
 }
 
