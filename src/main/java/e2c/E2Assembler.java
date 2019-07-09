@@ -66,7 +66,7 @@ public final class E2Assembler {
    * exception if an analysis pass (e.g., name analysis) fails.
    */
   public final void run() {
-    final String inputFileName = this.assemblerOptions.getInputFileName();
+    final String inputFileName = this.assemblerOptions.fileNameInput;
 
     if (!FileUtil.fileExists(inputFileName)) {
       throw new InternalCompilerException(
@@ -89,23 +89,23 @@ public final class E2Assembler {
       sanitizer.sanitize(irProgram);
     }
 
-    if (this.assemblerOptions.shouldApplyOptimizationPasses()) {
+    if (this.assemblerOptions.optimizationPasses != null) {
       E2Compiler.applyOptimizationPasses(irProgram,
-          this.assemblerOptions.getOptimizationPasses(),
-          this.assemblerOptions.shouldDumpIR());
+          this.assemblerOptions.optimizationPasses,
+          this.assemblerOptions.fileNameIRDump != null);
     }
 
-    if (this.assemblerOptions.shouldOptimize()) {
+    if (this.assemblerOptions.optimize) {
       E2Compiler.performOptimizations(irProgram,
-          this.assemblerOptions.shouldDumpOptimizationResults(),
-          this.assemblerOptions.shouldDumpIR());
+          this.assemblerOptions.optimizationDumps,
+          this.assemblerOptions.fileNameIRDump != null);
     }
 
-    if (this.assemblerOptions.shouldDumpIR()) {
+    if (this.assemblerOptions.fileNameIRDump != null) {
       dumpIR(irProgram);
     }
 
-    if (this.assemblerOptions.shouldInterpret()) {
+    if (this.assemblerOptions.interpret) {
       final IntValue exitCode = E2Compiler.interpret(irProgram);
       System.exit(exitCode.toInt());
       return; // we do not want to generate code after interpretation
@@ -117,7 +117,7 @@ public final class E2Assembler {
   }
 
   private final void dumpIR(final IRProgram program) {
-    final String dumpIRFileName = this.assemblerOptions.getIRDumpFileName();
+    final String dumpIRFileName = this.assemblerOptions.fileNameIRDump;
     final DumpIR dumpIR = new DumpIR();
 
     final BufferedWriter writer = FileUtil.openFileForWriting(dumpIRFileName);

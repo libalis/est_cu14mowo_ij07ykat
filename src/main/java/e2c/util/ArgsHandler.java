@@ -37,38 +37,17 @@ public abstract class ArgsHandler<T extends CommonOptions> {
               .build());
     }
 
-    private final String getDotFileName(final CommandLine commandLine) {
-      if (!commandLine.hasOption(OPTION_PRINT_DOT)) {
-        return null;
-      }
-
-      final String inputFileName = getInputFileName(commandLine);
-      final String defaultDotFileName = FileUtil.changeFileExtension(inputFileName, ".dot");
-
-      return commandLine.getOptionValue(OPTION_PRINT_DOT, defaultDotFileName);
-    }
-
     @Override
     protected final CompilerOptions createOptions(final CommandLine commandLine) {
+      final CompilerOptions compilerOptions = new CompilerOptions();
+
       // common options
-      final String fileNameInput = getInputFileName(commandLine);
-      final String fileNameOutput = getOutputFileName(commandLine);
-      final boolean stopBeforeAssembler = getStopBeforeAssembler(commandLine);
-      final boolean stopBeforeLinker = getStopBeforeLinker(commandLine);
-      final boolean keepIntermediateFiles = getKeepIntermediateFiles(commandLine);
-      final BackendSelector backendSelector = getBackendSelector(commandLine);
-      final boolean optimize = getOptimize(commandLine);
-      final boolean optimizationDumps = getOptimizationDumps(commandLine);
-      final String optimizationPasses = getOptimizationPasses(commandLine);
-      final boolean interpret = getInterpret(commandLine);
-      final String fileNameIRDump = getIRDumpFileName(commandLine);
+      handleCommonOptions(compilerOptions, commandLine);
 
       // additional options
-      final String dotFileName = getDotFileName(commandLine);
+      compilerOptions.fileNameDot = getFileName(commandLine, OPTION_PRINT_DOT, ".dot");
 
-      return new CompilerOptions(fileNameInput, fileNameOutput, stopBeforeAssembler,
-          stopBeforeLinker, keepIntermediateFiles, backendSelector, optimize, optimizationDumps,
-          optimizationPasses, interpret, fileNameIRDump, dotFileName);
+      return compilerOptions;
     }
 
   };
@@ -87,22 +66,14 @@ public abstract class ArgsHandler<T extends CommonOptions> {
 
     @Override
     protected final AssemblerOptions createOptions(final CommandLine commandLine) {
-      // common options
-      final String fileNameInput = getInputFileName(commandLine);
-      final String fileNameOutput = getOutputFileName(commandLine);
-      final boolean stopBeforeAssembler = getStopBeforeAssembler(commandLine);
-      final boolean stopBeforeLinker = getStopBeforeLinker(commandLine);
-      final boolean keepIntermediateFiles = getKeepIntermediateFiles(commandLine);
-      final BackendSelector backendSelector = getBackendSelector(commandLine);
-      final boolean optimize = getOptimize(commandLine);
-      final boolean optimizationDumps = getOptimizationDumps(commandLine);
-      final String optimizationPasses = getOptimizationPasses(commandLine);
-      final boolean interpret = getInterpret(commandLine);
-      final String fileNameIRDump = getIRDumpFileName(commandLine);
+      final AssemblerOptions assemblerOptions = new AssemblerOptions();
 
-      return new AssemblerOptions(fileNameInput, fileNameOutput, stopBeforeAssembler,
-          stopBeforeLinker, keepIntermediateFiles, backendSelector, optimize, optimizationDumps,
-          optimizationPasses, interpret, fileNameIRDump);
+      // common options
+      handleCommonOptions(assemblerOptions, commandLine);
+
+      // the assembler currently does not support any additional command line arguments
+
+      return assemblerOptions;
     }
 
   };
@@ -130,10 +101,11 @@ public abstract class ArgsHandler<T extends CommonOptions> {
 
   private static final String OPTION_DUMP_IR = "dump-ir";
 
-  // -----------------------------------------------------------------------------
+
+  // -----------------------------------------------------------------------------------------------
+
 
   private final String programName;
-
 
   /**
    * The allowed command line options.
@@ -205,6 +177,29 @@ public abstract class ArgsHandler<T extends CommonOptions> {
   }
 
   /**
+   * Receives an instance of {@link CommonOptions} (i.e., either {@link CompilerOptions} or {@link
+   * AssemblerOptions}) and sets the common compiler/assembler options according to the command line
+   * options.
+   *
+   * @param commonOptions the {@link CommonOptions} instance that should be constructed
+   * @param commandLine   the parsed command line
+   */
+  protected final void handleCommonOptions(final CommonOptions commonOptions,
+      final CommandLine commandLine) {
+    commonOptions.fileNameInput = getInputFileName(commandLine);
+    commonOptions.fileNameOutput = getOutputFileName(commandLine);
+    commonOptions.stopBeforeAssembler = commandLine.hasOption(OPTION_STOP_BEFORE_ASSEMBLER);
+    commonOptions.stopBeforeLinker = commandLine.hasOption(OPTION_STOP_BEFORE_LINKER);
+    commonOptions.keepIntermediateFiles = commandLine.hasOption(OPTION_KEEP_INTERMEDIATE_FILES);
+    commonOptions.backendSelector = getBackendSelector(commandLine);
+    commonOptions.optimize = commandLine.hasOption(OPTION_OPTIMIZE);
+    commonOptions.optimizationDumps = commandLine.hasOption(OPTION_OPTIMIZATION_DUMPS);
+    commonOptions.optimizationPasses = commandLine.getOptionValue(OPTION_OPTIMIZATION_PASSES, null);
+    commonOptions.interpret = commandLine.hasOption(OPTION_INTERPRET);
+    commonOptions.fileNameIRDump = getFileName(commandLine, OPTION_DUMP_IR, ".ir");
+  }
+
+  /**
    * Callback method for adding command line options that are specific for the compiler/assembler.
    */
   protected abstract void setAdditionalOptions();
@@ -218,18 +213,49 @@ public abstract class ArgsHandler<T extends CommonOptions> {
   protected abstract T createOptions(final CommandLine commandLine);
 
   /**
+   * Returns the file name for a given option (i.e., either the file name explicitly specified by
+   * the user or a default file name that is derived from the input file name) or null if the option
+   * has not been set.
+   *
+   * @param commandLine          the parsed command line
+   * @param option               the option's name
+   * @param defaultFileExtension file extension that is used to derive the default file name from
+   *                             the input file name if no file name is explicitly specified
+   * @return                     the file name for the given option (or null if the option has not
+   *                             been set)
+   */
+  protected final String getFileName(final CommandLine commandLine, final String option,
+      final String defaultFileExtension) {
+    if (!commandLine.hasOption(option)) {
+      return null;
+    }
+
+    final String inputFileName = getInputFileName(commandLine);
+    final String defaultFileName =
+        FileUtil.changeFileExtension(inputFileName, defaultFileExtension);
+
+    return commandLine.getOptionValue(option, defaultFileName);
+  }
+
+  /**
    * Returns the input file name as specified as command line option.
    *
    * @param commandLine the parsed command line
    * @return            the input file name
    */
-  protected final String getInputFileName(final CommandLine commandLine) {
+  private final String getInputFileName(final CommandLine commandLine) {
     // should have been checked in parseArgs
     assert (commandLine.getArgList().size() == 1);
 
     return commandLine.getArgList().get(0);
   }
 
+  /**
+   * Returns the default output file name for the compilation result.
+   *
+   * @param commandLine the parsed command line
+   * @return            the default output file name for the compilation result
+   */
   private final String getDefaultOutputFileName(final CommandLine commandLine) {
     final String inputFileName = getInputFileName(commandLine);
     final BackendSelector backendSelector = getBackendSelector(commandLine);
@@ -240,9 +266,9 @@ public abstract class ArgsHandler<T extends CommonOptions> {
 
     final String defaultFileExtension;
     {
-      if (getStopBeforeAssembler(commandLine)) {
+      if (commandLine.hasOption(OPTION_STOP_BEFORE_ASSEMBLER)) {
         defaultFileExtension = backendSelector.getFileExtensionAssemblerCode();
-      } else if (getStopBeforeLinker(commandLine)) {
+      } else if (commandLine.hasOption(OPTION_STOP_BEFORE_LINKER)) {
         defaultFileExtension = backendSelector.getFileExtensionObjectFile();
       } else {
         defaultFileExtension = backendSelector.getFileExtensionProgram();
@@ -259,7 +285,7 @@ public abstract class ArgsHandler<T extends CommonOptions> {
    * @param commandLine the parsed command line
    * @return            the output file name
    */
-  protected final String getOutputFileName(final CommandLine commandLine) {
+  private final String getOutputFileName(final CommandLine commandLine) {
     if (!commandLine.hasOption(OPTION_OUTPUT_FILE)) {
       return getDefaultOutputFileName(commandLine);
     }
@@ -273,43 +299,13 @@ public abstract class ArgsHandler<T extends CommonOptions> {
   }
 
   /**
-   * Returns whether the 'do not assemble' option was set as command line option.
-   *
-   * @param commandLine the parsed command line
-   * @return            true, if the 'do not assemble' option was set
-   */
-  protected final boolean getStopBeforeAssembler(final CommandLine commandLine) {
-    return commandLine.hasOption(OPTION_STOP_BEFORE_ASSEMBLER);
-  }
-
-  /**
-   * Returns whether the 'do not link' option was set as command line option.
-   *
-   * @param commandLine the parsed command line
-   * @return            true, if the 'do not link' option was set
-   */
-  protected final boolean getStopBeforeLinker(final CommandLine commandLine) {
-    return commandLine.hasOption(OPTION_STOP_BEFORE_LINKER);
-  }
-
-  /**
-   * Returns whether the 'keep intermediate files' option was set as command line option.
-   *
-   * @param commandLine the parsed command line
-   * @return            true, if the 'keep intermediate files' option was set
-   */
-  protected final boolean getKeepIntermediateFiles(final CommandLine commandLine) {
-    return commandLine.hasOption(OPTION_KEEP_INTERMEDIATE_FILES);
-  }
-
-  /**
    * Returns the backend selector as specified as command line option (or the default backend
    * selector if no selector was specified).
    *
    * @param commandLine the parsed command line
    * @return            the backend selector
    */
-  protected final BackendSelector getBackendSelector(final CommandLine commandLine) {
+  private final BackendSelector getBackendSelector(final CommandLine commandLine) {
     // if the backend option was not set explicitly, we use the default backend (if available)
     if (!commandLine.hasOption(OPTION_BACKEND)) {
       if (BackendSelector.hasDefault()) {
@@ -330,71 +326,6 @@ public abstract class ArgsHandler<T extends CommonOptions> {
     }
 
     return backendSelector;
-  }
-
-  /**
-   * Returns whether the 'optimize' option was set as command line option.
-   *
-   * @param commandLine the parsed command line
-   * @return            true, if the 'optimize' option was set
-   */
-  protected final boolean getOptimize(final CommandLine commandLine) {
-    return commandLine.hasOption(OPTION_OPTIMIZE);
-  }
-
-  /**
-   * Returns the comma separated list of optimization passes that were specified via the 'passes'
-   * command line option.
-   *
-   * @param commandLine the parsed command line
-   * @return            comma separated list of optimization passes (or null if 'passes' option was
-   *                    not set)
-   */
-  protected final String getOptimizationPasses(final CommandLine commandLine) {
-    if (!commandLine.hasOption(OPTION_OPTIMIZATION_PASSES)) {
-      return null;
-    }
-
-    return commandLine.getOptionValue(OPTION_OPTIMIZATION_PASSES);
-  }
-
-  /**
-   * Returns whether the 'opt-dump' option was set as command line option.
-   *
-   * @param commandLine the parsed command line
-   * @return            true, if the 'opt-dump' option was set
-   */
-  protected final boolean getOptimizationDumps(final CommandLine commandLine) {
-    return commandLine.hasOption(OPTION_OPTIMIZATION_DUMPS);
-  }
-
-  /**
-   * Returns whether the 'interpret' option was set as command line option.
-   *
-   * @param commandLine the parsed command line
-   * @return            true, if the 'interpret' option was set
-   */
-  protected final boolean getInterpret(final CommandLine commandLine) {
-    return commandLine.hasOption(OPTION_INTERPRET);
-  }
-
-  /**
-   * Returns the file name for the IR dump as specified as command line option (or null if option
-   * was not set).
-   *
-   * @param commandLine the parsed command line
-   * @return            the file name for the IR dump
-   */
-  protected final String getIRDumpFileName(final CommandLine commandLine) {
-    if (!commandLine.hasOption(OPTION_DUMP_IR)) {
-      return null;
-    }
-
-    final String inputFileName = getInputFileName(commandLine);
-    final String defaultIRDumpFileName =
-        FileUtil.changeFileExtension(inputFileName, ".ir");
-
-    return commandLine.getOptionValue(OPTION_DUMP_IR, defaultIRDumpFileName);
   }
 
   /**

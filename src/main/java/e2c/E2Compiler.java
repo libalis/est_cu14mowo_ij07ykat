@@ -74,7 +74,7 @@ public final class E2Compiler {
    * exception if an analysis pass (e.g., name analysis) fails.
    */
   public final void run() {
-    final String inputFileName = this.compilerOptions.getInputFileName();
+    final String inputFileName = this.compilerOptions.fileNameInput;
 
     if (!FileUtil.fileExists(inputFileName)) {
       throw new InternalCompilerException(
@@ -102,21 +102,21 @@ public final class E2Compiler {
     // TODO translate program to IR code
     final IRProgram irProgram = null;
 
-    if (this.compilerOptions.shouldOptimize()) {
-      performOptimizations(irProgram, this.compilerOptions.shouldDumpOptimizationResults(),
-          this.compilerOptions.shouldDumpIR());
+    if (this.compilerOptions.optimize) {
+      performOptimizations(irProgram, this.compilerOptions.optimizationDumps,
+          this.compilerOptions.fileNameIRDump != null);
     }
 
-    if (this.compilerOptions.shouldApplyOptimizationPasses()) {
-      applyOptimizationPasses(irProgram, this.compilerOptions.getOptimizationPasses(),
-          this.compilerOptions.shouldDumpIR());
+    if (this.compilerOptions.optimizationPasses != null) {
+      applyOptimizationPasses(irProgram, this.compilerOptions.optimizationPasses,
+          this.compilerOptions.fileNameIRDump != null);
     }
 
-    if (this.compilerOptions.shouldDumpIR()) {
+    if (this.compilerOptions.fileNameIRDump != null) {
       dumpIR(irProgram);
     }
 
-    if (this.compilerOptions.shouldInterpret()) {
+    if (this.compilerOptions.interpret) {
       final IntValue exitCode = interpret(irProgram);
       System.exit(exitCode.toInt());
       return; // we do not want to generate code after interpretation
@@ -240,15 +240,15 @@ public final class E2Compiler {
    * @param options the options that control the code generation step 
    */
   public static final void generateCode(final IRProgram program, final CommonOptions options) {
-    final String outputFileName = options.getOutputFileName();
-    final BackendSelector backendSelector = options.getBackendSelector();
+    final String outputFileName = options.fileNameOutput;
+    final BackendSelector backendSelector = options.backendSelector;
 
     assert (outputFileName != null);
     assert (backendSelector != null);
 
     final Backend backend = backendSelector.createBackend();
 
-    final boolean stopBeforeAssembler = options.shouldStopBeforeAssembler();
+    final boolean stopBeforeAssembler = options.stopBeforeAssembler;
     final String assemblerCodeFileName =
         (stopBeforeAssembler)
             ? outputFileName
@@ -260,7 +260,7 @@ public final class E2Compiler {
       return;
     }
 
-    final boolean stopBeforeLinker = options.shouldStopBeforeLinker();
+    final boolean stopBeforeLinker = options.stopBeforeLinker;
     final String objectFileName =
         (stopBeforeLinker)
             ? outputFileName
@@ -268,23 +268,23 @@ public final class E2Compiler {
 
     backend.runAssembler(assemblerCodeFileName, objectFileName);
 
-    if (!options.shouldKeepIntermediateFiles() && !assemblerCodeFileName.equals(objectFileName)) {
+    if (!options.keepIntermediateFiles && !assemblerCodeFileName.equals(objectFileName)) {
       FileUtil.deleteFile(assemblerCodeFileName);
     }
 
-    if (options.shouldStopBeforeLinker()) {
+    if (options.stopBeforeLinker) {
       return;
     }
 
     backend.runLinker(objectFileName, outputFileName);
 
-    if (!options.shouldKeepIntermediateFiles() && !objectFileName.equals(outputFileName)) {
+    if (!options.keepIntermediateFiles && !objectFileName.equals(outputFileName)) {
       FileUtil.deleteFile(objectFileName);
     }
   }
 
   private final void dumpIR(final IRProgram program) {
-    final String dumpIRFileName = this.compilerOptions.getIRDumpFileName();
+    final String dumpIRFileName = this.compilerOptions.fileNameIRDump;
     final DumpIR dumpIR = new DumpIR();
 
     final BufferedWriter writer = FileUtil.openFileForWriting(dumpIRFileName);
