@@ -14,10 +14,10 @@
 Team members
 ============
 
-| **Full name **                  | **E-Mail address**                     | **Matriculation No.** |
+| **Full name**                   | **E-Mail address**                     | **Matriculation No.** |
 | ------------------------------- | -------------------------------------- | --------------------- |
-| <TODO>                          | <TODO>                                 | <TODO>                |
-| <TODO>                          | <TODO>                                 | <TODO>                |
+| *TODO*                          | *TODO*                                 | *TODO*                |
+| *TODO*                          | *TODO*                                 | *TODO*                |
 
 
 
