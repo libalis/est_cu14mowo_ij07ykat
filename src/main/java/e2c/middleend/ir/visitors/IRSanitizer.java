@@ -64,21 +64,54 @@ import static e2c.middleend.ir.IRInstruction.*;
  */
 public final class IRSanitizer extends BaseIRVisitor<IRSanitizer.Context, Void> {
 
+  /**
+   * Bundles all data that is gathered by the IR code sanitizer.
+   */
   static final class Context {
 
+    /**
+     * The IR program that is sanitized.
+     */
     public IRProgram program;
+
+    /**
+     * The IR function that is currently sanitized.
+     */
     public IRFunction function;
 
+    /**
+     * Maps defined variable names to instances of {@link IRVariable}.
+     */
     public Map<String, IRVariable> definedVariables;
+
+    /**
+     * Maps defined function names to instances of {@link IRFunction}.
+     */
     public Map<String, IRFunction> definedFunctions;
+
+    /**
+     * Maps defined label names to instances of {@link LABEL}.
+     */
     public Map<String, LABEL> definedLabels;
 
+    /**
+     * Creates a new context.
+     */
     public Context() {
       this.definedVariables = new HashMap<String, IRVariable>();
       this.definedFunctions = new HashMap<String, IRFunction>();
       this.definedLabels = new HashMap<String, LABEL>();
     }
 
+    /**
+     * Creates and initializes a new context.
+     *
+     * @param program           the IR program that is sanitized
+     * @param function          the IR function that is currently sanitized
+     * @param definedVariables  defined variables
+     * @param definedFunctions  defined functions
+     * @param definedLabels     defined labels
+     */
     public Context(final IRProgram program, final IRFunction function,
         final Map<String, IRVariable> definedVariables,
         final Map<String, IRFunction> definedFunctions,
@@ -90,6 +123,12 @@ public final class IRSanitizer extends BaseIRVisitor<IRSanitizer.Context, Void> 
       this.definedLabels = definedLabels;
     }
 
+    /**
+     * Creates a copy of the given context.
+     *
+     * @param other the context that should by copied
+     * @return      a copy of the given context
+     */
     public static final Context copy(final Context other) {
       if (other == null) {
         return new Context();

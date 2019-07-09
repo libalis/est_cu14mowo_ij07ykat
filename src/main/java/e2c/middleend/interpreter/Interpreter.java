@@ -235,6 +235,9 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
   }
 
+  /**
+   * Represents the state of a program that is currently executed by the interpreter.
+   */
   static final class ProgramState {
 
     private final IRProgram program;
@@ -248,6 +251,14 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
     private IRInstruction currentInstruction;
 
+    /**
+     * Creates a new program state instance.
+     *
+     * @param program               the IR program
+     * @param warnIfUnitialized     if set to true, the interpreter warns if it detects undefined
+     *                              behavior during execution
+     * @param libraryImplementation the library implementation that is used by the interpreter
+     */
     public ProgramState(final IRProgram program, final boolean warnIfUnitialized,
         final LibraryImplementation libraryImplementation) {
       this.program = program;
@@ -256,18 +267,38 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
       this.libraryImplementation = libraryImplementation;
     }
 
+    /**
+     * Returns the IR program that this program state belongs to.
+     *
+     * @return the IR program that this program state belongs to
+     */
     public final IRProgram getProgram() {
       return this.program;
     }
 
+    /**
+     * Returns the library implementation that is used.
+     *
+     * @return the library implementation that is used
+     */
     public final LibraryImplementation getLibraryImplementation() {
       return this.libraryImplementation;
     }
 
+    /**
+     * Returns the exit code after the program's execution has finished.
+     *
+     * @return the exit code after the program's execution has finished
+     */
     public final IntValue getExitCode() {
       return this.exitCode;
     }
 
+    /**
+     * Sets the exit code of the program after its execution has finished.
+     *
+     * @param exitCode the exit code of the program
+     */
     public final void setExitCode(final IntValue exitCode) {
       this.exitCode = exitCode;
     }
@@ -276,26 +307,57 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
       return this.globalVariables;
     }
 
+    /**
+     * Returns the current stack frame.
+     *
+     * @return the current stack frame
+     */
     public final StackFrame getCurrentStackFrame() {
       return this.stackFrames.get(0);
     }
 
+    /**
+     * Pushes a stack frame to the top of the execution stack.
+     *
+     * @param stackFrame the stack frame that should be pushed
+     */
     public final void pushStackFrame(final StackFrame stackFrame) {
       this.stackFrames.add(0, stackFrame);
     }
 
+    /**
+     * Pushes the top-most stack frame from the execution stack.
+     */
     public final void popStackFrame() {
       this.stackFrames.remove(0);
     }
 
+    /**
+     * Returns the IR instruction that the interpreter executes next.
+     *
+     * @return the IR instruction that the interpreter executes next
+     */
     public final IRInstruction getCurrentInstruction() {
       return this.currentInstruction;
     }
 
+    /**
+     * Sets the IR instruction that the interpreter executes next.
+     *
+     * @param currentInstruction the IR instruction that the interpreter executes next
+     */
     public final void setCurrentInstruction(final IRInstruction currentInstruction) {
       this.currentInstruction = currentInstruction;
     }
 
+    /**
+     * Returns the current value of an IR operand. In case of a constant, its value is returned. In
+     * case of a variable, its current value (as defined by the current program state) is determined
+     * and returned.
+     *
+     * @param operand the operand whose value should be determined
+     * @return        the value of the operand
+     */
     public final NumericValue<?> getValue(final IROperand operand) {
       if (operand instanceof IRConstant) {
         if (IntType.equals(operand.getType())) {
@@ -317,6 +379,13 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
       }
     }
 
+    /**
+     * Returns the value of an array element as defined by the current program state.
+     *
+     * @param arrayVariable the array variable
+     * @param index         the index of the array element
+     * @return              the element's current value
+     */
     public final NumericValue<?> getValue(final IRVariable arrayVariable, final IntValue index) {
       assert (arrayVariable.getType() instanceof ArrayType);
 
@@ -327,6 +396,12 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
       }
     }
 
+    /**
+     * Sets the value of a variable.
+     *
+     * @param variable  the variable whose value should be set
+     * @param value     the new value of the variable
+     */
     public final void setValue(final IRVariable variable, final NumericValue<?> value) {
       if (variable.isGlobal()) {
         this.globalVariables.setValue(variable, value);
@@ -335,6 +410,13 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
       }
     }
 
+    /**
+     * Sets the value of an array element.
+     *
+     * @param arrayVariable the array variable
+     * @param index         the index of the array element whose value should be set
+     * @param value         the new value of the array element
+     */
     public final void setValue(final IRVariable arrayVariable, final IntValue index,
         final NumericValue<?> value) {
       assert (arrayVariable.getType() instanceof ArrayType);

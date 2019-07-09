@@ -58,15 +58,41 @@ import static e2c.middleend.ir.IRInstruction.SUB;
  */
 public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
 
-  // helper class to wrap different objects of different types as return value
+  /**
+   * Helper class that wraps different objects of different types as return value.
+   */
   static final class ReturnValue {
 
+    /**
+     * An instance of {@link IRProgram} (or null if not set).
+     */
     public final IRProgram program;
+
+    /**
+     * An instance of {@link IRFunction} (or null if not set).
+     */
     public final IRFunction function;
+
+    /**
+     * An instance of {@link IRInstruction} (or null if not set).
+     */
     public final IRInstruction instruction;
+
+    /**
+     * An instance of {@link IROperand} (or null if not set).
+     */
     public final IROperand operand;
+
+    /**
+     * An instance of {@link Type} (or null if not set).
+     */
     public final Type type;
 
+    /**
+     * Creates a new instance that holds an instance of {@link IRProgram}.
+     *
+     * @param program the instance of {@link IRProgram}
+     */
     public ReturnValue(final IRProgram program) {
       this.program = program;
       this.function = null;
@@ -75,6 +101,11 @@ public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
       this.type = null;
     }
 
+    /**
+     * Creates a new instance that holds an instance of {@link IRFunction}.
+     *
+     * @param function the instance of {@link IRFunction}
+     */
     public ReturnValue(final IRFunction function) {
       this.program = null;
       this.function = function;
@@ -83,6 +114,11 @@ public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
       this.type = null;
     }
 
+    /**
+     * Creates a new instance that holds an instance of {@link IRInstruction}.
+     *
+     * @param instruction the instance of {@link IRInstruction}
+     */
     public ReturnValue(final IRInstruction instruction) {
       this.program = null;
       this.function = null;
@@ -91,6 +127,11 @@ public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
       this.type = null;
     }
 
+    /**
+     * Creates a new instance that holds an instance of {@link IROperand}.
+     *
+     * @param operand the instance of {@link IROperand}
+     */
     public ReturnValue(final IROperand operand) {
       this.program = null;
       this.function = null;
@@ -99,6 +140,11 @@ public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
       this.type = null;
     }
 
+    /**
+     * Creates a new instance that holds an instance of {@link Type}.
+     *
+     * @param type the instance of {@link Type}
+     */
     public ReturnValue(final Type type) {
       this.program = null;
       this.function = null;
