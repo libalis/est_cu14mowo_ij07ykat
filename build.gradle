@@ -110,6 +110,7 @@ sourceSets {
 
 // specifies the dependencies
 dependencies {
+
   antlr \
     group: "org.antlr", \
     name:"antlr4", \
@@ -154,6 +155,7 @@ dependencies {
   testLiveVariablesCompile sourceSets.test.output
   testAvailableExpressionsCompile sourceSets.test.output
   testSSACompile sourceSets.test.output
+
 }
 
 // executes all test cases that belong to milestone 1
@@ -357,8 +359,8 @@ tasks.withType(Test) {
     if (suite.parent == null && result.testCount > 0) {
       def testSummary = " ${result.resultType} (${result.testCount} tests, " +
         "${result.failedTestCount} failed, ${result.skippedTestCount} skipped) "
-      println("\n+" + ('-' * testSummary.length()) + "+\n" +
-        '|' + testSummary + "|\n+" +
+
+      println("\n+" + ('-' * testSummary.length()) + "+\n" + '|' + testSummary + "|\n+" +
         ('-' * testSummary.length()) + "+\n")
     }
   }
@@ -380,17 +382,20 @@ generateGrammarSource {
 checkstyle {
   toolVersion = versions.checkstyle
   configFile = new File(rootDir, "checkstyle/style.xml")
-  sourceSets = [sourceSets.main]
+  sourceSets = [] // do not execute CheckStyle when executing the 'build' task
 }
 checkstyleMain.source="src/main"
 
-// make CheckStyle optional (type './gradlew check' to execute CheckStyle)
-build.dependsOn.remove("check")
-build.dependsOn.add("test")
+// applies CheckStyle to the main source set
+task checkMain {
+  dependsOn.add("check")
+  dependsOn.add("checkstyleMain")
+}
 
 // applies CheckStyle to all source sets (not just the main source set)
 task checkAll {
   dependsOn.add("check")
+  dependsOn.add("checkMain")
   dependsOn.add("checkstyleTest")
   dependsOn.add("checkstyleMilestone1")
   dependsOn.add("checkstyleTestFolding")
