@@ -95,7 +95,7 @@ We use CheckStyle to perform some basic style checks (correct indentation,
 import order, ...). CheckStyle is disabled by default and you are not required
 to pass the style checks. We do, however, highly encourage you to do so... ;)
 
-Type `./gradlew check` to check the main classes. Use `./gradlew checkAll` to
+Type `./gradlew checkMain` to check the main classes. Use `./gradlew checkAll` to
 check all classes (including test classes).
 
 The CheckStyle rules are defined in the file `checkstyle/style.xml`. Feel free
