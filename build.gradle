@@ -193,7 +193,7 @@ task milestone4(type : Test) {
 // and then creates 'test_(testPrefix_)_basename[<input number>]' for each test case
 ext.createTasksForProgram = { pathToProgram, fileEnding, testPrefix ->
 
-  (new FileNameFinder().getFileNames(pathToProgram, "**/*.${fileEnding}")).each {
+  (new FileNameFinder().getFileNames(pathToProgram.getAbsolutePath(), "**/*.${fileEnding}")).each {
     def sourceFile = new File(it)
     def targetFile = new File(it.replaceFirst(".${fileEnding}\$", '.exe'))
     def baseName = sourceFile.getName().replaceFirst(".${fileEnding}\$", '')
@@ -248,8 +248,8 @@ ext.createTasksForProgram = { pathToProgram, fileEnding, testPrefix ->
 }
 
 // creates a dynamic task for each executable test program
-createTasksForProgram('testsuite/programs/', 'e2', "")
-createTasksForProgram('testsuite/programs_ir/', 'ir', "ir")
+createTasksForProgram(project.file('testsuite/programs/'), 'e2', "")
+createTasksForProgram(project.file('testsuite/programs_ir/'), 'ir', "ir")
 
 // executes all test cases that belong to milestone 5 in UE1
 // use `./gradlew --continue milestone5` to continue on failed tests
