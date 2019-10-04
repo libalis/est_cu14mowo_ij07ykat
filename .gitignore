@@ -10,5 +10,8 @@ runtime_library/*.a
 build/
 .gradle/
 
+.idea/
+**.iml
+
 testsuite/**/*.exe
 testsuite/**/actual_output
