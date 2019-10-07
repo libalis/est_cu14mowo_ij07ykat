@@ -236,7 +236,7 @@ public final class ASTBuilder implements E2Visitor<ASTNode> {
   }
 
   @Override
-  public final ASTNode visitBlock(final BlockContext context) {
+  public final Block visitBlock(final BlockContext context) {
     final SourceRange sourceRange = getSourceRange(context);
 
     final Block block = new Block(sourceRange);
@@ -287,7 +287,7 @@ public final class ASTBuilder implements E2Visitor<ASTNode> {
   }
 
   @Override
-  public final ASTNode visitAssignStatement(final AssignStatementContext context) {
+  public final AssignStatement visitAssignStatement(final AssignStatementContext context) {
     final SourceRange sourceRange = getSourceRange(context);
 
     final Expression leftHandSide = (Expression) visit(context.leftHandSide);
@@ -297,7 +297,7 @@ public final class ASTBuilder implements E2Visitor<ASTNode> {
   }
 
   @Override
-  public final ASTNode visitIfStatement(final IfStatementContext context) {
+  public final IfStatement visitIfStatement(final IfStatementContext context) {
     final SourceRange sourceRange = getSourceRange(context);
 
     final Expression condition = (Expression) visit(context.condition);
