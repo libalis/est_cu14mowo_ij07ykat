@@ -182,8 +182,7 @@ numberLiteral
   ;
 
 functionCall
-  : functionName=identifier LPAREN RPAREN
-  | functionName=identifier LPAREN argument ( COMMA argument )* RPAREN
+  : functionName=identifier LPAREN ( argument ( COMMA argument )* )? RPAREN
   ;
 
 argument
