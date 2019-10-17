@@ -196,6 +196,21 @@ public final class FileUtil {
   }
 
   /**
+   * Writes a formatted string to a {@link BufferedWriter} using the specified format string and
+   * arguments.
+   *
+   * See also https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html#syntax
+   *
+   * @param writer  the writer to which the formatted string should be written
+   * @param format  a format string
+   * @param objects arguments referenced by the format specifiers in the format string.
+   */
+  public static final void format(final BufferedWriter writer, final String format,
+      final Object... objects) {
+    write(String.format(format, objects), writer);
+  }
+
+  /**
    * Opens a file, writes a string to it, and flushes/closes it.
    *
    * @param content the new content of the file
