@@ -133,7 +133,7 @@ public final class FileUtil {
    * Opens a file as {@link BufferedReader} for subsequent reading.
    *
    * @param file  the file that should be opened for reading
-   * @return      a {@link BufferedRead} that can be read from
+   * @return      a {@link BufferedReader} that can be read from
    */
   public static final BufferedReader openFileForReading(final File file) {
     try {
