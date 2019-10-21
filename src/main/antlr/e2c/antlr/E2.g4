@@ -46,6 +46,14 @@ grammar E2;
  *
  * (Note that in this case 'buzz' is an attribute of the context object instead of a method.)
  *
+ * If a named child appears multiple times (e.g., if it is enclosed in a '*' environment, see
+ * below), make sure to use the following notation ('+=' instead of '+'):
+ *
+ *   foo: ... buzz+=bar ... ;
+ *
+ * This makes 'buzz' a List that contains one element for each child occurrence (just as above where
+ * a non-terminal appeared more than once on the right hand side of a production).
+ *
  * Antlr's production rules use EBNF syntax (Extended Backus-Naur Form). Thus, a '*' symbol means
  * arbitrarily many repetitions (i.e., zero or more) and a '?' symbol flags an option (i.e., zero or
  * one occurence). Consider the following example:
@@ -122,19 +130,13 @@ conditionalExpression
   ;
 
 orExpression
-  : leftOperand=andExpression ( orExpressionRest )*
-  ;
-
-orExpressionRest
-  : operator=OR rightOperand=andExpression
+  : operands+=andExpression
+      ( operators+=OR operands+=andExpression )*
   ;
 
 andExpression
-  : leftOperand=compareExpression ( andExpressionRest )*
-  ;
-
-andExpressionRest
-  : operator=AND rightOperand=compareExpression
+  : operands+=compareExpression
+      ( operators+=AND operands+=compareExpression )*
   ;
 
 compareExpression
@@ -149,19 +151,13 @@ arithmeticExpression
   ;
 
 additiveExpression
-  : leftOperand=multiplicativeExpression ( additiveExpressionRest )*
-  ;
-
-additiveExpressionRest
-  : operator=( PLUS | MINUS ) rightOperand=multiplicativeExpression
+  : operands+=multiplicativeExpression
+      ( operators+=( PLUS | MINUS ) operands+=multiplicativeExpression )*
   ;
 
 multiplicativeExpression
-  : leftOperand=factor ( multiplicativeExpressionRest )*
-  ;
-
-multiplicativeExpressionRest
-  : operator=( STAR | SLASH  ) rightOperand=factor
+  : operands+=factor
+      ( operators+=( STAR | SLASH ) operands+=factor )*
   ;
 
 factor

@@ -334,58 +334,52 @@ public final class ASTBuilder implements E2Visitor<ASTNode> {
 
   @Override
   public final Expression visitOrExpression(final OrExpressionContext context) {
-    Expression orExpression = (Expression) visit(context.leftOperand);
+    Expression orExpression = (Expression) visit(context.operands.get(0));
 
-    final List<OrExpressionRestContext> orExpressionRestContexts = context.orExpressionRest();
-    for (final OrExpressionRestContext orExpressionRestContext : orExpressionRestContexts) {
-      final BinaryExpression rightOperand = (BinaryExpression) visit(orExpressionRestContext);
+    assert (context.operators.size() == context.operands.size() - 1);
 
-      rightOperand.setLeftOperand(orExpression);
-      // the grammar 'hack' forces us to set the source range correctly afterwards
-      rightOperand.getSourceRange().setBegin(orExpression.getSourceRange().getBegin());
-      orExpression = rightOperand;
+    for (int index = 1; index < context.operands.size(); ++index) {
+      final Token operatorToken = context.operators.get(index - 1);
+      final BinaryExpression.BinaryOperator operator = getBinaryOperatorFromToken(operatorToken);
+
+      final AndExpressionContext operandContext = context.operands.get(index);
+      final Expression rightOperand = (Expression) visit(operandContext);
+
+      final SourceRange sourceRange =
+          new SourceRange(
+              orExpression.getSourceRange().getBegin(),
+              rightOperand.getSourceRange().getEnd());
+
+      orExpression =
+          new BinaryExpression(sourceRange, operator, orExpression, rightOperand);
     }
 
     return orExpression;
   }
 
   @Override
-  public final BinaryExpression visitOrExpressionRest(final OrExpressionRestContext context) {
-    final SourceRange sourceRange = getSourceRange(context);
-
-    final Expression leftOperand = null; // will be set in visitOrExpression
-    final Expression rightOperand = (Expression) visit(context.rightOperand);
-    final BinaryExpression.BinaryOperator operator = getBinaryOperatorFromToken(context.operator);
-
-    return new BinaryExpression(sourceRange, operator, leftOperand, rightOperand);
-  }
-
-  @Override
   public final Expression visitAndExpression(final AndExpressionContext context) {
-    Expression andExpression = (Expression) visit(context.leftOperand);
+    Expression andExpression = (Expression) visit(context.operands.get(0));
 
-    final List<AndExpressionRestContext> andExpressionRestContexts = context.andExpressionRest();
-    for (final AndExpressionRestContext andExpressionRestContext : andExpressionRestContexts) {
-      final BinaryExpression rightOperand = (BinaryExpression) visit(andExpressionRestContext);
+    assert (context.operators.size() == context.operands.size() - 1);
 
-      rightOperand.setLeftOperand(andExpression);
-      // the grammar 'hack' forces us to set the source range correctly afterwards
-      rightOperand.getSourceRange().setBegin(andExpression.getSourceRange().getBegin());
-      andExpression = rightOperand;
+    for (int index = 1; index < context.operands.size(); ++index) {
+      final Token operatorToken = context.operators.get(index - 1);
+      final BinaryExpression.BinaryOperator operator = getBinaryOperatorFromToken(operatorToken);
+
+      final CompareExpressionContext operandContext = context.operands.get(index);
+      final Expression rightOperand = (Expression) visit(operandContext);
+
+      final SourceRange sourceRange =
+          new SourceRange(
+              andExpression.getSourceRange().getBegin(),
+              rightOperand.getSourceRange().getEnd());
+
+      andExpression =
+          new BinaryExpression(sourceRange, operator, andExpression, rightOperand);
     }
 
     return andExpression;
-  }
-
-  @Override
-  public final BinaryExpression visitAndExpressionRest(final AndExpressionRestContext context) {
-    final SourceRange sourceRange = getSourceRange(context);
-
-    final Expression leftOperand = null; // will be set in visitAndExpression
-    final Expression rightOperand = (Expression) visit(context.rightOperand);
-    final BinaryExpression.BinaryOperator operator = getBinaryOperatorFromToken(context.operator);
-
-    return new BinaryExpression(sourceRange, operator, leftOperand, rightOperand);
   }
 
   @Override
@@ -413,66 +407,53 @@ public final class ASTBuilder implements E2Visitor<ASTNode> {
 
   @Override
   public final Expression visitAdditiveExpression(final AdditiveExpressionContext context) {
-    Expression additiveExpression = (Expression) visit(context.leftOperand);
+    Expression additiveExpression = (Expression) visit(context.operands.get(0));
 
-    final List<AdditiveExpressionRestContext> additiveExpressionRestContexts =
-        context.additiveExpressionRest();
-    for (final AdditiveExpressionRestContext additiveExpressionRestContext
-        : additiveExpressionRestContexts) {
-      final BinaryExpression rightOperand = (BinaryExpression) visit(additiveExpressionRestContext);
+    assert (context.operators.size() == context.operands.size() - 1);
 
-      rightOperand.setLeftOperand(additiveExpression);
-      // the grammar 'hack' forces us to set the source range correctly afterwards
-      rightOperand.getSourceRange().setBegin(additiveExpression.getSourceRange().getBegin());
-      additiveExpression = rightOperand;
+    for (int index = 1; index < context.operands.size(); ++index) {
+      final Token operatorToken = context.operators.get(index - 1);
+      final BinaryExpression.BinaryOperator operator = getBinaryOperatorFromToken(operatorToken);
+
+      final MultiplicativeExpressionContext operandContext = context.operands.get(index);
+      final Expression rightOperand = (Expression) visit(operandContext);
+
+      final SourceRange sourceRange =
+          new SourceRange(
+              additiveExpression.getSourceRange().getBegin(),
+              rightOperand.getSourceRange().getEnd());
+
+      additiveExpression =
+          new BinaryExpression(sourceRange, operator, additiveExpression, rightOperand);
     }
 
     return additiveExpression;
   }
 
   @Override
-  public final BinaryExpression visitAdditiveExpressionRest(
-      final AdditiveExpressionRestContext context) {
-    final SourceRange sourceRange = getSourceRange(context);
-
-    final Expression leftOperand = null; // will be set in visitAdditiveExpression
-    final Expression rightOperand = (Expression) visit(context.rightOperand);
-    final BinaryExpression.BinaryOperator operator = getBinaryOperatorFromToken(context.operator);
-
-    return new BinaryExpression(sourceRange, operator, leftOperand, rightOperand);
-  }
-
-  @Override
   public final Expression visitMultiplicativeExpression(
       final MultiplicativeExpressionContext context) {
-    Expression multiplicativeExpression = (Expression) visit(context.leftOperand);
+    Expression multiplicativeExpression = (Expression) visit(context.operands.get(0));
 
-    final List<MultiplicativeExpressionRestContext> multiplicativeExpressionRestContexts =
-        context.multiplicativeExpressionRest();
-    for (final MultiplicativeExpressionRestContext multiplicativeExpressionRestContext
-        : multiplicativeExpressionRestContexts) {
-      final BinaryExpression rightOperand =
-          (BinaryExpression) visit(multiplicativeExpressionRestContext);
+    assert (context.operators.size() == context.operands.size() - 1);
 
-      rightOperand.setLeftOperand(multiplicativeExpression);
-      // the grammar 'hack' forces us to set the source range correctly afterwards
-      rightOperand.getSourceRange().setBegin(multiplicativeExpression.getSourceRange().getBegin());
-      multiplicativeExpression = rightOperand;
+    for (int index = 1; index < context.operands.size(); ++index) {
+      final Token operatorToken = context.operators.get(index - 1);
+      final BinaryExpression.BinaryOperator operator = getBinaryOperatorFromToken(operatorToken);
+
+      final FactorContext operandContext = context.operands.get(index);
+      final Expression rightOperand = (Expression) visit(operandContext);
+
+      final SourceRange sourceRange =
+          new SourceRange(
+              multiplicativeExpression.getSourceRange().getBegin(),
+              rightOperand.getSourceRange().getEnd());
+
+      multiplicativeExpression =
+          new BinaryExpression(sourceRange, operator, multiplicativeExpression, rightOperand);
     }
 
     return multiplicativeExpression;
-  }
-
-  @Override
-  public final BinaryExpression visitMultiplicativeExpressionRest(
-      final MultiplicativeExpressionRestContext context) {
-    final SourceRange sourceRange = getSourceRange(context);
-
-    final Expression leftOperand = null; // will be set in visitMultiplicativeExpression
-    final Expression rightOperand = (Expression) visit(context.rightOperand);
-    final BinaryExpression.BinaryOperator operator = getBinaryOperatorFromToken(context.operator);
-
-    return new BinaryExpression(sourceRange, operator, leftOperand, rightOperand);
   }
 
   @Override
