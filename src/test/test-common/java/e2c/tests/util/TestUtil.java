@@ -70,8 +70,10 @@ public final class TestUtil {
    */
   public static final List<String> getResourceFileNames(String path,
       final boolean listDirectories) throws IOException {
-    if (!path.endsWith(File.separator)) {
-      path = path + File.separator;
+    // path is a URI which always uses '/' as separator
+    // -> Do not use File.separator
+    if (!path.endsWith("/")) {
+      path = path + "/";
     }
 
     final List<String> resourceFileNames = new ArrayList<String>();
