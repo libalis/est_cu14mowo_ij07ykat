@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language id="e2" name="e2" version="2.0" _section="Source">
+  <metadata>
+    <property name="mimetypes">text/x-e2</property>
+    <property name="globs">*.e2</property>
+    <property name="line-comment-start">#</property>
+  </metadata>
+
+  <styles>
+    <style id="comment" name="Comment" map-to="def:comment"/>
+    <style id="string" name="String" map-to="def:string"/>
+    <style id="char" name="Char" map-to="def:string"/>
+    <style id="keyword" name="Keyword" map-to="def:keyword"/>
+    <style id="decimal" name="Decimal" map-to="def:decimal"/>
+    <style id="preprocessor" name="Preprocessor" map-to="def:preprocessor"/>
+    <style id="char" name="Character" map-to="def:character"/>
+    <style id="keyword" name="Keyword" map-to="def:keyword"/>
+    <style id="type" name="Data Type" map-to="def:type"/>
+    <style id="included-file" name="Included File" map-to="def:string"/>
+  </styles>
+  
+  <default-regex-options case-sensitive="true"/>
+  
+  <definitions>
+    <context id="e2">
+      <include>
+      
+        <context id="comment" style-ref="comment">
+          <start>#</start>
+          <end>$</end>
+        </context>
+
+        <context id="string" end-at-line-end="true" style-ref="string">
+          <start>"</start>
+          <end>"</end>
+          <include>
+            <context id="escape" style-ref="string">
+              <match>\\.</match>
+            </context>
+          </include>
+        </context>
+        
+        <context id="char" end-at-line-end="true" style-ref="char">
+          <start>'</start>
+          <end>'</end>
+          <include>
+            <context ref="escape"/>
+          </include>
+        </context>
+        
+        <context ref="def:decimal"/>
+        <context ref="def:float"/>
+        
+        <context id="keywords" style-ref="keyword">
+          <keyword>if</keyword>
+          <keyword>then</keyword>
+          <keyword>else</keyword>
+          <keyword>end</keyword>
+          <keyword>while</keyword>
+          <keyword>do</keyword>
+          <keyword>return</keyword>
+          <keyword>func</keyword>
+          <keyword>var</keyword>
+          <keyword>and</keyword>
+          <keyword>or</keyword>
+        </context>
+
+        <context id="types" style-ref="type">
+          <keyword>int</keyword>
+          <keyword>real</keyword>
+        </context>
+        
+        <context id="include" style-ref="preprocessor">
+          <match>^#include (".*"|&lt;.*&gt;)</match>
+          <include>
+            <context id="included-file"
+                     sub-pattern="1"
+                     style-ref="included-file"/>
+          </include>
+        </context>
+      </include>
+    </context>
+  
+  </definitions>
+</language>
