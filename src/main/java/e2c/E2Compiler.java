@@ -195,7 +195,7 @@ public final class E2Compiler {
   public static final void applyOptimizationPasses(final IRProgram program,
       final String optimizationPasses, final boolean dumpAfterEachPass) {
     final Optimizer optimizer = new Optimizer(dumpAfterEachPass);
-    
+
     final String[] passNames = optimizationPasses.split(",");
     for (final String passName : passNames) {
       // throws an UnknownOptimizationPassException if pass with the given name does not exist
@@ -237,7 +237,7 @@ public final class E2Compiler {
    * specified otherwise).
    *
    * @param program the IR program for which target code should be generated
-   * @param options the options that control the code generation step 
+   * @param options the options that control the code generation step
    */
   public static final void generateCode(final IRProgram program, final CommonOptions options) {
     final String outputFileName = options.fileNameOutput;
