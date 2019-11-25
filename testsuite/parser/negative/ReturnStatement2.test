@@ -1,0 +1,2 @@
+parserRule: "block"
+expectedErrors: [[1, 13]]

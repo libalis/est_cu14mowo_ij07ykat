@@ -1,0 +1,3 @@
+func foo(): int : int
+  return 16;
+end
