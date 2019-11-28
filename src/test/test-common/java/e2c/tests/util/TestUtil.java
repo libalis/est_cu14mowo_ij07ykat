@@ -271,20 +271,20 @@ public final class TestUtil {
       final SourcePosition[] actualErrorPositions) {
     if (isEmpty(expectedErrorPositions)) {
       if (isEmpty(actualErrorPositions)) {
-        // did not expect errors and none occured -> success
+        // did not expect errors and none occurred -> success
         return;
       } else {
-        // did not expect errors, but errors occured -> failure
+        // did not expect errors, but errors occurred -> failure
         final String actualString = sourcePositionsToString(actualErrorPositions);
         fail("unexpected error(s) at " + actualString);
       }
     } else {
       if (isEmpty(actualErrorPositions)) {
-        // expected errors, but none occured -> falure
+        // expected errors, but none occurred -> falure
         final String expectedString = sourcePositionsToString(expectedErrorPositions);
         fail("expected error(s) at " + expectedString);
       } else {
-        // expected errors and some occured -> check in detail
+        // expected errors and some occurred -> check in detail
         Arrays.sort(expectedErrorPositions);
         Arrays.sort(actualErrorPositions);
 

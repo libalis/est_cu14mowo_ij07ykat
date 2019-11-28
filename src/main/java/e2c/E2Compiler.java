@@ -50,7 +50,7 @@ public final class E2Compiler {
       System.err.println(exception.getMessage());
       System.exit(exception.exitCode());
     } catch (final InternalCompilerException exception) {
-      System.err.println("[!] an error occured: " + exception.getMessage());
+      System.err.println("[!] an error occurred: " + exception.getMessage());
       exception.printStackTrace();
       System.exit(1);
     }

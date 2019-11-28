@@ -49,10 +49,10 @@ public final class ErrorListener extends BaseErrorListener {
   }
 
   /**
-   * Returns the list of compilation errors that occurred during parsing (if no errors occured,
+   * Returns the list of compilation errors that occurred during parsing (if no errors occurred,
    * an empty list is returned).
    *
-   * @return  the list of compilation errors that occured during parsing
+   * @return  the list of compilation errors that occurred during parsing
    */
   public final List<CompilationError> getCompilationErrors() {
     return Collections.unmodifiableList(this.compilationErrors);
