@@ -1,0 +1,13 @@
+parserRule: assignStatement
+expectedAST:
+  node: "AssignStatement"
+  value: ":="
+  children:
+    - node: "ArrayAccess"
+      children:
+        - node: "Identifier"
+          value: "<foo>"
+        - node: "Constant"
+          value: "<16>"
+    - node: "Constant"
+      value: "<6>"
