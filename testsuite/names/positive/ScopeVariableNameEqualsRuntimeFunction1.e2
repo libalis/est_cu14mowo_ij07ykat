@@ -1,0 +1,10 @@
+func foo(
+  writeChar : int,
+  readChar : int,
+  writeInt : int,
+  readInt : int,
+  writeReal : int,
+  readReal : int,
+  exit : int,
+  time : int
+) end

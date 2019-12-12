@@ -1,0 +1,8 @@
+func func1(foo : int): int
+
+  while (16 == 6) do
+    var foo : int;
+  end
+
+  return foo;
+end

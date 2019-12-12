@@ -1,0 +1,64 @@
+expectedAST:
+  node: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<func1>"
+        - node: "ParameterDeclaration"
+          scope: "PARAMETER_SCOPE"
+          children:
+            - node: "Identifier"
+              scope: "PARAMETER_SCOPE"
+              value: "<foo>"
+            - node: "PrimitiveTypeName"
+              value: "<int>"
+        - node: "ParameterDeclaration"
+          scope: "PARAMETER_SCOPE"
+          children:
+            - node: "Identifier"
+              scope: "PARAMETER_SCOPE"
+              value: "<bar>"
+            - node: "PrimitiveTypeName"
+              value: "<int>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+        - node: "Block"
+          children:
+            - node: "IfStatement"
+              children:
+                - node: "BinaryExpression"
+                  value: ">"
+                  children:
+                    - node: "Identifier"
+                      scope: "PARAMETER_SCOPE"
+                      value: "<foo>"
+                    - node: "Identifier"
+                      scope: "PARAMETER_SCOPE"
+                      value: "<bar>"
+                - node: "Block"
+                  children:
+                    - node: "ReturnStatement"
+                      children:
+                        - node: "BinaryExpression"
+                          value: "-"
+                          children:
+                            - node: "Identifier"
+                              scope: "PARAMETER_SCOPE"
+                              value: "<foo>"
+                            - node: "Identifier"
+                              scope: "PARAMETER_SCOPE"
+                              value: "<bar>"
+                - node: "Block"
+                  children:
+                    - node: "ReturnStatement"
+                      children:
+                        - node: "BinaryExpression"
+                          value: "+"
+                          children:
+                            - node: "Identifier"
+                              scope: "PARAMETER_SCOPE"
+                              value: "<foo>"
+                            - node: "Identifier"
+                              scope: "PARAMETER_SCOPE"
+                              value: "<bar>"

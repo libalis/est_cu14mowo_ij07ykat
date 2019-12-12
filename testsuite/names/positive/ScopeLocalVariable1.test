@@ -1,0 +1,74 @@
+expectedAST:
+  node: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<func1>"
+        - node: "Block"
+          children:
+            - node: "VariableDeclaration"
+              scope: "LOCAL_SCOPE"
+              children:
+                - node: "Identifier"
+                  scope: "LOCAL_SCOPE"
+                  value: "<foo>"
+                - node: "PrimitiveTypeName"
+                  value: "<int>"
+            - node: "VariableDeclaration"
+              scope: "LOCAL_SCOPE"
+              children:
+                - node: "Identifier"
+                  scope: "LOCAL_SCOPE"
+                  value: "<baz>"
+                - node: "PrimitiveTypeName"
+                  value: "<int>"
+            - node: "IfStatement"
+              children:
+                - node: "BinaryExpression"
+                  value: "=="
+                  children:
+                    - node: "Constant"
+                      value: "<16>"
+                    - node: "Constant"
+                      value: "<6>"
+                - node: "Block"
+                  children:
+                    - node: "VariableDeclaration"
+                      scope: "LOCAL_SCOPE"
+                      children:
+                        - node: "Identifier"
+                          scope: "LOCAL_SCOPE"
+                          value: "<foo>"
+                        - node: "PrimitiveTypeName"
+                          value: "<int>"
+                    - node: "VariableDeclaration"
+                      scope: "LOCAL_SCOPE"
+                      children:
+                        - node: "Identifier"
+                          scope: "LOCAL_SCOPE"
+                          value: "<baz>"
+                        - node: "PrimitiveTypeName"
+                          value: "<int>"
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<func2>"
+        - node: "Block"
+          children:
+            - node: "VariableDeclaration"
+              scope: "LOCAL_SCOPE"
+              children:
+                - node: "Identifier"
+                  scope: "LOCAL_SCOPE"
+                  value: "<foo>"
+                - node: "PrimitiveTypeName"
+                  value: "<int>"
+            - node: "VariableDeclaration"
+              scope: "LOCAL_SCOPE"
+              children:
+                - node: "Identifier"
+                  scope: "LOCAL_SCOPE"
+                  value: "<baz>"
+                - node: "PrimitiveTypeName"
+                  value: "<int>"

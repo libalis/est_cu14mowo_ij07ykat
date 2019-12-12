@@ -1,0 +1,5 @@
+var foo : int;
+
+var bar : int;
+
+var baz : int;

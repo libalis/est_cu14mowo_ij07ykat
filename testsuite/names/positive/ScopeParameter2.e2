@@ -1,0 +1,7 @@
+func func1(foo : int, bar : int): int
+  if (foo > bar) then
+    return foo - bar;
+  else
+    return foo + bar;
+  end
+end

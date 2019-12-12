@@ -1,0 +1,50 @@
+expectedAST:
+  node: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<func1>"
+        - node: "ParameterDeclaration"
+          scope: "PARAMETER_SCOPE"
+          children:
+            - node: "Identifier"
+              scope: "PARAMETER_SCOPE"
+              value: "<param>"
+            - node: "PrimitiveTypeName"
+              value: "<int>"
+        - node: "Block"
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<func2>"
+        - node: "ParameterDeclaration"
+          scope: "PARAMETER_SCOPE"
+          children:
+            - node: "Identifier"
+              scope: "PARAMETER_SCOPE"
+              value: "<param>"
+            - node: "PrimitiveTypeName"
+              value: "<int>"
+        - node: "Block"
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<func3>"
+        - node: "ParameterDeclaration"
+          scope: "PARAMETER_SCOPE"
+          children:
+            - node: "Identifier"
+              scope: "PARAMETER_SCOPE"
+              value: "<param1>"
+            - node: "PrimitiveTypeName"
+              value: "<int>"
+        - node: "ParameterDeclaration"
+          scope: "PARAMETER_SCOPE"
+          children:
+            - node: "Identifier"
+              scope: "PARAMETER_SCOPE"
+              value: "<param2>"
+            - node: "PrimitiveTypeName"
+              value: "<int>"
+        - node: "Block"

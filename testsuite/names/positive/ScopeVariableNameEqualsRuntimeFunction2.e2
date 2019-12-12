@@ -1,0 +1,10 @@
+func foo()
+  var writeChar : int;
+  var readChar : int;
+  var writeInt : int;
+  var readInt : int;
+  var writeReal : int;
+  var readReal : int;
+  var exit : int;
+  var time : int;
+end

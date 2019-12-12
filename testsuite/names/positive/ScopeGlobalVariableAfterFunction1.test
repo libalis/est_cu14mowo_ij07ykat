@@ -1,0 +1,24 @@
+expectedAST:
+  node: "Program"
+  children:
+    - node: "VariableDeclaration"
+      scope: "GLOBAL_SCOPE"
+      children:
+        - node: "Identifier"
+          scope: "GLOBAL_SCOPE"
+          value: "<v1>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<f1>"
+        - node: "Block"
+    - node: "VariableDeclaration"
+      scope: "GLOBAL_SCOPE"
+      children:
+        - node: "Identifier"
+          scope: "GLOBAL_SCOPE"
+          value: "<v2>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"

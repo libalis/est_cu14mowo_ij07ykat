@@ -1,0 +1,21 @@
+func func1(): int
+  var foo : int;
+  var bar : int;
+
+  foo := 16;
+  bar := 6;
+
+  if (69 == 69) then
+    var foo : int;
+
+    foo := 69;
+
+    return foo + bar;
+  else
+    var baz : int;
+
+    baz := foo;
+
+    return bar * baz;
+  end
+end

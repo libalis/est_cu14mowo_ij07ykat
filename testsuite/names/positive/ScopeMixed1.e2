@@ -1,0 +1,19 @@
+var global1 : int;
+var global2 : int;
+
+var foo : int;
+
+func func1(param1 : int, param2: int, foo: int): int
+  var local1 : int;
+  var local2 : int;
+
+  var foo : int;
+
+  if (16 == 6) then
+    var foo : int;
+
+    return global1 + param1 + local1 + foo;
+  end
+
+  return global2 + param2 + local2 + foo;
+end

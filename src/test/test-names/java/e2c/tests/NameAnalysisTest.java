@@ -11,6 +11,7 @@ import e2c.frontend.ast.visitors.BaseASTVisitor;
 import e2c.frontend.parser.E2Parser;
 import e2c.info.SourceInfo;
 import e2c.info.SourcePosition;
+import e2c.tests.util.ExpectedAST;
 import e2c.tests.util.TestData;
 import e2c.tests.util.TestUtil;
 
@@ -136,6 +137,15 @@ public final class NameAnalysisTest {
       }
 
     }, null);
+
+    // check scopes
+    {
+      final ExpectedAST expectedAST = testData.getExpectedAST();
+
+      if (expectedAST != null) {
+        expectedAST.assertScopes(program);
+      }
+    }
   }
 
 }

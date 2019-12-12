@@ -1,0 +1,9 @@
+var foo : int;
+
+func func1(param : int) end
+func func2(param : int) end
+func func3(param : int) end
+func func4(param : int) end
+func func5(param : int) end
+
+var foo : int;

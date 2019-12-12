@@ -1,0 +1,90 @@
+expectedAST:
+  node: "Program"
+  children:
+    - node: "VariableDeclaration"
+      scope: "GLOBAL_SCOPE"
+      children:
+        - node: "Identifier"
+          scope: "GLOBAL_SCOPE"
+          value: "<foo>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<func1>"
+        - node: "ParameterDeclaration"
+          scope: "PARAMETER_SCOPE"
+          children:
+            - node: "Identifier"
+              scope: "PARAMETER_SCOPE"
+              value: "<foo>"
+            - node: "PrimitiveTypeName"
+              value: "<int>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+        - node: "Block"
+          children:
+            - node: "ReturnStatement"
+              children:
+                - node: "Identifier"
+                  scope: "PARAMETER_SCOPE"
+                  value: "<foo>"
+    - node: "VariableDeclaration"
+      scope: "GLOBAL_SCOPE"
+      children:
+        - node: "Identifier"
+          scope: "GLOBAL_SCOPE"
+          value: "<bar>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<func2>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+        - node: "Block"
+          children:
+            - node: "VariableDeclaration"
+              scope: "LOCAL_SCOPE"
+              children:
+                - node: "Identifier"
+                  scope: "LOCAL_SCOPE"
+                  value: "<foo>"
+                - node: "PrimitiveTypeName"
+                  value: "<int>"
+            - node: "ReturnStatement"
+              children:
+                - node: "Identifier"
+                  scope: "LOCAL_SCOPE"
+                  value: "<foo>"
+    - node: "VariableDeclaration"
+      scope: "GLOBAL_SCOPE"
+      children:
+        - node: "Identifier"
+          scope: "GLOBAL_SCOPE"
+          value: "<baz>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<func3>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+        - node: "Block"
+          children:
+            - node: "ReturnStatement"
+              children:
+                - node: "Identifier"
+                  scope: "GLOBAL_SCOPE"
+                  value: "<foo>"
+    - node: "VariableDeclaration"
+      scope: "GLOBAL_SCOPE"
+      children:
+        - node: "Identifier"
+          scope: "GLOBAL_SCOPE"
+          value: "<buz>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"

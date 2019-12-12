@@ -1,0 +1,83 @@
+expectedAST:
+  node: "Program"
+  children:
+    - node: "VariableDeclaration"
+      scope: "GLOBAL_SCOPE"
+      children:
+        - node: "Identifier"
+          scope: "GLOBAL_SCOPE"
+          value: "<foo>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+    - node: "VariableDeclaration"
+      scope: "GLOBAL_SCOPE"
+      children:
+        - node: "Identifier"
+          scope: "GLOBAL_SCOPE"
+          value: "<bar>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<func1>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+        - node: "Block"
+          children:
+            - node: "IfStatement"
+              children:
+                - node: "BinaryExpression"
+                  value: "=="
+                  children:
+                    - node: "Constant"
+                      value: "<69>"
+                    - node: "Constant"
+                      value: "<69>"
+                - node: "Block"
+                  children:
+                    - node: "AssignStatement"
+                      value: ":="
+                      children:
+                        - node: "Identifier"
+                          scope: "GLOBAL_SCOPE"
+                          value: "<foo>"
+                        - node: "Constant"
+                          value: "<16>"
+                    - node: "AssignStatement"
+                      value: ":="
+                      children:
+                        - node: "Identifier"
+                          scope: "GLOBAL_SCOPE"
+                          value: "<bar>"
+                        - node: "Constant"
+                          value: "<6>"
+                - node: "Block"
+                  children:
+                    - node: "AssignStatement"
+                      value: ":="
+                      children:
+                        - node: "Identifier"
+                          scope: "GLOBAL_SCOPE"
+                          value: "<foo>"
+                        - node: "Constant"
+                          value: "<13>"
+                    - node: "AssignStatement"
+                      value: ":="
+                      children:
+                        - node: "Identifier"
+                          scope: "GLOBAL_SCOPE"
+                          value: "<bar>"
+                        - node: "Constant"
+                          value: "<3>"
+            - node: "ReturnStatement"
+              children:
+                - node: "BinaryExpression"
+                  value: "+"
+                  children:
+                    - node: "Identifier"
+                      scope: "GLOBAL_SCOPE"
+                      value: "<foo>"
+                    - node: "Identifier"
+                      scope: "GLOBAL_SCOPE"
+                      value: "<bar>"

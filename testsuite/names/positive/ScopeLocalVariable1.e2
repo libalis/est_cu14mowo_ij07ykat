@@ -1,0 +1,14 @@
+func func1()
+  var foo : int;
+  var baz : int;
+
+  if (16 == 6) then
+    var foo : int;
+    var baz : int;
+  end
+end
+
+func func2()
+  var foo : int;
+  var baz : int;
+end

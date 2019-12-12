@@ -1,6 +1,12 @@
 package e2c.tests.util;
 
 import e2c.frontend.ast.ASTNode;
+import e2c.frontend.ast.Declaration;
+import e2c.frontend.ast.Identifier;
+import e2c.frontend.ast.ParameterDeclaration;
+import e2c.frontend.ast.VariableDeclaration;
+import e2c.frontend.semantics.symbols.Symbol;
+import e2c.frontend.semantics.symbols.VariableSymbol;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -8,6 +14,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  * Represents an AST as expected by a test case. Used to check if the actually generated AST has the
@@ -17,10 +25,12 @@ public final class ExpectedAST {
 
   private static final String JSON_NODE = "node";
   private static final String JSON_VALUE = "value";
+  private static final String JSON_SCOPE = "scope";
   private static final String JSON_CHILDREN = "children";
 
   private String node;
   private String value;
+  private VariableSymbol.Scope scope;
   private List<ExpectedAST> children;
 
   private ExpectedAST() {
@@ -92,6 +102,36 @@ public final class ExpectedAST {
   }
 
   /**
+   * Returns the expected scope that is associated with the root AST node (e.g., LOCAL_SCOPE).
+   *
+   * @return  the expected scope that is associated with the root AST node
+   */
+  @JsonProperty(JSON_SCOPE)
+  public final String getScope() {
+    return this.scope.toString();
+  }
+
+  /**
+   * Sets the expected scope that is associated with the root AST node (e.g., LOCAL_SCOPE).
+   *
+   * @param scope the expected scope that is associated with the root AST node
+   */
+  @JsonProperty(JSON_SCOPE)
+  public final void setScope(final String scope) {
+    this.scope = VariableSymbol.Scope.valueOf(scope);
+  }
+
+  /**
+   * Returns whether there is a scope associated with the root AST node.
+   *
+   * @return  true, if there is a scope associated with the root AST node
+   */
+  @JsonIgnore
+  public final boolean hasScope() {
+    return (this.scope != null);
+  }
+
+  /**
    * Returns the list of expected children of the root AST node.
    *
    * @return  the list of expected children of the root AST node
@@ -154,6 +194,56 @@ public final class ExpectedAST {
         final ASTNode actualChild = actualChildren.get(index);
 
         expectedChild.assertMatch(actualChild);
+      }
+    }
+  }
+
+  /**
+   * Compares the expected AST with an actual AST and fails the currently running test if the scopes
+   * at Identifier nodes do not match.
+   *
+   * @param astNode the root node of the actual AST that the scopes of the expected AST should be
+   *                matched against
+   */
+  public final void assertScopes(final ASTNode astNode) {
+    // scope
+    if (hasScope()) {
+      final Symbol actualSymbol;
+      if (astNode instanceof Identifier) {
+        actualSymbol = ((Identifier) astNode).getSymbol();
+      } else if (astNode instanceof ParameterDeclaration
+          || astNode instanceof VariableDeclaration) {
+        actualSymbol = ((Declaration) astNode).getSymbol();
+      } else {
+        fail("wrong node for a VariableSymbol");
+        return;
+      }
+
+      assertTrue(actualSymbol instanceof VariableSymbol);
+      final VariableSymbol.Scope actualScope = ((VariableSymbol) actualSymbol).getScope();
+
+      assertEquals(
+          String.format("node symbol scopes differ @[%s]", astNode.getSourcePosition()),
+          this.scope, actualScope);
+    }
+
+    // traverse children
+    {
+      final List<ASTNode> actualChildren = astNode.getChildren();
+
+      final int numberOfExpectedChildren = getNumberOfElements(this.children);
+      final int numberOfActualChildren = getNumberOfElements(actualChildren);
+
+      // do not traverse further if children do not match
+      if (numberOfExpectedChildren != numberOfActualChildren) {
+        return;
+      }
+
+      for (int index = 0; index < numberOfExpectedChildren; ++index) {
+        final ExpectedAST expectedChild = this.children.get(index);
+        final ASTNode actualChild = actualChildren.get(index);
+
+        expectedChild.assertScopes(actualChild);
       }
     }
   }

@@ -1,0 +1,20 @@
+var foo : int;
+
+func func1(foo : int): int
+  return foo;
+end
+
+var bar : int;
+
+func func2(): int
+  var foo : int;
+  return foo;
+end
+
+var baz : int;
+
+func func3(): int
+  return foo;
+end
+
+var buz : int;

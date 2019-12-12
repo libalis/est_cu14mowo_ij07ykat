@@ -1,0 +1,27 @@
+expectedAST:
+  node: "Program"
+  children:
+    - node: "VariableDeclaration"
+      scope: "GLOBAL_SCOPE"
+      children:
+        - node: "Identifier"
+          scope: "GLOBAL_SCOPE"
+          value: "<foo>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+    - node: "VariableDeclaration"
+      scope: "GLOBAL_SCOPE"
+      children:
+        - node: "Identifier"
+          scope: "GLOBAL_SCOPE"
+          value: "<bar>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
+    - node: "VariableDeclaration"
+      scope: "GLOBAL_SCOPE"
+      children:
+        - node: "Identifier"
+          scope: "GLOBAL_SCOPE"
+          value: "<baz>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"

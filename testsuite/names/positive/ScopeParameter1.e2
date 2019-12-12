@@ -1,0 +1,5 @@
+func func1(param : int) end
+
+func func2(param : int) end
+
+func func3(param1 : int, param2 : int) end
