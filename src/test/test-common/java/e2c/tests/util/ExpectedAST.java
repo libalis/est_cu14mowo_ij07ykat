@@ -219,7 +219,9 @@ public final class ExpectedAST {
         return;
       }
 
-      assertTrue(actualSymbol instanceof VariableSymbol);
+      assertTrue(
+          String.format("node symbol is no VariableSymbol @[%s]", astNode.getSourcePosition()),
+          actualSymbol instanceof VariableSymbol);
       final VariableSymbol.Scope actualScope = ((VariableSymbol) actualSymbol).getScope();
 
       assertEquals(

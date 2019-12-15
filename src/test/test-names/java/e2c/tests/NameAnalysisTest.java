@@ -117,7 +117,11 @@ public final class NameAnalysisTest {
       public final Void prolog(final ASTNode astNode, final Void parameter) {
         if (astNode instanceof Declaration) {
           final Declaration declaration = (Declaration) astNode;
-          assertTrue("declaration without symbol", declaration.getSymbol() != null);
+          assertTrue(
+              String.format("declaration \"%s\" without symbol @[%s]",
+                  declaration.getIdentifier().getName(),
+                  declaration.getSourcePosition()),
+              declaration.getSymbol() != null);
         }
 
         return null;
@@ -130,7 +134,11 @@ public final class NameAnalysisTest {
 
       @Override
       public final Void visit(final Identifier identifier, final Void parameter) {
-        assertTrue("identifier without symbol", identifier.getSymbol() != null);
+        assertTrue(
+            String.format("identifier \"%s\"without symbol @[%s]",
+                identifier.getName(),
+                identifier.getSourcePosition()),
+            identifier.getSymbol() != null);
         super.visit(identifier, parameter);
 
         return null;
