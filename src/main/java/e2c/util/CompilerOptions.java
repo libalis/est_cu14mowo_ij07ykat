@@ -6,6 +6,12 @@ package e2c.util;
 public final class CompilerOptions extends CommonOptions {
 
   /**
+   * Name of the file that the statistics of the AST should be written to (or null if the
+   * statistics of the AST should not be dumped).
+   */
+  public String fileNameStatistics;
+
+  /**
    * Name of the file that the AST should be written to as Dot description (or null if the AST
    * should not be dumped as Dot).
    */

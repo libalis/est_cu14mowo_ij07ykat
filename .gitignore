@@ -15,3 +15,5 @@ build/
 
 testsuite/**/*.exe
 testsuite/**/actual_output
+
+**.stats

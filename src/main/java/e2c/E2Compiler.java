@@ -6,6 +6,7 @@ import e2c.errors.CompilationFailedException;
 import e2c.errors.InternalCompilerException;
 import e2c.frontend.ast.ASTNode;
 import e2c.frontend.ast.Program;
+import e2c.frontend.ast.visitors.StatisticVisitor;
 import e2c.frontend.parser.E2Parser;
 import e2c.frontend.semantics.values.IntValue;
 import e2c.info.SourceInfo;
@@ -90,6 +91,10 @@ public final class E2Compiler {
     final SourceInfo sourceInfo = new SourceInfo(inputFile.getAbsolutePath());
 
     final Program program = E2Parser.constructParser(inputFile, sourceInfo).parseProgram();
+
+    if (this.compilerOptions.fileNameStatistics != null) {
+      writeStatistics(program);
+    }
 
     // TODO write dot file
 
@@ -281,6 +286,21 @@ public final class E2Compiler {
     if (!options.keepIntermediateFiles && !objectFileName.equals(outputFileName)) {
       FileUtil.deleteFile(objectFileName);
     }
+  }
+
+  /**
+   * Collects and prints some statistics about an AST and writes it to a file.
+   *
+   * @param program the program for that statistics should be printed.
+   */
+  private final void writeStatistics(final Program program) {
+    final String statisticsFileName = this.compilerOptions.fileNameStatistics;
+    final BufferedWriter writer = FileUtil.openFileForWriting(statisticsFileName);
+
+    final StatisticVisitor statisticVisitor = new StatisticVisitor(writer);
+    statisticVisitor.analyze(program);
+
+    FileUtil.closeWriter(writer);
   }
 
   private final void dumpIR(final IRProgram program) {

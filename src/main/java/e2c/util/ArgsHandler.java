@@ -26,10 +26,17 @@ public abstract class ArgsHandler<T extends CommonOptions> {
   public static final ArgsHandler<CompilerOptions> CompilerArgsHandler =
       new ArgsHandler<CompilerOptions>("e2c") {
 
+    private static final String OPTION_PRINT_STATISTICS = "stats";
     private static final String OPTION_PRINT_DOT = "dot";
 
     @Override
     protected final void setAdditionalOptions() {
+      this.commandLineOptions.addOption(
+          Option.builder().longOpt(OPTION_PRINT_STATISTICS)
+              .hasArg().optionalArg(true).argName("file")
+              .desc("collect statistics about the AST and write it to <file>")
+              .build());
+
       this.commandLineOptions.addOption(
           Option.builder(null).longOpt(OPTION_PRINT_DOT)
               .hasArg().optionalArg(true).argName("file")
@@ -45,6 +52,8 @@ public abstract class ArgsHandler<T extends CommonOptions> {
       handleCommonOptions(compilerOptions, commandLine);
 
       // additional options
+      compilerOptions.fileNameStatistics =
+          getFileName(commandLine, OPTION_PRINT_STATISTICS, ".stats");
       compilerOptions.fileNameDot = getFileName(commandLine, OPTION_PRINT_DOT, ".dot");
 
       return compilerOptions;
