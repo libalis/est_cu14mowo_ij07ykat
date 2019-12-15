@@ -45,9 +45,7 @@ public final class FunctionType extends CompositeType {
    * @param returnType  the return type of the function
    */
   public FunctionType(final Type returnType) {
-    super(false, false, false);
-    this.returnType = returnType;
-    this.parameterTypes = new ArrayList<Type>();
+    this(returnType, new ArrayList<Type>());
   }
 
   /**
