@@ -79,7 +79,7 @@ public final class BinaryExpression extends Expression {
     /**
      * Specifies whether this binary operator is a logical operator.
      */
-    public final boolean isLogialOperator;
+    public final boolean isLogicalOperator;
 
     /**
      * Specifies whether this binary operator is an arithmetic operator.
@@ -92,11 +92,11 @@ public final class BinaryExpression extends Expression {
     public final boolean isCompareOperator;
 
     private BinaryOperator(final String stringRepresentation, final int precedence,
-        final boolean isLogialOperator, final boolean isArithmeticOperator,
+        final boolean isLogicalOperator, final boolean isArithmeticOperator,
         final boolean isCompareOperator) {
       this.precedence = precedence;
       this.stringRepresentation = stringRepresentation;
-      this.isLogialOperator = isLogialOperator;
+      this.isLogicalOperator = isLogicalOperator;
       this.isArithmeticOperator = isArithmeticOperator;
       this.isCompareOperator = isCompareOperator;
     }
@@ -190,7 +190,7 @@ public final class BinaryExpression extends Expression {
    * @return true, if this binary expression is a logical expression
    */
   public final boolean isLogicalExpression() {
-    return this.operator.isLogialOperator;
+    return this.operator.isLogicalOperator;
   }
 
   /**
