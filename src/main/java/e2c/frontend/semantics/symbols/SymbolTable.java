@@ -43,7 +43,7 @@ public interface SymbolTable {
    * @param position                    the source position at which the lookup is performed (needed
    *                                    in case of an error to specify the error position)
    * @return                            the symbol that belongs to the name
-   * @throws SymbolNotDefinedException  if the name has not beed defined
+   * @throws SymbolNotDefinedException  if the name has not been defined
    */
   public Symbol lookupSymbol(final String name, final SourcePosition position)
       throws SymbolNotDefinedException;
