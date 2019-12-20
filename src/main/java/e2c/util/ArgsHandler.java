@@ -169,7 +169,7 @@ public abstract class ArgsHandler<T extends CommonOptions> {
 
     this.commandLineOptions.addOption(
         Option.builder(null).longOpt(OPTION_OPTIMIZATION_PASSES)
-            .hasArg().argName("list of passes") 
+            .hasArg().argName("list of passes")
             .desc("perform optimization passes in the given order")
             .build());
 
