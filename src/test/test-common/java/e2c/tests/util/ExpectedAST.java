@@ -156,7 +156,7 @@ public final class ExpectedAST {
   }
 
   /**
-   * Compares the expected AST with an actual AST and fails the currently runnint test if they do
+   * Compares the expected AST with an actual AST and fails the currently running test if they do
    * not match.
    *
    * @param astNode the root node of the actual AST that the expected AST should be matched against
