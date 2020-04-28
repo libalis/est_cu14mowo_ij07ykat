@@ -117,50 +117,50 @@ dependencies {
     version: versions.antlr
   )
 
-  compile (
+  implementation (
     group: "commons-cli",
     name: "commons-cli",
     version: versions.commons_cli
   )
 
-  testCompile (
+  testImplementation (
     group: "com.fasterxml.jackson.core",
     name: "jackson-core",
     version: versions.jackson
   )
 
-  testCompile (
+  testImplementation (
     group: "com.fasterxml.jackson.core",
     name: "jackson-databind",
     version: versions.jackson
   )
 
-  testCompile (
+  testImplementation (
     group: "com.fasterxml.jackson.dataformat",
     name: "jackson-dataformat-yaml",
     version: versions.jackson
   )
 
-  testCompile (
+  testImplementation (
     group: "junit",
     name: "junit",
     version: versions.junit
   )
 
   // test suites for UE1
-  milestone1Compile sourceSets.test.output
-  testFoldingCompile sourceSets.test.output
-  milestone2Compile sourceSets.test.output
-  milestone3Compile sourceSets.test.output
-  milestone4Compile sourceSets.test.output
+  milestone1Implementation sourceSets.test.output
+  testFoldingImplementation sourceSets.test.output
+  milestone2Implementation sourceSets.test.output
+  milestone3Implementation sourceSets.test.output
+  milestone4Implementation sourceSets.test.output
 
   // test suites for UE2
-  testControlFlowGraphCompile sourceSets.test.output
-  testDominanceAnalysisCompile sourceSets.test.output
-  testLoopAnalysisCompile sourceSets.test.output
-  testLiveVariablesCompile sourceSets.test.output
-  testAvailableExpressionsCompile sourceSets.test.output
-  testSSACompile sourceSets.test.output
+  testControlFlowGraphImplementation sourceSets.test.output
+  testDominanceAnalysisImplementation sourceSets.test.output
+  testLoopAnalysisImplementation sourceSets.test.output
+  testLiveVariablesImplementation sourceSets.test.output
+  testAvailableExpressionsImplementation sourceSets.test.output
+  testSSAImplementation sourceSets.test.output
 
 }
 
@@ -418,12 +418,12 @@ task checkAll {
 
 // builds a fat jar containing all dependencies
 jar {
-  manifest { 
+  manifest {
     attributes "Main-Class": "$mainClassName"
-  }  
+  }
 
   from {
-    configurations.compile.collect { it.isDirectory() ? it : zipTree(it) }
+    configurations.compileClasspath.collect { it.isDirectory() ? it : zipTree(it) }
   }
 }
 compileJava.finalizedBy(jar)
