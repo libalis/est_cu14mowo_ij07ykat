@@ -12,7 +12,7 @@ public class UnknownOptimizationPassException extends InternalCompilerException 
   /**
    * Creates a new exception instance.
    *
-   * @param passName  the name of the 
+   * @param passName  the name of the pass
    */
   public UnknownOptimizationPassException(final String passName) {
     super(String.format("unknown optimization pass: '%s'", passName));
