@@ -167,7 +167,7 @@ public final class TestData {
   public final Map<String, ExpectedDominatorTree> getExpectedDomTrees() {
     return this.expectedDomTrees;
   }
- 
+
   /**
    * Returns the expected natural loops.
    *

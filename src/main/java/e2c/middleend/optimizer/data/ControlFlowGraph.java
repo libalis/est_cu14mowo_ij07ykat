@@ -86,7 +86,7 @@ public final class ControlFlowGraph implements Iterable<BasicBlock> {
         }
       }
     }
-  
+
     throw new InternalCompilerException(String.format(
         "instruction '%s' not contained in control flow graph", instruction));
   }

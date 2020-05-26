@@ -21,7 +21,7 @@ public final class ExpectedCFG {
 
   private static final String JSON_EDGES = "edges";
 
-  private Map<String, List<String>> edges; 
+  private Map<String, List<String>> edges;
 
   private ExpectedCFG() {
     /* intentionally left blank -- needed for deserialization */

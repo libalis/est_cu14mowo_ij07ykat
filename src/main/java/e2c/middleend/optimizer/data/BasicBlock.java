@@ -24,7 +24,7 @@ public final class BasicBlock implements Iterable<IRInstruction>, Comparable<Bas
 
   private final int id;
   private final String name;
-  
+
   private IRInstruction firstInstruction;
   private IRInstruction lastInstruction;
 

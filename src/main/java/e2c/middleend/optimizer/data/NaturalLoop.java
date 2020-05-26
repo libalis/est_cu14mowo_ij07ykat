@@ -11,7 +11,7 @@ import java.util.TreeSet;
  * Represents a natural loop in a control flow graph.
  */
 public final class NaturalLoop implements Iterable<BasicBlock> {
-  
+
   private final BasicBlock header;
   private final SortedSet<BasicBlock> loopNodes;
 
@@ -93,7 +93,7 @@ public final class NaturalLoop implements Iterable<BasicBlock> {
   public final Iterator<BasicBlock> iterator() {
     return Collections.unmodifiableSet(this.loopNodes).iterator();
   }
-  
+
   @Override
   public final String toString() {
     final StringBuilder builder = new StringBuilder();

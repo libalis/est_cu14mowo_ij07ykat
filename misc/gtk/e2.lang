@@ -18,13 +18,13 @@
     <style id="type" name="Data Type" map-to="def:type"/>
     <style id="included-file" name="Included File" map-to="def:string"/>
   </styles>
-  
+
   <default-regex-options case-sensitive="true"/>
-  
+
   <definitions>
     <context id="e2">
       <include>
-      
+
         <context id="comment" style-ref="comment">
           <start>#</start>
           <end>$</end>
@@ -39,7 +39,7 @@
             </context>
           </include>
         </context>
-        
+
         <context id="char" end-at-line-end="true" style-ref="char">
           <start>'</start>
           <end>'</end>
@@ -47,10 +47,10 @@
             <context ref="escape"/>
           </include>
         </context>
-        
+
         <context ref="def:decimal"/>
         <context ref="def:float"/>
-        
+
         <context id="keywords" style-ref="keyword">
           <keyword>if</keyword>
           <keyword>then</keyword>
@@ -69,7 +69,7 @@
           <keyword>int</keyword>
           <keyword>real</keyword>
         </context>
-        
+
         <context id="include" style-ref="preprocessor">
           <match>^#include (".*"|&lt;.*&gt;)</match>
           <include>
@@ -80,6 +80,6 @@
         </context>
       </include>
     </context>
-  
+
   </definitions>
 </language>

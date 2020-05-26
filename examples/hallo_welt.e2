@@ -11,7 +11,7 @@ func main(): int
   writeChar(116);
   writeChar(33);
   writeChar(10);
-  
+
   return 0;
 end
 

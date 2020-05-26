@@ -11,7 +11,7 @@ public abstract class FunctionOptimizationPass extends OptimizationPass {
   @Override
   public final boolean optimize(final IRProgram program) {
     boolean change = false;
-    
+
     for (final IRFunction function : program.getFunctions()) {
       change |= optimize(function, program);
     }
