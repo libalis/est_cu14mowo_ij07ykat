@@ -1,0 +1,23 @@
+.func unused : int
+  .code
+      jmp L3
+    L2:
+      jmp L2
+    L3:
+      ret $16
+
+.func main : int
+  .local a$0 b$0 : int
+  .virt %v0 %v1 %v2 : int
+  .code
+      %v0 = call readInt()
+      a$0 = mov %v0
+      %v1 = call readInt()
+      b$0 = mov %v1
+      jeq a$0, b$0, L0
+      jmp L1
+    L0:
+      jmp L0
+    L1:
+      %v2 = call unused()
+      ret $16
