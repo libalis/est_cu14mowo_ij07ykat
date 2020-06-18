@@ -99,8 +99,15 @@ sourceSets {
     runtimeClasspath += sourceSets.test.runtimeClasspath
   }
 
-  testSSA {
-    java.srcDir file('src/test/test-ssa/java')
+  testToSSA {
+    java.srcDir file('src/test/test-to-ssa/java')
+    resources.srcDir file('testsuite')
+    compileClasspath += sourceSets.test.compileClasspath
+    runtimeClasspath += sourceSets.test.runtimeClasspath
+  }
+
+  testFromSSA {
+    java.srcDir file('src/test/test-from-ssa/java')
     resources.srcDir file('testsuite')
     compileClasspath += sourceSets.test.compileClasspath
     runtimeClasspath += sourceSets.test.runtimeClasspath
@@ -160,7 +167,8 @@ dependencies {
   testLoopAnalysisImplementation sourceSets.test.output
   testLiveVariablesImplementation sourceSets.test.output
   testAvailableExpressionsImplementation sourceSets.test.output
-  testSSAImplementation sourceSets.test.output
+  testToSSAImplementation sourceSets.test.output
+  testFromSSAImplementation sourceSets.test.output
 
 }
 
@@ -302,11 +310,20 @@ task testAvailableExpressions(type : Test) {
   classpath = sourceSets.testAvailableExpressions.runtimeClasspath
 }
 
-// executes all SSA test cases
-task testSSA(type : Test) {
-  testClassesDirs = sourceSets.testSSA.output.classesDirs
-  classpath = sourceSets.testSSA.runtimeClasspath
+// executes all to-ssa test cases
+task testToSSA(type : Test) {
+  testClassesDirs = sourceSets.testToSSA.output.classesDirs
+  classpath = sourceSets.testToSSA.runtimeClasspath
 }
+
+// executes all from-ssa test cases
+task testFromSSA(type : Test) {
+  testClassesDirs = sourceSets.testFromSSA.output.classesDirs
+  classpath = sourceSets.testFromSSA.runtimeClasspath
+}
+
+// executes all SSA test cases
+task testSSA(dependsOn: ["testToSSA", "testFromSSA"])
 
 // executes all test cases that belong to milestone 1 in UE2
 task milestone1_UE2(dependsOn: ["testControlFlowGraph", "testDominanceAnalysis", "testLoopAnalysis"])
@@ -333,7 +350,8 @@ task testAll(type : Test) {
   dependsOn.add("testLoopAnalysis")
   dependsOn.add("testLiveVariables")
   dependsOn.add("testAvailableExpressions")
-  dependsOn.add("testSSA")
+  dependsOn.add("testToSSA")
+  dependsOn.add("testFromSSA")
 }
 
 // helper task that compiles all classes (helpful to check if all test classes still compile after a
@@ -350,7 +368,8 @@ task compileAll {
   dependsOn.add("compileTestLoopAnalysisJava")
   dependsOn.add("compileTestLiveVariablesJava")
   dependsOn.add("compileTestAvailableExpressionsJava")
-  dependsOn.add("compileTestSSAJava")
+  dependsOn.add("compileTestToSSAJava")
+  dependsOn.add("compileTestFromSSAJava")
 }
 
 // configures the output of the JUnit test cases
@@ -413,7 +432,8 @@ task checkAll {
   dependsOn.add("checkstyleTestLoopAnalysis")
   dependsOn.add("checkstyleTestLiveVariables")
   dependsOn.add("checkstyleTestAvailableExpressions")
-  dependsOn.add("checkstyleTestSSA")
+  dependsOn.add("checkstyleTestToSSA")
+  dependsOn.add("checkstyleTestFromSSA")
 }
 
 // builds a fat jar containing all dependencies
