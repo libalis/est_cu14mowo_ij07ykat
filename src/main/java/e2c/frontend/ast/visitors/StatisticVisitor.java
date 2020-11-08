@@ -118,12 +118,14 @@ public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
    * @param currentLevel    the current level
    * @return                not used
    */
+  /** TODO: Uncomment this after project exercise 1c
   @Override
   public Void visit(final WhileStatement whileStatement, final Integer currentLevel) {
     this.functionNumberOfLoops++;
 
     return super.visit(whileStatement, currentLevel);
   }
+  */
 
   /**
    * Prints the operator of arithmetic expressions inorder.
