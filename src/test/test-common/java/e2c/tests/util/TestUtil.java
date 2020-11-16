@@ -13,6 +13,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -40,7 +41,7 @@ public final class TestUtil {
    */
   public static final File getResourceFile(final String resourceName) {
     try {
-      return new File(TestUtil.class.getResource(resourceName).getFile());
+      return Paths.get(TestUtil.class.getResource(resourceName).toURI()).toFile();
     } catch (final Throwable throwable) {
       fail("unable to read resource '" + resourceName + "': " + throwable.getMessage());
 

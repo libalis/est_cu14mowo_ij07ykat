@@ -21,7 +21,7 @@ targetFile=$(realpath "$2")
 testNumber="$3"
 
 shift 3
-options="$@"
+options="$*"
 
 testDir="$(dirname "$sourceProgram")/$testNumber"
 input="$testDir/input"
@@ -52,7 +52,7 @@ else
 fi
 
 # compile the program
-$rootDirectory/../$compileScript "$sourceProgram" -o "$targetFile" $options $COMPILER_OPTIONS 2>&1 || \
+"$rootDirectory/../$compileScript" "$sourceProgram" -o "$targetFile" $options $COMPILER_OPTIONS 2>&1 || \
 {
   print_error "compilation failed"
   exit 1
@@ -61,7 +61,7 @@ $rootDirectory/../$compileScript "$sourceProgram" -o "$targetFile" $options $COM
 expectedOutputSize=$(stat -c%s "$expectedOutput")
 # run the program and only read and write the expected numbers of bytes (+ some safety margin);
 # otherwise, an endless loop could producde huge files
-timeout 10 $targetFile < "$input" 2>&1 | head -c $(($expectedOutputSize+100)) > "$actualOutput"
+timeout 10 "$targetFile" < "$input" 2>&1 | head -c $(($expectedOutputSize+100)) > "$actualOutput"
 
 # check the exit code
 actualExitCode="${PIPESTATUS[0]}" # get returnvalue of $targetfile execution

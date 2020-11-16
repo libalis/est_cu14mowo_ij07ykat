@@ -2,7 +2,7 @@
 
 set -e
 
-root_dir="$(dirname $(readlink -f "$0"))"
+root_dir="$(dirname "$(readlink -f "$0")")"
 
 java -ea \
   -cp "$root_dir/build/libs/E2Compiler.jar" e2c.E2Assembler "$@"
