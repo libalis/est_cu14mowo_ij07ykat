@@ -290,7 +290,12 @@ public final class E2Compiler {
     backend.runAssembler(assemblerCodeFileName, objectFileName);
 
     if (!options.keepIntermediateFiles && !assemblerCodeFileName.equals(objectFileName)) {
-      FileUtil.deleteFile(assemblerCodeFileName);
+      if (FileUtil.fileExists(assemblerCodeFileName)) {
+        FileUtil.deleteFile(assemblerCodeFileName);
+      } else {
+        // Better solution is an error message in backend.runAssembler if assembler fails
+        throw new InternalCompilerException("[!] no code file was generated");
+      }
     }
 
     if (options.stopBeforeLinker) {
@@ -300,7 +305,12 @@ public final class E2Compiler {
     backend.runLinker(objectFileName, outputFileName);
 
     if (!options.keepIntermediateFiles && !objectFileName.equals(outputFileName)) {
-      FileUtil.deleteFile(objectFileName);
+      if (FileUtil.fileExists(objectFileName)) {
+        FileUtil.deleteFile(objectFileName);
+      } else {
+        // Better solution is an error message in backend.runLinker if linker fails
+        throw new InternalCompilerException("[!] assembler did not create an object file");
+      }
     }
   }
 
