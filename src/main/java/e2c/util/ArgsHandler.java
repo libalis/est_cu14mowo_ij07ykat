@@ -108,6 +108,8 @@ public abstract class ArgsHandler<T extends CommonOptions> {
   private static final String OPTION_INTERPRET = "x";
   private static final String OPTION_INTERPRET_LONG = "interpret";
 
+  private static final String OPTION_INTERPRET_STRICT_LONG = "interpret-strict";
+
   private static final String OPTION_DUMP_IR = "dump-ir";
 
 
@@ -179,6 +181,11 @@ public abstract class ArgsHandler<T extends CommonOptions> {
             .build());
 
     this.commandLineOptions.addOption(
+        Option.builder().longOpt(OPTION_INTERPRET_STRICT_LONG)
+            .desc("interpret the program's IR code and abort upon undefined behavior")
+            .build());
+
+    this.commandLineOptions.addOption(
         Option.builder(null).longOpt(OPTION_DUMP_IR)
             .hasArg().optionalArg(true).argName("file")
             .desc("dump the program's IR code to <file>")
@@ -205,6 +212,7 @@ public abstract class ArgsHandler<T extends CommonOptions> {
     commonOptions.optimizationDumps = commandLine.hasOption(OPTION_OPTIMIZATION_DUMPS);
     commonOptions.optimizationPasses = commandLine.getOptionValue(OPTION_OPTIMIZATION_PASSES, null);
     commonOptions.interpret = commandLine.hasOption(OPTION_INTERPRET);
+    commonOptions.interpretStrict = commandLine.hasOption(OPTION_INTERPRET_STRICT_LONG);
     commonOptions.fileNameIRDump = getFileName(commandLine, OPTION_DUMP_IR, ".ir");
   }
 

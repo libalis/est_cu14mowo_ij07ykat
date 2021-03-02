@@ -105,8 +105,9 @@ public final class E2Assembler {
       dumpIR(irProgram);
     }
 
-    if (this.assemblerOptions.interpret) {
-      final IntValue exitCode = E2Compiler.interpret(irProgram);
+    if (this.assemblerOptions.interpret || this.assemblerOptions.interpretStrict) {
+      final IntValue exitCode =
+          E2Compiler.interpret(irProgram, this.assemblerOptions.interpretStrict);
       System.exit(exitCode.toInt());
       return; // we do not want to generate code after interpretation
     }

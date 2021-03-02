@@ -61,6 +61,12 @@ public abstract class CommonOptions {
   public boolean interpret;
 
   /**
+   * True, if the program should be interpreted and the execution be aborted upon undefined
+   * behavior.
+   */
+  public boolean interpretStrict;
+
+  /**
    * The file name for the IR dump.
    */
   public String fileNameIRDump;

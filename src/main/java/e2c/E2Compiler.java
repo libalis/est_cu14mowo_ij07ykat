@@ -11,6 +11,7 @@ import e2c.frontend.parser.E2Parser;
 import e2c.frontend.semantics.values.IntValue;
 import e2c.info.SourceInfo;
 import e2c.middleend.interpreter.Interpreter;
+import e2c.middleend.interpreter.InterpreterAbortedException;
 import e2c.middleend.ir.IRProgram;
 import e2c.middleend.ir.visitors.DumpIR;
 import e2c.middleend.optimizer.OptimizationPass;
@@ -30,6 +31,8 @@ import java.io.File;
  * Main class for the E2 compiler.
  */
 public final class E2Compiler {
+
+  public static final int EXIT_CODE_UNDEFINED_BEHAVIOR = 133;
 
   /**
    * Entry point of the E2 compiler.
@@ -121,8 +124,8 @@ public final class E2Compiler {
       dumpIR(irProgram);
     }
 
-    if (this.compilerOptions.interpret) {
-      final IntValue exitCode = interpret(irProgram);
+    if (this.compilerOptions.interpret || this.compilerOptions.interpretStrict) {
+      final IntValue exitCode = interpret(irProgram, this.compilerOptions.interpretStrict);
       System.exit(exitCode.toInt());
       return; // we do not want to generate code after interpretation
     }
@@ -228,9 +231,22 @@ public final class E2Compiler {
    * @param program the IR program that should be interpreted
    * @return        the exit code of the program
    */
-  public static final IntValue interpret(final IRProgram program) {
-    final Interpreter interpreter = new Interpreter();
-    return interpreter.interpret(program);
+  public static final IntValue interpret(final IRProgram program, final boolean strict) {
+    final Interpreter interpreter;
+    {
+      if (strict) {
+        interpreter = new Interpreter(Interpreter.UndefinedHandler.ERROR);
+      } else {
+        interpreter = new Interpreter(Interpreter.UndefinedHandler.WARN);
+      }
+    }
+    try {
+      return interpreter.interpret(program);
+    } catch (final InterpreterAbortedException aborted) {
+      System.err.println("[!] " + aborted.getMessage());
+      System.exit(EXIT_CODE_UNDEFINED_BEHAVIOR);
+      return null;
+    }
   }
 
   private final void generateCode(final IRProgram program) {

@@ -32,6 +32,39 @@ import static e2c.middleend.ir.IRInstruction.*;
  */
 public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, Void> {
 
+  public static enum UndefinedHandler {
+
+    IGNORE {
+
+      @Override
+      public final void handle(final String format, final Object... objects) {
+        // do nothing
+      }
+
+    },
+
+    WARN {
+
+      @Override
+      public final void handle(final String format, final Object... objects) {
+        System.err.format("[!] " + format + "\n", objects);
+      }
+
+    },
+
+    ERROR {
+
+      @Override
+      public final void handle(final String format, final Object... objects) {
+        throw new InterpreterAbortedException(format, objects);
+      }
+
+    };
+
+    public abstract void handle(final String format, final Object... objects);
+
+  }
+
   private static class InterpreterArray {
 
     private final Interpreter.ProgramState programState;
@@ -43,8 +76,11 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
     private final Map<IntValue, NumericValue<?>> arrayValues;
 
+    private final UndefinedHandler undefinedHandler;
+
     public InterpreterArray(final Interpreter.ProgramState programState,
-        final IRVariable arrayVariable, final IntValue length) {
+        final IRVariable arrayVariable, final IntValue length,
+        final UndefinedHandler undefinedHandler) {
       this.programState = programState;
 
       this.arrayVariable = arrayVariable;
@@ -59,6 +95,8 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
         assert (RealType.equals(baseType));
         this.DEFAULT_VALUE = RealValue.valueOf(0.0);
       }
+
+      this.undefinedHandler = undefinedHandler;
     }
 
     public final IRVariable getArrayVariable() {
@@ -87,16 +125,15 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
           return this.arrayValues.get(index);
         } else {
           if (!this.arrayVariable.isGlobal()) {
-            System.out.format(
-                "WARNING: element at index '%d' of local array '%s' uninitialized"
-                + " (at instruction '%s')\n",
+            this.undefinedHandler.handle(
+                "element at index '%d' of local array '%s' uninitialized (at instruction '%s')",
                 index.toLong(), this.arrayVariable, this.programState.currentInstruction);
           }
           return this.DEFAULT_VALUE;
         }
       } else {
-        System.out.format(
-            "WARNING: index '%d' is out of bounds (read in '%s' at instruction '%s')\n",
+        this.undefinedHandler.handle(
+            "index '%d' is out of bounds (read in '%s' at instruction '%s')",
             index.toLong(), this.arrayVariable, this.programState.currentInstruction);
         return this.DEFAULT_VALUE;
       }
@@ -106,8 +143,8 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
       if (inBounds(index)) {
         this.arrayValues.put(index, value);
       } else {
-        System.out.format(
-            "WARNING: index '%d' is out of bounds (write in '%s' at instruction '%s')\n",
+        this.undefinedHandler.handle(
+            "index '%d' is out of bounds (write in '%s' at instruction '%s')",
             index.toLong(), this.arrayVariable, this.programState.currentInstruction);
       }
     }
@@ -121,12 +158,12 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
     protected final Map<IRVariable, NumericValue<?>> primitiveValues;
     protected final Map<IRVariable, InterpreterArray> arrayValues;
 
-    protected final boolean warnIfUnitialized;
+    protected final UndefinedHandler undefinedHandler;
 
     public VariableValues(final Interpreter.ProgramState programState,
-        final boolean warnIfUnitialized) {
+        final UndefinedHandler undefinedHandler) {
       this.programState = programState;
-      this.warnIfUnitialized = warnIfUnitialized;
+      this.undefinedHandler = undefinedHandler;
 
       this.primitiveValues = new HashMap<IRVariable, NumericValue<?>>();
       this.arrayValues = new HashMap<IRVariable, InterpreterArray>();
@@ -147,22 +184,20 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
         if (this.primitiveValues.containsKey(variable)) {
           return this.primitiveValues.get(variable);
         } else {
-          if (this.warnIfUnitialized) {
-            System.out.format(
-                "WARNING: access of uninitialized variable '%s' at instruction '%s'\n",
-                variable, this.programState.currentInstruction);
-          }
+          this.undefinedHandler.handle(
+              "access of uninitialized variable '%s' at instruction '%s'",
+              variable, this.programState.currentInstruction);
+
           return IntValue.ZERO;
         }
       } else if (RealType.equals(type)) {
         if (this.primitiveValues.containsKey(variable)) {
           return this.primitiveValues.get(variable);
         } else {
-          if (this.warnIfUnitialized) {
-            System.out.format(
-                "WARNING: access of uninitialized variable '%s' at instruction '%s'\n",
-                variable, this.programState.currentInstruction);
-          }
+          this.undefinedHandler.handle(
+              "access of uninitialized variable '%s' at instruction '%s'",
+              variable, this.programState.currentInstruction);
+
           return RealValue.ZERO;
         }
       } else {
@@ -217,9 +252,10 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
     private final CALL returnAddress;
 
-    public StackFrame(final Interpreter.ProgramState programState, final boolean warnIfUnitialized,
-        final IRFunction function, final CALL returnAddress) {
-      super(programState, warnIfUnitialized);
+    public StackFrame(final Interpreter.ProgramState programState,
+        final UndefinedHandler undefinedHandler, final IRFunction function,
+        final CALL returnAddress) {
+      super(programState, undefinedHandler);
 
       this.function = function;
       this.returnAddress = returnAddress;
@@ -255,14 +291,14 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
      * Creates a new program state instance.
      *
      * @param program               the IR program
-     * @param warnIfUnitialized     if set to true, the interpreter warns if it detects undefined
+     * @param undefinedHandler      specifies how the interpreter should act upon undefined
      *                              behavior during execution
      * @param libraryImplementation the library implementation that is used by the interpreter
      */
-    public ProgramState(final IRProgram program, final boolean warnIfUnitialized,
+    public ProgramState(final IRProgram program, final UndefinedHandler undefinedHandler,
         final LibraryImplementation libraryImplementation) {
       this.program = program;
-      this.globalVariables = new VariableValues(this, warnIfUnitialized);
+      this.globalVariables = new VariableValues(this, undefinedHandler);
       this.stackFrames = new ArrayList<StackFrame>();
       this.libraryImplementation = libraryImplementation;
     }
@@ -434,24 +470,24 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
   // ***********************************************************************************************
 
 
-  private final boolean warnIfUnitialized;
+  private final UndefinedHandler undefinedHandler;
 
 
   /**
    * Creates a new instance of the interpreter that warns if uninitialized variables are accessed.
    */
   public Interpreter() {
-    this(true);
+    this(UndefinedHandler.WARN);
   }
 
   /**
    * Creates a new instance of the interpreter.
    *
-   * @param warnIfUnitialized specifies whether the interpreter should print warnings if
-   *                          uninitialized variables are accessed
+ * @param undefinedHandler      specifies how the interpreter should act upon undefined behavior
+                                during execution
    */
-  public Interpreter(final boolean warnIfUnitialized) {
-    this.warnIfUnitialized = warnIfUnitialized;
+  public Interpreter(final UndefinedHandler undefinedHandler) {
+    this.undefinedHandler = undefinedHandler;
   }
 
   private final IRFunction findFunction(final String functionName, final ProgramState
@@ -474,13 +510,14 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
   private final StackFrame createStackFrame(final ProgramState programState,
       final IRFunction function, final CALL call) {
     final StackFrame stackFrame =
-        new StackFrame(programState, this.warnIfUnitialized, function, call);
+        new StackFrame(programState, this.undefinedHandler, function, call);
 
     final List<IRVariable> localVariables = function.getLocalVariables();
     for (final IRVariable localVariable : localVariables) {
       if (localVariable.getType() instanceof ArrayType) {
         final IntValue length = getSerializedLength(localVariable);
-        final InterpreterArray array = new InterpreterArray(programState, localVariable, length);
+        final InterpreterArray array =
+            new InterpreterArray(programState, localVariable, length, this.undefinedHandler);
 
         stackFrame.registerArray(array);
       }
@@ -549,7 +586,7 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
   public final IntValue interpret(final IRProgram program,
       final LibraryImplementation libraryImplementation) {
     final ProgramState programState =
-        new ProgramState(program, this.warnIfUnitialized, libraryImplementation);
+        new ProgramState(program, this.undefinedHandler, libraryImplementation);
     program.accept(this, programState);
 
     return programState.getExitCode();
@@ -568,7 +605,7 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
       if (globalVariableType instanceof ArrayType) {
         final IntValue length = getSerializedLength(globalVariable);
         final InterpreterArray array =
-            new InterpreterArray(programState, globalVariable, length);
+            new InterpreterArray(programState, globalVariable, length, this.undefinedHandler);
 
         programState.getGlobalVariables().registerArray(array);
       } else {
@@ -720,9 +757,10 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
     if (IntType.equals(targetVariable.getType())) {
       final IntValue divisor = (IntValue) rightValue;
       if (divisor.equals(IntValue.ZERO)) {
-        System.out.format(
-            "WARNING: integer division by 0 at instruction '%s'\n",
+        this.undefinedHandler.handle(
+            "integer division by 0 at instruction '%s'",
             programState.currentInstruction);
+
         programState.setValue(targetVariable, IntValue.ZERO);
       } else {
         programState.setValue(targetVariable, ((IntValue) leftValue).div((IntValue) rightValue));

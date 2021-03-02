@@ -118,7 +118,7 @@ public final class FromSSATest {
 
       // a naive back transformation without further optimizations may introduce a lot of
       // isntructions which read uninitialized values -> do not warn
-      final Interpreter interpreter = new Interpreter(false);
+      final Interpreter interpreter = new Interpreter(Interpreter.UndefinedHandler.IGNORE);
       final TestLibraryImplementation library = new TestLibraryImplementation(inputFile);
 
       final byte actualExitCode = interpreter.interpret(program, library).toByte();
