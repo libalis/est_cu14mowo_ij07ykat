@@ -10,12 +10,25 @@ import java.util.Scanner;
  */
 public final class DefaultLibraryImplementation implements LibraryImplementation {
 
+  private final Interpreter.UndefinedHandler undefinedHandler;
+
   private final Scanner scanner;
 
   /**
-   * Creates a new default library implementation.
+   * Creates a new default library implementation that warns upon undefined behavior.
    */
   public DefaultLibraryImplementation() {
+    this(Interpreter.UndefinedHandler.WARN);
+  }
+
+  /**
+   * Creates a new default library implementation.
+   *
+   * @param undefinedHandler      specifies how the library implementation should act upon undefined
+   *                              behavior during execution
+   */
+  public DefaultLibraryImplementation(final Interpreter.UndefinedHandler undefinedHandler) {
+    this.undefinedHandler = undefinedHandler;
     this.scanner = new Scanner(System.in);
   }
 
@@ -39,11 +52,11 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
       } else {
         this.scanner.reset();
 
-        System.out.println("WARNING: no more character to read");
+        this.undefinedHandler.handle("no more character to read");
         return IntValue.ZERO;
       }
     } catch (final Throwable throwable) {
-      System.out.println("WARNING: unable to read next character: " + throwable.getMessage());
+      this.undefinedHandler.handle("unable to read next character: %s", throwable.getMessage());
       return IntValue.ZERO;
     }
   }
@@ -61,7 +74,7 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
     if (this.scanner.hasNextLong()) {
       return IntValue.valueOf(this.scanner.nextLong());
     } else {
-      System.out.println("WARNING: invalid integer");
+      this.undefinedHandler.handle("invalid integer");
       return IntValue.ZERO;
     }
   }
@@ -79,7 +92,7 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
     if (this.scanner.hasNextDouble()) {
       return RealValue.valueOf(this.scanner.nextDouble());
     } else {
-      System.out.println("WARNING: invalid real");
+      this.undefinedHandler.handle("invalid real");
       return RealValue.ZERO;
     }
   }
