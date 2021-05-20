@@ -155,8 +155,10 @@ public abstract class ArgsHandler<T extends CommonOptions> {
 
     this.commandLineOptions.addOption(
         Option.builder(OPTION_BACKEND).longOpt(OPTION_BACKEND_LONG)
-            .hasArg().optionalArg(true).argName(BackendSelector.getOptionsString())
-            .desc("back end that should be used for code generation")
+            .hasArg().optionalArg(true).argName("back end")
+            .desc(
+                "back end that should be used for code generation; "
+                + "currently supported back ends: " + BackendSelector.getOptionsString(", "))
             .build());
 
     this.commandLineOptions.addOption(

@@ -109,12 +109,23 @@ public enum BackendSelector {
    * @return  a string representation of all available backend selectors
    */
   public static final String getOptionsString() {
+    return getOptionsString(" | ");
+  }
+
+  /**
+   * Returns a string representation of all available backend selectors. The result is used for
+   * the command line usage information.
+   *
+   * @param separator separator between the elements
+   * @return          a string representation of all available backend selectors
+   */
+  public static final String getOptionsString(final String separator) {
     final StringBuilder builder = new StringBuilder();
 
     boolean first = true;
     for (final BackendSelector backendSelector : values()) {
       if (!first) {
-        builder.append(" | ");
+        builder.append(separator);
       } else {
         first = false;
       }
