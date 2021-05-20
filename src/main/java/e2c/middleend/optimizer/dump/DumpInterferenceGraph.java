@@ -24,6 +24,18 @@ public final class DumpInterferenceGraph extends FunctionDumpPass {
 
   private static final String PASS_INTERFERENCE_GRAPH_CONSTRUCTION = "build-interference-graph";
 
+  private final boolean includeGlobalVariables;
+
+  /**
+   * Creates a new instance of the pass.
+   *
+   * @param includeGlobalVariables  specifies whether global variables should be included in the
+   *                                output
+   */
+  public DumpInterferenceGraph(final boolean includeGlobalVariables) {
+    this.includeGlobalVariables = includeGlobalVariables;
+  }
+
   @Override
   public final boolean optimize(final IRFunction function, final IRProgram program) {
     if (!Optimizer.hasOptimizationPass(PASS_INTERFERENCE_GRAPH_CONSTRUCTION)) {
@@ -81,6 +93,10 @@ public final class DumpInterferenceGraph extends FunctionDumpPass {
     final Map<IRVariable, Integer> variableIDs = new HashMap<>();
 
     for (final IRVariable variable : interferenceGraph.getNodes()) {
+      if (!this.includeGlobalVariables && variable.isGlobal()) {
+        continue;
+      }
+
       final int variableID = idCounter++;
       variableIDs.put(variable, variableID);
 
@@ -90,9 +106,17 @@ public final class DumpInterferenceGraph extends FunctionDumpPass {
     }
 
     for (final IRVariable variableOne : interferenceGraph.getNodes()) {
+      if (!this.includeGlobalVariables && variableOne.isGlobal()) {
+        continue;
+      }
+
       final int variableOneID = variableIDs.get(variableOne);
 
       for (final IRVariable variableTwo : interferenceGraph.getEdges(variableOne)) {
+        if (!this.includeGlobalVariables && variableTwo.isGlobal()) {
+          continue;
+        }
+
         assert (variableIDs.containsKey(variableTwo));
         final int variableTwoID = variableIDs.get(variableTwo);
 
