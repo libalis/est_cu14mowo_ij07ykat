@@ -38,6 +38,8 @@ public final class Optimizer {
   private static final String PASS_DUMP_CFG = "dump-cfg";
   private static final String PASS_DUMP_CFG_SHORT = "dump-cfg-short";
   private static final String PASS_DUMP_DOMTREE = "dump-domtree";
+  private static final String PASS_DUMP_INTERFERENCE_GRAPH = "dump-interference-graph";
+  private static final String PASS_DUMP_INTERFERENCE_GRAPH_FULL = "dump-interference-graph-full";
 
   private static final Map<String, OptimizationPassFactory> passes = new HashMap<>();
 
@@ -50,6 +52,9 @@ public final class Optimizer {
     registerOptimizationPass(PASS_DUMP_CFG, () -> new DumpControlFlowGraph(true));
     registerOptimizationPass(PASS_DUMP_CFG_SHORT, () -> new DumpControlFlowGraph(false));
     registerOptimizationPass(PASS_DUMP_DOMTREE, () -> new DumpDominatorTree());
+    registerOptimizationPass(PASS_DUMP_INTERFERENCE_GRAPH, () -> new DumpInterferenceGraph(false));
+    registerOptimizationPass(PASS_DUMP_INTERFERENCE_GRAPH_FULL,
+        () -> new DumpInterferenceGraph(true));
   }
 
   /**
