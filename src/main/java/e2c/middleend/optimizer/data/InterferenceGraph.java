@@ -63,6 +63,15 @@ public final class InterferenceGraph {
     return interferenceGraph;
   }
 
+  /**
+   * Returns the set of variables that are contained in this interference graph.
+   *
+   * @return  set set of variables that are contained in this interference graph
+   */
+  public final Set<IRVariable> getNodes() {
+    return Collections.unmodifiableSet(this.edges.keySet());
+  }
+
   private final void addNode(final IRVariable variable) {
     if (this.edges.containsKey(variable)) {
       return;
