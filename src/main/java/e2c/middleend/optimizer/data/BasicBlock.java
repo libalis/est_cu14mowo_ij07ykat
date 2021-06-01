@@ -384,7 +384,7 @@ public final class BasicBlock implements Iterable<IRInstruction>, Comparable<Bas
   }
 
   /**
-   * Returns a list of this basic blocks's predecessors in the control flow graph (incoming edges).
+   * Returns a list of this basic block's predecessors in the control flow graph (incoming edges).
    *
    * @return  a list of this basic block's predecessors in the control flow graph
    */
@@ -393,9 +393,9 @@ public final class BasicBlock implements Iterable<IRInstruction>, Comparable<Bas
   }
 
   /**
-   * Returns a list of this basic blocks's successors in the control flow graph (outgoing edges).
+   * Returns a list of this basic block's successors in the control flow graph (outgoing edges).
    *
-   * @return  a list of this basic blocks's successors in the control flow graph
+   * @return  a list of this basic block's successors in the control flow graph
    */
   public final List<BasicBlock> getSuccessors() {
     return Collections.unmodifiableList(this.successors);

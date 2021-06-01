@@ -50,7 +50,7 @@ public interface LibraryImplementation {
   public IntValue writeReal(final RealValue value);
 
   /**
-   * Implementation of thre readReal() library function.
+   * Implementation of the readReal() library function.
    *
    * @return  the read floating point value (or 0 if reading failed)
    */

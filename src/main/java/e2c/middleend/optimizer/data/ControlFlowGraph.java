@@ -347,7 +347,7 @@ public final class ControlFlowGraph implements Iterable<BasicBlock> {
 
   /**
    * Returns the dominator tree that was computed for this control flow graph (or null if not
-   * comuted yet).
+   * computed yet).
    *
    * @return  the dominator tree that was computed for this control flow graph (or null if not
    *          computed yet)

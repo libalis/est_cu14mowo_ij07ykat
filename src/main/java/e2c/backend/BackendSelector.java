@@ -60,7 +60,7 @@ public enum BackendSelector {
   /**
    * Returns the backend selector's default file extension for the generated assembler code files.
    *
-   * @return  the backend selector's defaulf file extension for the generated assembler code files
+   * @return  the backend selector's default file extension for the generated assembler code files
    */
   public final String getFileExtensionAssemblerCode() {
     return this.fileExtensionAssemblerCode;
@@ -69,7 +69,7 @@ public enum BackendSelector {
   /**
    * Returns the backend selector's default file extension for the generated object files.
    *
-   * @return  the backend selector's defaulf file extension for the generated object files
+   * @return  the backend selector's default file extension for the generated object files
    */
   public final String getFileExtensionObjectFile() {
     return this.fileExtensionObjectFile;
@@ -78,7 +78,7 @@ public enum BackendSelector {
   /**
    * Returns the backend selector's default file extension for the generated programs.
    *
-   * @return  the backend selector's defaulf file extension for the generated programs
+   * @return  the backend selector's default file extension for the generated programs
    */
   public final String getFileExtensionProgram() {
     return this.fileExtensionProgram;

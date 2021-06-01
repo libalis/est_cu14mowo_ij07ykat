@@ -97,7 +97,7 @@ public final class InterferenceGraph {
    * IR variable collides with.
    *
    * @param variable  the variable for which the neighbors should be returned
-   * @return          the neighbors of the given IR varibale in the interference graph
+   * @return          the neighbors of the given IR variable in the interference graph
    */
   public final Set<IRVariable> getEdges(final IRVariable variable) {
     return Collections.unmodifiableSet(getEdgesModifiable(variable));

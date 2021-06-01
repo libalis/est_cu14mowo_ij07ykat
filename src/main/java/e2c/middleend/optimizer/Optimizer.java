@@ -83,7 +83,7 @@ public final class Optimizer {
    * Creates a new instance of the optimization pass with the given name.
    *
    * @param name  the name of the optimization pass that should be instantiated
-   * @return      the newly creted instance of the optimization pass
+   * @return      the newly created instance of the optimization pass
    * @throws UnknownOptimizationPassException if no optimization pass with the given name has been
    *                                          registered
    */

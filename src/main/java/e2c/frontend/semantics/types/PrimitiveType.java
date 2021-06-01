@@ -80,7 +80,7 @@ public abstract class PrimitiveType extends Type {
   };
 
   /**
-   * Represent's E2's 'bool' type (as needed for conditions).
+   * Represents E2's 'bool' type (as needed for conditions).
    */
   public static final PrimitiveType BoolType = new PrimitiveType("bool",
       false, false, false) {

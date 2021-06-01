@@ -44,7 +44,7 @@ public final class DominatorTree {
     }
 
     /**
-     * Returns the basic block that belongs to this domintator tree node.
+     * Returns the basic block that belongs to this dominator tree node.
      *
      * @return  the basic block that belongs to this dominator tree node
      */

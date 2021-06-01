@@ -406,7 +406,7 @@ public final class IRFunction {
    * @param visitor   the visitor that visits this function
    * @param parameter parameter that should be passed to the visitor
    * @param <P>       type of the visitor's parameters
-   * @param <R>       type of the vitisor's return values
+   * @param <R>       type of the visitor's return values
    * @return          the visitor's return value for this function
    */
   public final <P, R> R accept(final IRVisitor<P, R> visitor, final P parameter) {

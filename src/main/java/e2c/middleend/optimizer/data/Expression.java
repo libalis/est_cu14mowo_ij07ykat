@@ -59,7 +59,7 @@ public final class Expression {
     /**
      * Returns whether this operator is commutative.
      *
-     * @return  true, if this operatir is commutative
+     * @return  true, if this operator is commutative
      */
     public final boolean isCommutative() {
       return this.isCommutative;
@@ -143,7 +143,7 @@ public final class Expression {
   }
 
   /**
-   * Checks whether the given instruction is an arithmetic instruction that computes an expresion.
+   * Checks whether the given instruction is an arithmetic instruction that computes an expression.
    *
    * @param instruction the instruction that should be checked
    * @return            true, if the given instruction is an arithmetic instruction that computes
