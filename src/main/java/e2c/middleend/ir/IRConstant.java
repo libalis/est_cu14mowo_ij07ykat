@@ -7,7 +7,7 @@ import e2c.frontend.semantics.values.NumericValue;
  * Abstract superclass for objects that represent a constant operand in the IR code.
  * @param <V> type of the constant's value (e.g., {@link e2c.frontend.semantics.values.IntValue})
  */
-public abstract class IRConstant<V extends NumericValue> extends IROperand {
+public abstract class IRConstant<V extends NumericValue<?>> extends IROperand {
 
   /**
    * The value of the constant.
@@ -49,7 +49,7 @@ public abstract class IRConstant<V extends NumericValue> extends IROperand {
       return false;
     }
 
-    final IRConstant<?> otherConstant = (IRConstant) other;
+    final IRConstant<?> otherConstant = (IRConstant<?>) other;
     return this.value.equals(otherConstant.value);
   }
 

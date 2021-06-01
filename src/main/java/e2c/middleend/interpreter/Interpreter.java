@@ -112,11 +112,7 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
         return false;
       }
 
-      if (index.compareTo(this.length) >= 0) {
-        return false;
-      }
-
-      return true;
+      return index.compareTo(this.length) < 0;
     }
 
     public final NumericValue<?> get(final IntValue index) {

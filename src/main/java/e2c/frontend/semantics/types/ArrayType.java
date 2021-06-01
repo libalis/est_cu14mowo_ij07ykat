@@ -126,7 +126,7 @@ public final class ArrayType extends CompositeType {
 
   @Override
   public final boolean equals(final Object other) {
-    if (!(other instanceof ArrayType) || other == null) {
+    if (!(other instanceof ArrayType)) {
       return false;
     }
 

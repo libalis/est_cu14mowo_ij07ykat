@@ -127,7 +127,7 @@ public final class FunctionType extends CompositeType {
 
   @Override
   public final boolean equals(final Object other) {
-    if (!(other instanceof FunctionType) || other == null) {
+    if (!(other instanceof FunctionType)) {
       return false;
     }
 

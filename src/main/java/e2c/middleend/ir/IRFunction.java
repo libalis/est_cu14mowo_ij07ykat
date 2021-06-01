@@ -211,8 +211,8 @@ public final class IRFunction {
    * @return      the newly created virtual register
    */
   public final IRVariable createVirtualRegister(final Type type) {
-    final String name = String.format("%%v%d", this.virtualRegisterCounter);
-    ++this.virtualRegisterCounter;
+    final String name = String.format("%%v%d", virtualRegisterCounter);
+    ++virtualRegisterCounter;
 
     final IRVariable virtualRegister = new IRVariable(name, type, false, true);
     this.virtualRegisters.add(virtualRegister);
@@ -463,7 +463,7 @@ public final class IRFunction {
           assert (numberString != null);
 
           final int number = Integer.parseInt(numberString);
-          this.virtualRegisterCounter = Math.max(this.virtualRegisterCounter, number);
+          virtualRegisterCounter = Math.max(virtualRegisterCounter, number);
         }
       }
     }

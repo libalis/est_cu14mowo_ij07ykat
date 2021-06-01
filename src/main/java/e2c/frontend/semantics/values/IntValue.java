@@ -70,7 +70,7 @@ public final class IntValue implements NumericValue<IntValue> {
 
   @Override
   public int compareTo(final IntValue other) {
-    return Long.valueOf(this.value).compareTo(other.value);
+    return Long.compare(this.value, other.value);
   }
 
   /**

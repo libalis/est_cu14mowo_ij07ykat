@@ -82,17 +82,17 @@ public final class IRSanitizer extends BaseIRVisitor<IRSanitizer.Context, Void> 
     /**
      * Maps defined variable names to instances of {@link IRVariable}.
      */
-    public Map<String, IRVariable> definedVariables;
+    public final Map<String, IRVariable> definedVariables;
 
     /**
      * Maps defined function names to instances of {@link IRFunction}.
      */
-    public Map<String, IRFunction> definedFunctions;
+    public final Map<String, IRFunction> definedFunctions;
 
     /**
      * Maps defined label names to instances of {@link LABEL}.
      */
-    public Map<String, LABEL> definedLabels;
+    public final Map<String, LABEL> definedLabels;
 
     /**
      * Creates a new context.
@@ -170,11 +170,7 @@ public final class IRSanitizer extends BaseIRVisitor<IRSanitizer.Context, Void> 
 
 
   private static final boolean allowedAsOperandType(final Type type) {
-    if ((PrimitiveType.IntType.equals(type)) || (PrimitiveType.RealType.equals(type))) {
-      return true;
-    }
-
-    return false;
+    return (PrimitiveType.IntType.equals(type)) || (PrimitiveType.RealType.equals(type));
   }
 
   private final void checkVariableUsage(final IRVariable variable,
@@ -497,7 +493,7 @@ public final class IRSanitizer extends BaseIRVisitor<IRSanitizer.Context, Void> 
 
     // check that last instruction is RET
     final IRInstruction lastInstruction = instructions.getLastInstruction();
-    if (lastInstruction == null || !(lastInstruction instanceof RET)) {
+    if (!(lastInstruction instanceof RET)) {
       throw new InvalidIRException(newContext.program, String.format(
           "function '%s' does not end with a RET instruction",
           function.getName()));

@@ -6,7 +6,7 @@ package e2c.frontend.semantics.values;
  *
  * @param <T> concrete subclass (for more specific signatures)
  */
-public interface NumericValue<T extends NumericValue> extends Comparable<T> {
+public interface NumericValue<T extends NumericValue<?>> extends Comparable<T> {
 
   /**
    * Addition of two numeric values.

@@ -442,7 +442,7 @@ public final class IRBuilder implements E2IRVisitor<IRBuilder.ReturnValue> {
     final ArrayType arrayType = new ArrayType(baseType);
 
     for (final TerminalNode arraySizeContext : arraySizeContexts) {
-      final IntValue length = IntValue.valueOf(Long.valueOf(arraySizeContext.getText()));
+      final IntValue length = IntValue.valueOf(Long.parseLong(arraySizeContext.getText()));
       arrayType.addLength(length);
     }
 

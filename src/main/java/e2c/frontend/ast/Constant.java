@@ -99,7 +99,7 @@ public final class Constant extends Expression {
       return PrimitiveType.IntType;
     }
 
-    if (this.value.indexOf(".") == -1) {
+    if (!this.value.contains(".")) {
       return PrimitiveType.IntType;
     } else {
       return PrimitiveType.RealType;

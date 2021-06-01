@@ -207,7 +207,7 @@ public final class E2Compiler {
     final String[] passNames = optimizationPasses.split(",");
     for (final String passName : passNames) {
       // throws an UnknownOptimizationPassException if pass with the given name does not exist
-      final OptimizationPass optimizationPass = optimizer.createOptimizationPass(passName);
+      final OptimizationPass optimizationPass = Optimizer.createOptimizationPass(passName);
       optimizer.addOptimizationPass(optimizationPass);
     }
 

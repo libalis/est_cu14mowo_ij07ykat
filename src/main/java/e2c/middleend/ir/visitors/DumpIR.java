@@ -49,14 +49,7 @@ public final class DumpIR extends BaseIRVisitor<BufferedWriter, Void> {
     // we use a tree map to ensure a deterministic ordering in the output;
     // this allows us to compare the results more easily
     final Map<Type, List<IRVariable>> variablesByType =
-        new TreeMap<Type, List<IRVariable>>(new Comparator<Type>() {
-
-          @Override
-          public final int compare(final Type type1, final Type type2) {
-            return type1.toString().compareTo(type2.toString());
-          }
-
-        });
+        new TreeMap<Type, List<IRVariable>>(Comparator.comparing(Type::toString));
     {
       for (final IRVariable variable : variables) {
         final Type type = variable.getType();

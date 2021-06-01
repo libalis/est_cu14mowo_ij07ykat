@@ -43,7 +43,7 @@ public final class RealValue implements NumericValue<RealValue> {
    * @return        the representation of the real value
    */
   public static final RealValue valueOf(final String string) {
-    return new RealValue(Double.valueOf(string));
+    return new RealValue(Double.parseDouble(string));
   }
 
   @Override
@@ -68,7 +68,7 @@ public final class RealValue implements NumericValue<RealValue> {
 
   @Override
   public int compareTo(final RealValue other) {
-    return Double.valueOf(this.value).compareTo(other.value);
+    return Double.compare(this.value, other.value);
   }
 
   /**

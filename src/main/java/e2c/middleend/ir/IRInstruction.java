@@ -14,7 +14,7 @@ import java.util.List;
  * instructions in a sequence ({@link e2c.middleend.ir.IRInstructionList}).
  * The actual IR instructions are defined as inner classes of this class.
  */
-public abstract class IRInstruction {
+public abstract class IRInstruction implements Cloneable {
 
   private IRInstruction previous;
   private IRInstruction next;
@@ -81,6 +81,7 @@ public abstract class IRInstruction {
    *
    * @return  the copy of the instruction
    */
+  @Override
   public abstract IRInstruction clone();
 
   /**
