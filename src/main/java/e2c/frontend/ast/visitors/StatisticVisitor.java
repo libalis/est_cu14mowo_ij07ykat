@@ -19,6 +19,11 @@ public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
 
   private long numberOfASTNodes;
 
+  /**
+   * Creates a new instance of the AST visitor.
+   *
+   * @param writer  a {@link BufferedWriter} that the statistics should be written to
+   */
   public StatisticVisitor(final BufferedWriter writer) {
     this.writer = writer;
   }

@@ -32,6 +32,9 @@ import static e2c.middleend.ir.IRInstruction.*;
  */
 public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, Void> {
 
+  /**
+   * Specifies how the interpreter deals with undefined behavior.
+   */
   public static enum UndefinedHandler {
 
     IGNORE {
@@ -61,6 +64,12 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
     };
 
+    /**
+     * Callback method that the interpreter calls when it encounters undefined behavior.
+     *
+     * @param format  format string for the error message that describes the undefined behavior
+     * @param objects arguments referenced in the format string
+     */
     public abstract void handle(final String format, final Object... objects);
 
   }

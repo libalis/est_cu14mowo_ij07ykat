@@ -229,6 +229,8 @@ public final class E2Compiler {
    * Interprets the given IR program.
    *
    * @param program the IR program that should be interpreted
+   * @param strict  specifies whether the interpreter should be run in 'strict' mode (i.e., whether
+   *                it should terminate as soon as it encounters any undefined behavior)
    * @return        the exit code of the program
    */
   public static final IntValue interpret(final IRProgram program, final boolean strict) {
