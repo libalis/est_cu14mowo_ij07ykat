@@ -32,6 +32,14 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
     this.scanner = new Scanner(System.in);
   }
 
+  private final boolean reachedEndOfInput() {
+    this.scanner.useDelimiter("");
+    final boolean reachedEndOfInput = !this.scanner.hasNext();
+    this.scanner.reset();
+
+    return reachedEndOfInput;
+  }
+
   @Override
   public final IntValue writeChar(final IntValue value) {
     final char character = value.toChar();
@@ -44,16 +52,16 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
   public final IntValue readChar() {
     try {
       this.scanner.useDelimiter("");
-      if (this.scanner.hasNext()) {
+
+      if (reachedEndOfInput()) {
+        this.scanner.reset();
+
+        return IntValue.MINUS_ONE;
+      } else {
         final long characterValue = this.scanner.next().charAt(0);
         this.scanner.reset();
 
         return IntValue.valueOf(characterValue);
-      } else {
-        this.scanner.reset();
-
-        this.undefinedHandler.handle("no more character to read");
-        return IntValue.ZERO;
       }
     } catch (final Throwable throwable) {
       this.undefinedHandler.handle("unable to read next character: %s", throwable.getMessage());
@@ -71,12 +79,17 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
 
   @Override
   public final IntValue readInt() {
-    if (this.scanner.hasNextLong()) {
-      return IntValue.valueOf(this.scanner.nextLong());
-    } else {
-      this.undefinedHandler.handle("invalid integer");
-      return IntValue.ZERO;
+    while (!this.scanner.hasNextLong()) {
+      if (reachedEndOfInput()) {
+        return IntValue.ZERO;
+      }
+
+      // skip the next character
+      readChar();
     }
+
+    assert (this.scanner.hasNextLong());
+    return IntValue.valueOf(this.scanner.nextLong());
   }
 
   @Override
@@ -89,12 +102,17 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
 
   @Override
   public final RealValue readReal() {
-    if (this.scanner.hasNextDouble()) {
-      return RealValue.valueOf(this.scanner.nextDouble());
-    } else {
-      this.undefinedHandler.handle("invalid real");
-      return RealValue.ZERO;
+    while (!this.scanner.hasNextDouble()) {
+      if (reachedEndOfInput()) {
+        return RealValue.ZERO;
+      }
+
+      // skip the next character
+      readChar();
     }
+
+    assert (this.scanner.hasNextDouble());
+    return RealValue.valueOf(this.scanner.nextDouble());
   }
 
   @Override

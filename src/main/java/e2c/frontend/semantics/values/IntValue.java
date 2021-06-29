@@ -17,6 +17,11 @@ public final class IntValue implements NumericValue<IntValue> {
    */
   public static final IntValue ONE = IntValue.valueOf(1);
 
+  /**
+   * Representation of the value -1.
+   */
+  public static final IntValue MINUS_ONE = IntValue.valueOf(-1);
+
   private final long value;
 
   /**
