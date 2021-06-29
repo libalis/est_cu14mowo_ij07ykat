@@ -51,13 +51,10 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
   @Override
   public final IntValue readChar() {
     try {
-      this.scanner.useDelimiter("");
-
       if (reachedEndOfInput()) {
-        this.scanner.reset();
-
         return IntValue.MINUS_ONE;
       } else {
+        this.scanner.useDelimiter("");
         final long characterValue = this.scanner.next().charAt(0);
         this.scanner.reset();
 
