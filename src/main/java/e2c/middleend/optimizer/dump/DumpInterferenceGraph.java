@@ -11,8 +11,8 @@ import e2c.middleend.optimizer.data.AnalysisResult;
 import e2c.middleend.optimizer.data.InterferenceGraph;
 import e2c.middleend.optimizer.data.InterferenceGraphs;
 import e2c.util.FileUtil;
+import e2c.util.SafeWriter;
 
-import java.io.BufferedWriter;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -75,19 +75,19 @@ public final class DumpInterferenceGraph extends FunctionDumpPass {
 
     final String dumpFileName =
         FileUtil.changeFileExtension(programName, "." + functionName + ".interference.dot");
-    final BufferedWriter writer = FileUtil.openFileForWriting(dumpFileName);
+    final SafeWriter writer = SafeWriter.openFile(dumpFileName);
 
     dumpInterferenceGraph(interferenceGraph, writer);
 
-    FileUtil.closeWriter(writer);
+    writer.close();
 
     return false;
   }
 
   private final void dumpInterferenceGraph(final InterferenceGraph interferenceGraph,
-      final BufferedWriter writer) {
-    FileUtil.write("graph G {\n", writer);
-    FileUtil.write("  node [fontname=\"Droid Sans Mono\"];\n", writer);
+      final SafeWriter writer) {
+    writer.write("graph G {\n");
+    writer.write("  node [fontname=\"Droid Sans Mono\"];\n");
 
     int idCounter = 0;
     final Map<IRVariable, Integer> variableIDs = new HashMap<>();
@@ -100,9 +100,7 @@ public final class DumpInterferenceGraph extends FunctionDumpPass {
       final int variableID = idCounter++;
       variableIDs.put(variable, variableID);
 
-      FileUtil.write(
-          String.format("  v%d [shape=box, label=\"%s\"];\n", variableID, variable.getName()),
-          writer);
+      writer.write("  v%d [shape=box, label=\"%s\"];\n", variableID, variable.getName());
     }
 
     for (final IRVariable variableOne : interferenceGraph.getNodes()) {
@@ -121,12 +119,12 @@ public final class DumpInterferenceGraph extends FunctionDumpPass {
         final int variableTwoID = variableIDs.get(variableTwo);
 
         if (variableOneID < variableTwoID) {
-          FileUtil.write(String.format("  v%d -- v%d;\n", variableOneID, variableTwoID), writer);
+          writer.write("  v%d -- v%d;\n", variableOneID, variableTwoID);
         }
       }
     }
 
-    FileUtil.write("}\n", writer);
+    writer.write("}\n");
   }
 
 }

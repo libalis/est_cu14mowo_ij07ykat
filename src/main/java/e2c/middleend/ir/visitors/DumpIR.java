@@ -6,9 +6,8 @@ import e2c.middleend.ir.IRFunction;
 import e2c.middleend.ir.IRInstruction;
 import e2c.middleend.ir.IRProgram;
 import e2c.middleend.ir.IRVariable;
-import e2c.util.FileUtil;
+import e2c.util.SafeWriter;
 
-import java.io.BufferedWriter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -17,9 +16,9 @@ import java.util.TreeMap;
 
 /**
  * IR visitor that prints a textual representation of the program's IR. It should be used by
- * creating a new instance and calling {@link #dump(IRProgram, BufferedWriter)}) on it.
+ * creating a new instance and calling {@link #dump(IRProgram, SafeWriter)}) on it.
  */
-public final class DumpIR extends BaseIRVisitor<BufferedWriter, Void> {
+public final class DumpIR extends BaseIRVisitor<SafeWriter, Void> {
 
   private static final String INDENTATION_FUNCTION_INFO = "  ";
   private static final String INDENTATION_INSTRUCTION = "      ";
@@ -31,21 +30,19 @@ public final class DumpIR extends BaseIRVisitor<BufferedWriter, Void> {
    * @param program the program for which the textual representation should be printed
    * @param writer  the writer that the textual representation should be written to
    */
-  public final void dump(final IRProgram program, final BufferedWriter writer) {
+  public final void dump(final IRProgram program, final SafeWriter writer) {
     visit(program, writer);
   }
 
   @Override
-  protected final Void instruction(final IRInstruction instruction, final BufferedWriter writer) {
-    FileUtil.write(INDENTATION_INSTRUCTION, writer);
-    FileUtil.write(instruction.toString(), writer);
-    FileUtil.write("\n", writer);
+  protected final Void instruction(final IRInstruction instruction, final SafeWriter writer) {
+    writer.write("%s%s\n", INDENTATION_INSTRUCTION, instruction.toString());
 
     return null;
   }
 
   private final void printVariableDeclarations(final List<IRVariable> variables,
-      final String indentation, final String key, final BufferedWriter writer) {
+      final String indentation, final String key, final SafeWriter writer) {
     // we use a tree map to ensure a deterministic ordering in the output;
     // this allows us to compare the results more easily
     final Map<Type, List<IRVariable>> variablesByType =
@@ -67,53 +64,45 @@ public final class DumpIR extends BaseIRVisitor<BufferedWriter, Void> {
     for (final Map.Entry<Type, List<IRVariable>> typeAndVariables : variablesByType.entrySet()) {
       final Type type = typeAndVariables.getKey();
 
-      FileUtil.write(indentation + key + " ", writer);
+      writer.write("%s%s ", indentation, key);
 
       for (final IRVariable variable : typeAndVariables.getValue()) {
-        FileUtil.write(variable.getName(), writer);
-        FileUtil.write(" ", writer);
+        writer.write("%s ", variable.getName());
       }
 
-      FileUtil.write(": ", writer);
-
-      FileUtil.write(type, writer);
-
-      FileUtil.write("\n", writer);
+      writer.write(": %s\n", type);
     }
   }
 
   @Override
-  public final Void visit(final IRProgram program, final BufferedWriter writer) {
-    FileUtil.write(
-        String.format("# source program: %s\n\n", program.getSourceInfo().getFileName()), writer);
+  public final Void visit(final IRProgram program, final SafeWriter writer) {
+    writer.write("# source program: %s\n\n", program.getSourceInfo().getFileName());
 
     final List<IRVariable> globalVariables = program.getGlobalVariables();
     printVariableDeclarations(globalVariables, "", ".global", writer);
 
     if (!globalVariables.isEmpty()) {
-      FileUtil.write("\n", writer);
+      writer.write("\n");
     }
 
     // visit functions
     super.visit(program, writer);
 
-    FileUtil.flushWriter(writer);
+    writer.flush();
 
     return null;
   }
 
   @Override
-  public final Void visit(final IRFunction function, final BufferedWriter writer) {
-    FileUtil.write(".func ", writer);
-    FileUtil.write(function.getName(), writer);
+  public final Void visit(final IRFunction function, final SafeWriter writer) {
+    writer.write(".func %s", function.getName());
 
     final Type returnType = function.getReturnType();
     if (returnType != null && !PrimitiveType.VoidType.equals(returnType)) {
-      FileUtil.write(" : ", writer);
-      FileUtil.write(returnType, writer);
+      writer.write(" : %s", returnType);
     }
 
-    FileUtil.write("\n", writer);
+    writer.write("\n");
 
     // parameters
     {
@@ -121,13 +110,8 @@ public final class DumpIR extends BaseIRVisitor<BufferedWriter, Void> {
       // ordering!
       final List<IRVariable> parameters = function.getParameters();
       for (final IRVariable parameter : parameters) {
-        FileUtil.write(INDENTATION_FUNCTION_INFO + ".param ", writer);
-
-        FileUtil.write(parameter.getName(), writer);
-        FileUtil.write(" : ", writer);
-        FileUtil.write(parameter.getType(), writer);
-
-        FileUtil.write("\n", writer);
+        writer.write("%s.param %s : %s\n",
+            INDENTATION_FUNCTION_INFO, parameter.getName(), parameter.getType());
       }
     }
 
@@ -139,20 +123,18 @@ public final class DumpIR extends BaseIRVisitor<BufferedWriter, Void> {
     printVariableDeclarations(
         function.getVirtualRegisters(), INDENTATION_FUNCTION_INFO, ".virt", writer);
 
-    FileUtil.write(INDENTATION_FUNCTION_INFO + ".code\n", writer);
+    writer.write("%s.code\n", INDENTATION_FUNCTION_INFO);
 
     super.visit(function, writer);
 
-    FileUtil.write("\n", writer);
+    writer.write("\n");
 
     return null;
   }
 
   @Override
-  public final Void visit(final IRInstruction.LABEL label, final BufferedWriter writer) {
-    FileUtil.write(INDENTATION_LABEL, writer);
-    FileUtil.write(label.toString(), writer);
-    FileUtil.write("\n", writer);
+  public final Void visit(final IRInstruction.LABEL label, final SafeWriter writer) {
+    writer.write("%s%s\n", INDENTATION_LABEL, label.toString());
 
     return null;
   }

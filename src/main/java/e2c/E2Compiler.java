@@ -23,8 +23,8 @@ import e2c.util.ArgsHandler;
 import e2c.util.CommonOptions;
 import e2c.util.CompilerOptions;
 import e2c.util.FileUtil;
+import e2c.util.SafeWriter;
 
-import java.io.BufferedWriter;
 import java.io.File;
 
 /**
@@ -323,22 +323,22 @@ public final class E2Compiler {
    */
   private final void writeStatistics(final Program program) {
     final String statisticsFileName = this.compilerOptions.fileNameStatistics;
-    final BufferedWriter writer = FileUtil.openFileForWriting(statisticsFileName);
+    final SafeWriter writer = SafeWriter.openFile(statisticsFileName);
 
     final StatisticVisitor statisticVisitor = new StatisticVisitor(writer);
     statisticVisitor.analyze(program);
 
-    FileUtil.closeWriter(writer);
+    writer.close();
   }
 
   private final void dumpIR(final IRProgram program) {
     final String dumpIRFileName = this.compilerOptions.fileNameIRDump;
     final DumpIR dumpIR = new DumpIR();
 
-    final BufferedWriter writer = FileUtil.openFileForWriting(dumpIRFileName);
+    final SafeWriter writer = SafeWriter.openFile(dumpIRFileName);
     dumpIR.dump(program, writer);
 
-    FileUtil.closeWriter(writer);
+    writer.close();
   }
 
 }

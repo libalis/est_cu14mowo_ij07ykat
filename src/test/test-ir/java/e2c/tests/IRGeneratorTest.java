@@ -11,7 +11,7 @@ import e2c.middleend.ir.IRProgram;
 import e2c.middleend.ir.visitors.IRSanitizer;
 import e2c.tests.util.TestLibraryImplementation;
 import e2c.tests.util.TestUtil;
-import e2c.util.FileUtil;
+import e2c.util.SafeReader;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -72,7 +72,7 @@ public final class IRGeneratorTest {
   }
 
   private static final byte getExpectedExitCode(final File resourceExitCode) {
-    final String fileContent = FileUtil.readFile(resourceExitCode);
+    final String fileContent = SafeReader.readFile(resourceExitCode);
     return (byte) Integer.parseInt(fileContent.trim());
   }
 
@@ -121,7 +121,7 @@ public final class IRGeneratorTest {
 
     assertEquals("wrong exit code", expectedExitCode, actualExitCode);
 
-    final String expectedOutput = FileUtil.readFile(outputFile);
+    final String expectedOutput = SafeReader.readFile(outputFile);
     final String actualOutput = library.getOutput();
 
     assertEquals("wrong program output", expectedOutput, actualOutput);

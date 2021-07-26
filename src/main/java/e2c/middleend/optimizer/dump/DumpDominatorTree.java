@@ -8,8 +8,7 @@ import e2c.middleend.optimizer.data.ControlFlowGraph;
 import e2c.middleend.optimizer.data.DominatorTree;
 import e2c.middleend.optimizer.data.DominatorTree.DominatorTreeNode;
 import e2c.util.FileUtil;
-
-import java.io.BufferedWriter;
+import e2c.util.SafeWriter;
 
 /**
  * "Optimization" pass that writes Dot descriptions for a program's dominator trees to output
@@ -55,39 +54,37 @@ public final class DumpDominatorTree extends FunctionDumpPass {
 
     final String dumpFileName =
         FileUtil.changeFileExtension(programName, "." + functionName + ".domtree.dot");
-    final BufferedWriter writer = FileUtil.openFileForWriting(dumpFileName);
+    final SafeWriter writer = SafeWriter.openFile(dumpFileName);
 
     dumpDominatorTree(dominatorTree, writer);
 
-    FileUtil.closeWriter(writer);
+    writer.close();
 
     return false;
   }
 
   private final void dumpDominatorTreeNode(final DominatorTreeNode node,
-      final BufferedWriter writer) {
+      final SafeWriter writer) {
     final BasicBlock basicBlock = node.getBasicBlock();
-    FileUtil.write(
-        String.format("  b%d [label=<<B>%s</B>>];\n", basicBlock.getId(), basicBlock), writer);
+    writer.write("  b%d [label=<<B>%s</B>>];\n", basicBlock.getId(), basicBlock);
 
     for (final DominatorTreeNode child : node.getChildren()) {
       dumpDominatorTreeNode(child, writer);
 
       final BasicBlock childBasicBlock = child.getBasicBlock();
-      FileUtil.write(
-          String.format("  b%d -> b%d;\n", basicBlock.getId(), childBasicBlock.getId()), writer);
+      writer.write("  b%d -> b%d;\n", basicBlock.getId(), childBasicBlock.getId());
     }
   }
 
   private final void dumpDominatorTree(final DominatorTree dominatorTree,
-      final BufferedWriter writer) {
-    FileUtil.write("digraph G {\n", writer);
-    FileUtil.write("  node [fontname=\"Droid Sans Mono\"];\n", writer);
+      final SafeWriter writer) {
+    writer.write("digraph G {\n");
+    writer.write("  node [fontname=\"Droid Sans Mono\"];\n");
 
     final DominatorTreeNode rootNode = dominatorTree.getRootNode();
     dumpDominatorTreeNode(rootNode, writer);
 
-    FileUtil.write("}\n", writer);
+    writer.write("}\n");
   }
 
 }

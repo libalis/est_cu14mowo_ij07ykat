@@ -7,8 +7,8 @@ import e2c.middleend.optimizer.analysis.*;
 import e2c.middleend.optimizer.dump.*;
 import e2c.middleend.optimizer.transformation.*;
 import e2c.util.FileUtil;
+import e2c.util.SafeWriter;
 
-import java.io.BufferedWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -143,9 +143,11 @@ public final class Optimizer {
 
     if (this.dumpAfterEachPass) {
       final String dumpFileName = FileUtil.changeFileExtension(programName, ".0.before.ir");
-      final BufferedWriter writer = FileUtil.openFileForWriting(dumpFileName);
+      final SafeWriter writer = SafeWriter.openFile(dumpFileName);
+
       dumpIR.dump(program, writer);
-      FileUtil.closeWriter(writer);
+
+      writer.close();
     }
 
     int passNumber = 1;
@@ -156,9 +158,11 @@ public final class Optimizer {
       if (this.dumpAfterEachPass) {
         final String dumpFileName = FileUtil.changeFileExtension(programName,
             String.format(".%d.%s.ir", passNumber, optimizationPass.getClass().getSimpleName()));
-        final BufferedWriter writer = FileUtil.openFileForWriting(dumpFileName);
+        final SafeWriter writer = SafeWriter.openFile(dumpFileName);
+
         dumpIR.dump(program, writer);
-        FileUtil.closeWriter(writer);
+
+        writer.close();
       }
 
       ++passNumber;

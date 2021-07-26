@@ -11,8 +11,8 @@ import e2c.middleend.ir.visitors.IRSanitizer;
 import e2c.util.ArgsHandler;
 import e2c.util.AssemblerOptions;
 import e2c.util.FileUtil;
+import e2c.util.SafeWriter;
 
-import java.io.BufferedWriter;
 import java.io.File;
 
 /**
@@ -121,10 +121,10 @@ public final class E2Assembler {
     final String dumpIRFileName = this.assemblerOptions.fileNameIRDump;
     final DumpIR dumpIR = new DumpIR();
 
-    final BufferedWriter writer = FileUtil.openFileForWriting(dumpIRFileName);
+    final SafeWriter writer = SafeWriter.openFile(dumpIRFileName);
     dumpIR.dump(program, writer);
 
-    FileUtil.closeWriter(writer);
+    writer.close();
   }
 
 }

@@ -1,18 +1,16 @@
 package e2c.frontend.ast.visitors;
 
 import e2c.frontend.ast.*;
-import e2c.util.FileUtil;
-
-import java.io.BufferedWriter;
+import e2c.util.SafeWriter;
 
 /**
  * Example visitor. This visitor implementation collects some statistics about the AST and prints
- * the results to a {@link BufferedWriter}. The parameter of the visit methods is used to
- * propagate the code level. The return value of the visit methods is unused.
+ * the results to a {@link SafeWriter}. The parameter of the visit methods is used to propagate the
+ * code level. The return value of the visit methods is unused.
  */
 public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
 
-  private final BufferedWriter writer;
+  private final SafeWriter writer;
 
   private int functionNumberOfLevels;
   private long functionNumberOfLoops;
@@ -22,9 +20,9 @@ public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
   /**
    * Creates a new instance of the AST visitor.
    *
-   * @param writer  a {@link BufferedWriter} that the statistics should be written to
+   * @param writer  a {@link SafeWriter} that the statistics should be written to
    */
-  public StatisticVisitor(final BufferedWriter writer) {
+  public StatisticVisitor(final SafeWriter writer) {
     this.writer = writer;
   }
 
@@ -64,8 +62,7 @@ public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
 
     super.visit(program, currentLevel);
 
-    FileUtil.format(this.writer, "%nNumber of AST nodes: %d%n%n%n%n",
-        this.numberOfASTNodes);
+    this.writer.write("\nNumber of AST nodes: %d\n\n\n\n", this.numberOfASTNodes);
 
     return null;
   }
@@ -79,23 +76,20 @@ public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
    */
   @Override
   public Void visit(final FunctionDeclaration functionDeclaration, final Integer currentLevel) {
-    FileUtil.format(this.writer, "-------------[ %s ]-------------%n",
-        functionDeclaration.getFunctionName());
+    this.writer.write("-------------[ %s ]-------------\n", functionDeclaration.getFunctionName());
 
     this.functionNumberOfLevels = 0;
     this.functionNumberOfLoops = 0;
 
-    FileUtil.format(this.writer, "Arithmetic Expressions: ");
+    this.writer.write("Arithmetic Expressions: ");
 
     // Call visit method from BaseASTVisitor which traverses the subtree.
     super.visit(functionDeclaration, 0);
 
-    FileUtil.format(this.writer, "%n");
-    FileUtil.format(this.writer, "Number of Loops: %d%n",
-        this.functionNumberOfLoops);
-    FileUtil.format(this.writer, "Maximum number of levels: %d%n",
-        this.functionNumberOfLevels);
-    FileUtil.format(this.writer, "%n");
+    this.writer.write("\n");
+    this.writer.write("Number of Loops: %d\n", this.functionNumberOfLoops);
+    this.writer.write("Maximum number of levels: %d\n", this.functionNumberOfLevels);
+    this.writer.write("\n");
 
     return null;
   }
@@ -149,7 +143,7 @@ public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
     visitChild(binaryExpression, leftOperand, currentLevel);
 
     if (binaryExpression.isArithmeticExpression()) {
-      FileUtil.write(binaryExpression.getOperator().toString(), this.writer);
+      this.writer.write(binaryExpression.getOperator().toString());
     }
 
     final Expression rightOperand = binaryExpression.getRightOperand();

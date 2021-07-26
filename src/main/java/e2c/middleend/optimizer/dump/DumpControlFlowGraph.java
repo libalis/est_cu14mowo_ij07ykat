@@ -7,8 +7,8 @@ import e2c.middleend.optimizer.Optimizer;
 import e2c.middleend.optimizer.data.BasicBlock;
 import e2c.middleend.optimizer.data.ControlFlowGraph;
 import e2c.util.FileUtil;
+import e2c.util.SafeWriter;
 
-import java.io.BufferedWriter;
 import java.util.List;
 
 /**
@@ -52,16 +52,16 @@ public final class DumpControlFlowGraph extends FunctionDumpPass {
 
     final String dumpFileName =
         FileUtil.changeFileExtension(programName, "." + functionName + ".cfg.dot");
-    final BufferedWriter writer = FileUtil.openFileForWriting(dumpFileName);
+    final SafeWriter writer = SafeWriter.openFile(dumpFileName);
 
     dumpControlFlowGraph(controlFlowGraph, writer);
 
-    FileUtil.closeWriter(writer);
+    writer.close();
 
     return false;
   }
 
-  private final void dumpBasicBlock(final BasicBlock basicBlock, final BufferedWriter writer) {
+  private final void dumpBasicBlock(final BasicBlock basicBlock, final SafeWriter writer) {
     final StringBuilder builder = new StringBuilder();
 
     final int id = basicBlock.getId();
@@ -78,24 +78,24 @@ public final class DumpControlFlowGraph extends FunctionDumpPass {
 
     builder.append(">];\n");
 
-    FileUtil.write(builder.toString(), writer);
+    writer.write(builder.toString());
   }
 
   private final void dumpEdges(final BasicBlock basicBlock, final ControlFlowGraph controlFlowGraph,
-      final BufferedWriter writer) {
+      final SafeWriter writer) {
     final int id = basicBlock.getId();
 
     final List<BasicBlock> successors = controlFlowGraph.getSuccessors(basicBlock);
     for (final BasicBlock successor : successors) {
       final int successorId = successor.getId();
-      FileUtil.write(String.format("  b%d -> b%d;\n", id, successorId), writer);
+      writer.write("  b%d -> b%d;\n", id, successorId);
     }
   }
 
   private final void dumpControlFlowGraph(final ControlFlowGraph controlFlowGraph,
-      final BufferedWriter writer) {
-    FileUtil.write("digraph G {\n", writer);
-    FileUtil.write("  node [fontname=\"Droid Sans Mono\"];\n", writer);
+      final SafeWriter writer) {
+    writer.write("digraph G {\n");
+    writer.write("  node [fontname=\"Droid Sans Mono\"];\n");
 
     final List<BasicBlock> basicBlocks = controlFlowGraph.getBasicBlocks();
 
@@ -113,7 +113,7 @@ public final class DumpControlFlowGraph extends FunctionDumpPass {
       }
     }
 
-    FileUtil.write("}\n", writer);
+    writer.write("}\n");
   }
 
 }
