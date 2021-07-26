@@ -11,7 +11,7 @@ import e2c.middleend.ir.IRProgram;
 import e2c.middleend.ir.visitors.IRSanitizer;
 import e2c.tests.util.TestLibraryImplementation;
 import e2c.tests.util.TestUtil;
-import e2c.util.SafeReader;
+import e2c.util.io.SafeReader;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;

@@ -1,4 +1,4 @@
-package e2c.util;
+package e2c.util.args;
 
 /**
  * Encapsulates all configuration options of the e2 compiler.

@@ -1,4 +1,4 @@
-package e2c.util;
+package e2c.util.io;
 
 import e2c.errors.InternalCompilerException;
 

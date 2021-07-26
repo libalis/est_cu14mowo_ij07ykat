@@ -8,10 +8,10 @@ import e2c.info.SourceInfo;
 import e2c.middleend.ir.IRProgram;
 import e2c.middleend.ir.visitors.DumpIR;
 import e2c.middleend.ir.visitors.IRSanitizer;
-import e2c.util.ArgsHandler;
-import e2c.util.AssemblerOptions;
-import e2c.util.FileUtil;
-import e2c.util.SafeWriter;
+import e2c.util.args.ArgsHandler;
+import e2c.util.args.AssemblerOptions;
+import e2c.util.io.FileUtil;
+import e2c.util.io.SafeWriter;
 
 import java.io.File;
 

@@ -10,8 +10,8 @@ import e2c.middleend.optimizer.Optimizer;
 import e2c.middleend.optimizer.data.AnalysisResult;
 import e2c.middleend.optimizer.data.InterferenceGraph;
 import e2c.middleend.optimizer.data.InterferenceGraphs;
-import e2c.util.FileUtil;
-import e2c.util.SafeWriter;
+import e2c.util.io.FileUtil;
+import e2c.util.io.SafeWriter;
 
 import java.util.HashMap;
 import java.util.Map;

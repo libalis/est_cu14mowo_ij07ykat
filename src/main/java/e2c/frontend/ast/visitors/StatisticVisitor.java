@@ -1,7 +1,7 @@
 package e2c.frontend.ast.visitors;
 
 import e2c.frontend.ast.*;
-import e2c.util.SafeWriter;
+import e2c.util.io.SafeWriter;
 
 /**
  * Example visitor. This visitor implementation collects some statistics about the AST and prints

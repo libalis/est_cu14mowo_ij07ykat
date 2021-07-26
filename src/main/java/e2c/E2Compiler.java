@@ -19,11 +19,11 @@ import e2c.middleend.optimizer.Optimizer;
 import e2c.middleend.optimizer.analysis.*;
 import e2c.middleend.optimizer.dump.*;
 import e2c.middleend.optimizer.transformation.*;
-import e2c.util.ArgsHandler;
-import e2c.util.CommonOptions;
-import e2c.util.CompilerOptions;
-import e2c.util.FileUtil;
-import e2c.util.SafeWriter;
+import e2c.util.args.ArgsHandler;
+import e2c.util.args.CommonOptions;
+import e2c.util.args.CompilerOptions;
+import e2c.util.io.FileUtil;
+import e2c.util.io.SafeWriter;
 
 import java.io.File;
 

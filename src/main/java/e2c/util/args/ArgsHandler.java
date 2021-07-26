@@ -1,6 +1,7 @@
-package e2c.util;
+package e2c.util.args;
 
 import e2c.backend.BackendSelector;
+import e2c.util.io.FileUtil;
 
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;

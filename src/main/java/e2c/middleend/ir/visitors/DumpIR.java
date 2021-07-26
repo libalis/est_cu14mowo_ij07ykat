@@ -6,7 +6,7 @@ import e2c.middleend.ir.IRFunction;
 import e2c.middleend.ir.IRInstruction;
 import e2c.middleend.ir.IRProgram;
 import e2c.middleend.ir.IRVariable;
-import e2c.util.SafeWriter;
+import e2c.util.io.SafeWriter;
 
 import java.util.ArrayList;
 import java.util.Comparator;

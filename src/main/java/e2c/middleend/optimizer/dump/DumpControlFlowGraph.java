@@ -6,8 +6,8 @@ import e2c.middleend.ir.IRProgram;
 import e2c.middleend.optimizer.Optimizer;
 import e2c.middleend.optimizer.data.BasicBlock;
 import e2c.middleend.optimizer.data.ControlFlowGraph;
-import e2c.util.FileUtil;
-import e2c.util.SafeWriter;
+import e2c.util.io.FileUtil;
+import e2c.util.io.SafeWriter;
 
 import java.util.List;
 

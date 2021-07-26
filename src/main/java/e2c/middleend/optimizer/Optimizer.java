@@ -6,8 +6,8 @@ import e2c.middleend.ir.visitors.DumpIR;
 import e2c.middleend.optimizer.analysis.*;
 import e2c.middleend.optimizer.dump.*;
 import e2c.middleend.optimizer.transformation.*;
-import e2c.util.FileUtil;
-import e2c.util.SafeWriter;
+import e2c.util.io.FileUtil;
+import e2c.util.io.SafeWriter;
 
 import java.util.ArrayList;
 import java.util.HashMap;
