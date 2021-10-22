@@ -13,7 +13,7 @@ public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
   private final SafeWriter writer;
 
   private int functionNumberOfLevels;
-  private long functionNumberOfLoops;
+  private long functionNumberOfAssignments;
 
   private long numberOfASTNodes;
 
@@ -79,7 +79,7 @@ public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
     this.writer.write("-------------[ %s ]-------------\n", functionDeclaration.getFunctionName());
 
     this.functionNumberOfLevels = 0;
-    this.functionNumberOfLoops = 0;
+    this.functionNumberOfAssignments = 0;
 
     this.writer.write("Arithmetic Expressions: ");
 
@@ -87,7 +87,7 @@ public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
     super.visit(functionDeclaration, 0);
 
     this.writer.write("\n");
-    this.writer.write("Number of Loops: %d\n", this.functionNumberOfLoops);
+    this.writer.write("Number of assignments: %d\n", this.functionNumberOfAssignments);
     this.writer.write("Maximum number of levels: %d\n", this.functionNumberOfLevels);
     this.writer.write("\n");
 
@@ -113,18 +113,16 @@ public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
   /**
    * Counts the number of loops.
    *
-   * @param whileStatement  the while statement node that is visited
-   * @param currentLevel    the current level
-   * @return                not used
+   * @param assignStatement  the assign statement node that is visited
+   * @param currentLevel     the current level
+   * @return                 not used
    */
-  /** TODO: Uncomment this after project exercise 1c
   @Override
-  public Void visit(final WhileStatement whileStatement, final Integer currentLevel) {
-    this.functionNumberOfLoops++;
+  public Void visit(final AssignStatement assignStatement, final Integer currentLevel) {
+    this.functionNumberOfAssignments++;
 
-    return super.visit(whileStatement, currentLevel);
+    return super.visit(assignStatement, currentLevel);
   }
-  */
 
   /**
    * Prints the operator of arithmetic expressions inorder.
