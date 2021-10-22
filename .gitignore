@@ -13,6 +13,9 @@ build/
 .idea/
 **.iml
 
+examples/*.ir
+examples/*.o
+examples/*.s
 testsuite/**/*.exe
 testsuite/**/actual_output
 
