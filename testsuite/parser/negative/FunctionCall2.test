@@ -1,2 +1,2 @@
 parserRule: "block"
-expectedErrors: [[1, 8], [1, 10]]
+expectedErrors: [[1, 8]]
