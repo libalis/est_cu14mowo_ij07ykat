@@ -21,13 +21,18 @@ import java.util.List;
  */
 public final class ErrorListener extends BaseErrorListener {
 
+  private final boolean failOnError;
   private final List<CompilationError> compilationErrors;
 
   /**
    * Creates a new error listener.
+   *
+   * @param failOnError if set to true, the listener immediately throws a
+                        {@link ParsingFailedException} upon the first syntax error
    */
-  public ErrorListener() {
+  public ErrorListener(final boolean failOnError) {
     this.compilationErrors = new LinkedList<CompilationError>();
+    this.failOnError = failOnError;
   }
 
   @Override
@@ -37,6 +42,10 @@ public final class ErrorListener extends BaseErrorListener {
     final SourcePosition position = new SourcePosition(line, charPosition);
     final CompilationError compilationError = new CompilationError(position, message);
     this.compilationErrors.add(compilationError);
+
+    if (this.failOnError) {
+      throw new ParsingFailedException(this.compilationErrors);
+    }
   }
 
   /**

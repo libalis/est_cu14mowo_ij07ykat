@@ -41,7 +41,7 @@ public final class IRParser {
 
   private static final IRParser constructParser(final ANTLRInputStream inputStream,
       final SourceInfo sourceInfo) {
-    final ErrorListener errorListener = new ErrorListener();
+    final ErrorListener errorListener = new ErrorListener(false);
 
     final E2IRLexer lexer = new E2IRLexer(inputStream);
     {

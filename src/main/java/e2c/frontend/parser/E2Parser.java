@@ -38,7 +38,7 @@ public final class E2Parser {
 
   private static final E2Parser constructParser(final ANTLRInputStream inputStream,
       final SourceInfo sourceInfo) {
-    final ErrorListener errorListener = new ErrorListener();
+    final ErrorListener errorListener = new ErrorListener(true);
 
     final e2c.antlr.E2Lexer lexer = new e2c.antlr.E2Lexer(inputStream);
     {
@@ -92,24 +92,12 @@ public final class E2Parser {
    * @throws ParsingFailedException  if the parser detects syntax errors
    */
   public final Program parseProgram() throws ParsingFailedException {
-    Program program = null;
+    // NOTE: the error listener is configured to throw an exception upon the first syntax error
+    // => no need to check for syntax errors here
+    final e2c.antlr.E2Parser.ProgramContext programContext = this.parser.program();
 
-    try {
-      final e2c.antlr.E2Parser.ProgramContext programContext = this.parser.program();
-      program = programContext.ast;
-    } catch (final Exception exception) {
-      if (this.errorListener.successful()) {
-        throw exception;
-      }
-    }
-
-    if (!this.errorListener.successful()) {
-      final List<CompilationError> compilationErrors = this.errorListener.getCompilationErrors();
-      throw new ParsingFailedException(compilationErrors);
-    }
-
-    assert (program != null);
-    return program;
+    assert (programContext.ast != null);
+    return programContext.ast;
   }
 
 }

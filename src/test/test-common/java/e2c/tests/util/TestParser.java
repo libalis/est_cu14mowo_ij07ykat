@@ -4,6 +4,7 @@ import e2c.antlr.E2Lexer;
 import e2c.antlr.E2Parser;
 import e2c.errors.CompilationError;
 import e2c.errors.frontend.parser.ErrorListener;
+import e2c.errors.frontend.parser.ParsingFailedException;
 import e2c.frontend.ast.ASTNode;
 import e2c.info.SourcePosition;
 
@@ -41,7 +42,7 @@ public final class TestParser {
    * @throws IOException  if some IO operation fails
    */
   public static final TestParser constructParser(final File inputFile) throws IOException {
-    final ErrorListener errorListener = new ErrorListener();
+    final ErrorListener errorListener = new ErrorListener(true);
 
     final ANTLRInputStream inputStream = new ANTLRInputStream(new FileInputStream(inputFile));
 
@@ -84,8 +85,10 @@ public final class TestParser {
       result = (ParserRuleContext) parserMethod.invoke(this.actualParser);
       return (ASTNode) astField.get(result);
     } catch (final InvocationTargetException exception) {
-      if (this.errorListener.successful()) {
-        throw exception.getTargetException();
+      final Throwable targetException = exception.getTargetException();
+
+      if (!(targetException instanceof ParsingFailedException)) {
+        throw targetException;
       }
 
       return null;
