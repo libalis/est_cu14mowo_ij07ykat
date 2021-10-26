@@ -1,0 +1,204 @@
+parserRule: "program"
+expectedAST:
+  node: "Program"
+  children:
+    - node: "FunctionDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<_D___q>"
+        - node: "ParameterDeclaration"
+          children:
+            - node: "Identifier"
+              value: "<_EY3>"
+            - node: "ArrayTypeName"
+              children:
+                - node: "PrimitiveTypeName"
+                  value: "<int>"
+                - node: "BinaryExpression"
+                  value: "*"
+                  children:
+                    - node: "BinaryExpression"
+                      value: "/"
+                      children:
+                        - node: "BinaryExpression"
+                          value: "*"
+                          children:
+                            - node: "ArrayAccess"
+                              children:
+                                - node: "Identifier"
+                                  value: "<sDe>"
+                                - node: "BinaryExpression"
+                                  value: "-"
+                                  children:
+                                    - node: "BinaryExpression"
+                                      value: "+"
+                                      children:
+                                        - node: "BinaryExpression"
+                                          value: "*"
+                                          children:
+                                            - node: "BinaryExpression"
+                                              value: "*"
+                                              children:
+                                                - node: "BinaryExpression"
+                                                  value: "/"
+                                                  children:
+                                                    - node: "Constant"
+                                                      value: "<676>"
+                                                    - node: "Identifier"
+                                                      value: "<BCSR_5>"
+                                                - node: "FunctionCall"
+                                                  children:
+                                                    - node: "Identifier"
+                                                      value: "<HVi>"
+                                            - node: "Constant"
+                                              value: "<'y'>"
+                                        - node: "Identifier"
+                                          value: "<t>"
+                                    - node: "Identifier"
+                                      value: "<n_V>"
+                            - node: "Identifier"
+                              value: "<h>"
+                        - node: "FunctionCall"
+                          children:
+                            - node: "Identifier"
+                              value: "<__>"
+                            - node: "Identifier"
+                              value: "<y_>"
+                            - node: "Constant"
+                              value: "<'<'>"
+                    - node: "TypeCast"
+                      children:
+                        - node: "PrimitiveTypeName"
+                          value: "<real>"
+                        - node: "Identifier"
+                          value: "<I>"
+        - node: "ParameterDeclaration"
+          children:
+            - node: "Identifier"
+              value: "<_v>"
+            - node: "PrimitiveTypeName"
+              value: "<real>"
+        - node: "PrimitiveTypeName"
+          value: "<real>"
+        - node: "Block"
+          children:
+            - node: "VariableDeclaration"
+              children:
+                - node: "Identifier"
+                  value: "<el>"
+                - node: "PrimitiveTypeName"
+                  value: "<int>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "Identifier"
+                  value: "<oB>"
+                - node: "Constant"
+                  value: "<'''>"
+            - node: "AssignStatement"
+              value: ":="
+              children:
+                - node: "ArrayAccess"
+                  children:
+                    - node: "Identifier"
+                      value: "<t_>"
+                    - node: "Identifier"
+                      value: "<iJ>"
+                - node: "Identifier"
+                  value: "<nue_>"
+            - node: "WhileStatement"
+              children:
+                - node: "BinaryExpression"
+                  value: "and"
+                  children:
+                    - node: "BinaryExpression"
+                      value: ">"
+                      children:
+                        - node: "Constant"
+                          value: "<'C'>"
+                        - node: "Identifier"
+                          value: "<_>"
+                    - node: "BinaryExpression"
+                      value: "or"
+                      children:
+                        - node: "BinaryExpression"
+                          value: "and"
+                          children:
+                            - node: "BinaryExpression"
+                              value: "and"
+                              children:
+                                - node: "BinaryExpression"
+                                  value: "and"
+                                  children:
+                                    - node: "BinaryExpression"
+                                      value: "and"
+                                      children:
+                                        - node: "BinaryExpression"
+                                          value: "!="
+                                          children:
+                                            - node: "Identifier"
+                                              value: "<___qjnlp6>"
+                                            - node: "Constant"
+                                              value: "<5.3>"
+                                        - node: "BinaryExpression"
+                                          value: "<"
+                                          children:
+                                            - node: "Identifier"
+                                              value: "<y>"
+                                            - node: "Identifier"
+                                              value: "<Q>"
+                                    - node: "BinaryExpression"
+                                      value: ">="
+                                      children:
+                                        - node: "Constant"
+                                          value: "<311>"
+                                        - node: "Constant"
+                                          value: "<78.2>"
+                                - node: "BinaryExpression"
+                                  value: "=="
+                                  children:
+                                    - node: "Identifier"
+                                      value: "<I__>"
+                                    - node: "Constant"
+                                      value: "<'''>"
+                            - node: "BinaryExpression"
+                              value: "<="
+                              children:
+                                - node: "Constant"
+                                  value: "<'^'>"
+                                - node: "Identifier"
+                                  value: "<_>"
+                        - node: "BinaryExpression"
+                          value: "<="
+                          children:
+                            - node: "Constant"
+                              value: "<'~'>"
+                            - node: "Constant"
+                              value: "<'@'>"
+                - node: "Block"
+                  children:
+                    - node: "IfStatement"
+                      children:
+                        - node: "BinaryExpression"
+                          value: "<="
+                          children:
+                            - node: "Identifier"
+                              value: "<_9>"
+                            - node: "Constant"
+                              value: "<'i'>"
+                        - node: "Block"
+                          children:
+                            - node: "ReturnStatement"
+                            - node: "FunctionCallStatement"
+                              children:
+                                - node: "FunctionCall"
+                                  children:
+                                    - node: "Identifier"
+                                      value: "<uW>"
+                        - node: "Block"
+    - node: "VariableDeclaration"
+      children:
+        - node: "Identifier"
+          value: "<_5>"
+        - node: "PrimitiveTypeName"
+          value: "<int>"
