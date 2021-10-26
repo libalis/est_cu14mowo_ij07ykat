@@ -4,6 +4,7 @@ import e2c.antlr.E2Lexer;
 import e2c.antlr.E2Parser;
 import e2c.errors.CompilationError;
 import e2c.errors.frontend.parser.ErrorListener;
+import e2c.frontend.ast.ASTNode;
 import e2c.info.SourcePosition;
 
 import org.antlr.v4.runtime.ANTLRInputStream;
@@ -13,6 +14,7 @@ import org.antlr.v4.runtime.ParserRuleContext;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.List;
@@ -71,19 +73,23 @@ public final class TestParser {
    * @throws IllegalAccessException if the given parser rule cannot be called
    * @throws Throwable              if some exception occurs during parsing
    */
-  public final ParserRuleContext parse(final String parserRule) throws NoSuchMethodException,
+  public final ASTNode parse(final String parserRule) throws NoSuchMethodException,
       IllegalAccessException, Throwable {
     final Method parserMethod = E2Parser.class.getDeclaredMethod(parserRule);
+    final Field astField = parserMethod.getReturnType().getDeclaredField("ast");
 
     ParserRuleContext result = null;
 
     try {
       result = (ParserRuleContext) parserMethod.invoke(this.actualParser);
+      return (ASTNode) astField.get(result);
     } catch (final InvocationTargetException exception) {
-      throw exception.getTargetException();
-    }
+      if (this.errorListener.successful()) {
+        throw exception.getTargetException();
+      }
 
-    return result;
+      return null;
+    }
   }
 
   /**

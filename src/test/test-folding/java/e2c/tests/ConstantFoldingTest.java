@@ -2,13 +2,11 @@ package e2c.tests;
 
 import e2c.E2Compiler;
 import e2c.frontend.ast.ASTNode;
-import e2c.frontend.parser.builder.ASTBuilder;
 import e2c.tests.util.ExpectedAST;
 import e2c.tests.util.TestData;
 import e2c.tests.util.TestParser;
 import e2c.tests.util.TestUtil;
 
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -80,21 +78,18 @@ public final class ConstantFoldingTest {
     final ExpectedAST expectedAST = testData.getExpectedAST();
 
     final TestParser parser = TestParser.constructParser(fileCode);
-    final ParserRuleContext ruleContext = parser.parse(testData.getParserRule());
+    final ASTNode ast = parser.parse(testData.getParserRule());
 
     if (!parser.successful()) {
       fail("parser failed (invalid test case, should not happen)");
     }
 
-    final ASTBuilder astBuilder = new ASTBuilder();
-    final ASTNode astNode = astBuilder.visit(ruleContext);
-
-    final ASTNode foldedResult = E2Compiler.performConstantFolding(astNode);
+    final ASTNode foldedResult = E2Compiler.performConstantFolding(ast);
 
     if (foldedResult != null) {
       expectedAST.assertMatch(foldedResult);
     } else {
-      expectedAST.assertMatch(astNode);
+      expectedAST.assertMatch(ast);
     }
   }
 

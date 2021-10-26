@@ -1,14 +1,12 @@
 package e2c.tests;
 
 import e2c.frontend.ast.ASTNode;
-import e2c.frontend.parser.builder.ASTBuilder;
 import e2c.info.SourcePosition;
 import e2c.tests.util.ExpectedAST;
 import e2c.tests.util.TestData;
 import e2c.tests.util.TestParser;
 import e2c.tests.util.TestUtil;
 
-import org.antlr.v4.runtime.ParserRuleContext;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -80,7 +78,7 @@ public final class ParserTest {
     final ExpectedAST expectedAST = testData.getExpectedAST();
 
     final TestParser parser = TestParser.constructParser(fileCode);
-    final ParserRuleContext ruleContext = parser.parse(testData.getParserRule());
+    final ASTNode ast = parser.parse(testData.getParserRule());
 
     final SourcePosition[] expectedErrorPositions = testData.getExpectedErrorPositions();
     final SourcePosition[] actualErrorPositions = parser.getErrorPositions();
@@ -88,9 +86,7 @@ public final class ParserTest {
     TestUtil.checkErrorPositions(expectedErrorPositions, actualErrorPositions);
 
     if (expectedAST != null) {
-      final ASTBuilder astBuilder = new ASTBuilder();
-      final ASTNode astNode = astBuilder.visit(ruleContext);
-      expectedAST.assertMatch(astNode);
+      expectedAST.assertMatch(ast);
     }
   }
 

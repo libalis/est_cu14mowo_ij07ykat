@@ -5,7 +5,6 @@ import e2c.errors.InternalCompilerException;
 import e2c.errors.frontend.parser.ErrorListener;
 import e2c.errors.frontend.parser.ParsingFailedException;
 import e2c.frontend.ast.Program;
-import e2c.frontend.parser.builder.ASTBuilder;
 import e2c.info.SourceInfo;
 
 import org.antlr.v4.runtime.ANTLRInputStream;
@@ -49,7 +48,7 @@ public final class E2Parser {
 
     final CommonTokenStream tokenStream = new CommonTokenStream(lexer);
 
-    final e2c.antlr.E2Parser parser = new e2c.antlr.E2Parser(tokenStream);
+    final e2c.antlr.E2Parser parser = new e2c.antlr.E2Parser(tokenStream, sourceInfo);
     {
       parser.removeErrorListeners();
       parser.addErrorListener(errorListener);
@@ -93,15 +92,24 @@ public final class E2Parser {
    * @throws ParsingFailedException  if the parser detects syntax errors
    */
   public final Program parseProgram() throws ParsingFailedException {
-    final e2c.antlr.E2Parser.ProgramContext programContext = this.parser.program();
+    Program program = null;
+
+    try {
+      final e2c.antlr.E2Parser.ProgramContext programContext = this.parser.program();
+      program = programContext.ast;
+    } catch (final Exception exception) {
+      if (this.errorListener.successful()) {
+        throw exception;
+      }
+    }
 
     if (!this.errorListener.successful()) {
       final List<CompilationError> compilationErrors = this.errorListener.getCompilationErrors();
       throw new ParsingFailedException(compilationErrors);
     }
 
-    final ASTBuilder astBuilder = new ASTBuilder(this.sourceInfo);
-    return astBuilder.buildAST(programContext);
+    assert (program != null);
+    return program;
   }
 
 }
