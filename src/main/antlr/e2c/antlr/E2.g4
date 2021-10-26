@@ -1,77 +1,118 @@
 grammar E2;
 
+/*
+ * An ANTLR grammar specifies both the lexical and the syntactical rules of a language. Names of
+ * terminals (handled by the lexer) use upper-case letters, while names of non-terminals (handled by
+ * the parser) start with a lower-case letter.
+ *
+ * ANTLR's production rules use EBNF syntax (Extended Backus-Naur Form). Alternatives are separated
+ * by a '|' symbol:
+ *
+ *   foo
+ *     : ... // first alternative
+ *     | ... // second alternative
+ *     ;
+ *
+ * The production rules may reference other terminals and/or non-terminals:
+ *
+ *   foo: bar BAZZ ;
+ *
+ * Here, 'foo' consists of an occurrence of the non-terminal 'bar' followed by an occurrence of
+ * the terminal 'BAZZ'.
+ *
+ * The production rules may use so-called quantifiers: A '*' symbol denotes arbitrarily many
+ * repetitions (i.e., zero or more occurrences), a '+' symbol denotes at least one occurrence (i.e.,
+ * one or more occurrences), and a '?' flags optional parts (i.e., zero or one occurrence).  For
+ * example, consider the following production rule:
+ *
+ *   foo: ( bar )* ( BAZZ )? ;
+ *
+ * Here, 'foo' consists of arbitrarily many occurrences of 'bar', optionally followed by a single
+ * occurrence of 'BAZZ'.
+ *
+ * Note that quantifiers can also be applied to sub-rules with alternatives:
+ *
+ *   foo: ( bar | buzz )* ;
+ *
+ * Here, 'foo' consists of arbitrarily many occurrences of 'bar' and/or 'buzz'.
+ *
+ * The symbols (terminals and non-terminals) on the right hand side of a production rule can be
+ * named; this often makes it easier to reference them later on (see below). Use '=' if a symbol may
+ * only appear once and '+=' if the same symbol appears more than once (or if it is contained in a
+ * sub-rule with a quantifier that allows repetitions):
+ *
+ *   foo: b+=bar ( f+=fuzz )* b+=bar q=qux BAZZ ;
+ *
+ * Here, 'b' denotes a list of all (two) occurrences of 'bar', 'f' denotes a (possibly empty) list
+ * of all occurrences of 'fuzz', and 'q' denotes the single occurrence of `qux`; the `BAZZ` terminal
+ * has no name (but it can still be referenced by the name of the symbol `BAZZ`).
+ *
+ * To build the AST during parsing, we use so-called parser actions. These parser actions consist of
+ * Java code that should be executed if an alternative matches:
+ *
+ *   foo
+ *     : ...
+ *       {
+ *         // parser action for the first alternative
+ *       }
+ *     | ...
+ *       {
+ *         // parser action for the second alternative
+ *       }
+ *     ;
+ *
+ * If the parser actions should return a value (e.g., a (partial) AST), the type and the name of the
+ * return value has to be declared (henceforth called the "return variable"). To actually return a
+ * value from a parser action, the code has to assign to the declared return variable (prefixed with
+ * a '$' symbol). For example, if the parser actions for the non-terminal `foo` should return
+ * instances of the class `FooNode`, this has to be declared as follows:
+ *
+ *   foo returns [ FooNode ast ]
+ *     : ...
+ *       {
+ *         // ...
+ *         $ast = ...
+ *       }
+ *     | ...
+ *       {
+ *         // parser action for the second alternative
+ *         $ast = ...
+ *       }
+ *     ;
+ *
+ * The parser actions may reference occurrences of terminals and non-terminals on the right hand
+ * side of the production rule via their name (see above), prefixed with a '$' symbol. This also
+ * allows an easy access to the corresponding return variable:
+ *
+ *   foo returns [ FooNode ast ]
+ *     : ( f+=fuzz )*
+ *       {
+ *         for (int index = 0; index < $f.size(); ++index) {
+ *           ... $f.get(index).ast ...
+ *         }
+ *         $ast = ...
+ *       }
+ *     ;
+ *
+ *   fuzz returns [ FuzzNode ast ]
+ *     : ...
+ *       {
+ *         ...
+ *       }
+ *     ;
+ *
+ * In addition, the parser actions may use other special variables: '$ctx' references the current
+ * context (which, for example, includes the current location in the input program) and '$text'
+ * contains the textual representation of the matched alternative (this can be used to retrieve the
+ * textual value of terminals/tokens).
+ */
+
 @parser::header {
   import e2c.frontend.ast.*;
   import e2c.info.SourceInfo;
   import e2c.info.SourcePosition;
   import e2c.info.SourceRange;
 }
-
-/*
- * NOTE: The Antlr runtime system instantiates the class e2c.frontend.parser.builder.ASTBuilder that
- * implements callback methods to convert the concrete syntax tree into our own AST structure. For
- * each production 'foo' there is a callback method visitFoo() that has to be overriden.
- * If a production provides alternatives (separated by '|'), each alternative may have a unique
- * name. For example:
- *
- *   foo
- *     : ... # fooAlternativeOne
- *     | ... # fooAlternativeTwo
- *     ;
- *
- * In this case, Antlr generates a callback method for each alternative individually (e.g.,
- * visitFooAlternativeOne(), visitFooAlternativeTwo()). This makes it much easier to implement the
- * callback methods in the ASTBuilder if the alternatives differ considerably in the children they
- * have. Note that you must either name all alternatives or none.
- *
- * Each 'visit' method receives a context object as argument that is used to access the children.
- * For example, suppose we have the following production:
- *
- *   foo: bar bazz ;
- *
- * Inside visitFoo(), we can then access the children corresponding to the rules 'bar' and 'bazz' as
- * follows (where 'context' is the name of the parameter of visitFoo()):
- *
- *   ... context.bar() ...
- *   ... context.bazz() ...
- *
- * Note that bar() (resp. bazz()) returns a list if 'bar' (resp. 'bazz') appears more than once on
- * the right hand side of the production. For example:
- *
- *   foo: bar bar ;
- *
- * Here, 'context.bar().get(0)' returns the first 'bar' child and 'context.bar().get(1)' the second
- * 'bar' child of 'foo'.
- *
- * A production may also have named children, for example:
- *
- *   foo: buzz=bar bazz ;
- *
- * In this example, we can access the 'bar' child of 'foo' as follows:
- *
- *   ... context.buzz ...
- *
- * (Note that in this case 'buzz' is an attribute of the context object instead of a method.)
- *
- * If a named child appears multiple times (e.g., if it is enclosed in a '*' environment, see
- * below), make sure to use the following notation ('+=' instead of '+'):
- *
- *   foo: ... buzz+=bar ... ;
- *
- * This makes 'buzz' a List that contains one element for each child occurrence (just as above where
- * a non-terminal appeared more than once on the right hand side of a production).
- *
- * Antlr's production rules use EBNF syntax (Extended Backus-Naur Form). Thus, a '*' symbol means
- * arbitrarily many repetitions (i.e., zero or more) and a '?' symbol flags an option (i.e., zero or
- * one occurence). Consider the following example:
- *
- *   foo: ( bar )* ( bazz )? ;
- *
- * This means that 'foo' consists of arbitrarily many occurences of 'bar', optionally followed by a
- * single occurence of 'bazz'. Note that 'context.bar()' returns a (possibly empty) list since 'foo'
- * may have multiple 'bar' children (as described above).
- *
- */
 
 @parser::members {
 
