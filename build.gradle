@@ -173,9 +173,22 @@ dependencies {
 }
 
 // executes all test cases that belong to milestone 1
-task milestone1(type : Test) {
+task milestone1a(type : Test) {
   testClassesDirs = sourceSets.milestone1.output.classesDirs
   classpath = sourceSets.milestone1.runtimeClasspath
+  systemProperty 'positiveTestCases', '/parser/positive'
+  systemProperty 'negativeTestCases', '/parser/negative'
+}
+
+task milestone1b(type : Test) {
+  testClassesDirs = sourceSets.milestone1.output.classesDirs
+  classpath = sourceSets.milestone1.runtimeClasspath
+  systemProperty 'positiveTestCases', '/parser/fuzzer'
+}
+
+task milestone1(type : Test) {
+  dependsOn.add("milestone1a")
+  dependsOn.add("milestone1b")
 }
 
 // executes all test cases that belong to the constant folding test suite

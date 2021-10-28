@@ -23,11 +23,6 @@ import java.util.List;
 @RunWith(Parameterized.class)
 public final class ParserTest {
 
-  private static final String[] resourcePaths = {
-      "/parser/positive",
-      "/parser/negative",
-  };
-
   /**
    * Generates the list of test cases that should be executed.
    *
@@ -36,10 +31,16 @@ public final class ParserTest {
    */
   @Parameters(name = "{0}")
   public static final List<String[]> testData() throws IOException {
+    final String[] propertyNames = {"positiveTestCases", "negativeTestCases"};
+
     final List<String[]> testParameters = new ArrayList<String[]>();
 
-    for (final String resourcePath : resourcePaths) {
-      TestUtil.findTestResources(resourcePath, testParameters);
+    for (final String propertyName : propertyNames) {
+      final String resourcePath = System.getProperty(propertyName, null);
+
+      if (resourcePath != null) {
+        TestUtil.findTestResources(resourcePath, testParameters);
+      }
     }
 
     return testParameters;
