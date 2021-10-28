@@ -8,7 +8,7 @@ import e2c.util.io.SafeWriter;
  * the results to a {@link SafeWriter}. The parameter of the visit methods is used to propagate the
  * code level. The return value of the visit methods is unused.
  */
-public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
+public class StatisticsVisitor extends BaseASTVisitor<Integer, Void> {
 
   private final SafeWriter writer;
 
@@ -22,7 +22,7 @@ public class StatisticVisitor extends BaseASTVisitor<Integer, Void> {
    *
    * @param writer  a {@link SafeWriter} that the statistics should be written to
    */
-  public StatisticVisitor(final SafeWriter writer) {
+  public StatisticsVisitor(final SafeWriter writer) {
     this.writer = writer;
   }
 

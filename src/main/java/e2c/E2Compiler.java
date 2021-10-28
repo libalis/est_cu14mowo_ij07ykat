@@ -6,7 +6,7 @@ import e2c.errors.CompilationFailedException;
 import e2c.errors.InternalCompilerException;
 import e2c.frontend.ast.ASTNode;
 import e2c.frontend.ast.Program;
-import e2c.frontend.ast.visitors.StatisticVisitor;
+import e2c.frontend.ast.visitors.StatisticsVisitor;
 import e2c.frontend.parser.E2Parser;
 import e2c.frontend.semantics.values.IntValue;
 import e2c.info.SourceInfo;
@@ -325,8 +325,8 @@ public final class E2Compiler {
     final String statisticsFileName = this.compilerOptions.fileNameStatistics;
     final SafeWriter writer = SafeWriter.openFile(statisticsFileName);
 
-    final StatisticVisitor statisticVisitor = new StatisticVisitor(writer);
-    statisticVisitor.analyze(program);
+    final StatisticsVisitor statisticsVisitor = new StatisticsVisitor(writer);
+    statisticsVisitor.analyze(program);
 
     writer.close();
   }
