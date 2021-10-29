@@ -1,6 +1,5 @@
 package e2c.frontend.parser;
 
-import e2c.errors.CompilationError;
 import e2c.errors.InternalCompilerException;
 import e2c.errors.frontend.parser.ErrorListener;
 import e2c.errors.frontend.parser.ParsingFailedException;
@@ -13,7 +12,6 @@ import org.antlr.v4.runtime.CommonTokenStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.util.List;
 
 /**
  * The driver for the E2 parser. Create a new instance with one of the 'constructParser' methods
