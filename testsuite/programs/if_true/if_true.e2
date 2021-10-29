@@ -1,0 +1,14 @@
+func foo()
+  if 42 == 42 then
+    writeInt(0);
+    return;
+  end
+  writeInt(42);
+end
+
+func main(): int
+  writeInt(16);
+  foo();
+  writeInt(6);
+  return 0;
+end
