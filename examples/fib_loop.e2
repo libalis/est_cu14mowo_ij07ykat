@@ -12,12 +12,11 @@ func fib(n : int): int
     t := a + b;
     a := b;
     b := t;
-
     i := i + 1;
   end
-
   return b;
 end
+
 
 func main(): int
   var n : int;
@@ -26,11 +25,9 @@ func main(): int
   writeChar('n');
   writeChar(':');
   writeChar(' ');
-
   n := readInt();
   fib_n := fib(n);
   writeInt(fib_n);
   writeChar(10);
-
   return 0;
 end

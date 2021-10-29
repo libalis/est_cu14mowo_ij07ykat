@@ -1,7 +1,8 @@
-var arr: int[10000][10000];
+var arr : int[10000][10000];
+
 
 func main(): int
-	arr[2][3] := 4;
-	writeInt(arr[2][3]);
-	writeChar(10);
+  arr[2][3] := 4;
+  writeInt(arr[2][3]);
+  writeChar(10);
 end

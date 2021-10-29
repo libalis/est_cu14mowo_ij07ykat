@@ -2,13 +2,16 @@ func x(): int
   return 5;
 end
 
+
 func y(a : int): int
   return a * 2;
 end
 
+
 func fr(r : real): real
   return r;
 end
+
 
 func dummy(): int
   var a : int;
@@ -31,9 +34,9 @@ func dummy(): int
   r := 1.0 + r;
   r := r + 2.0;
   r := r + r;
-
   return 2 + 4;
 end
+
 
 func dummt_2(): int
   var arr : int[102];
@@ -52,9 +55,9 @@ func dummt_2(): int
   arr[25] := 25;
   arrr[25] := 3.0;
   arrr[26] := 3;
-
   return (r + 2.0 as int);
 end
+
 
 func main(): int
   var arr : int[100];
@@ -68,7 +71,5 @@ func main(): int
   r := 12;
   r := (a + b) + r;
   r := r;
-
   return (r as int);
 end
-

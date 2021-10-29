@@ -1,6 +1,7 @@
 var arr2 : int[100];
 var rrr : int;
 
+
 func x(): int
   return 5;
 end
@@ -42,4 +43,3 @@ func main(): int
   c := writeChar(10);
   return 0;
 end
-

@@ -6,31 +6,25 @@ func modulo(x : int, mod : int): int
   newX := x;
   writeInt(newX);
   writeChar(32);
-
   if mod > 0 then
     div := newX / mod;
     writeInt(div);
     writeChar(32);
-
     prod := div * mod;
     writeInt(prod);
     writeChar(32);
   end
-
   writeInt(prod);
   writeChar(32);
-
   newX := newX - prod;
   writeInt(newX);
   writeChar(32);
-
   return newX;
 end
 
-func main(): int
 
+func main(): int
   writeInt(modulo(323589, 17));
   writeChar(32);
-
   return 0;
 end

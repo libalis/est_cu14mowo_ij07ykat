@@ -7,6 +7,7 @@ var f : int;
 var g : int;
 var h : int;
 
+
 func mod2(n : int): int
   return n - (n / 2) * 2;
 end
@@ -134,4 +135,3 @@ func main(): int
   end
   return 0;
 end
-

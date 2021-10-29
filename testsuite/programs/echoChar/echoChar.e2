@@ -17,4 +17,3 @@ func main(): int
   d2 := writeChar(10);
   return r;
 end
-

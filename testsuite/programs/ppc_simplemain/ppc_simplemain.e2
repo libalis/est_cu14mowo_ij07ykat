@@ -2,13 +2,16 @@ func tester(): int
   return 66;
 end
 
+
 func XXX(): int
   return 65;
 end
 
+
 func zehn(): int
   return 10;
 end
+
 
 func main(): int
   var d : int;
@@ -34,4 +37,3 @@ func main(): int
   d := writeChar(zehn());
   return 0;
 end
-

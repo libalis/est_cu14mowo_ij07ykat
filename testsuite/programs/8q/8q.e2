@@ -3,6 +3,7 @@ var down : int[15];
 var rows : int[8];
 var x : int[8];
 
+
 func print(): int
   var k : int;
   var d : int;
@@ -61,4 +62,3 @@ func main(): int
   i := queens(0);
   return 0;
 end
-

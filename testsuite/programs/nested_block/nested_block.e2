@@ -2,24 +2,22 @@ func f(a : int): int
   var b : int;
 
   b := 4;
-
   if b == 4 then
     var a : int;
 
     a := 0 - 4;
     b := a + b;
   end
-
   b := a + b;
   return b;
 end
+
 
 func main(): int
   var a : int;
   var d : int;
 
   a := 5;
-
   if a == 5 then
     var a : int;
     var ff : int;
@@ -29,12 +27,9 @@ func main(): int
     d := writeInt(ff + 1000 * a);
     d := writeChar(10);
   end
-
   d := writeInt(a);
   d := writeChar(10);
   d := writeInt(f(a) + 1000);
   d := writeChar(10);
-
   return 0;
 end
-

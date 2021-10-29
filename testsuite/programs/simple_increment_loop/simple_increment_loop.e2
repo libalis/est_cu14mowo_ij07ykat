@@ -5,7 +5,5 @@ func main(): int
   while i < 15 do
     i := i + 1;
   end
-
   return i;
 end
-

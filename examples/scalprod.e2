@@ -2,6 +2,7 @@ var a : int[10];
 var b : int[10];
 var dim : int;
 
+
 func skalarprod(): int
   var sum : int;
   var i : int;
@@ -19,4 +20,3 @@ end
 func main(): int
   return 0;
 end
-

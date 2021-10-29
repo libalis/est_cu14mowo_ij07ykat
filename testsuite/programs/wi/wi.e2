@@ -13,4 +13,3 @@ func main(): int
   dummy := writeChar(10);
   return 0;
 end
-

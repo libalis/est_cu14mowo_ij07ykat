@@ -2,60 +2,75 @@ func simplify0(): int
   return 0;
 end
 
+
 func simplify1(): int
   return (8 + (2 + 4)) + 3;
 end
+
 
 func simplify2(): int
   return 8 + 3;
 end
 
+
 func simplify3(): int
   return 8 - 2;
 end
+
 
 func simplify4(): int
   return (2 + 2) - 3;
 end
 
+
 func simplify5(): int
   return 2 * (2 + 1);
 end
+
 
 func simplify5b(): int
   return 2 / (2 + 1);
 end
 
+
 func simplify6(): int
   return 2 * (2 / 1);
 end
+
 
 func simplify7(): int
   return 2 * (2 - 1);
 end
 
+
 func simplify8(): int
   return 2 / (2 - 1);
 end
+
 
 func simplify9(): int
   return (3 * 2) / (2 + 1);
 end
 
+
 func simplify10(): int
   return 2 + 2 * 1;
 end
+
 
 func simplify11(): int
   return 2 + (2 + 1);
 end
 
+
 func simplify12(): int
   return (2 * 3) / (2 + 1);
 end
 
+
 var max : int;
 var min : int;
+
 
 func s01(): int
   return 9223372036854775807;
@@ -260,4 +275,3 @@ func main(): int
   d := writeChar(10);
   return 0;
 end
-

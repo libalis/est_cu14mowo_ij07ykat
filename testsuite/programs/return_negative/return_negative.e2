@@ -2,9 +2,9 @@ func ret(): int
   return 0 - 1;
 end
 
+
 func main(): int
   writeInt(ret());
   writeChar(10);
   return 0;
 end
-

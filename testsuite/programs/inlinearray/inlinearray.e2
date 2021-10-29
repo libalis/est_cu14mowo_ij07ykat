@@ -13,6 +13,7 @@ func toinline(): int
   return sum;
 end
 
+
 func main(): int
   var d : int;
   var ges : int;

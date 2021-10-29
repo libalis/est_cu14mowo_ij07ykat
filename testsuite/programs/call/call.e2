@@ -10,6 +10,7 @@ func printSomething(a : int, b : int): int
   return 0;
 end
 
+
 func callPrintSomething(c : int, d : int): int
   var f : int;
   var a : int;
@@ -22,6 +23,7 @@ func callPrintSomething(c : int, d : int): int
   end
   return 0;
 end
+
 
 func main(): int
   var a : int;
@@ -43,4 +45,3 @@ func main(): int
   c := writeChar(10);
   return a;
 end
-

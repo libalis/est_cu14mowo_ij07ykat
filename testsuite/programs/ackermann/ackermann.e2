@@ -11,13 +11,12 @@ func ackermann(m : int, n : int): int
   return ackermann(m - 1, a);
 end
 
+
 func main(): int
   var dummy : int;
 
   dummy := ackermann(3, 9);
   dummy := writeInt(dummy);
   dummy := writeChar(10);
-
   return 0;
 end
-

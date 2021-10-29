@@ -2,9 +2,11 @@ func x(): int
   return 5;
 end
 
+
 func y(a : int): int
   return a * 2;
 end
+
 
 func main(): int
   var arr : int[100];
@@ -24,4 +26,3 @@ func main(): int
   return y(1) * 2;
   return 0;
 end
-

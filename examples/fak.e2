@@ -6,6 +6,7 @@ func fak(n : int): int
   end
 end
 
+
 func main(): int
   var dummy : int;
 
@@ -13,4 +14,3 @@ func main(): int
   dummy := writeChar(10);
   return 0;
 end
-

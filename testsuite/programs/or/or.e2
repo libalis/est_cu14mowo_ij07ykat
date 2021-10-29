@@ -9,15 +9,11 @@ func main(): int
   b := 2;
   c := 3;
   d := 5;
-
   if ((((((a == 1 and b == 3) and c == 4) and d == 3) and a == 2) and b == 4) and c == 5) and d == 1 then
     dummy := writeChar(65);
   else
     dummy := writeChar(67);
   end
-
   dummy := writeChar(10);
-
   return 0;
 end
-

@@ -1,9 +1,11 @@
-var arr: int[9][9];
+var arr : int[9][9];
+
 
 func main(): int
-	var poss: int[10];
-	arr[2][3] := 4;
-	poss[arr[2][3]] := 7;
-	writeInt(poss[4]);
-	writeChar(10);
+  var poss : int[10];
+
+  arr[2][3] := 4;
+  poss[arr[2][3]] := 7;
+  writeInt(poss[4]);
+  writeChar(10);
 end

@@ -1,5 +1,6 @@
 var a : int[10];
 
+
 func f(x : int, y : int, z : int): int
   return a[2] * x + y * z;
 end
@@ -18,4 +19,3 @@ func main(): int
   dummy := writeChar(10);
   return 0;
 end
-

@@ -2,6 +2,7 @@ func funktion(x : int): int
   return x * x;
 end
 
+
 func zeile(start : int, _end : int, step : int, schwelle : int): int
   var dummy : int;
   var x : int;
@@ -17,6 +18,7 @@ func zeile(start : int, _end : int, step : int, schwelle : int): int
   end
   return writeChar(10);
 end
+
 
 func zeichnen(x1 : int, x2 : int, spalten : int, y1 : int, y2 : int, zeilen : int): int
   var xstep : int;
@@ -34,7 +36,7 @@ func zeichnen(x1 : int, x2 : int, spalten : int, y1 : int, y2 : int, zeilen : in
   return 0;
 end
 
+
 func main(): int
   return zeichnen(0 - 2000, 2000, 64, 0, 4000000, 20);
 end
-

@@ -6,6 +6,7 @@ func fak(n : int): int
   end
 end
 
+
 func main(): int
   var a : int;
   var d : int;
@@ -19,4 +20,3 @@ func main(): int
   d := writeChar(10);
   return 0;
 end
-

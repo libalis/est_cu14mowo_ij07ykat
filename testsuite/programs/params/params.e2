@@ -8,6 +8,7 @@ func f(a : int, b : int): int
   return 0;
 end
 
+
 func f2(): int
   var x : int;
 
@@ -17,6 +18,7 @@ func f2(): int
   return 1;
 end
 
+
 func main(): int
   var a : int;
 
@@ -25,4 +27,3 @@ func main(): int
   a := f(1, 2);
   return a;
 end
-

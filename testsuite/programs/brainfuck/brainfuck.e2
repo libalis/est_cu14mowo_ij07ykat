@@ -3,6 +3,7 @@ var src : int[10000];
 var jmp : int[10000];
 var data : int[10000];
 
+
 func searchEnd(x : int): int
   var cnt : int;
 
@@ -140,4 +141,3 @@ func main(): int
   dummy := run();
   return 0;
 end
-

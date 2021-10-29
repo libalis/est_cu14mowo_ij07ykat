@@ -1,5 +1,6 @@
 var array : int[10][10];
 
+
 func main(): int
   var dummy : int;
   var x : int;
@@ -29,4 +30,3 @@ func main(): int
   end
   return 0;
 end
-

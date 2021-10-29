@@ -61,10 +61,10 @@ func f(a : int): int
   return y;
 end
 
+
 func main(): int
   var dummy : int;
 
   dummy := writeInt(f(13));
   return 0;
 end
-

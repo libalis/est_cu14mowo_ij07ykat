@@ -8,4 +8,3 @@ func main(): int
   f := ((((a + b) + a * b) + a / b) + b / a) + 1 / (a * b);
   return f;
 end
-

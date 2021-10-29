@@ -1,6 +1,7 @@
 var a : int[12345][12345];
 var b : int;
 
+
 func main(): int
   b := readInt();
   a[16][6] := b;

@@ -2,27 +2,25 @@ func odd(v : int): int
   if v <= 1 then
     return v;
   end
-
   return even(v - 1);
 end
+
 
 func even(v : int): int
   if v <= 1 then
     return 1 - v;
   end
-
   return odd(v - 1);
 end
+
 
 func main(): int
   var v : int;
 
   v := readInt();
-
   if v < 0 then
     return 1;
   end
-
   if even(v) == 1 then
     writeChar('e');
     writeChar('v');
@@ -33,9 +31,6 @@ func main(): int
     writeChar('d');
     writeChar('d');
   end
-
   writeChar(10);
-
   return 0;
 end
-

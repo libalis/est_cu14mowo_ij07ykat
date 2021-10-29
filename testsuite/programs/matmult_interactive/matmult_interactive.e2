@@ -3,6 +3,7 @@ var B : int[1000][1000];
 var C : int[1000][1000];
 var dim : int;
 
+
 func matmult(): int
   var i : int;
   var j : int;
@@ -64,4 +65,3 @@ func main(): int
   end
   return 0;
 end
-

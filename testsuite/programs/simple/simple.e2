@@ -6,6 +6,7 @@ func tester(arg0 : int, arg1 : int): int
   end
 end
 
+
 func wt(arg0 : int): int
   var b : int;
 
@@ -16,6 +17,7 @@ func wt(arg0 : int): int
   end
   return 0;
 end
+
 
 func main(): int
   var a : int;
@@ -47,4 +49,3 @@ func main(): int
   a := wt(5);
   return a;
 end
-

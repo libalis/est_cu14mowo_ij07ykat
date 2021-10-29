@@ -2,11 +2,14 @@ func x(): int
   return 5;
 end
 
+
 func y(a : int): int
   return a * 2;
 end
 
+
 var globctr : int;
+
 
 func writeA(a : int): int
   var d : int;
@@ -97,4 +100,3 @@ func main(): int
   b := 3;
   return a + b;
 end
-

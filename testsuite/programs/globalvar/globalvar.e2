@@ -1,11 +1,14 @@
 var a : int;
 
+
 func setA(): int
   a := 25;
   return a;
 end
 
+
 var b : int;
+
 
 func setB(): int
   b := 171;
@@ -32,4 +35,3 @@ func main(): int
   d := dumpBoth();
   return 0;
 end
-

@@ -3,14 +3,16 @@ func main(): int
 
   h67m := 138939;
   h67m := (3580 - (h67m + 7561335)) * 138939;
-
   writeInt(div_int(h67m, 4));
   writeChar(10);
-
   return 0;
 end
 
+
 func div_int(a : int, b : int): int
-  if b == 0 then return 0;
-  else return a/b; end
+  if b == 0 then
+    return 0;
+  else
+    return a / b;
+  end
 end

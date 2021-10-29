@@ -6,9 +6,11 @@ func fak(n : int): int
   end
 end
 
+
 func dumm(): int
   return 123;
 end
+
 
 func main(): int
   var a : int;
@@ -22,4 +24,3 @@ func main(): int
   x := writeChar(10);
   return ((a + b) - ((fak(14) + 2) * 4 + 5)) + dumm();
 end
-

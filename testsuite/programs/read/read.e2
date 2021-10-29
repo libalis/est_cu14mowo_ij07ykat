@@ -11,4 +11,3 @@ func main(): int
   d := writeChar(10);
   return 0;
 end
-

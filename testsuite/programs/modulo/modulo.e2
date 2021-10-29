@@ -4,19 +4,15 @@ func modulo(x : int, mod : int): int
   var newX : int;
 
   newX := x;
-
   if mod > 0 then
     div := newX / mod;
-
     prod := div * mod;
   end
-
   newX := newX - prod;
-
   return newX;
 end
 
-func main(): int
 
+func main(): int
   return modulo(323589, 17);
 end

@@ -6,6 +6,7 @@ func foo()
   writeInt(42);
 end
 
+
 func main(): int
   writeInt(16);
   foo();

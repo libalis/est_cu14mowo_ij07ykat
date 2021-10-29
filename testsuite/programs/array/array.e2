@@ -32,6 +32,7 @@ func test1(): int
   return 0;
 end
 
+
 func test3(): int
   var a : int;
   var arr : int[10];
@@ -55,6 +56,7 @@ func test3(): int
   return 0;
 end
 
+
 func test2(): int
   var a : int;
   var b : int;
@@ -62,6 +64,7 @@ func test2(): int
   a := 1;
   return 0;
 end
+
 
 func main(): int
   var d : int;
@@ -71,4 +74,3 @@ func main(): int
   d := test3();
   return 1;
 end
-

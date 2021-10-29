@@ -3,7 +3,9 @@ func main(): int
   return b(a);
 end
 
+
 var a : int;
+
 
 func b(c : int): int
   return c;

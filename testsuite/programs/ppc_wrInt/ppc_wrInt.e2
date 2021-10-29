@@ -18,11 +18,13 @@ func mywriteInt(number : int): int
   return 0;
 end
 
+
 func tester(axxx : int): int
   axxx := 4;
   axxx := writeChar((axxx + 1) + 48);
   return 0;
 end
+
 
 func main(): int
   var d : int;
@@ -31,4 +33,3 @@ func main(): int
   d := writeChar(10);
   return 0;
 end
-

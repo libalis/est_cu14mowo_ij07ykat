@@ -2,9 +2,11 @@ func x(): int
   return 5;
 end
 
+
 func y(a : int): int
   return a * 2;
 end
+
 
 func main(): int
   var a : int;
@@ -20,4 +22,3 @@ func main(): int
   return x() * 2;
   return y(1) * 2;
 end
-

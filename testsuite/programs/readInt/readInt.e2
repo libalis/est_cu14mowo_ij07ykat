@@ -16,6 +16,7 @@ func reader(): int
   return number;
 end
 
+
 func main(): int
   var d : int;
   var e : int;
@@ -34,4 +35,3 @@ func main(): int
   d := writeChar(10);
   return 0;
 end
-

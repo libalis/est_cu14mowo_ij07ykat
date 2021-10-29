@@ -4,6 +4,7 @@ var z : int;
 var y2 : int[10];
 var z2 : int;
 
+
 func test1(): int
   var dummy : int;
 
@@ -178,4 +179,3 @@ func main(): int
   dummy := test2();
   return 0;
 end
-

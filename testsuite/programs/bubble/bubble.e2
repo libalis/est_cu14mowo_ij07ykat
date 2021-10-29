@@ -1,5 +1,6 @@
 var a : int[10];
 
+
 func bubble(n : int): int
   var i : int;
   var j : int;
@@ -47,4 +48,3 @@ func main(): int
   dummy := writeChar(10);
   return 0;
 end
-

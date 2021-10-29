@@ -1,5 +1,6 @@
 var parent : int[10];
 
+
 func reset(): int
   var i : int;
 
@@ -51,11 +52,9 @@ func main(): int
     var inChar : int;
 
     inChar := readChar();
-
     if inChar != 32 and inChar != 10 then
       dummy := printParent();
     end
-
     if inChar == 113 then
       return 0;
     end
@@ -87,4 +86,3 @@ func main(): int
   end
   return 0;
 end
-

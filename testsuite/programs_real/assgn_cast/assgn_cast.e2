@@ -5,7 +5,5 @@ func main(): int
   a := (3.2 as int);
   f := a;
   a := (f as int);
-
   return a;
 end
-

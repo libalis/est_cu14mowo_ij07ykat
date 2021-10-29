@@ -24,4 +24,3 @@ func main(): int
   end
   return j + k;
 end
-

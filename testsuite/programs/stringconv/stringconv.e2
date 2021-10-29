@@ -31,4 +31,3 @@ func main(): int
   end
   return 0;
 end
-

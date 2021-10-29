@@ -7,8 +7,10 @@ func main(): int
   return a;
 end
 
+
 func d(): int
   return 2;
 end
+
 
 var b : int;

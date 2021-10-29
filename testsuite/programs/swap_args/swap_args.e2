@@ -5,9 +5,11 @@ func foo(p1 : int, p2 : int)
   writeChar(10);
 end
 
+
 func bar(p1 : int, p2 : int)
   foo(p2, p1);
 end
+
 
 func main(): int
   bar(3, 13);

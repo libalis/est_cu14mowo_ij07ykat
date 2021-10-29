@@ -1,6 +1,7 @@
 var tc : int;
 var nev : int;
 
+
 func f(x : int): int
   nev := nev + 1;
   return x;
@@ -150,4 +151,3 @@ func main(): int
   end
   return 0;
 end
-

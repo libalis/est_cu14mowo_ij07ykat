@@ -16,11 +16,8 @@ func main(): int
   f := 6;
   g := 7;
   h := 1;
-
   while (a < 7 and b == 2 or c == 3 and d == 4) and ((e == 5 or f == 6) and (g == 7 or h == 8)) do
     a := 1 + a;
   end
-
   return a;
 end
-

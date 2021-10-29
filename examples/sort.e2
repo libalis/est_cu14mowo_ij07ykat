@@ -1,5 +1,6 @@
 var in : int[10];
 
+
 func exchange(x : int, y : int): int
   var t : int;
 
@@ -81,4 +82,3 @@ func main(): int
   d := writeChar(10);
   return 0;
 end
-

@@ -3,6 +3,7 @@ var B : int[10][10];
 var C : int[10][10];
 var dim : int;
 
+
 func matmult(): int
   var i : int;
   var j : int;
@@ -28,4 +29,3 @@ end
 func main(): int
   return 0;
 end
-

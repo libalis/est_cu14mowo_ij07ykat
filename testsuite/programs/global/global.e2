@@ -1,6 +1,7 @@
 var glob : int;
 var x : int;
 
+
 func test2(): int
   glob := 24;
   return 0;
@@ -13,4 +14,3 @@ func main(): int
   glob := writeInt(glob);
   return glob;
 end
-
