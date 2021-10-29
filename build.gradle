@@ -238,6 +238,10 @@ ext.createTasksForProgram = { pathToProgram, fileEnding, testPrefix ->
 
       // optimizations switched OFF
       task "test_${testPrefix}${baseName}[${testName}]"(type : Exec) {
+        // Declare explicit dependency on build
+        // https://docs.gradle.org/7.2/userguide/validation_problems.html#implicit_dependency
+        dependsOn.add("build")
+
         // specify input/output of the task to only execute the task if something changed
         inputs.files(jar.getOutputs(), new File('runtime_library/'))
         // this ensures that tests are executed again if properties change...
@@ -247,7 +251,7 @@ ext.createTasksForProgram = { pathToProgram, fileEnding, testPrefix ->
         // via command line, i.e., you can now write './gradlew -Passes=...'... :D
         def optimizationPassesFlag=""
         if (project.hasProperty("asses")) {
-        optimizationPassesFlag="--passes=$asses"
+          optimizationPassesFlag="--passes=$asses"
         }
 
         // executes the test script
@@ -261,8 +265,10 @@ ext.createTasksForProgram = { pathToProgram, fileEnding, testPrefix ->
 
       // optimizations switched ON
       task "opt_test_${testPrefix}${baseName}[${testName}]"(type : Exec) {
+        dependsOn.add("build")
+
         inputs.files(jar.getOutputs(), new File('runtime_library/'))
-        outputs.file(targetFile)
+        outputs.upToDateWhen { false }
 
         commandLine './testsuite/executeTest.sh',
         sourceFile.getAbsolutePath(),
