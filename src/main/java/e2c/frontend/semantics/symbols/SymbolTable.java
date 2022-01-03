@@ -4,8 +4,6 @@ import e2c.errors.frontend.symbols.SymbolAlreadyDefinedException;
 import e2c.errors.frontend.symbols.SymbolNotDefinedException;
 import e2c.info.SourcePosition;
 
-import java.util.Collection;
-
 /**
  * Interface describing the operations an implementation of a symbol table has to provide.
  */
@@ -47,12 +45,5 @@ public interface SymbolTable {
    */
   public Symbol lookupSymbol(final String name, final SourcePosition position)
       throws SymbolNotDefinedException;
-
-  /**
-   * Returns a collection of all symbols that have *ever* been added to the symbol table.
-   *
-   * @return  a collection of all symbols that have *ever* been added
-   */
-  public Collection<Symbol> allSymbols();
 
 }
