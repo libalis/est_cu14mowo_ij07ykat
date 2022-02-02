@@ -1,0 +1,46 @@
+func print(value : int)
+  writeInt(value);
+  writeChar(10);
+end
+
+func main(): int
+  var v : int[5];
+  var a : int;
+  var i : int;
+
+  v[0] := 13;
+  v[1] := 0-13;
+  v[2] := 0;
+  v[3] := 123456;
+  v[4] := 0-123456;
+
+  i := 0;
+  while i < 5 do
+    a := v[i];
+
+    # +/- 8
+    print(a * 8);
+    print(a * (0-8));
+    print(a / 8);
+    print(a / (0-8));
+    # +/- 3
+    print(a * 3);
+    print(a * (0-3));
+    print(a / 3);
+    print(a / (0-3));
+    # +/- 2
+    print(a * 2);
+    print(a * (0-2));
+    print(a / 2);
+    print(a / (0-2));
+    # +/- 1
+    print(a * 1);
+    print(a * (0-1));
+    print(a / 1);
+    print(a / (0-1));
+
+    i := i + 1;
+  end
+
+  return 0;
+end
