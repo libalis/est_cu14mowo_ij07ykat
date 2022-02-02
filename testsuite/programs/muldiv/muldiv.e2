@@ -4,7 +4,7 @@ func print(value : int)
 end
 
 func main(): int
-  var v : int[5];
+  var v : int[7];
   var a : int;
   var i : int;
 
@@ -13,9 +13,11 @@ func main(): int
   v[2] := 0;
   v[3] := 123456;
   v[4] := 0-123456;
+  v[5] := 0 - 9223372036854775807 - 1;
+  v[6] := 9223372036854775807;
 
   i := 0;
-  while i < 5 do
+  while i < 7 do
     a := v[i];
 
     # +/- 8
