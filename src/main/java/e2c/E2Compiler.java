@@ -107,6 +107,10 @@ public final class E2Compiler {
     //performNameAnalysis(program);
     //performTypeAnalysis(program);
 
+    if (this.compilerOptions.checkOnly) {
+      return;
+    }
+
     // TODO translate program to IR code
     final IRProgram irProgram = null;
 
