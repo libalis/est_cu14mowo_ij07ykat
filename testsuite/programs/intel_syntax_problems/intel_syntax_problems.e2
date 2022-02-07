@@ -139,6 +139,7 @@ func mod()
   spl := readInt();
 end
 
+
 func xor()
   writeInt(ah);
   writeInt(al);
@@ -214,6 +215,5 @@ end
 func main(): int
   mod();
   xor();
-
   return 0;
 end
