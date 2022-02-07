@@ -66,11 +66,27 @@ func test2(): int
 end
 
 
+func test4(): int
+  var a : int;
+  var arr : int[16 + 6];
+  var b : int;
+
+  arr[13] := 16;
+  writeInt(arr[13]);
+  writeChar(10);
+  arr[19] := 6;
+  writeInt(arr[19]);
+  writeChar(10);
+  return 0;
+end
+
+
 func main(): int
   var d : int;
 
   d := test1();
   d := test2();
   d := test3();
+  d := test4();
   return 1;
 end
