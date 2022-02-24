@@ -760,13 +760,21 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
     final IRVariable targetVariable = div.getTargetVariable();
 
     if (IntType.equals(targetVariable.getType())) {
+      final IntValue dividend = (IntValue) leftValue;
       final IntValue divisor = (IntValue) rightValue;
+
       if (divisor.equals(IntValue.ZERO)) {
         this.undefinedHandler.handle(
             "integer division by 0 at instruction '%s'",
             programState.currentInstruction);
 
         programState.setValue(targetVariable, IntValue.ZERO);
+      } else if (dividend.equals(IntValue.MIN_VALUE) && divisor.equals(IntValue.MINUS_ONE)) {
+        this.undefinedHandler.handle(
+            "overflow in integer division",
+            programState.currentInstruction);
+
+        programState.setValue(targetVariable, IntValue.MIN_VALUE);
       } else {
         programState.setValue(targetVariable, ((IntValue) leftValue).div((IntValue) rightValue));
       }

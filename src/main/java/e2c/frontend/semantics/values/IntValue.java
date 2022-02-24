@@ -22,6 +22,16 @@ public final class IntValue implements NumericValue<IntValue> {
    */
   public static final IntValue MINUS_ONE = IntValue.valueOf(-1);
 
+  /**
+   * Representation of the smallest possible value;
+   */
+  public static final IntValue MIN_VALUE = IntValue.valueOf(Long.MIN_VALUE);
+
+  /**
+   * Representation of the largest possible value;
+   */
+  public static final IntValue MAX_VALUE = IntValue.valueOf(Long.MAX_VALUE);
+
   private final long value;
 
   /**
