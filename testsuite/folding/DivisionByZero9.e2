@@ -1,0 +1,11 @@
+func foo()
+  if a == d(h, 12, 13) * ((12 / 0) / 13) then
+    d(11, 3, b);
+    i(a);
+    e(e);
+  else
+    i(3, e, 3);
+    c := f + 12;
+  end
+  return 3;
+end

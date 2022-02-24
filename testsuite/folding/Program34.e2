@@ -10,13 +10,13 @@ func foo()
       a := i;
       c := 3;
     end
-    if (11 - 11) + d / 0 == i(11) then
+    if (11 - 11) + d / 16 == i(11) then
       var e : int;
       c := 0;
       g := c;
       i := 13;
     end
-    if 3 / (0 + 0) == (f + a) * (11 * 12) then
+    if 3 / (0 + t) == (f + a) * (11 * 12) then
       var h : real;
       var b : int;
       var i : real;

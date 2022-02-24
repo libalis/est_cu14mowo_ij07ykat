@@ -41,5 +41,5 @@ func foo()
       a := h;
     end
   end
-  return ((3 + 3 / 0) + 11) + b;
+  return ((3 + 3 / t) + 11) + b;
 end

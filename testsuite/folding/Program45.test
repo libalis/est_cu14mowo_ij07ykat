@@ -182,7 +182,7 @@ expectedAST:
               - node: "Identifier"
                 value: "<b>"
               - node: "Constant"
-                value: "<0>"
+                value: "<-1>"
       - node: "IfStatement"
         value: "IfStatement"
         children:
@@ -389,8 +389,8 @@ expectedAST:
                 children:
                 - node: "Constant"
                   value: "<13>"
-                - node: "Constant"
-                  value: "<0>"
+                - node: "Identifier"
+                  value: "<t>"
             - node: "ArrayAccess"
               value: "ArrayAccess"
               children:

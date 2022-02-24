@@ -6,7 +6,7 @@ func foo()
     d(11, b);
     c := i;
   end
-  if ((3 / 13) / 0) / (0 * c - 12) == g then
+  if ((3 / 13) / t) / (0 * c - 12) == g then
     i(3);
     b := 3 / e;
     g := 3;

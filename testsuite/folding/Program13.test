@@ -101,8 +101,8 @@ expectedAST:
               children:
               - node: "Identifier"
                 value: "<g>"
-              - node: "Constant"
-                value: "<0>"
+              - node: "Identifier"
+                value: "<t>"
         - node: "Block"
           value: "Block"
           children:

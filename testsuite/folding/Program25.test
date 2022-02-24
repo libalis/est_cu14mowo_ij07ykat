@@ -103,7 +103,7 @@ expectedAST:
                 - node: "Identifier"
                   value: "<f>"
                 - node: "Constant"
-                  value: "<0>"
+                  value: "<16>"
               - node: "Identifier"
                 value: "<e>"
           - node: "BinaryExpression"
@@ -147,7 +147,7 @@ expectedAST:
                 - node: "Identifier"
                   value: "<h>"
               - node: "Constant"
-                value: "<0>"
+                value: "<6>"
         - node: "Block"
           value: "Block"
           children:

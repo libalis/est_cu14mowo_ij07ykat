@@ -1,5 +1,5 @@
 func foo()
   var d : int;
   d(i(13 * 12, 13 + 11), f, b[11][13]);
-  return g[0 / b][11 / 0][0 / 12][c] - i / (d / 3 + 12 / b);
+  return g[0 / b][11 / t][0 / 12][c] - i / (d / 3 + 12 / b);
 end

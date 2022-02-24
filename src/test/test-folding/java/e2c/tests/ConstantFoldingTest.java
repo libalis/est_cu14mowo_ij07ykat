@@ -86,10 +86,14 @@ public final class ConstantFoldingTest {
 
     final ASTNode foldedResult = E2Compiler.performConstantFolding(ast);
 
-    if (foldedResult != null) {
-      expectedAST.assertMatch(foldedResult);
-    } else {
-      expectedAST.assertMatch(ast);
+    // Do not check AST if no expected AST is provided
+    // (Only checks that the compiler does not crash during constant folding)
+    if (expectedAST != null) {
+      if (foldedResult != null) {
+        expectedAST.assertMatch(foldedResult);
+      } else {
+        expectedAST.assertMatch(ast);
+      }
     }
   }
 

@@ -43,5 +43,5 @@ func foo()
       b := 12;
     end
   end
-  return (12 + c) / ((0 / 0 + 13) / 3);
+  return (12 + c) / ((0 / t + 13) / 3);
 end

@@ -104,8 +104,8 @@ expectedAST:
                   value: "<13>"
                 - node: "Identifier"
                   value: "<d>"
-              - node: "Constant"
-                value: "<0>"
+              - node: "Identifier"
+                value: "<t>"
       - node: "ReturnStatement"
         value: "ReturnStatement"
         children:
@@ -120,8 +120,8 @@ expectedAST:
               children:
               - node: "Constant"
                 value: "<3>"
-              - node: "Constant"
-                value: "<0>"
+              - node: "Identifier"
+                value: "<t>"
             - node: "FunctionCall"
               value: "FunctionCall"
               children:

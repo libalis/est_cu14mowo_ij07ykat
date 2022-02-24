@@ -44,15 +44,15 @@ expectedAST:
                 children:
                 - node: "Constant"
                   value: "<13>"
-                - node: "Constant"
-                  value: "<0>"
+                - node: "Identifier"
+                  value: "<t>"
               - node: "BinaryExpression"
                 value: "/"
                 children:
                 - node: "Constant"
                   value: "<12>"
-                - node: "Constant"
-                  value: "<0>"
+                - node: "Identifier"
+                  value: "<t>"
             - node: "BinaryExpression"
               value: "+"
               children:
@@ -126,8 +126,8 @@ expectedAST:
                 children:
                 - node: "Constant"
                   value: "<13>"
-                - node: "Constant"
-                  value: "<0>"
+                - node: "Identifier"
+                  value: "<t>"
           - node: "IfStatement"
             value: "IfStatement"
             children:

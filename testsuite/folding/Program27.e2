@@ -4,7 +4,7 @@ func foo()
   if d(12, 11 / 3) - ((d + 12) / (d * 11)) * (13 / (13 * 12)) == c[b(a, 0, 3)][12][d(12, 13)] then
     var b : real;
     var a : real[13 + i];
-    if 0 - 0 / f == (13 + h) / 0 then
+    if 0 - 0 / f == (13 + h) / 16 then
       var d : real;
       h := 0;
     else
@@ -31,7 +31,7 @@ func foo()
     var h : int[11][e * h];
     var h : real[g + b];
     var c : real;
-    e := (d / 0) / (12 * h);
+    e := (d / 6) / (12 * h);
     h := 11 / (11 / f);
   end
   return e(c, 3 * e + 13 / i, (12 + c) * 0);

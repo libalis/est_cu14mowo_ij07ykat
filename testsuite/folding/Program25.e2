@@ -2,7 +2,7 @@ func foo()
   var c : int[(a + f) / h];
   var h : real[12][3 - (0 + 0) / b];
   var c : real;
-  while e(b * 13) - i(c / a, f / 0, e + 0) == ((0 / f + (i - 3)) * ((a - h) + (12 - 12))) / (((13 * 13) / h) / 0) do
+  while e(b * 13) - i(c / a, f / 16, e + 0) == ((0 / f + (i - 3)) * ((a - h) + (12 - 12))) / (((13 * 13) / h) / 6) do
     var a : int[11][13];
     var b : int;
     b(13, 0, g - d);

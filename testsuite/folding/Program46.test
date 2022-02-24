@@ -402,7 +402,7 @@ expectedAST:
                 - node: "Constant"
                   value: "<3>"
             - node: "Constant"
-              value: "<0>"
+              value: "<16>"
       - node: "ReturnStatement"
         value: "ReturnStatement"
         children:

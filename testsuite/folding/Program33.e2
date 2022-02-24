@@ -1,5 +1,5 @@
 func foo()
-  var c : real[13 / (3 * 0) - 3];
+  var c : real[13 / (t + 3 * 0) - 3];
   var d : real;
   a((3 * 3 - 3) - ((c + g) + (0 + f)));
   if h[i][f + 0] - a[f][3 + h][12 * g] == 13 then

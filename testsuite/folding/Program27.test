@@ -170,7 +170,7 @@ expectedAST:
                   - node: "Identifier"
                     value: "<h>"
                 - node: "Constant"
-                  value: "<0>"
+                  value: "<16>"
             - node: "Block"
               value: "Block"
               children:
@@ -472,7 +472,7 @@ expectedAST:
                 - node: "Identifier"
                   value: "<d>"
                 - node: "Constant"
-                  value: "<0>"
+                  value: "<6>"
               - node: "BinaryExpression"
                 value: "*"
                 children:

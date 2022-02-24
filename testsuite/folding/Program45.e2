@@ -13,7 +13,7 @@ func foo()
       a := 13;
       e := 13;
     end
-    f := b / (3 - 3);
+    f := b / (3 - 4);
   end
   if d[a][g][12][13] / e - h == d[d[g][d][12][3]][f(12, f, a)][3 + (0 - 13)] then
     var g : int[0 * 0];
@@ -32,5 +32,5 @@ func foo()
       f := f;
     end
   end
-  return ((13 + 13 / 0) + h[d][13][g][a]) + (c(d) - i(3, 11));
+  return ((13 + 13 / t) + h[d][13][g][a]) + (c(d) - i(3, 11));
 end

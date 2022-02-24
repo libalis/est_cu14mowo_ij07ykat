@@ -188,7 +188,7 @@ expectedAST:
                 - node: "Identifier"
                   value: "<d>"
                 - node: "Constant"
-                  value: "<0>"
+                  value: "<16>"
               - node: "FunctionCall"
                 value: "FunctionCall"
                 children:
@@ -238,8 +238,8 @@ expectedAST:
                 children:
                 - node: "Constant"
                   value: "<3>"
-                - node: "Constant"
-                  value: "<0>"
+                - node: "Identifier"
+                  value: "<t>"
               - node: "BinaryExpression"
                 value: "*"
                 children:

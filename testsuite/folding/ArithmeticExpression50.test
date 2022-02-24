@@ -36,4 +36,4 @@ expectedAST:
       - node: "Identifier"
         value: "<c>"
       - node: "Constant"
-        value: "<0>"
+        value: "<16>"
