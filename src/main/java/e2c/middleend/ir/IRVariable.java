@@ -15,6 +15,11 @@ public final class IRVariable extends IROperand {
   private MemoryLocation memoryLocation;
 
   /**
+   * This variable is used to make the IR interpreter more efficient; do not touch.
+   */
+  public int interpreterIndex;
+
+  /**
    * Creates a new IR variable.
    *
    * @param name    the name of the variable

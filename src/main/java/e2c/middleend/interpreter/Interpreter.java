@@ -17,9 +17,7 @@ import e2c.middleend.ir.IRVariable;
 import e2c.middleend.ir.visitors.BaseIRVisitor;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import static e2c.frontend.semantics.types.PrimitiveType.IntType;
 import static e2c.frontend.semantics.types.PrimitiveType.RealType;
@@ -83,7 +81,7 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
     private final NumericValue<?> DEFAULT_VALUE;
 
-    private final Map<IntValue, NumericValue<?>> arrayValues;
+    private final NumericValue<?>[] arrayValues;
 
     private final UndefinedHandler undefinedHandler;
 
@@ -93,8 +91,14 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
       this.programState = programState;
 
       this.arrayVariable = arrayVariable;
+
+      // check if size fits into an int
+      if (length.toInt() != length.toLong()) {
+        throw new InternalCompilerException("array too large for interpreter");
+      }
+
+      this.arrayValues = (NumericValue<?>[])(new NumericValue[length.toInt()]);
       this.length = length;
-      this.arrayValues = new HashMap<IntValue, NumericValue<?>>();
 
       final Type baseType = ((ArrayType) this.arrayVariable.getType()).getBaseType();
 
@@ -126,27 +130,35 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
     public final NumericValue<?> get(final IntValue index) {
       if (inBounds(index)) {
-        if (this.arrayValues.containsKey(index)) {
-          return this.arrayValues.get(index);
+        assert (index.toInt() == index.toLong());
+        final int intIndex = index.toInt();
+
+        if (this.arrayValues[intIndex] != null) {
+          return this.arrayValues[intIndex];
         } else {
           if (!this.arrayVariable.isGlobal()) {
             this.undefinedHandler.handle(
                 "element at index '%d' of local array '%s' uninitialized (at instruction '%s')",
                 index.toLong(), this.arrayVariable, this.programState.currentInstruction);
           }
+
           return this.DEFAULT_VALUE;
         }
       } else {
         this.undefinedHandler.handle(
             "index '%d' is out of bounds (read in '%s' at instruction '%s')",
             index.toLong(), this.arrayVariable, this.programState.currentInstruction);
+
         return this.DEFAULT_VALUE;
       }
     }
 
     public final void set(final IntValue index, final NumericValue<?> value) {
       if (inBounds(index)) {
-        this.arrayValues.put(index, value);
+        assert (index.toInt() == index.toLong());
+        final int intIndex = index.toInt();
+
+        this.arrayValues[intIndex] = value;
       } else {
         this.undefinedHandler.handle(
             "index '%d' is out of bounds (write in '%s' at instruction '%s')",
@@ -160,93 +172,79 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
     protected final Interpreter.ProgramState programState;
 
-    protected final Map<IRVariable, NumericValue<?>> primitiveValues;
-    protected final Map<IRVariable, InterpreterArray> arrayValues;
+    protected final Object[] values;
 
     protected final UndefinedHandler undefinedHandler;
 
-    public VariableValues(final Interpreter.ProgramState programState,
+    public VariableValues(final int numberOfValues,
+        final Interpreter.ProgramState programState,
         final UndefinedHandler undefinedHandler) {
+      this.values = new Object[numberOfValues];
+
       this.programState = programState;
       this.undefinedHandler = undefinedHandler;
-
-      this.primitiveValues = new HashMap<IRVariable, NumericValue<?>>();
-      this.arrayValues = new HashMap<IRVariable, InterpreterArray>();
     }
 
     public final void registerArray(final InterpreterArray array) {
       final IRVariable arrayVariable = array.getArrayVariable();
 
-      assert (!this.arrayValues.containsKey(arrayVariable));
+      assert (arrayVariable.interpreterIndex < this.values.length);
+      assert (this.values[arrayVariable.interpreterIndex] == null);
 
-      this.arrayValues.put(arrayVariable, array);
+      this.values[arrayVariable.interpreterIndex] = array;
     }
 
     public final NumericValue<?> getValue(final IRVariable variable) {
       final Type type = variable.getType();
 
-      if (IntType.equals(type)) {
-        if (this.primitiveValues.containsKey(variable)) {
-          return this.primitiveValues.get(variable);
-        } else {
-          this.undefinedHandler.handle(
-              "access of uninitialized variable '%s' at instruction '%s'",
-              variable, this.programState.currentInstruction);
+      assert (variable.interpreterIndex < this.values.length);
 
+      if (this.values[variable.interpreterIndex] == null) {
+        this.undefinedHandler.handle(
+            "access of uninitialized variable '%s' at instruction '%s'",
+            variable, this.programState.currentInstruction);
+
+        if (IntType.equals(type)) {
           return IntValue.ZERO;
-        }
-      } else if (RealType.equals(type)) {
-        if (this.primitiveValues.containsKey(variable)) {
-          return this.primitiveValues.get(variable);
-        } else {
-          this.undefinedHandler.handle(
-              "access of uninitialized variable '%s' at instruction '%s'",
-              variable, this.programState.currentInstruction);
-
+        } else if (RealType.equals(type)) {
           return RealValue.ZERO;
+        } else {
+          throw new InternalCompilerException(String.format("unknown variable type: '%s'", type));
         }
-      } else {
-        throw new InternalCompilerException(String.format(
-            "unknown variable type: '%s'", type));
       }
+
+      assert (this.values[variable.interpreterIndex] instanceof NumericValue<?>);
+      return (NumericValue<?>)(this.values[variable.interpreterIndex]);
     }
 
     public final NumericValue<?> getValue(final IRVariable arrayVariable, final IntValue index) {
       assert (arrayVariable.getType() instanceof ArrayType);
+      assert (arrayVariable.interpreterIndex < this.values.length);
 
-      if (!this.arrayValues.containsKey(arrayVariable)) {
+      if (!(this.values[arrayVariable.interpreterIndex] instanceof InterpreterArray)) {
         throw new InternalCompilerException(String.format(
             "array '%s' has not been registered", arrayVariable));
       }
 
-      return this.arrayValues.get(arrayVariable).get(index);
+      return ((InterpreterArray) this.values[arrayVariable.interpreterIndex]).get(index);
     }
 
     public final void setValue(final IRVariable variable, final NumericValue<?> value) {
-      final Type type = variable.getType();
-
-      if (IntType.equals(type)) {
-        assert (value instanceof IntValue);
-        this.primitiveValues.put(variable, value);
-      } else if (RealType.equals(type)) {
-        assert (value instanceof RealValue);
-        this.primitiveValues.put(variable, value);
-      } else {
-        throw new InternalCompilerException(String.format(
-            "unknown variable type: '%s'", type));
-      }
+      assert (variable.interpreterIndex < this.values.length);
+      this.values[variable.interpreterIndex] = value;
     }
 
     public final void setValue(final IRVariable arrayVariable, final IntValue index,
         final NumericValue<?> value) {
       assert (arrayVariable.getType() instanceof ArrayType);
+      assert (arrayVariable.interpreterIndex < this.values.length);
 
-      if (!this.arrayValues.containsKey(arrayVariable)) {
+      if (!(this.values[arrayVariable.interpreterIndex] instanceof InterpreterArray)) {
         throw new InternalCompilerException(String.format(
             "array '%s' has not been registered", arrayVariable));
       }
 
-      this.arrayValues.get(arrayVariable).set(index, value);
+      ((InterpreterArray) this.values[arrayVariable.interpreterIndex]).set(index, value);
     }
 
   }
@@ -257,10 +255,11 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
     private final CALL returnAddress;
 
-    public StackFrame(final Interpreter.ProgramState programState,
+    public StackFrame(final int numberOfValues,
+        final Interpreter.ProgramState programState,
         final UndefinedHandler undefinedHandler, final IRFunction function,
         final CALL returnAddress) {
-      super(programState, undefinedHandler);
+      super(numberOfValues, programState, undefinedHandler);
 
       this.function = function;
       this.returnAddress = returnAddress;
@@ -303,7 +302,8 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
     public ProgramState(final IRProgram program, final UndefinedHandler undefinedHandler,
         final LibraryImplementation libraryImplementation) {
       this.program = program;
-      this.globalVariables = new VariableValues(this, undefinedHandler);
+      this.globalVariables =
+          new VariableValues(program.getGlobalVariables().size(), this, undefinedHandler);
       this.stackFrames = new ArrayList<StackFrame>();
       this.libraryImplementation = libraryImplementation;
     }
@@ -514,8 +514,13 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
   private final StackFrame createStackFrame(final ProgramState programState,
       final IRFunction function, final CALL call) {
+    final int numberOfValues =
+        function.getParameters().size()
+        + function.getLocalVariables().size()
+        + function.getVirtualRegisters().size();
+
     final StackFrame stackFrame =
-        new StackFrame(programState, this.undefinedHandler, function, call);
+        new StackFrame(numberOfValues, programState, this.undefinedHandler, function, call);
 
     final List<IRVariable> localVariables = function.getLocalVariables();
     for (final IRVariable localVariable : localVariables) {
@@ -603,6 +608,8 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
   @Override
   public final Void visit(final IRProgram program, final ProgramState programState) {
+    assignVariableIndices(program);
+
     final List<IRVariable> globalVariables = program.getGlobalVariables();
     for (final IRVariable globalVariable : globalVariables) {
       final Type globalVariableType = globalVariable.getType();
@@ -1019,6 +1026,38 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
     programState.setValue(targetVariable, IntValue.valueOf((long) castedValue.toDouble()));
 
     return null;
+  }
+
+  @SuppressWarnings("unchecked")
+  private final void assignVariableIndices(final IRProgram program) {
+    // assign indices for the global variables
+    {
+      int interpreterIndex = 0;
+      for (final IRVariable globalVariable : program.getGlobalVariables()) {
+        globalVariable.interpreterIndex = interpreterIndex;
+        ++interpreterIndex;
+      }
+    }
+
+    // assign indices for the local variables
+    {
+      for (final IRFunction function : program.getFunctions()) {
+        final List<IRVariable>[] variableSets =
+            (List<IRVariable>[])(new List[] {
+                function.getParameters(),
+                function.getLocalVariables(),
+                function.getVirtualRegisters()
+            });
+
+        int interpreterIndex = 0;
+        for (final List<IRVariable> variableSet : variableSets) {
+          for (final IRVariable variable : variableSet) {
+            variable.interpreterIndex = interpreterIndex;
+            ++interpreterIndex;
+          }
+        }
+      }
+    }
   }
 
 }
