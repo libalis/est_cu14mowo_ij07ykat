@@ -1,14 +1,14 @@
-var a : int[12345][12345];
+var a : int[3210][3210];
 var b : int;
 
 
 func main(): int
   b := readInt();
   a[16][6] := b;
-  a[12345 - 16][12345 - 6] := b;
+  a[3210 - 16][3210 - 6] := b;
   writeInt(a[16][6]);
   writeChar(10);
-  writeInt(a[12345 - 16][12345 - 6]);
+  writeInt(a[3210 - 16][3210 - 6]);
   writeChar(10);
   writeInt(b);
   writeChar(10);
