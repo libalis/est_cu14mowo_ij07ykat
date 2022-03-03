@@ -354,7 +354,7 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
      * @return the current stack frame
      */
     public final StackFrame getCurrentStackFrame() {
-      return this.stackFrames.get(0);
+      return this.stackFrames.get(this.stackFrames.size() - 1);
     }
 
     /**
@@ -363,14 +363,14 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
      * @param stackFrame the stack frame that should be pushed
      */
     public final void pushStackFrame(final StackFrame stackFrame) {
-      this.stackFrames.add(0, stackFrame);
+      this.stackFrames.add(stackFrame);
     }
 
     /**
      * Pushes the top-most stack frame from the execution stack.
      */
     public final void popStackFrame() {
-      this.stackFrames.remove(0);
+      this.stackFrames.remove(this.stackFrames.size() - 1);
     }
 
     /**
