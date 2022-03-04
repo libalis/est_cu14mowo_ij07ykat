@@ -3,7 +3,8 @@ package e2c.middleend.interpreter;
 import e2c.frontend.semantics.values.IntValue;
 import e2c.frontend.semantics.values.RealValue;
 
-import java.util.Scanner;
+import java.io.BufferedInputStream;
+import java.io.IOException;
 
 /**
  * Default Java implementation of the E2 library functions.
@@ -12,8 +13,8 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
 
   private final Interpreter.UndefinedHandler undefinedHandler;
 
-  private final Scanner scanner;
-
+  private final BufferedInputStream input;
+  
   /**
    * Creates a new default library implementation that warns upon undefined behavior.
    */
@@ -24,20 +25,12 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
   /**
    * Creates a new default library implementation.
    *
-   * @param undefinedHandler      specifies how the library implementation should act upon undefined
-   *                              behavior during execution
+   * @param undefinedHandler  specifies how the library implementation should act upon undefined
+   *                          behavior during execution
    */
   public DefaultLibraryImplementation(final Interpreter.UndefinedHandler undefinedHandler) {
     this.undefinedHandler = undefinedHandler;
-    this.scanner = new Scanner(System.in);
-  }
-
-  private final boolean reachedEndOfInput() {
-    this.scanner.useDelimiter("");
-    final boolean reachedEndOfInput = !this.scanner.hasNext();
-    this.scanner.reset();
-
-    return reachedEndOfInput;
+    this.input = new BufferedInputStream(System.in);
   }
 
   @Override
@@ -48,22 +41,24 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
     return IntValue.ONE;
   }
 
+  private final long readByte() {
+    try {
+      final long value = this.input.read();
+      
+      if (value == -1) {
+        // reached end of input
+        return -1;
+      }
+
+      return value;
+    } catch (final IOException exception) {
+      throw new RuntimeException("unable to read next input byte", exception);
+    }
+  }
+
   @Override
   public final IntValue readChar() {
-    try {
-      if (reachedEndOfInput()) {
-        return IntValue.MINUS_ONE;
-      } else {
-        this.scanner.useDelimiter("");
-        final long characterValue = this.scanner.next().charAt(0);
-        this.scanner.reset();
-
-        return IntValue.valueOf(characterValue);
-      }
-    } catch (final Throwable throwable) {
-      this.undefinedHandler.handle("unable to read next character: %s", throwable.getMessage());
-      return IntValue.ZERO;
-    }
+    return IntValue.valueOf(readByte());
   }
 
   @Override
@@ -76,17 +71,37 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
 
   @Override
   public final IntValue readInt() {
-    while (!this.scanner.hasNextLong()) {
-      if (reachedEndOfInput()) {
+    long nextByte;
+    long sign;
+    long value;
+
+    nextByte = readByte();
+    sign = 1;
+    value = 0;
+
+    // skip all characters that do not belong to an int
+    while (nextByte != '-' && (nextByte < '0' || nextByte > '9')) {
+      nextByte = readByte();
+
+      if (nextByte == -1) {
+        // reached end of input
         return IntValue.ZERO;
       }
-
-      // skip the next character
-      readChar();
     }
 
-    assert (this.scanner.hasNextLong());
-    return IntValue.valueOf(this.scanner.nextLong());
+    // check if int is negative
+    if (nextByte == '-') {
+      sign = -1;
+      nextByte = readByte();
+    }
+
+    // consume all characters that belong to the int (+ 1 additional trailing character)
+    while (nextByte >= '0' && nextByte <= '9') {
+      value = value * 10 + sign * (nextByte - '0');
+      nextByte = readByte();
+    }
+
+    return IntValue.valueOf(value);
   }
 
   @Override
@@ -99,17 +114,37 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
 
   @Override
   public final RealValue readReal() {
-    while (!this.scanner.hasNextDouble()) {
-      if (reachedEndOfInput()) {
+    final StringBuilder builder = new StringBuilder();
+
+    long nextByte = readByte();
+
+    // skip all characters that do not belong to a real
+    while (nextByte != '-' && (nextByte < '0' || nextByte > '9') && nextByte != '.') {
+      nextByte = readByte();
+
+      if (nextByte == -1) {
         return RealValue.ZERO;
       }
-
-      // skip the next character
-      readChar();
     }
 
-    assert (this.scanner.hasNextDouble());
-    return RealValue.valueOf(this.scanner.nextDouble());
+    // check if real is negative
+    if (nextByte == '-') {
+      builder.append("-");
+      nextByte = readByte();
+    }
+
+    boolean foundDot = false;
+
+    // consume all characters that belong to the real (+ 1 additional trailing character)
+    while ((nextByte >= '0' && nextByte <= '9') || (nextByte == '.' && !foundDot)) {
+      builder.append((char)(nextByte));
+
+      foundDot |= (nextByte == '.');
+
+      nextByte = readByte();
+    }
+
+    return RealValue.valueOf(Double.parseDouble(builder.toString()));
   }
 
   @Override
