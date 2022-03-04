@@ -3,6 +3,8 @@ func modulo(x : int, mod : int): int
   var prod : int;
   var newX : int;
 
+  prod := 0;
+
   newX := x;
   writeInt(newX);
   writeChar(32);
