@@ -1,4 +1,4 @@
-var arr : int[10000][10000];
+var arr : int[5000][5000];
 
 
 func main(): int
