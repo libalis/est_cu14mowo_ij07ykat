@@ -14,7 +14,7 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
   private final Interpreter.UndefinedHandler undefinedHandler;
 
   private final BufferedInputStream input;
-  
+
   /**
    * Creates a new default library implementation that warns upon undefined behavior.
    */
@@ -35,8 +35,8 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
 
   @Override
   public final IntValue writeChar(final IntValue value) {
-    final char character = value.toChar();
-    System.out.print(character);
+    System.out.write(value.toInt());
+    System.out.flush();
 
     return IntValue.ONE;
   }
@@ -44,7 +44,7 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
   private final long readByte() {
     try {
       final long value = this.input.read();
-      
+
       if (value == -1) {
         // reached end of input
         return -1;

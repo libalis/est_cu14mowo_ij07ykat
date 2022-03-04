@@ -5,6 +5,7 @@ import e2c.frontend.semantics.values.RealValue;
 import e2c.middleend.interpreter.LibraryImplementation;
 
 import java.io.BufferedInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -18,7 +19,7 @@ public final class TestLibraryImplementation implements LibraryImplementation {
 
   private final BufferedInputStream input;
 
-  private final StringBuilder outputBuilder;
+  private final ByteArrayOutputStream output;
 
   private int timeCounter;
 
@@ -32,14 +33,13 @@ public final class TestLibraryImplementation implements LibraryImplementation {
   public TestLibraryImplementation(final File inputFile) throws Throwable {
     this.input = new BufferedInputStream(new FileInputStream(inputFile));
 
-    this.outputBuilder = new StringBuilder();
+    this.output = new ByteArrayOutputStream();
     this.timeCounter = 130391;
   }
 
   @Override
   public final IntValue writeChar(final IntValue value) {
-    final char character = value.toChar();
-    this.outputBuilder.append(character);
+    this.output.write(value.toInt());
 
     return IntValue.ONE;
   }
@@ -47,7 +47,7 @@ public final class TestLibraryImplementation implements LibraryImplementation {
   private final long readByte() {
     try {
       final long value = this.input.read();
-      
+
       if (value == -1) {
         // reached end of input
         return -1;
@@ -75,7 +75,11 @@ public final class TestLibraryImplementation implements LibraryImplementation {
   @Override
   public final IntValue writeInt(final IntValue value) {
     final String string = value.toString();
-    this.outputBuilder.append(string);
+    try {
+      this.output.write(string.getBytes());
+    } catch (final IOException exception) {
+      throw new RuntimeException("unable to write int", exception);
+    }
 
     return IntValue.valueOf(string.length());
   }
@@ -119,7 +123,11 @@ public final class TestLibraryImplementation implements LibraryImplementation {
   @Override
   public final IntValue writeReal(final RealValue value) {
     final String string = value.toString();
-    this.outputBuilder.append(string);
+    try {
+      this.output.write(string.getBytes());
+    } catch (final IOException exception) {
+      throw new RuntimeException("unable to write real", exception);
+    }
 
     return IntValue.valueOf(string.length());
   }
@@ -180,7 +188,7 @@ public final class TestLibraryImplementation implements LibraryImplementation {
    * @return  the output that was generated
    */
   public final String getOutput() {
-    return this.outputBuilder.toString();
+    return this.output.toString();
   }
 
 }
