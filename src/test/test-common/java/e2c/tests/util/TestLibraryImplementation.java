@@ -5,9 +5,9 @@ import e2c.frontend.semantics.values.RealValue;
 import e2c.middleend.interpreter.LibraryImplementation;
 
 import java.io.BufferedInputStream;
-import java.io.IOException;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.IOException;
 
 import static org.junit.Assert.fail;
 
@@ -129,7 +129,6 @@ public final class TestLibraryImplementation implements LibraryImplementation {
     final StringBuilder builder = new StringBuilder();
 
     long nextByte;
-    boolean foundDot = false;
 
     nextByte = readByte();
 
@@ -148,6 +147,8 @@ public final class TestLibraryImplementation implements LibraryImplementation {
       builder.append("-");
       nextByte = readByte();
     }
+
+    boolean foundDot = false;
 
     // consume all characters that belong to the real (+ 1 additional trailing character)
     while ((nextByte >= '0' && nextByte <= '9') || (nextByte == '.' && !foundDot)) {
