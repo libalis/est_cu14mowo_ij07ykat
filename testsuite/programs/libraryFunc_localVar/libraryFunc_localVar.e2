@@ -1,0 +1,18 @@
+func foo()
+  var i : int;
+
+  i := 0;
+end
+
+
+func main(): int
+  while 1 == 1 do
+    var a : int;
+
+    a := readChar();
+    foo();
+    if a == 113 then
+      return 16;
+    end
+  end
+end

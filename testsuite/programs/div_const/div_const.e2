@@ -1,0 +1,93 @@
+func divm2(x : int): int
+  return x / (0 - 2);
+end
+
+
+func divm1(x : int): int
+  return x / (0 - 1);
+end
+
+
+func div1(x : int): int
+  return x / 1;
+end
+
+
+func div2(x : int): int
+  return x / 2;
+end
+
+
+func div3(x : int): int
+  return x / 3;
+end
+
+
+func div4(x : int): int
+  return x / 4;
+end
+
+
+func div8(x : int): int
+  return x / 8;
+end
+
+
+func div10(x : int): int
+  return x / 10;
+end
+
+
+func div100(x : int): int
+  return x / 100;
+end
+
+
+func div1000(x : int): int
+  return x / 1000;
+end
+
+
+func main(): int
+  writeInt(divm2(2));
+  writeChar(10);
+  writeInt(divm2(0 - 1));
+  writeChar(10);
+  writeInt(divm1(2));
+  writeChar(10);
+  writeInt(divm1(0 - 1));
+  writeChar(10);
+  writeInt(div1(2));
+  writeChar(10);
+  writeInt(div1(0 - 1));
+  writeChar(10);
+  writeInt(div2(16));
+  writeChar(10);
+  writeInt(div2(0 - 1));
+  writeChar(10);
+  writeInt(div3(27));
+  writeChar(10);
+  writeInt(div3(0 - 1));
+  writeChar(10);
+  writeInt(div4(64));
+  writeChar(10);
+  writeInt(div4(0 - 1));
+  writeChar(10);
+  writeInt(div8(512));
+  writeChar(10);
+  writeInt(div8(0 - 1));
+  writeChar(10);
+  writeInt(div10(1000));
+  writeChar(10);
+  writeInt(div10(0 - 1));
+  writeChar(10);
+  writeInt(div100(100000));
+  writeChar(10);
+  writeInt(div100(0 - 1));
+  writeChar(10);
+  writeInt(div1000(100000000));
+  writeChar(10);
+  writeInt(div1000(0 - 1));
+  writeChar(10);
+  return 0;
+end

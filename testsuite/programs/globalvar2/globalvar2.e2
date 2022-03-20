@@ -1,0 +1,8 @@
+var a : int;
+var b : int;
+var c : int;
+
+
+func main(): int
+  return c;
+end

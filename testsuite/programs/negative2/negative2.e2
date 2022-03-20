@@ -1,0 +1,8 @@
+var g : int;
+
+
+func main(): int
+  g := 6 - 16;
+  writeInt(g);
+  return 0;
+end

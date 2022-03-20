@@ -1,0 +1,18 @@
+func twelveArgs(a00 : int, a01 : int, a02 : int, a03 : int, a04 : int, a05 : int, a06 : int, a07 : int, a08 : int, a09 : int, a10 : int, a11 : int): int
+  return 0;
+end
+
+
+func main(): int
+  var i : int;
+  var j : int;
+
+  i := 13;
+  j := 3;
+  twelveArgs(i, i, i, i, i, i, i, i, i, i, i, i);
+  writeInt(i);
+  writeChar(10);
+  writeInt(j);
+  writeChar(10);
+  return 0;
+end

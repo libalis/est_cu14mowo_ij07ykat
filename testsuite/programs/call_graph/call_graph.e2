@@ -1,0 +1,24 @@
+func baz()
+  bar();
+end
+
+
+func local_array()
+  var array : int[1];
+end
+
+
+func bar()
+  local_array();
+end
+
+
+func foo()
+  bar();
+  baz();
+end
+
+
+func main(): int
+  foo();
+end
