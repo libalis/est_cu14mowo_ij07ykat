@@ -4,7 +4,6 @@ func main(): int
   var z : int;
 
   y := 0;
-
   i := 1;
   while i < 10 do
     y := i;
