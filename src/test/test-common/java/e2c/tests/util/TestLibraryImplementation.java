@@ -1,185 +1,36 @@
 package e2c.tests.util;
 
 import e2c.frontend.semantics.values.IntValue;
-import e2c.frontend.semantics.values.RealValue;
-import e2c.middleend.interpreter.LibraryImplementation;
+import e2c.middleend.interpreter.DefaultLibraryImplementation;
 
-import java.io.BufferedInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.IOException;
-
-import static org.junit.Assert.fail;
+import java.io.OutputStream;
 
 /**
  * Interpreter implementation of the e2 standard library used for test executions.
  */
-public final class TestLibraryImplementation implements LibraryImplementation {
-
-  private final BufferedInputStream input;
-
-  private final ByteArrayOutputStream output;
+public final class TestLibraryImplementation extends DefaultLibraryImplementation {
 
   private int timeCounter;
 
   /**
    * Creates a new instance of the library implementation.
    *
-   * @param inputFile   the input file from which the implementations of {@link #readChar()},
-   *                    {@link #readInt()}, and {@link #readReal()} should read their input
-   * @throws Throwable  if something fails
+   * @param inputFile       the input file used for reading
+   * @param outputStream    the output stream used for writing
+   * @throws Throwable      if something fails
    */
-  public TestLibraryImplementation(final File inputFile) throws Throwable {
-    this.input = new BufferedInputStream(new FileInputStream(inputFile));
+  public TestLibraryImplementation(final File inputFile, final OutputStream outputStream)
+      throws Throwable {
+    super(new FileInputStream(inputFile), outputStream);
 
-    this.output = new ByteArrayOutputStream();
     this.timeCounter = 130391;
-  }
-
-  @Override
-  public final IntValue writeChar(final IntValue value) {
-    this.output.write(value.toInt());
-
-    return IntValue.ONE;
-  }
-
-  private final long readByte() {
-    try {
-      final long value = this.input.read();
-
-      if (value == -1) {
-        // reached end of input
-        return -1;
-      }
-
-      return value;
-    } catch (final IOException exception) {
-      fail("unable to read next input byte" + exception.getMessage());
-      return -1;
-    }
-  }
-
-  @Override
-  public final IntValue readChar() {
-    return IntValue.valueOf(readByte());
-  }
-
-  @Override
-  public final IntValue writeInt(final IntValue value) {
-    final String string = value.toString();
-    try {
-      this.output.write(string.getBytes());
-    } catch (final IOException exception) {
-      throw new RuntimeException("unable to write int", exception);
-    }
-
-    return IntValue.valueOf(string.length());
-  }
-
-  @Override
-  public final IntValue readInt() {
-    long nextByte;
-    long sign;
-    long value;
-
-    nextByte = readByte();
-    sign = 1;
-    value = 0;
-
-    // skip all characters that do not belong to an int
-    while (nextByte != '-' && (nextByte < '0' || nextByte > '9')) {
-      nextByte = readByte();
-
-      if (nextByte == -1) {
-        // reached end of input
-        return IntValue.ZERO;
-      }
-    }
-
-    // check if int is negative
-    if (nextByte == '-') {
-      sign = -1;
-      nextByte = readByte();
-    }
-
-    // consume all characters that belong to the int (+ 1 additional trailing character)
-    while (nextByte >= '0' && nextByte <= '9') {
-      value = value * 10 + sign * (nextByte - '0');
-      nextByte = readByte();
-    }
-
-    return IntValue.valueOf(value);
-  }
-
-  @Override
-  public final IntValue writeReal(final RealValue value) {
-    final String string = value.toString();
-    try {
-      this.output.write(string.getBytes());
-    } catch (final IOException exception) {
-      throw new RuntimeException("unable to write real", exception);
-    }
-
-    return IntValue.valueOf(string.length());
-  }
-
-  @Override
-  public final RealValue readReal() {
-    final StringBuilder builder = new StringBuilder();
-
-    long nextByte;
-
-    nextByte = readByte();
-
-    // skip all characters that do not belong to a real
-    while (nextByte != '-' && (nextByte < '0' || nextByte > '9') && nextByte != '.') {
-      nextByte = readByte();
-
-      if (nextByte == -1) {
-        return RealValue.ZERO;
-      }
-    }
-
-    // check if real is negative
-    if (nextByte == '-') {
-      builder.append("-");
-      nextByte = readByte();
-    }
-
-    boolean foundDot = false;
-
-    // consume all characters that belong to the real (+ 1 additional trailing character)
-    while ((nextByte >= '0' && nextByte <= '9') || (nextByte == '.' && !foundDot)) {
-      builder.append((char)(nextByte));
-
-      foundDot |= (nextByte == '.');
-
-      nextByte = readByte();
-    }
-
-    return RealValue.valueOf(Double.parseDouble(builder.toString()));
-  }
-
-  @Override
-  public final IntValue exit(final IntValue value) {
-    // do nothing -- exiting the program is handled in the interpreter
-    return value;
   }
 
   @Override
   public final IntValue time() {
     return IntValue.valueOf(++this.timeCounter);
-  }
-
-  /**
-   * Returns the output that was generated by {@link #writeChar(IntValue)},
-   * {@link #writeInt(IntValue)}, and {@link #writeReal(RealValue)}.
-   *
-   * @return  the output that was generated
-   */
-  public final String getOutput() {
-    return this.output.toString();
   }
 
 }

@@ -3,7 +3,6 @@ package e2c;
 import e2c.errors.CompilationFailedException;
 import e2c.errors.InternalCompilerException;
 import e2c.frontend.parser.IRParser;
-import e2c.frontend.semantics.values.IntValue;
 import e2c.info.SourceInfo;
 import e2c.middleend.ir.IRProgram;
 import e2c.middleend.ir.visitors.DumpIR;
@@ -106,9 +105,7 @@ public final class E2Assembler {
     }
 
     if (this.assemblerOptions.interpret || this.assemblerOptions.interpretStrict) {
-      final IntValue exitCode =
-          E2Compiler.interpret(irProgram, this.assemblerOptions.interpretStrict);
-      System.exit(exitCode.toInt());
+      E2Compiler.interpret(irProgram, this.assemblerOptions.interpretStrict);
       return; // we do not want to generate code after interpretation
     }
 

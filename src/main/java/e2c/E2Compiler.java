@@ -129,8 +129,7 @@ public final class E2Compiler {
     }
 
     if (this.compilerOptions.interpret || this.compilerOptions.interpretStrict) {
-      final IntValue exitCode = interpret(irProgram, this.compilerOptions.interpretStrict);
-      System.exit(exitCode.toInt());
+      interpret(irProgram, this.compilerOptions.interpretStrict);
       return; // we do not want to generate code after interpretation
     }
 
@@ -235,9 +234,8 @@ public final class E2Compiler {
    * @param program the IR program that should be interpreted
    * @param strict  specifies whether the interpreter should be run in 'strict' mode (i.e., whether
    *                it should terminate as soon as it encounters any undefined behavior)
-   * @return        the exit code of the program
    */
-  public static final IntValue interpret(final IRProgram program, final boolean strict) {
+  public static final void interpret(final IRProgram program, final boolean strict) {
     final Interpreter interpreter;
     {
       if (strict) {
@@ -247,11 +245,13 @@ public final class E2Compiler {
       }
     }
     try {
-      return interpreter.interpret(program);
+      final IntValue exitCode = interpreter.interpret(program);
+      System.out.flush();
+      System.exit(exitCode.toInt());
     } catch (final InterpreterAbortedException aborted) {
+      System.out.flush();
       System.err.println("[!] " + aborted.getMessage());
       System.exit(EXIT_CODE_UNDEFINED_BEHAVIOR);
-      return null;
     }
   }
 

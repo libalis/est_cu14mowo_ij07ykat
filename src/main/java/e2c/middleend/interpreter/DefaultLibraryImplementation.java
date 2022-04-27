@@ -4,39 +4,45 @@ import e2c.frontend.semantics.values.IntValue;
 import e2c.frontend.semantics.values.RealValue;
 
 import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 
 /**
  * Default Java implementation of the E2 library functions.
  */
-public final class DefaultLibraryImplementation implements LibraryImplementation {
+public class DefaultLibraryImplementation implements LibraryImplementation {
 
-  private final Interpreter.UndefinedHandler undefinedHandler;
-
-  private final BufferedInputStream input;
+  protected final InputStream input;
+  protected final OutputStream output;
 
   /**
-   * Creates a new default library implementation that warns upon undefined behavior.
+   * Creates a new default library implementation with stdin.
    */
   public DefaultLibraryImplementation() {
-    this(Interpreter.UndefinedHandler.WARN);
+    this(new BufferedInputStream(System.in), new BufferedOutputStream(System.out));
   }
 
   /**
    * Creates a new default library implementation.
    *
-   * @param undefinedHandler  specifies how the library implementation should act upon undefined
-   *                          behavior during execution
+   * @param inputStream     the input stream used for reading
+   * @param outputStream    the ouput stream used for writing
    */
-  public DefaultLibraryImplementation(final Interpreter.UndefinedHandler undefinedHandler) {
-    this.undefinedHandler = undefinedHandler;
-    this.input = new BufferedInputStream(System.in);
+  public DefaultLibraryImplementation(final InputStream inputStream,
+      final OutputStream outputStream) {
+    this.input = inputStream;
+    this.output = outputStream;
   }
 
   @Override
   public final IntValue writeChar(final IntValue value) {
-    System.out.write(value.toInt());
-    System.out.flush();
+    try {
+      this.output.write(value.toInt());
+    } catch (final IOException exception) {
+      throw new RuntimeException("unable to write char", exception);
+    }
 
     return IntValue.ONE;
   }
@@ -63,8 +69,12 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
 
   @Override
   public final IntValue writeInt(final IntValue value) {
-    final String string = String.valueOf(value);
-    System.out.print(value);
+    final String string = value.toString();
+    try {
+      this.output.write(string.getBytes());
+    } catch (final IOException exception) {
+      throw new RuntimeException("unable to write int", exception);
+    }
 
     return IntValue.valueOf(string.length());
   }
@@ -107,7 +117,11 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
   @Override
   public final IntValue writeReal(final RealValue value) {
     final String string = value.toString();
-    System.out.print(string);
+    try {
+      this.output.write(string.getBytes());
+    } catch (final IOException exception) {
+      throw new RuntimeException("unable to write real", exception);
+    }
 
     return IntValue.valueOf(string.length());
   }
@@ -154,7 +168,7 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
   }
 
   @Override
-  public final IntValue time() {
+  public IntValue time() {
     return IntValue.valueOf(System.currentTimeMillis());
   }
 

@@ -18,6 +18,7 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.junit.runners.Parameterized.Parameters;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -114,7 +115,9 @@ public final class IRGeneratorTest {
     }
 
     final Interpreter interpreter = new Interpreter();
-    final TestLibraryImplementation library = new TestLibraryImplementation(inputFile);
+    final ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+    final TestLibraryImplementation library =
+        new TestLibraryImplementation(inputFile, outputStream);
 
     final byte actualExitCode = interpreter.interpret(irProgram, library).toByte();
     final byte expectedExitCode = getExpectedExitCode(exitCodeFile);
@@ -122,7 +125,7 @@ public final class IRGeneratorTest {
     assertEquals("wrong exit code", expectedExitCode, actualExitCode);
 
     final String expectedOutput = SafeReader.readFile(outputFile);
-    final String actualOutput = library.getOutput();
+    final String actualOutput = outputStream.toString();
 
     assertEquals("wrong program output", expectedOutput, actualOutput);
   }

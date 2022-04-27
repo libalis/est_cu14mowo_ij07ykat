@@ -583,7 +583,7 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
    * @return        the program's exit code
    */
   public final IntValue interpret(final IRProgram program) {
-    return interpret(program, new DefaultLibraryImplementation(this.undefinedHandler));
+    return interpret(program, new DefaultLibraryImplementation());
   }
 
   /**
