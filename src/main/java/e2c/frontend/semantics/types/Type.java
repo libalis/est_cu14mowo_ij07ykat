@@ -62,7 +62,7 @@ public abstract class Type {
 
   /**
    * Returns whether it is allowed to assign a variable of this type a value of otherType. If this
-   * type is not equal to the other type, an implicit cast is inserted.
+   * type is not equal to the other type, an implicit cast has to be inserted.
    *
    * @param otherType the other type
    * @return          true, if it is allowed to assign a variable of this type a value of otherType
