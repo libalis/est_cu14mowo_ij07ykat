@@ -62,14 +62,7 @@ public final class TestLibraryImplementation implements LibraryImplementation {
 
   @Override
   public final IntValue readChar() {
-    final long nextByte = readByte();
-
-    if (nextByte == -1) {
-      fail("no more character to read");
-      return IntValue.ZERO;
-    }
-
-    return IntValue.valueOf(nextByte);
+    return IntValue.valueOf(readByte());
   }
 
   @Override
@@ -100,7 +93,6 @@ public final class TestLibraryImplementation implements LibraryImplementation {
 
       if (nextByte == -1) {
         // reached end of input
-        fail("no more int to read");
         return IntValue.ZERO;
       }
     }
@@ -145,7 +137,6 @@ public final class TestLibraryImplementation implements LibraryImplementation {
       nextByte = readByte();
 
       if (nextByte == -1) {
-        fail("no more real to read");
         return RealValue.ZERO;
       }
     }
