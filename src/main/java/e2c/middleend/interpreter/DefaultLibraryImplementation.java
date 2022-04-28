@@ -14,28 +14,16 @@ import java.io.OutputStream;
 /**
  * Default Java implementation of the E2 library functions.
  */
-public class DefaultLibraryImplementation implements LibraryImplementation {
+public final class DefaultLibraryImplementation implements LibraryImplementation {
 
-  protected final InputStream input;
-  protected final OutputStream output;
+  private final InputStream input;
+  private final OutputStream output;
 
   /**
    * Creates a new default library implementation with stdin.
    */
   public DefaultLibraryImplementation() {
     this(new BufferedInputStream(System.in), new BufferedOutputStream(System.out));
-  }
-
-  /**
-   * Creates a new default library implementation.
-   *
-   * @param inputStream     the input stream used for reading
-   * @param outputStream    the ouput stream used for writing
-   */
-  public DefaultLibraryImplementation(final InputStream inputStream,
-      final OutputStream outputStream) {
-    this.input = inputStream;
-    this.output = outputStream;
   }
 
   /**
@@ -48,6 +36,18 @@ public class DefaultLibraryImplementation implements LibraryImplementation {
   public DefaultLibraryImplementation(final File inputFile, final OutputStream outputStream)
       throws Throwable {
     this(new FileInputStream(inputFile), outputStream);
+  }
+
+  /**
+   * Creates a new default library implementation.
+   *
+   * @param inputStream     the input stream used for reading
+   * @param outputStream    the ouput stream used for writing
+   */
+  public DefaultLibraryImplementation(final InputStream inputStream,
+      final OutputStream outputStream) {
+    this.input = inputStream;
+    this.output = outputStream;
   }
 
   @Override
