@@ -1,6 +1,0 @@
-func main(): int
-  var a : int;
-
-  a := time();
-  return a;
-end

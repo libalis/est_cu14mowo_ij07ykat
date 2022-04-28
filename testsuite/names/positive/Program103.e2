@@ -1,5 +1,5 @@
 func main(): int
 	var erg: int;
-	erg := time();
+	erg := readChar();
 	return erg;
 end

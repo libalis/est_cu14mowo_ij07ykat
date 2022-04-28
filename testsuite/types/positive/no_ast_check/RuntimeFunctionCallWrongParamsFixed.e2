@@ -1,6 +1,6 @@
 func main(): int
   var e : int;
 
-  time();
+  readChar();
   return e;
 end
