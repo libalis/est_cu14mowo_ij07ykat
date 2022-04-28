@@ -2,6 +2,7 @@ package e2c.tests;
 
 import e2c.frontend.parser.IRParser;
 import e2c.info.SourceInfo;
+import e2c.middleend.interpreter.DefaultLibraryImplementation;
 import e2c.middleend.interpreter.Interpreter;
 import e2c.middleend.ir.IRFunction;
 import e2c.middleend.ir.IRInstruction;
@@ -9,7 +10,6 @@ import e2c.middleend.ir.IRProgram;
 import e2c.middleend.ir.visitors.IRSanitizer;
 import e2c.middleend.optimizer.OptimizationPass;
 import e2c.middleend.optimizer.Optimizer;
-import e2c.tests.util.TestLibraryImplementation;
 import e2c.tests.util.TestUtil;
 import e2c.util.io.SafeReader;
 
@@ -121,8 +121,8 @@ public final class FromSSATest {
       // isntructions which read uninitialized values -> do not warn
       final Interpreter interpreter = new Interpreter(Interpreter.UndefinedHandler.IGNORE);
       final ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-      final TestLibraryImplementation library =
-          new TestLibraryImplementation(inputFile, outputStream);
+      final DefaultLibraryImplementation library =
+          new DefaultLibraryImplementation(inputFile, outputStream);
 
       final byte actualExitCode = interpreter.interpret(program, library).toByte();
       final byte expectedExitCode = getExpectedExitCode(exitCodeFile);

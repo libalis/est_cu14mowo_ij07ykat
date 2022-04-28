@@ -5,6 +5,8 @@ import e2c.frontend.semantics.values.RealValue;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -34,6 +36,18 @@ public class DefaultLibraryImplementation implements LibraryImplementation {
       final OutputStream outputStream) {
     this.input = inputStream;
     this.output = outputStream;
+  }
+
+  /**
+   * Creates a new default library implementation that reads the program input from a file.
+   *
+   * @param inputFile       the input file used for reading
+   * @param outputStream    the output stream used for writing
+   * @throws Throwable      if something fails
+   */
+  public DefaultLibraryImplementation(final File inputFile, final OutputStream outputStream)
+      throws Throwable {
+    this(new FileInputStream(inputFile), outputStream);
   }
 
   @Override

@@ -7,9 +7,9 @@ import e2c.frontend.ast.Program;
 import e2c.frontend.parser.E2Parser;
 import e2c.info.SourceInfo;
 import e2c.middleend.interpreter.Interpreter;
+import e2c.middleend.interpreter.DefaultLibraryImplementation;
 import e2c.middleend.ir.IRProgram;
 import e2c.middleend.ir.visitors.IRSanitizer;
-import e2c.tests.util.TestLibraryImplementation;
 import e2c.tests.util.TestUtil;
 import e2c.util.io.SafeReader;
 
@@ -116,8 +116,8 @@ public final class IRGeneratorTest {
 
     final Interpreter interpreter = new Interpreter();
     final ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-    final TestLibraryImplementation library =
-        new TestLibraryImplementation(inputFile, outputStream);
+    final DefaultLibraryImplementation library =
+        new DefaultLibraryImplementation(inputFile, outputStream);
 
     final byte actualExitCode = interpreter.interpret(irProgram, library).toByte();
     final byte expectedExitCode = getExpectedExitCode(exitCodeFile);
