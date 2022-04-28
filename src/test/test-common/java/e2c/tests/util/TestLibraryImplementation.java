@@ -1,6 +1,5 @@
 package e2c.tests.util;
 
-import e2c.frontend.semantics.values.IntValue;
 import e2c.middleend.interpreter.DefaultLibraryImplementation;
 
 import java.io.File;
@@ -12,8 +11,6 @@ import java.io.OutputStream;
  */
 public final class TestLibraryImplementation extends DefaultLibraryImplementation {
 
-  private int timeCounter;
-
   /**
    * Creates a new instance of the library implementation.
    *
@@ -24,13 +21,6 @@ public final class TestLibraryImplementation extends DefaultLibraryImplementatio
   public TestLibraryImplementation(final File inputFile, final OutputStream outputStream)
       throws Throwable {
     super(new FileInputStream(inputFile), outputStream);
-
-    this.timeCounter = 130391;
-  }
-
-  @Override
-  public final IntValue time() {
-    return IntValue.valueOf(++this.timeCounter);
   }
 
 }

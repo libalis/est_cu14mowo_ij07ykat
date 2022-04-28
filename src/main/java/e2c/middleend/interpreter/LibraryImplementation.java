@@ -64,11 +64,4 @@ public interface LibraryImplementation {
    */
   public IntValue exit(final IntValue value);
 
-  /**
-   * Implementation of the time() library function.
-   *
-   * @return  current time stamp as integer value
-   */
-  public IntValue time();
-
 }

@@ -167,9 +167,4 @@ public class DefaultLibraryImplementation implements LibraryImplementation {
     return value;
   }
 
-  @Override
-  public IntValue time() {
-    return IntValue.valueOf(System.currentTimeMillis());
-  }
-
 }

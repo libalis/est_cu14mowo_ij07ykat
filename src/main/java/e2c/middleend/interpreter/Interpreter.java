@@ -949,15 +949,6 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
 
         break;
       }
-      case "time": {
-        assert (arguments.size() == 0);
-
-        resultValue = programState.libraryImplementation.time();
-
-        programState.setCurrentInstruction(call.getNext());
-
-        break;
-      }
       default: {
         // not a library function
         final StackFrame newStackFrame = createAndInitializeStackFrame(call, programState);
