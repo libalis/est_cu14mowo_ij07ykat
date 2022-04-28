@@ -2,7 +2,6 @@ var height : int;
 var width : int;
 var maxValue : int;
 var globalSeed : int;
-var startTime : int;
 var up : int[1000];
 var down : int[1000];
 var rows : int[1000];
@@ -43,7 +42,6 @@ end
 func finished(): int
   var dummy : int;
 
-  dummy := writeInt(time() - startTime);
   dummy := writeChar(109);
   dummy := writeChar(115);
   dummy := writeChar(10);
@@ -104,7 +102,6 @@ end
 func main(): int
   var dummy : int;
 
-  startTime := time();
   dummy := queensWrapper(12);
   return 0;
 end

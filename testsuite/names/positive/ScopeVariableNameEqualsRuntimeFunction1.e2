@@ -5,6 +5,5 @@ func foo(
   readInt : int,
   writeReal : int,
   readReal : int,
-  exit : int,
-  time : int
+  exit : int
 ) end

@@ -61,12 +61,4 @@ expectedAST:
               value: "<exit>"
             - node: "PrimitiveTypeName"
               value: "<int>"
-        - node: "ParameterDeclaration"
-          scope: "PARAMETER_SCOPE"
-          children:
-            - node: "Identifier"
-              scope: "PARAMETER_SCOPE"
-              value: "<time>"
-            - node: "PrimitiveTypeName"
-              value: "<int>"
         - node: "Block"

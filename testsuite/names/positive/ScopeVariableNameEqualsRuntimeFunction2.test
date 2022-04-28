@@ -63,11 +63,3 @@ expectedAST:
                   value: "<exit>"
                 - node: "PrimitiveTypeName"
                   value: "<int>"
-            - node: "VariableDeclaration"
-              scope: "LOCAL_SCOPE"
-              children:
-                - node: "Identifier"
-                  scope: "LOCAL_SCOPE"
-                  value: "<time>"
-                - node: "PrimitiveTypeName"
-                  value: "<int>"

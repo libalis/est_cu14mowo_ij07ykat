@@ -6,5 +6,4 @@ func foo()
   var writeReal : int;
   var readReal : int;
   var exit : int;
-  var time : int;
 end
