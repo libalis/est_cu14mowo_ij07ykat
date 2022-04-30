@@ -6,7 +6,7 @@ import e2c.errors.CompilationFailedException;
 import e2c.errors.InternalCompilerException;
 import e2c.frontend.ast.ASTNode;
 import e2c.frontend.ast.Program;
-import e2c.frontend.ast.visitors.StatisticsVisitor;
+import e2c.frontend.ast.visitors.*;
 import e2c.frontend.parser.E2Parser;
 import e2c.frontend.semantics.values.IntValue;
 import e2c.info.SourceInfo;
