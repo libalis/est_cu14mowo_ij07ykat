@@ -5,4 +5,5 @@ set -e
 root_dir="$(dirname "$(readlink -f "$0")")"
 
 java -ea \
+  -Dx64Lib="$root_dir/runtime_library/e2lib.a" \
   -jar "$root_dir/build/libs/E2Compiler.jar" "$@"
