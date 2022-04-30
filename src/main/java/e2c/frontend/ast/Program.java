@@ -6,6 +6,7 @@ import e2c.info.SourceRange;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -55,6 +56,16 @@ public final class Program extends ASTNode {
    */
   public final List<Declaration> getDeclarations() {
     return Collections.unmodifiableList(this.declarations);
+  }
+
+  /**
+   * Returns an iterator for this program's global declarations. Can be used to remove declarations
+   * from this program.
+   *
+   * @return an iterator for this program's global declarations
+   */
+  public final Iterator<Declaration> getDeclarationIterator() {
+    return this.declarations.iterator();
   }
 
   @Override

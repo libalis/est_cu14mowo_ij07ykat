@@ -5,6 +5,7 @@ import e2c.info.SourceRange;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -53,6 +54,16 @@ public final class Block extends ASTNode {
    */
   public final List<VariableDeclaration> getVariableDeclarations() {
     return Collections.unmodifiableList(this.variableDeclarations);
+  }
+
+  /**
+   * Returns an iterator for this block's variable declarations. Can be used to remove declarations
+   * from this block.
+   *
+   * @return an iterator for this block's variable declarations
+   */
+  public final Iterator<VariableDeclaration> getDeclarationIterator() {
+    return this.variableDeclarations.iterator();
   }
 
   /**
