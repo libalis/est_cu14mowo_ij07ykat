@@ -101,10 +101,12 @@ public final class E2Compiler {
 
     // TODO write dot file
 
-    // TODO perform constant folding, name analysis, and type analysis
+    // TODO perform name analysis, constant folding, and type analysis
+
+    //performNameAnalysis(program);
 
     //performConstantFolding(program);
-    //performNameAnalysis(program);
+
     //performTypeAnalysis(program);
 
     if (this.compilerOptions.checkOnly) {
