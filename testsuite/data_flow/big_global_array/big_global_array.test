@@ -1,46 +1,46 @@
 dataFlowResults:
   main:
-    - instruction: '%v0 = mul $2, $10000'
+    - instruction: '%v0 = mul $2, $5000'
       results:
         availableBefore: []
         liveAfter: ['%v0', '_arr']
     - instruction: '%v1 = mul $3, $1'
       results:
-        availableBefore: ['$10000 * $2']
+        availableBefore: ['$2 * $5000']
         liveAfter: ['%v0', '%v1', '_arr']
     - instruction: '%v2 = add %v1, %v0'
       results:
-        availableBefore: ['$1 * $3', '$10000 * $2']
+        availableBefore: ['$1 * $3', '$2 * $5000']
         liveAfter: ['%v2', '_arr']
     - instruction: '_arr[%v2] = store $4'
       results:
-        availableBefore: ['$1 * $3', '$10000 * $2', '%v0 + %v1']
+        availableBefore: ['$1 * $3', '$2 * $5000', '%v0 + %v1']
         liveAfter: ['_arr']
-    - instruction: '%v4 = mul $2, $10000'
+    - instruction: '%v4 = mul $2, $5000'
       results:
-        availableBefore: ['$1 * $3', '$10000 * $2', '%v0 + %v1']
+        availableBefore: ['$1 * $3', '$2 * $5000', '%v0 + %v1']
         liveAfter: ['%v4', '_arr']
     - instruction: '%v5 = mul $3, $1'
       results:
-        availableBefore: ['$1 * $3', '$10000 * $2', '%v0 + %v1']
+        availableBefore: ['$1 * $3', '$2 * $5000', '%v0 + %v1']
         liveAfter: ['%v4', '%v5', '_arr']
     - instruction: '%v6 = add %v5, %v4'
       results:
-        availableBefore: ['$1 * $3', '$10000 * $2', '%v0 + %v1']
+        availableBefore: ['$1 * $3', '$2 * $5000', '%v0 + %v1']
         liveAfter: ['%v6', '_arr']
     - instruction: '%v7 = load _arr[%v6]'
       results:
-        availableBefore: ['$1 * $3', '$10000 * $2', '%v0 + %v1', '%v4 + %v5']
+        availableBefore: ['$1 * $3', '$2 * $5000', '%v0 + %v1', '%v4 + %v5']
         liveAfter: ['%v7', '_arr']
     - instruction: '%v3 = call writeInt(%v7)'
       results:
-        availableBefore: ['$1 * $3', '$10000 * $2', '%v0 + %v1', '%v4 + %v5']
+        availableBefore: ['$1 * $3', '$2 * $5000', '%v0 + %v1', '%v4 + %v5']
         liveAfter: ['_arr']
     - instruction: '%v8 = call writeChar($10)'
       results:
-        availableBefore: ['$1 * $3', '$10000 * $2', '%v0 + %v1', '%v4 + %v5']
+        availableBefore: ['$1 * $3', '$2 * $5000', '%v0 + %v1', '%v4 + %v5']
         liveAfter: ['_arr']
     - instruction: 'ret $0'
       results:
-        availableBefore: ['$1 * $3', '$10000 * $2', '%v0 + %v1', '%v4 + %v5']
+        availableBefore: ['$1 * $3', '$2 * $5000', '%v0 + %v1', '%v4 + %v5']
         liveAfter: ['_arr']
