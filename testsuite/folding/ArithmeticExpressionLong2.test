@@ -1,0 +1,9 @@
+parserRule: "arithmeticExpression"
+expectedAST:
+  node: "BinaryExpression"
+  value: "/"
+  children:
+  - node: "Constant"
+    value: "<42949672980>"
+  - node: "Identifier"
+    value: "<i>"

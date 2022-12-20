@@ -1,0 +1,24 @@
+parserRule: "program"
+expectedAST:
+  node: "Program"
+  children:
+  - node: "FunctionDeclaration"
+    children:
+      - node: "Identifier"
+        value: "<main>"
+      - node: "PrimitiveTypeName"
+        value: "<int>"
+      - node: "Block"
+        children:
+          - node: "FunctionCallStatement"
+            children:
+              - node: "FunctionCall"
+                children:
+                  - node: "Identifier"
+                    value: "<writeInt>"
+                  - node: "Constant"
+                    value: "<5294967297>"
+          - node: "ReturnStatement"
+            children:
+              - node: "Constant"
+                value: "<0>"
