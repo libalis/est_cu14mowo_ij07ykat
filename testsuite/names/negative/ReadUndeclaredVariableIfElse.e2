@@ -1,0 +1,14 @@
+func main(): int
+  var erg : int;
+
+  erg := readInt();
+  if erg > 2 then
+    var x: int;
+    x := 2;
+    erg := erg + x;
+  else
+    erg := erg + 2 * x;
+  end
+
+  return erg;
+end
