@@ -63,6 +63,7 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
 
   private final long readByte() {
     try {
+      this.output.flush();
       final long value = this.input.read();
 
       if (value == -1) {
