@@ -16,6 +16,7 @@ import e2c.middleend.ir.IRRealConstant;
 import e2c.middleend.ir.IRVariable;
 import e2c.middleend.ir.visitors.BaseIRVisitor;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -583,7 +584,11 @@ public final class Interpreter extends BaseIRVisitor<Interpreter.ProgramState, V
    * @return        the program's exit code
    */
   public final IntValue interpret(final IRProgram program) {
-    return interpret(program, new DefaultLibraryImplementation());
+    try (DefaultLibraryImplementation impl = new DefaultLibraryImplementation()) {
+      return interpret(program, impl);
+    } catch (IOException ioe) {
+      throw new RuntimeException("closing library failed", ioe);
+    }
   }
 
   /**

@@ -14,7 +14,7 @@ import java.io.OutputStream;
 /**
  * Default Java implementation of the E2 library functions.
  */
-public final class DefaultLibraryImplementation implements LibraryImplementation {
+public final class DefaultLibraryImplementation implements LibraryImplementation, AutoCloseable {
 
   private final InputStream input;
   private final OutputStream output;
@@ -179,6 +179,11 @@ public final class DefaultLibraryImplementation implements LibraryImplementation
   public final IntValue exit(final IntValue value) {
     // do nothing -- exiting the program is handled in the interpreter
     return value;
+  }
+
+  @Override
+  public final void close() throws IOException {
+    this.output.flush();
   }
 
 }
