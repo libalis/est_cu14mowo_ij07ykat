@@ -1,0 +1,35 @@
+var cnt : int;
+
+
+func talk(char : int, forward : int): int
+  writeChar(char);
+  writeChar(':');
+  writeInt(cnt);
+  writeChar(10);
+  cnt := cnt + 1;
+  return forward;
+end
+
+
+func ignore(a : int, b : int, c : int): int
+end
+
+
+var multidim : int[96][9][14];
+
+
+func main(): int
+  var dummy : int;
+
+  multidim[13][3][12] := 1;
+  dummy := ((talk('O', multidim[talk('a', 160) / talk('b', 8)][talk('c', 3) * talk('d', 2)][talk('e', 10) * talk('f', multidim[talk('g', 1)][talk('h', 2)][talk('i', 3)])]) + talk('P', multidim[talk('j', 70)][talk('k', 4)][talk('l', 3)]) / talk('Q', multidim[talk('m', 13)][talk('n', 3)][talk('o', 12)])) + talk('R', multidim[talk('p', 30) + talk('q', 32)][talk('r', 3)][talk('s', 11)])) + talk('S', ignore(talk('t', 20), talk('u', multidim[talk('v', 24)][talk('w', 10) * talk('x', 0)][talk('y', 6)]), talk('z', 5)));
+  talk('!', 0);
+  if ((talk('O', multidim[talk('a', 160) / talk('b', 8)][talk('c', 3) * talk('d', 2)][talk('e', 10) * talk('f', multidim[talk('g', 1)][talk('h', 2)][talk('i', 3)])]) + talk('P', multidim[talk('j', 70)][talk('k', 4)][talk('l', 3)]) / talk('Q', multidim[talk('m', 13)][talk('n', 3)][talk('o', 12)])) + talk('R', multidim[talk('p', 30) + talk('q', 32)][talk('r', 3)][talk('s', 11)])) + talk('S', ignore(talk('t', 20), talk('u', multidim[talk('v', 24)][talk('w', 10) * talk('x', 0)][talk('y', 6)]), talk('z', 5))) != 0 then
+    return 14;
+  end
+  talk('!', 0);
+  ignore(1, ((talk('O', multidim[talk('a', 160) / talk('b', 8)][talk('c', 3) * talk('d', 2)][talk('e', 10) * talk('f', multidim[talk('g', 1)][talk('h', 2)][talk('i', 3)])]) + talk('P', multidim[talk('j', 70)][talk('k', 4)][talk('l', 3)]) / talk('Q', multidim[talk('m', 13)][talk('n', 3)][talk('o', 12)])) + talk('R', multidim[talk('p', 30) + talk('q', 32)][talk('r', 3)][talk('s', 11)])) + talk('S', ignore(talk('t', 20), talk('u', multidim[talk('v', 24)][talk('w', 10) * talk('x', 0)][talk('y', 6)]), talk('z', 5))), 2);
+  multidim[14][((talk('O', multidim[talk('a', 160) / talk('b', 8)][talk('c', 3) * talk('d', 2)][talk('e', 10) * talk('f', multidim[talk('g', 1)][talk('h', 2)][talk('i', 3)])]) + talk('P', multidim[talk('j', 70)][talk('k', 4)][talk('l', 3)]) / talk('Q', multidim[talk('m', 13)][talk('n', 3)][talk('o', 12)])) + talk('R', multidim[talk('p', 30) + talk('q', 32)][talk('r', 3)][talk('s', 11)])) + talk('S', ignore(talk('t', 20), talk('u', multidim[talk('v', 24)][talk('w', 10) * talk('x', 0)][talk('y', 6)]), talk('z', 5)))][0] := ignore(talk('?', 0), ((talk('O', multidim[talk('a', 160) / talk('b', 8)][talk('c', 3) * talk('d', 2)][talk('e', 10) * talk('f', multidim[talk('g', 1)][talk('h', 2)][talk('i', 3)])]) + talk('P', multidim[talk('j', 70)][talk('k', 4)][talk('l', 3)]) / talk('Q', multidim[talk('m', 13)][talk('n', 3)][talk('o', 12)])) + talk('R', multidim[talk('p', 30) + talk('q', 32)][talk('r', 3)][talk('s', 11)])) + talk('S', ignore(talk('t', 20), talk('u', multidim[talk('v', 24)][talk('w', 10) * talk('x', 0)][talk('y', 6)]), talk('z', 5))), talk('%', 0));
+  talk('!', 0);
+  return ((talk('O', multidim[talk('a', 160) / talk('b', 8)][talk('c', 3) * talk('d', 2)][talk('e', 10) * talk('f', multidim[talk('g', 1)][talk('h', 2)][talk('i', 3)])]) + talk('P', multidim[talk('j', 70)][talk('k', 4)][talk('l', 3)]) / talk('Q', multidim[talk('m', 13)][talk('n', 3)][talk('o', 12)])) + talk('R', multidim[talk('p', 30) + talk('q', 32)][talk('r', 3)][talk('s', 11)])) + talk('S', ignore(talk('t', 20), talk('u', multidim[talk('v', 24)][talk('w', 10) * talk('x', 0)][talk('y', 6)]), talk('z', 5)));
+end
