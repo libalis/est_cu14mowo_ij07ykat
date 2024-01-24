@@ -1,0 +1,4 @@
+func main(): int
+  writeInt(readChar());
+  writeInt(readChar());
+end
