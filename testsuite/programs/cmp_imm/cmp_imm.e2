@@ -1,0 +1,45 @@
+func main(): int
+  var redInt : int;
+
+  redInt := readInt();
+  if redInt == 0 then
+    writeInt(6);
+    writeChar(10);
+  end
+  if 0 == redInt then
+    writeInt(10);
+    writeChar(10);
+  end
+  if redInt < 1 then
+    writeInt(14);
+    writeChar(10);
+  end
+  if 0 - 1 < redInt then
+    writeInt(18);
+    writeChar(10);
+  end
+  if redInt < 0 then
+    writeChar('!');
+    writeChar(10);
+  end
+  if 0 < redInt then
+    writeChar('!');
+    writeChar(10);
+  end
+  if redInt <= 0 then
+    writeInt(30);
+    writeChar(10);
+  end
+  if 0 <= redInt then
+    writeInt(34);
+    writeChar(10);
+  end
+  if redInt <= 0 - 1 then
+    writeChar('!');
+    writeChar(10);
+  end
+  if 1 <= redInt then
+    writeChar('!');
+    writeChar(10);
+  end
+end
