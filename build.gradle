@@ -3,9 +3,6 @@ apply plugin: 'application'
 apply plugin: 'antlr'
 apply plugin: 'checkstyle'
 
-// main class that will be used as entry point in the jar file
-mainClassName = "e2c.E2Compiler"
-
 // specifies the version numbers of the external libraries
 ext.versions = [
   antlr: "4.5.3",
@@ -458,7 +455,7 @@ task checkAll {
 // builds a fat jar containing all dependencies
 jar {
   manifest {
-    attributes "Main-Class": "$mainClassName"
+    attributes "Main-Class": "e2c.E2Compiler"
   }
 
   from {
