@@ -183,10 +183,7 @@ task milestone1b(type : Test) {
   systemProperty 'positiveTestCases', '/parser/fuzzer'
 }
 
-task milestone1(type : Test) {
-  dependsOn.add("milestone1a")
-  dependsOn.add("milestone1b")
-}
+task milestone1(dependsOn: ["milestone1a", "milestone1b"])
 
 // executes all test cases that belong to the constant folding test suite
 task testFolding(type : Test) {
@@ -352,7 +349,7 @@ task milestone3_UE2(dependsOn: ["testSSA"])
 
 
 // helper task that executes all test cases of all test suites
-task testAll(type : Test) {
+task testAll {
   dependsOn.add("milestone1")
   dependsOn.add("testFolding")
   dependsOn.add("milestone2")
