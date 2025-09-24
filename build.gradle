@@ -116,39 +116,27 @@ sourceSets {
 dependencies {
 
   antlr (
-    group: "org.antlr",
-    name: "antlr4",
-    version: versions.antlr
+    "org.antlr:antlr4:${versions.antlr}"
   )
 
   implementation (
-    group: "commons-cli",
-    name: "commons-cli",
-    version: versions.commons_cli
+    "commons-cli:commons-cli:${versions.commons_cli}"
   )
 
   testImplementation (
-    group: "com.fasterxml.jackson.core",
-    name: "jackson-core",
-    version: versions.jackson
+    "com.fasterxml.jackson.core:jackson-core:${versions.jackson}"
   )
 
   testImplementation (
-    group: "com.fasterxml.jackson.core",
-    name: "jackson-databind",
-    version: versions.jackson
+    "com.fasterxml.jackson.core:jackson-databind:${versions.jackson}"
   )
 
   testImplementation (
-    group: "com.fasterxml.jackson.dataformat",
-    name: "jackson-dataformat-yaml",
-    version: versions.jackson
+    "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${versions.jackson}"
   )
 
   testImplementation (
-    group: "junit",
-    name: "junit",
-    version: versions.junit
+    "junit:junit:${versions.junit}"
   )
 
   // test suites for UE1
@@ -214,13 +202,13 @@ task milestone4(type : Test) {
 // and then creates 'test_(testPrefix_)_basename[<input number>]' for each test case
 ext.createTasksForProgram = { pathToProgram, fileEnding, testPrefix ->
 
-  (new FileNameFinder().getFileNames(pathToProgram.getAbsolutePath(), "**/*.${fileEnding}")).each {
+  (new groovy.ant.FileNameFinder().getFileNames(pathToProgram.getAbsolutePath(), "**/*.${fileEnding}")).each {
     def sourceFile = new File(it)
     def targetFile = new File(it.replaceFirst(".${fileEnding}\$", '.exe'))
     def baseName = sourceFile.getName().replaceFirst(".${fileEnding}\$", '')
 
     // find all tests for the test program
-    (new FileNameFinder().getFileNames(sourceFile.getParent(), '**/input')).each {
+    (new groovy.ant.FileNameFinder().getFileNames(sourceFile.getParent(), '**/input')).each {
       def testName = (new File(new File(it).getParent())).getName()
 
       if(!testPrefix.isEmpty() && !testPrefix.endsWith("_")){
@@ -413,7 +401,8 @@ tasks.withType(Test) {
 
 // additional options for the Antlr plugin
 generateGrammarSource {
-  arguments += ["-visitor", "-no-listener", "-package", "e2c.antlr"]
+  packageName = "e2c.antlr"
+  arguments += ["-visitor", "-no-listener"]
 }
 
 // configuration of the CheckStyle plugin
@@ -468,3 +457,5 @@ compileJava {
 compileTestJava {
   options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
 }
+
+test.enabled=false
