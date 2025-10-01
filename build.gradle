@@ -12,6 +12,8 @@ ext.versions = [
   checkstyle: "8.8",
 ]
 
+compileJava.options.release = 17
+
 // specifies which repository to pull the external libraries from
 repositories {
   mavenCentral()
