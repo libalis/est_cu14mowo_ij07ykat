@@ -16,8 +16,8 @@ Team members
 
 | **Full name**                   | **E-Mail address**                     | **Matriculation No.** |
 | ------------------------------- | -------------------------------------- | --------------------- |
-| *TODO*                          | *TODO*                                 | *TODO*                |
-| *TODO*                          | *TODO*                                 | *TODO*                |
+| Robert Kagan                    | robert.kagan@fau.de                    | 22965026              |
+| Elinor Neubauer                 | eli.neubauer@fau.de                    | 22684734              |
 
 
 
