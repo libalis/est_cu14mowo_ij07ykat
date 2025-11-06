@@ -100,6 +100,9 @@ public final class E2Compiler {
     }
 
     // TODO write dot file
+    if (this.compilerOptions.fileNameDot != null) {
+      writeDot(program);
+    }
 
     // TODO perform name analysis, constant folding, and type analysis
 
@@ -334,6 +337,14 @@ public final class E2Compiler {
     final StatisticsVisitor statisticsVisitor = new StatisticsVisitor(writer);
     statisticsVisitor.analyze(program);
 
+    writer.close();
+  }
+
+  private final void writeDot(final Program program) {
+    final String fileNameDot = this.compilerOptions.fileNameDot;
+    final SafeWriter writer = SafeWriter.openFile(fileNameDot);
+    final DotGenerator dotGenerator = new DotGenerator(writer);
+    dotGenerator.analyze(program);
     writer.close();
   }
 

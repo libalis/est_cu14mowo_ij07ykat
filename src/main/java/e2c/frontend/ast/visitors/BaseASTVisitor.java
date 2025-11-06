@@ -1,26 +1,6 @@
 package e2c.frontend.ast.visitors;
 
-import e2c.frontend.ast.ASTNode;
-import e2c.frontend.ast.ArrayTypeName;
-import e2c.frontend.ast.AssignStatement;
-import e2c.frontend.ast.BinaryExpression;
-import e2c.frontend.ast.Block;
-import e2c.frontend.ast.Constant;
-import e2c.frontend.ast.Declaration;
-import e2c.frontend.ast.Expression;
-import e2c.frontend.ast.FunctionCall;
-import e2c.frontend.ast.FunctionCallStatement;
-import e2c.frontend.ast.FunctionDeclaration;
-import e2c.frontend.ast.Identifier;
-import e2c.frontend.ast.IfStatement;
-import e2c.frontend.ast.ParameterDeclaration;
-import e2c.frontend.ast.PrimitiveTypeName;
-import e2c.frontend.ast.Program;
-import e2c.frontend.ast.ReturnStatement;
-import e2c.frontend.ast.Statement;
-import e2c.frontend.ast.TypeCast;
-import e2c.frontend.ast.TypeName;
-import e2c.frontend.ast.VariableDeclaration;
+import e2c.frontend.ast.*;
 
 /**
  * Abstract base class for AST visitors. This visitor implementation traverses the AST in a depth
@@ -327,6 +307,27 @@ public abstract class BaseASTVisitor<P, R> implements ASTVisitor<P, R> {
     visitChild(variableDeclaration, typeName, parameter);
 
     return epilog(variableDeclaration, parameter);
+  }
+
+  @Override
+  public R visit(final WhileStatement whileStatement, final P parameter) {
+    prolog(whileStatement, parameter);
+    final Expression condition = whileStatement.getCondition();
+    visitChild(whileStatement, condition, parameter);
+    final Block block = whileStatement.getBlock();
+    visitChild(whileStatement, block, parameter);
+    return epilog(whileStatement, parameter);
+  }
+
+  public R visit(final ArrayAccess arrayAccess, final P parameter) {
+    prolog(arrayAccess, parameter);
+    final Identifier identifier = arrayAccess.getIdentifier();
+    visitChild(arrayAccess, identifier, parameter);
+    final Iterable<Expression> arithmeticExpressions = arrayAccess.getArithmeticExpressions();
+    for (final Expression arithmeticExpression : arithmeticExpressions) {
+      visitChild(arrayAccess, arithmeticExpression, parameter);
+    }
+    return epilog(arrayAccess, parameter);
   }
 
 }

@@ -1,21 +1,6 @@
 package e2c.frontend.ast.visitors;
 
-import e2c.frontend.ast.ArrayTypeName;
-import e2c.frontend.ast.AssignStatement;
-import e2c.frontend.ast.BinaryExpression;
-import e2c.frontend.ast.Block;
-import e2c.frontend.ast.Constant;
-import e2c.frontend.ast.FunctionCall;
-import e2c.frontend.ast.FunctionCallStatement;
-import e2c.frontend.ast.FunctionDeclaration;
-import e2c.frontend.ast.Identifier;
-import e2c.frontend.ast.IfStatement;
-import e2c.frontend.ast.ParameterDeclaration;
-import e2c.frontend.ast.PrimitiveTypeName;
-import e2c.frontend.ast.Program;
-import e2c.frontend.ast.ReturnStatement;
-import e2c.frontend.ast.TypeCast;
-import e2c.frontend.ast.VariableDeclaration;
+import e2c.frontend.ast.*;
 
 /**
  * Interface for the visitor pattern applied to the AST nodes.
@@ -169,4 +154,7 @@ public interface ASTVisitor<P, R> {
    */
   public R visit(final VariableDeclaration variableDeclaration, final P parameter);
 
+  public R visit(final WhileStatement whileStatement, final P parameter);
+
+  public R visit(final ArrayAccess arrayAccess, final P parameter);
 }

@@ -210,11 +210,20 @@ variableDeclaration returns [ VariableDeclaration ast ]
   ;
 
 // TODO parameter declarations
-functionDeclaration returns [ FunctionDeclaration ast ]
-  : FUNC identifier LPAREN RPAREN ( COLON returnType=typeName )? block END
+parameterDeclaration returns [ ParameterDeclaration ast ]
+  : identifier COLON typeName
     {
       final SourceRange sourceRange = getSourceRange($ctx);
+      final Identifier identifier = $identifier.ast;
+      final TypeName typeName = $typeName.ast;
+      $ast = new ParameterDeclaration(sourceRange, identifier, typeName);
+    }
+  ;
 
+functionDeclaration returns [ FunctionDeclaration ast ]
+  : FUNC identifier LPAREN ( parameterDeclarations+=parameterDeclaration ( COMMA parameterDeclarations+=parameterDeclaration )* )? RPAREN ( COLON returnType=typeName )? block END
+    {
+      final SourceRange sourceRange = getSourceRange($ctx);
       final Identifier functionName = $identifier.ast;
       final TypeName returnType;
       {
@@ -227,6 +236,10 @@ functionDeclaration returns [ FunctionDeclaration ast ]
       final Block functionBody = $block.ast;
 
       $ast = new FunctionDeclaration(sourceRange, functionName, returnType, functionBody);
+      for (int index = 0; index < $parameterDeclarations.size(); ++index) {
+        final ParameterDeclaration parameterDeclaration = $parameterDeclarations.get(index).ast;
+        $ast.addParameterDeclaration(parameterDeclaration);
+      }
     }
   ;
 
@@ -293,6 +306,14 @@ statement returns [ Statement ast ]
     {
       $ast = $ifStatement.ast;
     }
+  | whileStatement
+    {
+      $ast = $whileStatement.ast;
+    }
+  | returnStatement
+    {
+      $ast = $returnStatement.ast;
+    }
   ;
 
 functionCallStatement returns [ FunctionCallStatement ast ]
@@ -351,6 +372,10 @@ lvalue returns [ Expression ast ]
   : identifier
     {
       $ast = $identifier.ast;
+    }
+  | arrayAccess
+    {
+      $ast = $arrayAccess.ast;
     }
   ;
 
@@ -494,6 +519,10 @@ factor returns [ Expression ast ]
     {
       $ast = $functionCall.ast;
     }
+  | arrayAccess
+    {
+      $ast = $arrayAccess.ast;
+    }
   | LPAREN arithmeticExpression RPAREN
     {
     $ast = $arithmeticExpression.ast;
@@ -551,7 +580,41 @@ argument returns [ Expression ast ]
     }
   ;
 
+returnStatement returns [ ReturnStatement ast ]
+  : RETURN ( returnValue=arithmeticExpression )? SEMICOLON
+    {
+      final SourceRange sourceRange = getSourceRange($ctx);
+      if ($returnValue.ctx == null) {
+        $ast = new ReturnStatement(sourceRange);
+      } else {
+        final Expression returnValue = $returnValue.ast;
+        $ast = new ReturnStatement(sourceRange, returnValue);
+      }
+    }
+  ;
 
+whileStatement returns [ WhileStatement ast ]
+  : WHILE condition=conditionalExpression DO block END
+    {
+      final SourceRange sourceRange = getSourceRange($ctx);
+      final Expression condition = $condition.ast;
+      final Block block = $block.ast;
+      $ast = new WhileStatement(sourceRange, condition, block);
+    }
+  ;
+
+arrayAccess returns [ ArrayAccess ast ]
+  : identifier ( LBRACK arithmeticExpressions+=arithmeticExpression RBRACK )+
+    {
+      final SourceRange sourceRange = getSourceRange($ctx);
+      final Identifier identifier = $identifier.ast;
+      $ast = new ArrayAccess(sourceRange, identifier);
+      for (int index = 0; index < $arithmeticExpressions.size(); ++index) {
+        final Expression arithmeticExpression = $arithmeticExpressions.get(index).ast;
+        $ast.addArithmeticExpression(arithmeticExpression);
+      }
+    }
+  ;
 
 // =====[ LEXER RULES ]=====
 
