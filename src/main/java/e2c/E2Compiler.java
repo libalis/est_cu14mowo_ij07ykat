@@ -106,7 +106,7 @@ public final class E2Compiler {
 
     // TODO perform name analysis, constant folding, and type analysis
 
-    //performNameAnalysis(program);
+    performNameAnalysis(program);
 
     //performConstantFolding(program);
 
@@ -162,7 +162,8 @@ public final class E2Compiler {
    */
   public static final void performNameAnalysis(final Program program) {
     // TODO implement name analysis
-    throw new InternalCompilerException("name analysis not implemented yet");
+    final NameAnalysis nameAnalysis = new NameAnalysis();
+    nameAnalysis.analyze(program);
   }
 
   /**

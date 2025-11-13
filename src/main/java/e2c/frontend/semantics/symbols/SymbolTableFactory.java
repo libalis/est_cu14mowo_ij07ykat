@@ -18,6 +18,23 @@ public final class SymbolTableFactory {
    * Array containing unique symbols for all predefined functions (i.e., E2 library functions).
    */
   public static final FunctionSymbol[] predefinedFunctions =
-      { /* TODO add symbols for predefined library functions here */ };
+      {
+        new FunctionSymbol("writeChar", NO_DECLARATION),
+        new FunctionSymbol("readChar", NO_DECLARATION),
+        new FunctionSymbol("writeInt", NO_DECLARATION),
+        new FunctionSymbol("readInt", NO_DECLARATION),
+        new FunctionSymbol("writeReal", NO_DECLARATION),
+        new FunctionSymbol("readReal", NO_DECLARATION),
+        new FunctionSymbol("exit", NO_DECLARATION)
+      };
+
+  public static SymbolStack createSymbolStack() {
+    SymbolStack symbolStack = new SymbolStack();
+    symbolStack.enterScope();
+    for(FunctionSymbol functionSymbol : predefinedFunctions) {
+      symbolStack.putSymbol(functionSymbol);
+    }
+    return symbolStack;
+  }
 
 }
