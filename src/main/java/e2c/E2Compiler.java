@@ -101,14 +101,18 @@ public final class E2Compiler {
 
     // TODO write dot file
     if (this.compilerOptions.fileNameDot != null) {
-      writeDot(program);
+      writeDot(program, false);
     }
 
     // TODO perform name analysis, constant folding, and type analysis
 
     performNameAnalysis(program);
 
-    //performConstantFolding(program);
+    performConstantFolding(program);
+
+    if (this.compilerOptions.fileNameDot != null) {
+      writeDot(program, true);
+    }
 
     //performTypeAnalysis(program);
 
@@ -152,7 +156,8 @@ public final class E2Compiler {
    */
   public static final ASTNode performConstantFolding(final ASTNode node) {
     // TODO implement constant folding
-    throw new InternalCompilerException("constant folding not implemented yet");
+    final ConstantFolding constantFolding = new ConstantFolding();
+    return constantFolding.analyze(node);
   }
 
   /**
@@ -341,8 +346,13 @@ public final class E2Compiler {
     writer.close();
   }
 
-  private final void writeDot(final Program program) {
-    final String fileNameDot = this.compilerOptions.fileNameDot;
+  private final void writeDot(final Program program, final boolean folded) {
+    final String fileNameDot;
+    if(!folded) {
+      fileNameDot = this.compilerOptions.fileNameDot;
+    } else {
+      fileNameDot = FileUtil.changeFileExtension(this.compilerOptions.fileNameDot, ".folded.dot");
+    }
     final SafeWriter writer = SafeWriter.openFile(fileNameDot);
     final DotGenerator dotGenerator = new DotGenerator(writer);
     dotGenerator.analyze(program);
