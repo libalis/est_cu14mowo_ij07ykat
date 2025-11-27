@@ -35,7 +35,7 @@ public final class WhileStatement extends Statement {
 
   @Override
   public final List<ASTNode> getChildren() {
-    final List<ASTNode> children = new ArrayList<ASTNode>();
+    final List<ASTNode> children = new ArrayList<ASTNode>(2);
     children.add(this.condition);
     children.add(this.block);
     return children;

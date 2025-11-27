@@ -101,7 +101,7 @@ public final class E2Compiler {
 
     // TODO write dot file
     if (this.compilerOptions.fileNameDot != null) {
-      writeDot(program, false);
+      writeDot(program, false, false);
     }
 
     // TODO perform name analysis, constant folding, and type analysis
@@ -111,10 +111,14 @@ public final class E2Compiler {
     performConstantFolding(program);
 
     if (this.compilerOptions.fileNameDot != null) {
-      writeDot(program, true);
+      writeDot(program, true, false);
     }
 
-    //performTypeAnalysis(program);
+    performTypeAnalysis(program);
+
+    if (this.compilerOptions.fileNameDot != null) {
+      writeDot(program, false, true);
+    }
 
     if (this.compilerOptions.checkOnly) {
       return;
@@ -178,7 +182,8 @@ public final class E2Compiler {
    */
   public static final void performTypeAnalysis(final Program program) {
     // TODO implement type analysis
-    throw new InternalCompilerException("type analysis not implemented yet");
+    final TypeAnalysis typeAnalysis = new TypeAnalysis();
+    typeAnalysis.analyze(program);
   }
 
   /**
@@ -346,12 +351,16 @@ public final class E2Compiler {
     writer.close();
   }
 
-  private final void writeDot(final Program program, final boolean folded) {
+  private final void writeDot(final Program program, final boolean folded, final boolean typing) {
     final String fileNameDot;
-    if(!folded) {
+    if(!folded && !typing) {
       fileNameDot = this.compilerOptions.fileNameDot;
-    } else {
+    } else if(folded && !typing) {
       fileNameDot = FileUtil.changeFileExtension(this.compilerOptions.fileNameDot, ".folded.dot");
+    } else if(!folded) {
+      fileNameDot = FileUtil.changeFileExtension(this.compilerOptions.fileNameDot, ".typing.dot");
+    } else {
+      throw new InternalCompilerException("[!] no dot file was generated");
     }
     final SafeWriter writer = SafeWriter.openFile(fileNameDot);
     final DotGenerator dotGenerator = new DotGenerator(writer);

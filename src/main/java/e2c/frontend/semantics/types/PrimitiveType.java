@@ -122,7 +122,7 @@ public abstract class PrimitiveType extends Type {
 
   @Override
   public final String toString() {
-    return this.stringRepresentation;
+    return String.format("<%s>", this.stringRepresentation);
   }
 
   @Override

@@ -49,7 +49,7 @@ public final class ArrayAccess extends Expression {
 
   @Override
   public final List<ASTNode> getChildren() {
-    final List<ASTNode> children = new ArrayList<ASTNode>(2);
+    final List<ASTNode> children = new ArrayList<ASTNode>(this.getNumberOfArguments() + 1);
     children.add(this.identifier);
     children.addAll(this.arithmeticExpressions);
     return children;

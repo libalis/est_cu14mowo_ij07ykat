@@ -1,6 +1,9 @@
 package e2c.frontend.semantics.symbols;
 
 import e2c.frontend.ast.FunctionDeclaration;
+import e2c.frontend.semantics.types.*;
+
+import java.util.List;
 
 /**
  * A simple factory for symbol tables. This decouples the creation of a new symbol table from the
@@ -19,13 +22,13 @@ public final class SymbolTableFactory {
    */
   public static final FunctionSymbol[] predefinedFunctions =
       {
-        new FunctionSymbol("writeChar", NO_DECLARATION),
-        new FunctionSymbol("readChar", NO_DECLARATION),
-        new FunctionSymbol("writeInt", NO_DECLARATION),
-        new FunctionSymbol("readInt", NO_DECLARATION),
-        new FunctionSymbol("writeReal", NO_DECLARATION),
-        new FunctionSymbol("readReal", NO_DECLARATION),
-        new FunctionSymbol("exit", NO_DECLARATION)
+        new FunctionSymbol("writeChar", new FunctionType(PrimitiveType.IntType, List.of(PrimitiveType.IntType)), NO_DECLARATION),
+        new FunctionSymbol("readChar", new FunctionType(PrimitiveType.IntType, List.of()), NO_DECLARATION),
+        new FunctionSymbol("writeInt", new FunctionType(PrimitiveType.IntType, List.of(PrimitiveType.IntType)), NO_DECLARATION),
+        new FunctionSymbol("readInt", new FunctionType(PrimitiveType.IntType, List.of()), NO_DECLARATION),
+        new FunctionSymbol("writeReal", new FunctionType(PrimitiveType.IntType, List.of(PrimitiveType.RealType)), NO_DECLARATION),
+        new FunctionSymbol("readReal", new FunctionType(PrimitiveType.RealType, List.of()), NO_DECLARATION),
+        new FunctionSymbol("exit", new FunctionType(PrimitiveType.IntType, List.of(PrimitiveType.IntType)), NO_DECLARATION)
       };
 
   public static SymbolStack createSymbolStack() {
