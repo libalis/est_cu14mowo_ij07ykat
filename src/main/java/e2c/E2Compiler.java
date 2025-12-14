@@ -14,6 +14,7 @@ import e2c.middleend.interpreter.Interpreter;
 import e2c.middleend.interpreter.InterpreterAbortedException;
 import e2c.middleend.ir.IRProgram;
 import e2c.middleend.ir.visitors.DumpIR;
+import e2c.middleend.ir.visitors.IRSanitizer;
 import e2c.middleend.optimizer.OptimizationPass;
 import e2c.middleend.optimizer.Optimizer;
 import e2c.middleend.optimizer.analysis.*;
@@ -125,7 +126,10 @@ public final class E2Compiler {
     }
 
     // TODO translate program to IR code
-    final IRProgram irProgram = null;
+    final IRProgram irProgram = translateToIRProgram(program);
+
+    final IRSanitizer irSanitizer = new IRSanitizer();
+    irSanitizer.sanitize(irProgram);
 
     if (this.compilerOptions.optimize) {
       performOptimizations(irProgram, this.compilerOptions.optimizationDumps,
@@ -241,7 +245,8 @@ public final class E2Compiler {
    */
   public static final IRProgram translateToIRProgram(final Program program) {
     // TODO implement translation to IR
-    throw new InternalCompilerException("translation to IR not implemented yet");
+    IRGenerator irGenerator = new IRGenerator();
+    return irGenerator.analyze(program);
   }
 
   /**

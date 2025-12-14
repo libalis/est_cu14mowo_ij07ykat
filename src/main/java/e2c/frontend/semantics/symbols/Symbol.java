@@ -2,6 +2,7 @@ package e2c.frontend.semantics.symbols;
 
 import e2c.frontend.ast.Declaration;
 import e2c.frontend.semantics.types.Type;
+import e2c.middleend.ir.IROperand;
 
 /**
  * Represents a symbol as computed by the name analysis pass, (either a variable symbol (see
@@ -77,6 +78,16 @@ public abstract class Symbol {
    */
   public final Declaration getDeclaration() {
     return this.declaration;
+  }
+
+  protected IROperand irOperand;
+
+  public void setIROperand(IROperand irOperand) {
+    this.irOperand = irOperand;
+  }
+
+  public IROperand getIROperand() {
+    return this.irOperand;
   }
 
 }

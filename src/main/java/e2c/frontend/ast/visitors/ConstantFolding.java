@@ -214,6 +214,7 @@ public class ConstantFolding extends BaseASTVisitor<Void, ConstantFoldingReturn>
     return null;
   }
 
+  @Override
   public ConstantFoldingReturn visit(final ArrayAccess arrayAccess, final Void parameter) {
     final Identifier identifier = arrayAccess.getIdentifier();
     visitChild(arrayAccess, identifier, parameter);

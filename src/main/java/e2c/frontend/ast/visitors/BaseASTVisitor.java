@@ -319,6 +319,7 @@ public abstract class BaseASTVisitor<P, R> implements ASTVisitor<P, R> {
     return epilog(whileStatement, parameter);
   }
 
+  @Override
   public R visit(final ArrayAccess arrayAccess, final P parameter) {
     prolog(arrayAccess, parameter);
     final Identifier identifier = arrayAccess.getIdentifier();

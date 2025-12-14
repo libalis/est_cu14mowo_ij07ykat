@@ -422,6 +422,7 @@ public class TypeAnalysis extends BaseASTVisitor<Boolean, Type> {
     return blockType;
   }
 
+  @Override
   public Type visit(final ArrayAccess arrayAccess, final Boolean parameter) {
     prolog(arrayAccess, parameter);
     final Identifier identifier = arrayAccess.getIdentifier();
