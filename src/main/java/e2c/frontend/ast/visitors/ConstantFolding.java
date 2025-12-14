@@ -15,9 +15,6 @@ public class ConstantFolding extends BaseASTVisitor<Void, ConstantFoldingReturn>
 
   @Override
   public ConstantFoldingReturn visit(final ArrayTypeName arrayTypeName, final Void parameter) {
-    final TypeName baseTypeName = arrayTypeName.getBaseTypeName();
-    visitChild(arrayTypeName, baseTypeName, parameter);
-
     final Iterable<Expression> lengthExpressions = arrayTypeName.getSizeExpressions();
     int index = 0;
     for(final Expression lengthExpression : lengthExpressions) {
@@ -27,7 +24,6 @@ public class ConstantFolding extends BaseASTVisitor<Void, ConstantFoldingReturn>
       }
       index++;
     }
-
     return null;
   }
 
@@ -146,23 +142,23 @@ public class ConstantFolding extends BaseASTVisitor<Void, ConstantFoldingReturn>
       switch(binaryExpression.getOperator()) {
         case PLUS:
           constantFoldingReturn.intValue = left.intValue.add(right.intValue);
-          constantFoldingReturn.expression = new Constant(binaryExpression.getSourceRange(), constantFoldingReturn.intValue.toString());
-          return constantFoldingReturn;
+          break;
         case MINUS:
           constantFoldingReturn.intValue = left.intValue.sub(right.intValue);
-          constantFoldingReturn.expression = new Constant(binaryExpression.getSourceRange(), constantFoldingReturn.intValue.toString());
-          return constantFoldingReturn;
+          break;
         case MUL:
           constantFoldingReturn.intValue = left.intValue.mul(right.intValue);
-          constantFoldingReturn.expression = new Constant(binaryExpression.getSourceRange(), constantFoldingReturn.intValue.toString());
-          return constantFoldingReturn;
+          break;
         case DIV:
           if(right.intValue.equals(IntValue.ZERO)) {
             return null;
           }
           constantFoldingReturn.intValue = left.intValue.div(right.intValue);
-          constantFoldingReturn.expression = new Constant(binaryExpression.getSourceRange(), constantFoldingReturn.intValue.toString());
-          return constantFoldingReturn;
+          break;
+      }
+      if(binaryExpression.isArithmeticExpression()) {
+        constantFoldingReturn.expression = new Constant(binaryExpression.getSourceRange(), constantFoldingReturn.intValue.toString());
+        return constantFoldingReturn;
       }
     }
     switch(binaryExpression.getOperator()) {
