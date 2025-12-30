@@ -1,0 +1,12 @@
+func foo(): real
+  return 10;
+end
+
+func main(): int
+  var a : real;
+  var b : int;
+
+  a := foo();
+  b := (a as int);
+  return b;
+end
