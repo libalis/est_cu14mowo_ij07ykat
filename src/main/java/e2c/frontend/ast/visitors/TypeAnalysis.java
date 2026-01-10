@@ -14,36 +14,6 @@ public class TypeAnalysis extends BaseASTVisitor<Boolean, Type> {
   }
 
   @Override
-  public Type visit(final Block block, final Boolean parameter) {
-    prolog(block, parameter);
-
-    final Iterable<VariableDeclaration> variableDeclarations = block.getVariableDeclarations();
-    for(final VariableDeclaration variableDeclaration : variableDeclarations) {
-      visitChild(block, variableDeclaration, parameter);
-    }
-
-    Type blockType = null;
-
-    final Iterable<Statement> statements = block.getStatements();
-    for(final Statement statement : statements) {
-      Type statementType = visitChild(block, statement, parameter);
-      if(statement instanceof ReturnStatement) {
-        if(blockType == null) {
-          blockType = statementType;
-        } else {
-          if(blockType != statementType) {
-            throw new TypeMismatchException(block.getSourcePosition(), "Check: return-Anweisungen müssen einheitlichen Rückgabetyp haben.");
-          }
-        }
-      }
-    }
-
-    epilog(block, parameter);
-
-    return blockType;
-  }
-
-  @Override
   public Type visit(final ArrayTypeName arrayTypeName, final Boolean parameter) {
     prolog(arrayTypeName, parameter);
 
@@ -158,6 +128,7 @@ public class TypeAnalysis extends BaseASTVisitor<Boolean, Type> {
         TypeCast typeCast = new TypeCast(returnValue.getSourceRange(), returnValue, primitiveTypeName);
         typeCast.setType(PrimitiveType.RealType);
         returnStatement.setReturnValue(typeCast);
+        returnValueType = PrimitiveType.RealType;
       }
     } else {
       if(expectedReturnType != returnValueType) {
@@ -332,8 +303,6 @@ public class TypeAnalysis extends BaseASTVisitor<Boolean, Type> {
     } else {
       expectedReturnType = ((FunctionType) functionDeclaration.getSymbol().getType()).getReturnType();
 
-      FunctionType functionType = (FunctionType) functionDeclaration.getSymbol().getType();
-
       prolog(functionDeclaration, parameter);
 
       final Identifier functionName = functionDeclaration.getFunctionName();
@@ -343,24 +312,22 @@ public class TypeAnalysis extends BaseASTVisitor<Boolean, Type> {
         throw new TypeMismatchException(functionDeclaration.getSourcePosition(), "Check: main darf keine Parameter haben.");
       }
 
+      if(functionName.getName().equals("main") && expectedReturnType != PrimitiveType.IntType) {
+        throw new TypeMismatchException(functionDeclaration.getSourcePosition(), "Check: main muss int zurückgeben.");
+      }
+
       final Iterable<ParameterDeclaration> parameterDeclarations = functionDeclaration.getParameterDeclarations();
       for(final ParameterDeclaration parameterDeclaration : parameterDeclarations) {
         visitChild(functionDeclaration, parameterDeclaration, parameter);
       }
 
-      Type returnType = PrimitiveType.VoidType;
-
       if(!functionDeclaration.isVoid()) {
         final TypeName returnTypeName = functionDeclaration.getReturnTypeName();
-        returnType = visitChild(functionDeclaration, returnTypeName, parameter);
+        visitChild(functionDeclaration, returnTypeName, parameter);
       }
 
       final Block functionBody = functionDeclaration.getFunctionBody();
-      Type functionBodyType = visitChild(functionDeclaration, functionBody, parameter);
-
-      if(functionBodyType != null && returnType != functionBodyType) {
-        throw new TypeMismatchException(functionDeclaration.getSourcePosition(), "Check: return-Anweisungen müssen zum Rückgabetyp passen.");
-      }
+      visitChild(functionDeclaration, functionBody, parameter);
 
       epilog(functionDeclaration, parameter);
     }
