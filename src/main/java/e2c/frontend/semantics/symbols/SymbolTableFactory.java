@@ -31,8 +31,8 @@ public final class SymbolTableFactory {
         new FunctionSymbol("exit", new FunctionType(PrimitiveType.IntType, List.of(PrimitiveType.IntType)), NO_DECLARATION)
       };
 
-  public static SymbolStack createSymbolStack() {
-    SymbolStack symbolStack = new SymbolStack();
+  public static SymbolStack createSymbolStack(boolean runtime) {
+    SymbolStack symbolStack = new SymbolStack(runtime);
     symbolStack.enterScope();
     for(FunctionSymbol functionSymbol : predefinedFunctions) {
       symbolStack.putSymbol(functionSymbol);

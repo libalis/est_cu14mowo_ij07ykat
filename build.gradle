@@ -461,3 +461,13 @@ compileTestJava {
 }
 
 test.enabled=false
+
+// builds the e2 runtime library (if necessary)
+task buildLibrary(type : Exec) {
+  def subdir = project.projectDir.absolutePath + '/runtime_library'
+  workingDir(subdir)
+  inputs.files("${subdir}/Makefile", new FileNameByRegexFinder().getFileNames(subdir, '/.*\\.s|e2$'))
+  outputs.file("${subdir}/e2lib.a")
+  commandLine 'make'
+}
+build.dependsOn(buildLibrary)

@@ -34,6 +34,8 @@ public abstract class ArgsHandler<T extends CommonOptions> {
 
     private static final String OPTION_PRINT_DOT = "dot";
 
+    private static final String OPTION_RUNTIME = "runtime";
+
     @Override
     protected final void setAdditionalOptions() {
       this.commandLineOptions.addOption(
@@ -42,7 +44,7 @@ public abstract class ArgsHandler<T extends CommonOptions> {
               .build());
 
       this.commandLineOptions.addOption(
-          Option.builder().longOpt(OPTION_PRINT_STATISTICS)
+          Option.builder(null).longOpt(OPTION_PRINT_STATISTICS)
               .hasArg().optionalArg(true).argName("file")
               .desc("collect statistics about the AST and write it to <file>")
               .build());
@@ -51,6 +53,11 @@ public abstract class ArgsHandler<T extends CommonOptions> {
           Option.builder(null).longOpt(OPTION_PRINT_DOT)
               .hasArg().optionalArg(true).argName("file")
               .desc("generate a Dot file for the AST and write it to <file>")
+              .build());
+
+      this.commandLineOptions.addOption(
+          Option.builder(null).longOpt(OPTION_RUNTIME)
+              .desc("allow redefinition of standard library functions")
               .build());
     }
 
@@ -66,6 +73,7 @@ public abstract class ArgsHandler<T extends CommonOptions> {
       compilerOptions.fileNameStatistics =
           getFileName(commandLine, OPTION_PRINT_STATISTICS, ".stats");
       compilerOptions.fileNameDot = getFileName(commandLine, OPTION_PRINT_DOT, ".dot");
+      compilerOptions.runtime = commandLine.hasOption(OPTION_RUNTIME);
 
       return compilerOptions;
     }

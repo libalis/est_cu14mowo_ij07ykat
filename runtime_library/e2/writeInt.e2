@@ -1,0 +1,64 @@
+func writeInt(a : int): int
+  var b : int[25];
+  var i : int;
+  var d : int;
+  var nch : int;
+
+  # the smallest possible number has to be handled explicitly, since
+  # we cannot invert it...
+  if a == (0 - 9223372036854775807 - 1) then
+    writeChar('-');
+    writeChar('9');
+    writeChar('2');
+    writeChar('2');
+    writeChar('3');
+    writeChar('3');
+    writeChar('7');
+    writeChar('2');
+    writeChar('0');
+    writeChar('3');
+    writeChar('6');
+    writeChar('8');
+    writeChar('5');
+    writeChar('4');
+    writeChar('7');
+    writeChar('7');
+    writeChar('5');
+    writeChar('8');
+    writeChar('0');
+    writeChar('8');
+    return 20;
+  end
+
+  nch := 0;
+
+  if a < 0 then
+    d := writeChar('-');
+    nch := 1;
+    a := 0 - a;
+  end
+
+  i := 0;
+
+  while a > 0 do
+    d := a / 10;
+    b[i] := a - 10 * d;
+    a := d;
+    i := i + 1;
+  end
+
+  nch := nch + i;
+
+  if i == 0 then
+    d := writeChar('0' + 0);
+    return nch;
+  end
+
+  while i > 0 do
+    i := i - 1;
+    d := writeChar('0' + b[i]);
+  end
+
+  return nch;
+end
+

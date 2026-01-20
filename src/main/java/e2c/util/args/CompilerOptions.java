@@ -22,4 +22,6 @@ public final class CompilerOptions extends CommonOptions {
    */
   public String fileNameDot;
 
+  public boolean runtime;
+
 }

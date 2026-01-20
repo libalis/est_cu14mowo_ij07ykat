@@ -1,0 +1,24 @@
+func readInt(): int
+  var char : int;
+  var negative : int;
+  var result : int;
+
+  char := readChar();
+  while (char < '0' or char > '9') and (char != '-') do
+    char := readChar();
+  end
+  negative := 1;
+  result := 0;
+
+  if char == '-' then
+    negative := 0 - 1;
+    char := readChar();
+  end
+
+  while char >= '0' and char <= '9' do
+    result := result * 10 + (char - '0');
+    char := readChar();
+  end
+
+  return negative * result;
+end

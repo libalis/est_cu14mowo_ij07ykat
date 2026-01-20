@@ -6,8 +6,8 @@ import e2c.frontend.semantics.symbols.*;
 public class NameAnalysis extends BaseASTVisitor<Boolean, Void> {
   private final SymbolStack symbolStack;
 
-  public NameAnalysis() {
-    symbolStack = SymbolTableFactory.createSymbolStack();
+  public NameAnalysis(boolean runtime) {
+    symbolStack = SymbolTableFactory.createSymbolStack(runtime);
   }
 
   public final void analyze(final ASTNode node) {

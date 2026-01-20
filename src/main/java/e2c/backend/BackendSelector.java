@@ -10,7 +10,13 @@ public enum BackendSelector {
 
   // NOTE: the first listed backend is the default backend
 
-  ; // TODO <= replace this with the definition of a backend selector
+  // TODO <= replace ; with the definition of a backend selector
+  BACKEND_X64("x64", ".s", ".o", "") {
+    @Override
+    public final Backend createBackend() {
+      return new e2c.backend.codegen.x64.BackendX64();
+    }
+  };
 
   private final String name;
   private final String fileExtensionAssemblerCode;

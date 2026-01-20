@@ -106,8 +106,7 @@ public final class E2Compiler {
     }
 
     // TODO perform name analysis, constant folding, and type analysis
-
-    performNameAnalysis(program);
+    performNameAnalysis(program, this.compilerOptions.runtime);
 
     performConstantFolding(program);
 
@@ -129,7 +128,9 @@ public final class E2Compiler {
     final IRProgram irProgram = translateToIRProgram(program);
 
     final IRSanitizer irSanitizer = new IRSanitizer();
-    irSanitizer.sanitize(irProgram);
+    if (!this.compilerOptions.runtime) {
+      irSanitizer.sanitize(irProgram);
+    }
 
     if (this.compilerOptions.optimize) {
       performOptimizations(irProgram, this.compilerOptions.optimizationDumps,
@@ -173,10 +174,14 @@ public final class E2Compiler {
    *
    * @param program the program that the name analysis should be performed on
    */
-  public static final void performNameAnalysis(final Program program) {
+  public static final void performNameAnalysis(final Program program, boolean runtime) {
     // TODO implement name analysis
-    final NameAnalysis nameAnalysis = new NameAnalysis();
+    final NameAnalysis nameAnalysis = new NameAnalysis(runtime);
     nameAnalysis.analyze(program);
+  }
+
+  public static final void performNameAnalysis(final Program program) {
+    performNameAnalysis(program, false);
   }
 
   /**
