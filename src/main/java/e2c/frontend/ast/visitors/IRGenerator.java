@@ -22,7 +22,6 @@ public class IRGenerator extends BaseASTVisitor<Boolean, IROperand> {
 
   @Override
   public IROperand visit(final Program program, final Boolean parameter) {
-    prolog(program, parameter);
     if(parameter) {
       irProgram = new IRProgram(program.getSourceInfo());
     }
@@ -31,12 +30,11 @@ public class IRGenerator extends BaseASTVisitor<Boolean, IROperand> {
         visitChild(program, declaration, parameter);
       }
     }
-    return epilog(program, parameter);
+    return null;
   }
 
   @Override
   public IROperand visit(final AssignStatement assignStatement, final Boolean parameter) {
-    prolog(assignStatement, parameter);
     IROperand right = visitChild(assignStatement, assignStatement.getRightHandSide(), false);
     IROperand left = visitChild(assignStatement, assignStatement.getLeftHandSide(), true);
     if(assignStatement.getLeftHandSide() instanceof ArrayAccess) {
@@ -44,45 +42,42 @@ public class IRGenerator extends BaseASTVisitor<Boolean, IROperand> {
     } else {
       irFunction.getInstructions().append(new IRInstruction.MOV((IRVariable) left, right));
     }
-    return epilog(assignStatement, parameter);
+    return null;
   }
 
   @Override
   public IROperand visit(final IfStatement ifStatement, final Boolean parameter) {
-    prolog(ifStatement, parameter);
-    IRInstruction.LABEL True = irProgram.createLabel();
-    IRInstruction.LABEL False = irProgram.createLabel();
+    IRInstruction.LABEL T_Label = irProgram.createLabel();
+    IRInstruction.LABEL F_Label = irProgram.createLabel();
     IRInstruction.LABEL End = irProgram.createLabel();
-    T = True;
-    F = False;
+    T = T_Label;
+    F = F_Label;
     visitChild(ifStatement, ifStatement.getCondition(), parameter);
-    irFunction.getInstructions().append(True);
+    irFunction.getInstructions().append(T_Label);
     visitChild(ifStatement, ifStatement.getThenBlock(), parameter);
     irFunction.getInstructions().append(new IRInstruction.JMP(End));
-    irFunction.getInstructions().append(False);
+    irFunction.getInstructions().append(F_Label);
     if(ifStatement.hasElseBlock()) {
       visitChild(ifStatement, ifStatement.getElseBlock(), parameter);
     }
     irFunction.getInstructions().append(End);
-    return epilog(ifStatement, parameter);
+    return null;
   }
 
   @Override
   public IROperand visit(final ReturnStatement returnStatement, final Boolean parameter) {
-    prolog(returnStatement, parameter);
     IRInstruction.RET ret = new IRInstruction.RET();
     if(returnStatement.hasReturnValue()) {
       IROperand irOperand = visitChild(returnStatement, returnStatement.getReturnValue(), parameter);
       ret.setReturnValue(irOperand);
     }
     irFunction.getInstructions().append(ret);
-    return epilog(returnStatement, parameter);
+    return null;
   }
 
   @Override
   public IROperand visit(final TypeCast typeCast, final Boolean parameter) {
     IRVariable targetVariable = irFunction.createVirtualRegister(typeCast.getType());
-    prolog(typeCast, parameter);
     visitChild(typeCast, typeCast.getTargetTypeName(), parameter);
     IROperand irOperand = visitChild(typeCast, typeCast.getCastedExpression(), parameter);
     if(typeCast.getType() == PrimitiveType.IntType) {
@@ -90,14 +85,11 @@ public class IRGenerator extends BaseASTVisitor<Boolean, IROperand> {
     } else {
       irFunction.getInstructions().append(new IRInstruction.I2R(targetVariable, irOperand));
     }
-    epilog(typeCast, parameter);
     return targetVariable;
   }
 
   @Override
   public IROperand visit(final Constant constant, final Boolean parameter) {
-    prolog(constant, parameter);
-    epilog(constant, parameter);
     if(constant.getType() == PrimitiveType.IntType) {
       return new IRIntConstant(constant.getIntValue());
     } else {
@@ -107,8 +99,6 @@ public class IRGenerator extends BaseASTVisitor<Boolean, IROperand> {
 
   @Override
   public IROperand visit(final Identifier identifier, final Boolean parameter) {
-    prolog(identifier, parameter);
-    epilog(identifier, parameter);
     return identifier.getSymbol().getIROperand();
   }
 
@@ -118,23 +108,20 @@ public class IRGenerator extends BaseASTVisitor<Boolean, IROperand> {
     if(functionCall.getType() != PrimitiveType.VoidType) {
       targetVariable = irFunction.createVirtualRegister(functionCall.getType());
     }
-    prolog(functionCall, parameter);
     visitChild(functionCall, functionCall.getFunctionName(), parameter);
     List<IROperand> arguments = new ArrayList<>();
     for(final Expression argument : functionCall.getArguments()) {
       arguments.add(visitChild(functionCall, argument, parameter));
     }
     irFunction.getInstructions().append(new IRInstruction.CALL(targetVariable, functionCall.getFunctionName().getName(), functionCall.getType(), arguments));
-    epilog(functionCall, parameter);
     return targetVariable;
   }
 
   @Override
   public IROperand visit(final BinaryExpression binaryExpression, final Boolean parameter) {
     IRVariable targetVariable = irFunction.createVirtualRegister(binaryExpression.getType());
-    IRInstruction.LABEL True = T;
-    IRInstruction.LABEL False = F;
-    prolog(binaryExpression, parameter);
+    IRInstruction.LABEL T_Label = T;
+    IRInstruction.LABEL F_Label = F;
     if(binaryExpression.getOperator() == BinaryExpression.BinaryOperator.AND) {
       T = irProgram.createLabel();
     } else if(binaryExpression.getOperator() == BinaryExpression.BinaryOperator.OR) {
@@ -143,10 +130,10 @@ public class IRGenerator extends BaseASTVisitor<Boolean, IROperand> {
     IROperand leftOperand = visitChild(binaryExpression, binaryExpression.getLeftOperand(), parameter);
     if(binaryExpression.getOperator() == BinaryExpression.BinaryOperator.AND) {
       irFunction.getInstructions().append(T);
-      T = True;
+      T = T_Label;
     } else if(binaryExpression.getOperator() == BinaryExpression.BinaryOperator.OR) {
       irFunction.getInstructions().append(F);
-      F = False;
+      F = F_Label;
     }
     IROperand rightOperand = visitChild(binaryExpression, binaryExpression.getRightOperand(), parameter);
     if(binaryExpression.isArithmeticExpression()) {
@@ -167,33 +154,31 @@ public class IRGenerator extends BaseASTVisitor<Boolean, IROperand> {
     } else if(binaryExpression.isCompareExpression()){
       switch(binaryExpression.getOperator()) {
         case EQUALS:
-          irFunction.getInstructions().append(new IRInstruction.JEQ(True, leftOperand, rightOperand));
+          irFunction.getInstructions().append(new IRInstruction.JEQ(T_Label, leftOperand, rightOperand));
           break;
         case NOT_EQUALS:
-          irFunction.getInstructions().append(new IRInstruction.JNE(True, leftOperand, rightOperand));
+          irFunction.getInstructions().append(new IRInstruction.JNE(T_Label, leftOperand, rightOperand));
           break;
         case LESS:
-          irFunction.getInstructions().append(new IRInstruction.JLT(True, leftOperand, rightOperand));
+          irFunction.getInstructions().append(new IRInstruction.JLT(T_Label, leftOperand, rightOperand));
           break;
         case LESS_EQUALS:
-          irFunction.getInstructions().append(new IRInstruction.JLE(True, leftOperand, rightOperand));
+          irFunction.getInstructions().append(new IRInstruction.JLE(T_Label, leftOperand, rightOperand));
           break;
         case GREATER:
-          irFunction.getInstructions().append(new IRInstruction.JGT(True, leftOperand, rightOperand));
+          irFunction.getInstructions().append(new IRInstruction.JGT(T_Label, leftOperand, rightOperand));
           break;
         case GREATER_EQUALS:
-          irFunction.getInstructions().append(new IRInstruction.JGE(True, leftOperand, rightOperand));
+          irFunction.getInstructions().append(new IRInstruction.JGE(T_Label, leftOperand, rightOperand));
           break;
       }
-      irFunction.getInstructions().append(new IRInstruction.JMP(False));
+      irFunction.getInstructions().append(new IRInstruction.JMP(F_Label));
     }
-    epilog(binaryExpression, parameter);
     return targetVariable;
   }
 
   @Override
   public IROperand visit(final FunctionDeclaration functionDeclaration, final Boolean parameter) {
-    prolog(functionDeclaration, parameter);
     irFunction = new IRFunction(functionDeclaration.getSymbol().getName(),((FunctionType) functionDeclaration.getSymbol().getType()).getReturnType());
     irProgram.addFunction(irFunction);
     visitChild(functionDeclaration, functionDeclaration.getFunctionName(), parameter);
@@ -214,21 +199,19 @@ public class IRGenerator extends BaseASTVisitor<Boolean, IROperand> {
         irFunction.getInstructions().append(new IRInstruction.RET());
       }
     }
-    return epilog(functionDeclaration, parameter);
+    return null;
   }
 
   @Override
   public IROperand visit(final ParameterDeclaration parameterDeclaration, final Boolean parameter) {
-    prolog(parameterDeclaration, parameter);
     parameterDeclaration.getSymbol().setIROperand(irFunction.createParameter(parameterDeclaration.getSymbol().getName(), parameterDeclaration.getSymbol().getType()));
     visitChild(parameterDeclaration, parameterDeclaration.getIdentifier(), parameter);
     visitChild(parameterDeclaration, parameterDeclaration.getTypeName(), parameter);
-    return epilog(parameterDeclaration, parameter);
+    return null;
   }
 
   @Override
   public IROperand visit(final VariableDeclaration variableDeclaration, final Boolean parameter) {
-    prolog(variableDeclaration, parameter);
     if(parameter) {
       variableDeclaration.getSymbol().setIROperand(new IRVariable(variableDeclaration.getSymbol().getName(), variableDeclaration.getSymbol().getType(), true));
       irProgram.addGlobalVariable((IRVariable) variableDeclaration.getSymbol().getIROperand());
@@ -237,30 +220,28 @@ public class IRGenerator extends BaseASTVisitor<Boolean, IROperand> {
     }
     visitChild(variableDeclaration, variableDeclaration.getIdentifier(), parameter);
     visitChild(variableDeclaration, variableDeclaration.getTypeName(), parameter);
-    return epilog(variableDeclaration, parameter);
+    return null;
   }
 
   @Override
   public IROperand visit(final WhileStatement whileStatement, final Boolean parameter) {
-    prolog(whileStatement, parameter);
-    IRInstruction.LABEL True = irProgram.createLabel();
-    IRInstruction.LABEL False = irProgram.createLabel();
-    T = True;
-    F = False;
+    IRInstruction.LABEL T_Label = irProgram.createLabel();
+    IRInstruction.LABEL F_Label = irProgram.createLabel();
+    T = T_Label;
+    F = F_Label;
     visitChild(whileStatement, whileStatement.getCondition(), parameter);
-    irFunction.getInstructions().append(True);
+    irFunction.getInstructions().append(T_Label);
     visitChild(whileStatement, whileStatement.getBlock(), parameter);
-    T = True;
-    F = False;
+    T = T_Label;
+    F = F_Label;
     visitChild(whileStatement, whileStatement.getCondition(), parameter);
-    irFunction.getInstructions().append(False);
-    return epilog(whileStatement, parameter);
+    irFunction.getInstructions().append(F_Label);
+    return null;
   }
 
   @Override
   public IROperand visit(final ArrayAccess arrayAccess, final Boolean parameter) {
     IRVariable targetVariable = null;
-    prolog(arrayAccess, parameter);
     visitChild(arrayAccess, arrayAccess.getIdentifier(), false);
     List<IntValue> lengths =((ArrayType) arrayAccess.getIdentifier().getSymbol().getType()).getLengths();
     int idx = 0;
@@ -281,7 +262,6 @@ public class IRGenerator extends BaseASTVisitor<Boolean, IROperand> {
       }
       idx++;
     }
-    epilog(arrayAccess, parameter);
     if(parameter) {
       return targetVariable;
     } else {
